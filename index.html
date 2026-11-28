@@ -290,7 +290,7 @@ body.in-padel #labels,body.in-padel #top,body.in-padel #hud,body.in-padel #help,
 <body>
 <canvas id="c" tabindex="0" aria-label="Digital Valley 3D world"></canvas>
 
-<div id="previewBar" hidden><span><b>Public preview of Digital Valley</b> — explore freely. Anything you create is saved only in this browser. Membership, shared records and live multiplayer open in the GIP member app.</span><button id="previewX" class="btn sm" aria-label="Dismiss">OK</button></div>
+<div id="previewBar" hidden><span><b>Welcome to Digital Valley</b> — explore freely. <span id="previewMsg">Sign in or create a free account to meet other members live, apply, shop and book.</span></span><button id="previewIn" class="btn sm pri">Sign in</button><button id="previewX" class="btn sm" aria-label="Dismiss">Later</button></div>
 <header id="top" class="glass">
   <div id="brand"><div class="mark" aria-hidden="true"></div><div><b>Digital Valley</b><small>Global Institute of People</small></div></div>
   <nav id="nav" aria-label="Main">
@@ -304,6 +304,7 @@ body.in-padel #labels,body.in-padel #top,body.in-padel #hud,body.in-padel #help,
     <button data-n="meet">Meeting Lounge</button>
     <button data-n="padel">Padel</button>
     <button data-n="police">Police &amp; help</button>
+    <button data-n="account" id="navAccount" hidden>Sign in</button>
     <button data-n="host">Become a Host</button>
     <button data-n="community">Communities</button>
     <button data-n="gip">GIP Console</button>
@@ -1028,6 +1029,7 @@ const NAV = {
   research:()=>openGSIP('brief'),
   community:()=>openCommunities(),
   host:()=>openPortal({kind:'host'}),
+  account:()=>openAccount(),
   mall:()=>openMallMap(),
   meet:()=>openMeetings(),
   padel:()=>openPadel(),
@@ -1779,7 +1781,7 @@ function bindStudio(){
   document.querySelectorAll('#stAn [data-an]').forEach(b=>b.onclick = ()=>{ const av = stu.shown; if(!av) return; document.querySelectorAll('#stAn [data-an]').forEach(x=>x.classList.toggle('on', x===b));
     if(b.dataset.an==='Wave') wave(av); else animTo(av, b.dataset.an, 1); });
   $('#stSave').onclick = async ()=>{ if(!sel.id) return; avCfg = {id:sel.id, glasses:catOf(sel.id).glassesBuiltIn ? 'none' : (sel.glasses||'none'), badge:!!sel.badge, name:$('#stName').value.trim().slice(0,40)};
-    avStore.save(avCfg); A().me.avatar = avCfg; acct.save();
+    avStore.save(avCfg); A().me.avatar = avCfg; acct.save(); if(avCfg.name && MP.user && MP.user.setName) MP.user.setName(avCfg.name).catch(()=>{});
     $('#stSave').disabled = true; $('#stSave').textContent = 'Preparing…'; await applyPlayerAvatar(); closeStudio(); updateAvLine();
     if(stuThen==='return'){ mode = 'play'; snapCamera(); toast('Avatar saved to your profile.'); }
     else if(stuThen==='skip'){ mode = 'fly'; fade.classList.add('on'); setTimeout(()=>enterWorld(true), 380); }
@@ -2216,10 +2218,19 @@ async function resolveNames(ids){ ids = [...new Set(ids)].filter(id=>id && !MP.n
   try{ const ps = await MP.user.profiles(ids); for(const id of ids) MP.names[id] = (ps && ps[id] && ps[id].name) || ''; }catch(e){} }
 const whoK = id => { if(!id) return '—'; if(id===MP.myId || id==='me'){ const n = (A().me.name||'').replace(' (test scientist)','').trim(); return n && n!=='You' ? n+' (you)' : 'You'; }
   const app = STORE.data.apps[id]; return MP.names[id] || (app && app.fullName) || who(id); };
+const loadScript = src => new Promise((res, rej)=>{ const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = ()=>rej(new Error('load '+src)); document.head.appendChild(s); });
 async function initPlatform(){
   localLoad(); afterStoreChange(); STORE.loaded = true;
-  if(!(window.claude && typeof claude.use==='function')){ updateOnline(); return; }
-  try{ [MP.user, MP.db, MP.room, MP.assets] = await Promise.all([claude.use('user'), claude.use('db'), claude.use('room'), claude.use('assets')]); }catch(e){}
+  if(window.claude && typeof claude.use==='function'){
+    try{ [MP.user, MP.db, MP.room, MP.assets] = await Promise.all([claude.use('user'), claude.use('db'), claude.use('room'), claude.use('assets')]); }catch(e){}
+  } else if(STANDALONE){
+    try{ await loadScript('lib/supabase.js'); await loadScript('lib/dv-backend.js'); const b = window.DVB && await DVB.start();
+      if(b){ MP.backend = 'supabase'; MP.email = b.email; [MP.user, MP.db, MP.room, MP.assets] = [b.user, b.db, b.room, b.assets]; if(!A().me.name || A().me.name.includes('(test')) { A().me.name = b.name || b.email.split('@')[0]; acct.save(); } }
+      else MP.backend = 'signed-out';
+    }catch(e){ console.warn('backend', e); MP.backend = 'offline'; }
+    accountUI(); if(window.DVB) DVB.auth.onRecovery(()=>openAccount('newpw'));
+    if(!MP.db){ updateOnline(); return; }
+  } else { updateOnline(); return; }
   if(MP.user){ try{ MP.myId = await MP.user.id(); MP.isAdmin = !!(await MP.user.canEdit()); }catch(e){} }
   if(MP.db && MP.myId){
     STORE.shared = true; for(const c of COLS) STORE.data[c] = {};
@@ -2233,7 +2244,7 @@ async function initPlatform(){
   updateOnline();
 }
 function updateOnline(){ const n = MP.room ? MP.peers.filter(p=>p.kind==='viewer').length : 0;
-  $('#online').textContent = MP.room ? `People in Digital Valley now: ${Math.max(1,n)} (live)` : STANDALONE ? 'Public preview · single-visitor mode' : 'Live presence not connected in this view'; }
+  $('#online').textContent = MP.room ? `People in Digital Valley now: ${Math.max(1,n)} (live)` : STANDALONE ? (MP.backend==='signed-out' ? 'Preview · sign in to meet others' : 'Public preview · single-visitor mode') : 'Live presence not connected in this view'; }
 const audit = (doc, act, note='') => { doc.history = [...(doc.history||[]), {at:Date.now(), by:myKey(), act, note}].slice(-200); };
 
 /* ---- facilities on a planet: placement by district, no overlaps ---- */
@@ -4033,12 +4044,36 @@ function padelSwing(){ padelInput.swing = true; padelInput.aim = {side: (keys.Ke
 let sanT = 0;
 function sanctionCheck(dt){ sanT -= dt; if(sanT > 0) return; sanT = 2; if(!isRemoved() || state.busy) return; const s = activeSanction().find(x=>x.kind==='remove');
   if(state.zone!=='main' || Math.hypot(state.x+44, state.z-46) > 14){ travel('main', -40, 40, Math.PI*.75, `Temporarily removed from public areas until ${new Date(s.until).toLocaleString()} (case ${s.ref}). You can appeal at the police desk.`); } }
+/* ---- member accounts on the public website (Supabase) ---- */
+function accountUI(){ const nb = $('#navAccount'); if(!nb) return; nb.hidden = !STANDALONE; nb.textContent = MP.db ? 'My account' : 'Sign in / Join';
+  const pi = $('#previewIn'); if(pi) pi.onclick = ()=>openAccount();
+  if(MP.db){ $('#previewBar').hidden = true; } else if(MP.backend==='offline'){ const m = $('#previewMsg'); if(m) m.textContent = 'Member services are unreachable right now; you can still explore.'; } }
+function openAccount(view){
+  if(MP.db){ openInfo('My account', `<p>Signed in as <b>${esc(MP.email||'')}</b>${MP.isAdmin ? ' · <span class="badge gip">GIP administrator</span>' : ''}.</p><p class="note">Your name shown to others: ${esc(whoK(myKey()))}. Change it in the avatar studio.</p><div class="row"><button class="btn" id="acProfile">My profile</button><button class="btn" id="acOut">Sign out</button></div>`);
+    $('#acProfile').onclick = ()=>openProfile(); $('#acOut').onclick = async ()=>{ await DVB.auth.signOut(); location.reload(); }; return; }
+  if(!window.DVB){ toast('Member sign-in is not available right now.'); return; }
+  const v = view || 'in';
+  openInfo(v==='up' ? 'Create your free account' : v==='reset' ? 'Reset your password' : v==='newpw' ? 'Choose a new password' : 'Sign in to Digital Valley', `<form class="f" id="auF" onsubmit="return false">
+    ${v==='up' ? '<label>Your name<input name="name" maxlength="60" autocomplete="name" required></label>' : ''}
+    ${v!=='newpw' ? '<label>Email<input name="email" type="email" autocomplete="email" required></label>' : ''}
+    ${v!=='reset' ? `<label>Password${v==='up'||v==='newpw' ? ' (at least 8 characters)' : ''}<input name="pw" type="password" minlength="${v==='in'?1:8}" autocomplete="${v==='in'?'current-password':'new-password'}" required></label>` : ''}
+    <p class="pt-err" id="auErr"></p><div class="row"><button class="btn pri" id="auGo">${v==='up' ? 'Create account' : v==='reset' ? 'Send reset link' : v==='newpw' ? 'Save password' : 'Sign in'}</button></div></form>
+    ${v==='in' ? '<p class="note">New here? <a href="#" id="auToUp">Create a free account</a> · <a href="#" id="auToReset">Forgot password?</a></p>' : v==='up' ? '<p class="note">Already a member? <a href="#" id="auToIn">Sign in</a>. By creating an account you accept the Digital Valley Constitution and conduct rules.</p>' : '<p class="note"><a href="#" id="auToIn">Back to sign in</a></p>'}`);
+  const f = $('#auF'), er = $('#auErr'), show = m => { er.textContent = m; er.style.display = 'block'; };
+  const link = (id, to) => { const a = $('#'+id); if(a) a.onclick = e=>{ e.preventDefault(); openAccount(to); }; }; link('auToUp','up'); link('auToIn','in'); link('auToReset','reset');
+  $('#auGo').onclick = async ()=>{ const b = $('#auGo'); b.disabled = true; try{
+      if(v==='up'){ if(f.pw.value.length < 8) throw new Error('Use at least 8 characters for the password.'); const r = await DVB.auth.signUp(f.name.value.trim(), f.email.value.trim(), f.pw.value); if(r.session) return location.reload(); show('Check your email and click the confirmation link, then sign in here.'); }
+      else if(v==='reset'){ await DVB.auth.reset(f.email.value.trim()); show('If that email has an account, a reset link is on its way.'); }
+      else if(v==='newpw'){ await DVB.auth.newPassword(f.pw.value); toast('Password updated.'); location.reload(); }
+      else { await DVB.auth.signIn(f.email.value.trim(), f.pw.value); location.reload(); }
+    }catch(e){ show((e && e.message) || 'Something went wrong. Please try again.'); } b.disabled = false; };
+}
 /* ---- profile, overlays ---- */
 function profileHostHTML(){
   const f = STORE.data.facilities[myKey()], app = myApp(), lead = isLeader();
   const st = f && f.status!=='terminated' ? `${esc(f.name||'Your facility')} · ${esc(PLANETS[f.planet].st)} · ${sqft(f.approvedArea)} · ${esc(({active:'Active',quoted:'Awaiting payment & activation',suspended:'Suspended by GIP'})[f.status]||f.status)}` : app && app.status && app.status!=='draft' ? `Application ${esc(app.status)}` : app ? 'Application draft saved' : 'No application yet';
   return `<div class="sec"><h4>Planet hosting</h4><p>${st}</p><div class="row">${f && facActive(f) ? '<button class="btn pri" id="pfFac">Manage my facility</button>' : ''}<button class="btn" id="pfApp">${app ? 'My host application' : 'Become a Planet Host'}</button>${myStore() ? '<button class="btn" id="pfMerch">My storefront</button>' : '<button class="btn" id="pfMall">Join the Grand Mall</button>'}<button class="btn" id="pfComm">Communities${lead?' · leader':''}</button>${myPlanetRoles().map(r=>`<button class="btn" data-pfpa="${r.pi}">${esc(proleOf(r.role).n)} · ${esc(PLANETS[r.pi] ? PLANETS[r.pi].st : '')}</button>`).join('')}${isGipAdmin() ? '<button class="btn" id="pfAdmin">GIP console</button>' : ''}</div>
-    ${MP.user ? '' : `<label class="cb"><input type="checkbox" id="pfAdm"${A().me.gipAdmin?' checked':''}> Act as GIP administrator (test only — in the shared app this follows the artifact’s Editor role)</label>`}
+    ${MP.user || STANDALONE ? '' : `<label class="cb"><input type="checkbox" id="pfAdm"${A().me.gipAdmin?' checked':''}> Act as GIP administrator (test only — in the shared app this follows the artifact’s Editor role)</label>`}
     <p class="note">${STORE.shared ? 'Applications, facilities and decisions are saved in shared Digital Valley storage.' : 'Shared storage is not connected in this view, so host records are kept in this browser only.'}</p></div>`; }
 function bindProfileHost(){ const on = (id,fn)=>{ const e = $('#'+id); if(e) e.onclick = fn; };
   body.querySelectorAll('[data-pfpa]').forEach(b=>b.onclick = ()=>openPlanetAdmin(+b.dataset.pfpa));
