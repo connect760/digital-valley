@@ -260,6 +260,25 @@ body.in-portal #top,body.in-portal #hud,body.in-portal #help,body.in-portal #pro
 body.in-padel #labels,body.in-padel #top,body.in-padel #hud,body.in-padel #help,body.in-padel #prompt,body.in-padel #waveBtn,body.in-padel #rideBtn,body.in-padel #minimap{visibility:hidden}
 .pd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:12px 0}.pd-slot{padding:10px;border-radius:12px;border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}.pd-slot small{color:var(--mute)}.pd-slot.free{border-color:rgba(91,227,164,.5)}.pd-slot.booked{background:rgba(255,211,107,.08)}.pd-slot.mine{border-color:var(--gold)}.pd-slot.blocked{background:rgba(255,111,125,.1)}.pd-slot.past{opacity:.45}
 #previewBar{position:fixed;left:50%;top:74px;transform:translateX(-50%);z-index:9;display:flex;gap:12px;align-items:center;max-width:min(720px,calc(100vw - 24px));padding:12px 16px;border-radius:14px;background:rgba(8,12,40,.92);border:1px solid rgba(217,180,90,.5);font-size:13.5px;color:#dfe6ff}#previewBar b{color:#ffd36b}
+#acctChip{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px 4px 4px;border-radius:999px;border:1px solid rgba(217,180,90,.7);background:linear-gradient(120deg,rgba(217,180,90,.28),rgba(217,180,90,.08));color:#fff;font:600 14px Inter,sans-serif;white-space:nowrap;cursor:pointer}
+#acctChip i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#d9b45a;color:#1a1400;font:700 15px Sora,sans-serif;font-style:normal}#acctChip.in{border-color:rgba(91,227,164,.6);background:rgba(91,227,164,.12)}#acctChip.in i{background:#5be3a4}#acctChip.gip i{background:#ffd36b}#acctChip:hover{filter:brightness(1.15)}
+#acctChip span{max-width:120px;overflow:hidden;text-overflow:ellipsis}
+#auth{z-index:11;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,rgba(40,60,150,.65),rgba(3,5,15,.92) 70%);backdrop-filter:blur(6px)}#auth[hidden]{display:none}
+.au-wrap{width:100%;min-height:100%;display:grid;place-items:center;padding:20px}
+.au-card{width:min(440px,100%);padding:26px 26px 22px;border-radius:22px;background:linear-gradient(170deg,rgba(20,28,70,.96),rgba(8,12,36,.97));border:1px solid rgba(217,180,90,.45);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset}
+.au-brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}.au-brand b{display:block;font:700 16px Sora,sans-serif}.au-brand small{color:var(--gold);font-size:12px}.au-brand .mark{width:30px;height:30px}
+.au-x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font-size:22px;line-height:1}
+.au-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05);margin-bottom:18px}.au-tabs button{min-height:42px;border:0;border-radius:10px;background:none;color:var(--mute);font:600 14px Inter,sans-serif}.au-tabs button.on{background:#d9b45a;color:#1a1400}
+.au-card h2{font:700 26px/1.15 Sora,sans-serif;margin:0 0 6px}.au-sub{color:#c5d0f2;margin:0 0 16px;font-size:14.5px}
+.au-form{display:grid;gap:12px}.au-form label{display:grid;gap:6px;font-size:13px;color:#c5d0f2;font-weight:600}
+.au-form input{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(3,6,20,.75);color:#fff;font:16px Inter,sans-serif}.au-form input:focus{outline:none;border-color:#d9b45a;box-shadow:0 0 0 3px rgba(217,180,90,.25)}
+.au-pw{position:relative;display:block}.au-pw input{padding-right:70px}.au-pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 10px;border:0;border-radius:8px;background:rgba(255,255,255,.08);color:#dfe6ff;font:600 12.5px Inter,sans-serif}
+.au-err{margin:0;color:#ffb3bb;font-size:13.5px;min-height:0}.au-err:empty,.au-ok:empty{display:none}.au-ok{margin:0;color:#7ff0b9;font-size:13.5px}
+.au-go{min-height:52px;font-size:16px;margin-top:4px;width:100%}.au-foot{margin-top:14px;text-align:center;font-size:13px;color:var(--mute)}.au-foot a{color:#ffd36b}
+.au-me{display:flex;gap:14px;align-items:center;margin-bottom:16px}.au-me i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#5be3a4;color:#062016;font:700 26px Sora,sans-serif;font-style:normal}.au-me h2{margin:0}.au-me p{margin:2px 0 6px;color:var(--mute);font-size:13.5px}
+.au-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.au-tile{text-align:left;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font:inherit;display:grid;gap:3px;min-height:72px}.au-tile:hover{border-color:#d9b45a}.au-tile b{font:600 14.5px Sora,sans-serif}.au-tile span{color:var(--mute);font-size:12.5px}
+#previewBar{flex-wrap:wrap}#previewBar>span{flex:1 1 260px}#previewBar .btn{flex:none}@media (max-width:760px){#previewBar{left:8px;right:8px;top:62px;transform:none;max-width:none;font-size:13px;padding:10px 12px}}
+@media (max-width:760px){#acctChip{padding:3px;min-height:38px}#acctChip span{display:none}#acctChip i{width:30px;height:30px}.au-card{padding:20px 18px}.au-card h2{font-size:22px}}
 /* toast / fade / loader */
 #toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);padding:10px 16px;z-index:12;display:none;font-weight:500;max-width:calc(100vw - 20px);text-align:center}
 #fade{position:fixed;inset:0;background:#03050f;opacity:0;pointer-events:none;transition:opacity .35s;z-index:8}
@@ -304,7 +323,6 @@ body.in-padel #labels,body.in-padel #top,body.in-padel #hud,body.in-padel #help,
     <button data-n="meet">Meeting Lounge</button>
     <button data-n="padel">Padel</button>
     <button data-n="police">Police &amp; help</button>
-    <button data-n="account" id="navAccount" hidden>Sign in</button>
     <button data-n="host">Become a Host</button>
     <button data-n="community">Communities</button>
     <button data-n="gip">GIP Console</button>
@@ -314,7 +332,9 @@ body.in-padel #labels,body.in-padel #top,body.in-padel #hud,body.in-padel #help,
     <button data-n="messages">Messages</button>
     <button data-n="profile">My Profile</button>
   </nav>
+  <button id="acctChip" hidden aria-label="Your account"><i id="acctAv">?</i><span id="acctName">Sign in</span></button>
 </header>
+<div id="auth" class="ovl" hidden role="dialog" aria-modal="true" aria-labelledby="auTitle"><div class="au-wrap"><div class="au-card" id="auCard"></div></div></div>
 
 <div id="hud" class="glass"><canvas id="mm" width="320" height="320" aria-label="Minimap"></canvas><div id="zone">Galaxy Gateway</div><div id="wallet"></div><div id="online">Real scientists online: 0 · multiplayer not connected yet</div></div>
 <div id="help" class="glass"><kbd>W A S D</kbd> move · <kbd>Shift</kbd> run · drag to look · scroll to zoom · <kbd>E</kbd> interact · <kbd>B</kbd> e-bike · <kbd>G</kbd> wave · <kbd>Esc</kbd> close</div>
@@ -1029,7 +1049,6 @@ const NAV = {
   research:()=>openGSIP('brief'),
   community:()=>openCommunities(),
   host:()=>openPortal({kind:'host'}),
-  account:()=>openAccount(),
   mall:()=>openMallMap(),
   meet:()=>openMeetings(),
   padel:()=>openPadel(),
@@ -4045,28 +4064,56 @@ let sanT = 0;
 function sanctionCheck(dt){ sanT -= dt; if(sanT > 0) return; sanT = 2; if(!isRemoved() || state.busy) return; const s = activeSanction().find(x=>x.kind==='remove');
   if(state.zone!=='main' || Math.hypot(state.x+44, state.z-46) > 14){ travel('main', -40, 40, Math.PI*.75, `Temporarily removed from public areas until ${new Date(s.until).toLocaleString()} (case ${s.ref}). You can appeal at the police desk.`); } }
 /* ---- member accounts on the public website (Supabase) ---- */
-function accountUI(){ const nb = $('#navAccount'); if(!nb) return; nb.hidden = !STANDALONE; nb.textContent = MP.db ? 'My account' : 'Sign in / Join';
-  const pi = $('#previewIn'); if(pi) pi.onclick = ()=>openAccount();
-  if(MP.db){ $('#previewBar').hidden = true; } else if(MP.backend==='offline'){ const m = $('#previewMsg'); if(m) m.textContent = 'Member services are unreachable right now; you can still explore.'; } }
+function accountUI(){ const chip = $('#acctChip'); if(!chip) return; chip.hidden = !STANDALONE || MP.backend==='offline';
+  const nm = MP.db ? whoK(myKey()).replace(' (you)','') : '';
+  $('#acctName').textContent = MP.db ? nm : 'Sign in'; $('#acctAv').textContent = MP.db ? (nm.trim()[0]||'•').toUpperCase() : '→'; chip.classList.toggle('in', !!MP.db); chip.classList.toggle('gip', !!MP.isAdmin);
+  chip.onclick = ()=>openAccount();
+  const pi = $('#previewIn'); if(pi) pi.onclick = ()=>openAccount('in');
+  if(MP.db){ $('#previewBar').hidden = true; } else if(MP.backend==='offline'){ const m = $('#previewMsg'); if(m) m.textContent = 'Member services are unreachable right now; you can still explore.'; const b = $('#previewIn'); if(b) b.hidden = true; }
+  try{ const w = sessionStorage.getItem('dv_welcome'); if(w && MP.db){ sessionStorage.removeItem('dv_welcome'); toast(w==='new' ? `Welcome to Digital Valley, ${nm}. You are now a member.` : `Welcome back, ${nm}.`); } }catch(e){} }
+function closeAccount(){ $('#auth').hidden = true; document.body.classList.remove('in-portal'); }
 function openAccount(view){
-  if(MP.db){ openInfo('My account', `<p>Signed in as <b>${esc(MP.email||'')}</b>${MP.isAdmin ? ' · <span class="badge gip">GIP administrator</span>' : ''}.</p><p class="note">Your name shown to others: ${esc(whoK(myKey()))}. Change it in the avatar studio.</p><div class="row"><button class="btn" id="acProfile">My profile</button><button class="btn" id="acOut">Sign out</button></div>`);
-    $('#acProfile').onclick = ()=>openProfile(); $('#acOut').onclick = async ()=>{ await DVB.auth.signOut(); location.reload(); }; return; }
-  if(!window.DVB){ toast('Member sign-in is not available right now.'); return; }
-  const v = view || 'in';
-  openInfo(v==='up' ? 'Create your free account' : v==='reset' ? 'Reset your password' : v==='newpw' ? 'Choose a new password' : 'Sign in to Digital Valley', `<form class="f" id="auF" onsubmit="return false">
-    ${v==='up' ? '<label>Your name<input name="name" maxlength="60" autocomplete="name" required></label>' : ''}
-    ${v!=='newpw' ? '<label>Email<input name="email" type="email" autocomplete="email" required></label>' : ''}
-    ${v!=='reset' ? `<label>Password${v==='up'||v==='newpw' ? ' (at least 8 characters)' : ''}<input name="pw" type="password" minlength="${v==='in'?1:8}" autocomplete="${v==='in'?'current-password':'new-password'}" required></label>` : ''}
-    <p class="pt-err" id="auErr"></p><div class="row"><button class="btn pri" id="auGo">${v==='up' ? 'Create account' : v==='reset' ? 'Send reset link' : v==='newpw' ? 'Save password' : 'Sign in'}</button></div></form>
-    ${v==='in' ? '<p class="note">New here? <a href="#" id="auToUp">Create a free account</a> · <a href="#" id="auToReset">Forgot password?</a></p>' : v==='up' ? '<p class="note">Already a member? <a href="#" id="auToIn">Sign in</a>. By creating an account you accept the Digital Valley Constitution and conduct rules.</p>' : '<p class="note"><a href="#" id="auToIn">Back to sign in</a></p>'}`);
-  const f = $('#auF'), er = $('#auErr'), show = m => { er.textContent = m; er.style.display = 'block'; };
-  const link = (id, to) => { const a = $('#'+id); if(a) a.onclick = e=>{ e.preventDefault(); openAccount(to); }; }; link('auToUp','up'); link('auToIn','in'); link('auToReset','reset');
-  $('#auGo').onclick = async ()=>{ const b = $('#auGo'); b.disabled = true; try{
-      if(v==='up'){ if(f.pw.value.length < 8) throw new Error('Use at least 8 characters for the password.'); const r = await DVB.auth.signUp(f.name.value.trim(), f.email.value.trim(), f.pw.value); if(r.session) return location.reload(); show('Check your email and click the confirmation link, then sign in here.'); }
-      else if(v==='reset'){ await DVB.auth.reset(f.email.value.trim()); show('If that email has an account, a reset link is on its way.'); }
-      else if(v==='newpw'){ await DVB.auth.newPassword(f.pw.value); toast('Password updated.'); location.reload(); }
-      else { await DVB.auth.signIn(f.email.value.trim(), f.pw.value); location.reload(); }
-    }catch(e){ show((e && e.message) || 'Something went wrong. Please try again.'); } b.disabled = false; };
+  const el = $('#auCard'); $('#auth').hidden = false; document.body.classList.add('in-portal');
+  const brand = `<div class="au-brand"><div class="mark" aria-hidden="true"></div><div><b>Digital Valley</b><small>Global Institute of People</small></div><button class="au-x" id="auX" aria-label="Close">×</button></div>`;
+  if(MP.db){ const nm = whoK(myKey()).replace(' (you)','');
+    el.innerHTML = `${brand}<div class="au-me"><i>${esc((nm[0]||'•').toUpperCase())}</i><div><h2 id="auTitle">${esc(nm)}</h2><p>${esc(MP.email||'')}</p>${MP.isAdmin ? '<span class="badge gip">GIP administrator</span>' : '<span class="badge">Member</span>'}</div></div>
+      <div class="au-grid"><button class="au-tile" data-go="profile"><b>My profile</b><span>Membership, hosting, roles</span></button><button class="au-tile" data-go="avatar"><b>My avatar &amp; name</b><span>How others see you</span></button>${MP.isAdmin ? '<button class="au-tile" data-go="gip"><b>GIP Console</b><span>Approvals, codes, cases</span></button>' : '<button class="au-tile" data-go="host"><b>Become a host</b><span>Open your facility</span></button>'}<button class="au-tile" data-go="mall"><b>Grand Mall</b><span>Shop or open a store</span></button></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px"><span class="note">People online: ${Math.max(1, MP.peers.filter(p=>p.kind==='viewer').length)}</span><button class="btn" id="auOut">Sign out</button></div>`;
+    $('#auX').onclick = closeAccount; $('#auOut').onclick = async ()=>{ $('#auOut').disabled = true; await DVB.auth.signOut(); location.reload(); };
+    el.querySelectorAll('[data-go]').forEach(b=>b.onclick = ()=>{ closeAccount(); ({profile:()=>openProfile(), avatar:()=>openStudio('return'), gip:()=>openCRM(), host:()=>openPortal({kind:'host'}), mall:()=>openMallMap()})[b.dataset.go](); });
+    return; }
+  if(!window.DVB){ el.innerHTML = `${brand}<h2 id="auTitle">Member sign-in is unavailable</h2><p>Please check your connection and reload the page. You can keep exploring meanwhile.</p><div class="row"><button class="btn pri" id="auX2">Keep exploring</button></div>`; $('#auX').onclick = $('#auX2').onclick = closeAccount; return; }
+  const v = view || 'in', up = v==='up';
+  el.innerHTML = `${brand}
+    ${v==='in'||v==='up' ? `<div class="au-tabs" role="tablist"><button role="tab" class="${!up?'on':''}" data-v="in" aria-selected="${!up}">Sign in</button><button role="tab" class="${up?'on':''}" data-v="up" aria-selected="${up}">Create free account</button></div>` : ''}
+    <h2 id="auTitle">${up ? 'Join Digital Valley' : v==='reset' ? 'Reset your password' : v==='newpw' ? 'Choose a new password' : 'Welcome back'}</h2>
+    <p class="au-sub">${up ? 'One free account for every planet: meet members live, apply as a host, shop, book courts and more.' : v==='reset' ? 'Enter your email and we will send you a link to choose a new password.' : v==='newpw' ? 'Enter a new password for your account.' : 'Sign in to meet other members and continue where you left off.'}</p>
+    <form class="au-form" id="auF" novalidate>
+      ${up ? '<label>Your name<input name="name" maxlength="60" autocomplete="name" placeholder="e.g. Layla Haddad"></label>' : ''}
+      ${v!=='newpw' ? '<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>' : ''}
+      ${v!=='reset' ? `<label>Password<span class="au-pw"><input name="pw" type="password" autocomplete="${v==='in'?'current-password':'new-password'}" placeholder="${v==='in' ? 'Your password' : 'At least 8 characters'}"><button type="button" id="auEye" aria-label="Show password">Show</button></span></label>` : ''}
+      <p class="au-err" id="auErr" role="alert"></p><p class="au-ok" id="auOk" role="status"></p>
+      <button class="btn pri au-go" id="auGo" type="submit">${up ? 'Create my account' : v==='reset' ? 'Send reset link' : v==='newpw' ? 'Save new password' : 'Sign in'}</button>
+    </form>
+    <div class="au-foot">${v==='in' ? '<a href="#" data-v="reset">Forgot your password?</a>' : v==='reset' || v==='newpw' ? '<a href="#" data-v="in">Back to sign in</a>' : 'By joining you accept the <a href="#" id="auConst">Digital Valley Constitution</a> and conduct rules.'}</div>`;
+  const f = $('#auF'), er = $('#auErr'), ok = $('#auOk'), go = $('#auGo');
+  const show = (m, good) => { er.textContent = good ? '' : m; ok.textContent = good ? m : ''; };
+  $('#auX').onclick = closeAccount; el.querySelectorAll('[data-v]').forEach(a=>a.onclick = e=>{ e.preventDefault(); openAccount(a.dataset.v); });
+  const c = $('#auConst'); if(c) c.onclick = e=>{ e.preventDefault(); closeAccount(); openConstitution(); };
+  const eye = $('#auEye'); if(eye) eye.onclick = ()=>{ const i = f.pw; i.type = i.type==='password' ? 'text' : 'password'; eye.textContent = i.type==='password' ? 'Show' : 'Hide'; };
+  setTimeout(()=>{ const first = f.querySelector('input'); if(first) first.focus(); }, 50);
+  const friendly = m => /invalid login/i.test(m) ? 'That email and password do not match. Check them, or reset your password.' : /already registered|already exists/i.test(m) ? 'An account with this email already exists. Sign in instead.' : /rate limit|too many/i.test(m) ? 'Too many attempts. Please wait a minute and try again.' : /not confirmed/i.test(m) ? 'Please confirm your email first: open the link we sent you.' : m;
+  f.onsubmit = async e=>{ e.preventDefault(); show(''); const em = f.email ? f.email.value.trim() : '', pw = f.pw ? f.pw.value : '';
+    if(up && !f.name.value.trim()) return show('Please enter your name.'); if(f.email && !/^\S+@\S+\.\S+$/.test(em)) return show('Please enter a valid email address.');
+    if((up || v==='newpw') && pw.length < 8) return show('Use at least 8 characters for your password.'); if(v==='in' && !pw) return show('Please enter your password.');
+    go.disabled = true; const label = go.textContent; go.textContent = 'Please wait…';
+    try{
+      if(up){ const r = await DVB.auth.signUp(f.name.value.trim(), em, pw); if(r.session){ try{ sessionStorage.setItem('dv_welcome','new'); }catch(x){} return location.reload(); } show('Almost done: open the confirmation email we sent you, then sign in here.', true); }
+      else if(v==='reset'){ await DVB.auth.reset(em); show('If that email has an account, a reset link is on its way. Check your inbox and spam folder.', true); }
+      else if(v==='newpw'){ await DVB.auth.newPassword(pw); try{ sessionStorage.setItem('dv_welcome','back'); }catch(x){} return location.reload(); }
+      else { await DVB.auth.signIn(em, pw); try{ sessionStorage.setItem('dv_welcome','back'); }catch(x){} return location.reload(); }
+    }catch(err){ show(friendly((err && err.message) || 'Something went wrong. Please try again.')); }
+    go.disabled = false; go.textContent = label; };
 }
 /* ---- profile, overlays ---- */
 function profileHostHTML(){
@@ -4083,7 +4130,7 @@ const STANDALONE = !(window.claude && window.claude.use) && !/claude|anthropic/i
 function bindOverlays(){
   if(STANDALONE && !sessionStorage.getItem('dv_preview_ok')){ $('#previewBar').hidden = false; $('#previewX').onclick = ()=>{ $('#previewBar').hidden = true; try{ sessionStorage.setItem('dv_preview_ok','1'); }catch(e){} }; }
   bindPadelHud(); $('#portalClose').onclick = closePortal; $('#crmClose').onclick = closeCRM; $('#shopClose').onclick = closeShop;
-  addEventListener('keydown', e=>{ if(e.key!=='Escape') return; if(!$('#crm').hidden) closeCRM(); else if(!$('#shop').hidden) closeShop(); else if(!$('#portal').hidden) closePortal(); });
+  addEventListener('keydown', e=>{ if(e.key!=='Escape') return; if(!$('#auth').hidden) closeAccount(); else if(!$('#crm').hidden) closeCRM(); else if(!$('#shop').hidden) closeShop(); else if(!$('#portal').hidden) closePortal(); });
 }
 
 /* ---------------- main loop ---------------- */
