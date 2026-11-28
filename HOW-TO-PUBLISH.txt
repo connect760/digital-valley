@@ -1,0 +1,41 @@
+DIGITAL VALLEY — PUBLIC WEBSITE PACKAGE
+=======================================
+
+This folder is a complete static website. It needs no server code, no build step and
+no outside websites. Upload the whole folder (keep index.html at the top level).
+
+OPTION A — VERCEL (no coding)
+1. Create a free account at vercel.com (sign up with GitHub or email).
+2. Create a free GitHub account at github.com if you do not have one.
+3. On GitHub: click "+" (top right) > "New repository" > name it digital-valley > Public > Create.
+4. On the new repository page click "uploading an existing file".
+   Drag in EVERYTHING inside this folder (index.html, vercel.json, and the folders
+   lib, fonts, avatars). Click "Commit changes".
+5. On Vercel: "Add New..." > "Project" > Import the digital-valley repository > Deploy.
+   Leave every setting as it is (Framework preset: Other).
+6. In about a minute Vercel gives you a public address such as
+   https://digital-valley.vercel.app — share that link with anyone.
+   Later: Project > Settings > Domains to use your own domain (e.g. digitalvalley.gip.org).
+
+OPTION B — NETLIFY DROP (fastest, about 1 minute)
+1. Go to https://app.netlify.com/drop
+2. Drag this whole folder onto the page.
+3. You get a public link immediately. Create a free account to keep it permanently
+   and to rename it or add your own domain.
+
+UPDATING THE SITE
+Replace index.html (and any changed files) in the GitHub repository; Vercel redeploys
+automatically. On Netlify, drag the new folder onto the site's "Deploys" page.
+
+WHAT THE PUBLIC WEBSITE DOES
+- Everyone can open it without signing in, on computer or phone.
+- It is a public preview: visitors walk around, use the mall, padel practice,
+  Constitution, applications and dashboards, but whatever they create is saved only
+  in their own browser.
+- Shared records (real applications, approvals, access codes, stores, bookings,
+  police cases) and live multiplayer work only in the Claude-hosted GIP member app,
+  because they use Claude's shared storage. Moving those to your own website would
+  need a backend (for example Supabase or Firebase) — that is a separate project.
+
+Credits: 3D engine PlayCanvas (MIT). Avatars and motion: Microsoft Rocketbox (MIT).
+Fonts: Inter and Sora (SIL Open Font License).
