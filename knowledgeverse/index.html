@@ -823,6 +823,7 @@ function fillVoices(){ const sel = $('#voiceSel'); if(!sel) return;
   else if(V.kind==='claude'){ const cur = claudeVoice(); sel.innerHTML = CLAUDE_VOICES.map(([k,n])=>`<option value="${k}" ${k===cur ? 'selected' : ''}>${n}${k===T.voice ? ' (default)' : ''}</option>`).join(''); sel.disabled = false; }
   else if(V.kind==='browser'){ const vs = enVoices(), cur = pickBrowserVoice(); const g = {f:'female', m:'male'};
     sel.innerHTML = vs.length ? vs.map(v=>`<option value="${esc(v.name)}" ${cur && v.name===cur.name ? 'selected' : ''}>${esc(v.name.replace(/^(Microsoft|Google) /,''))}${vGender(v) ? ' · ' + g[vGender(v)] : ''}</option>`).join('') : '<option>Default voice</option>'; sel.disabled = !vs.length; }
+  else if(SRV && SRV.voice){ sel.innerHTML = `<option>${T.look==='f' ? 'Ella' : 'Jeremy'} (sign in to hear)</option>`; sel.disabled = true; }
   else { sel.innerHTML = '<option>No voice</option>'; sel.disabled = true; } }
 
 /* natural ElevenLabs voices through the Digital Valley Academy server (signed-in members only; the key never reaches this page) */
@@ -833,8 +834,9 @@ function elevenClip(text){ const voice = elevenVoice(), k = T.id + '|' + voice +
     if(!r.ok){ let j = {}; try{ j = await r.json(); }catch(e){} throw {code:j.error || 'voice_failed'}; }
     if((r.headers.get('content-type')||'').includes('json')) return (await r.json()).url; return URL.createObjectURL(await r.blob()); })();
   p.catch(()=>CLIPS.delete(k)); CLIPS.set(k, p); if(CLIPS.size > 300) CLIPS.delete(CLIPS.keys().next().value); return p; }
+function schoolVoicesOnly(note){ V.kind = 'none'; $('#voiceNote').textContent = note; fillVoices(); }
 function elevenFailed(e){ const why = {rate_limited:'Natural voices are busy, so your browser voice is used for now.', sign_in:'Please sign in again to hear natural voices.', voice_key:'The ElevenLabs key in Vercel is not valid, so your browser voice is used.'}[e && e.code] || 'Natural voice could not load, so your browser voice is used for now.';
-  useBrowserVoice(why); }
+  schoolVoicesOnly(why.replace(/, so your browser voice is used( for now)?\.?/, '. Subtitles show the lesson until it is back.').replace('Natural voices are busy.', 'Ella and Jeremy are busy right now. Subtitles show the lesson for now.')); }
 
 
 /* ---------- lesson playback ---------- */
@@ -1106,6 +1108,7 @@ setTeacher(SUBJ[4]); setMode(false, 'Checking whether live AI is allowed here.')
   const C = window.claude && window.claude.use ? window.claude : null;
   if(!C && await startServer()){ if(V.kind!=='eleven') useBrowserVoice(); setupMic(); if(!SRV.ai) setMode(false, 'Live AI is not switched on for this site yet.'); if(!$('#school').hidden) renderUnits(); return; }
   if(!C && SRV) memberUI();
+  if(!C && SRV && SRV.voice){ schoolVoicesOnly(MEMBER ? 'Voice: Ella and Jeremy are loading.' : 'Sign in to hear your teachers, Ella and Jeremy. Subtitles show every word.'); setupMic(); if(!SRV.ai) setMode(false, 'Live AI is not switched on for this site yet.'); if(!$('#school').hidden) renderUnits(); return; }
   const [tts, dict, sample] = C ? await Promise.all(['tts','dictation','sample'].map(n=>C.use(n).catch(()=>null))) : [null,null,null];
   if(tts){ V.kind = 'claude'; V.tts = tts; tts.onLine(e=>V.lineCb && V.lineCb(e)); tts.onState(({state})=>{ if(state==='idle' && !V.paused) setTalking(false); if(state==='speaking') setTalking(true); }); $('#voiceNote').textContent = 'Voice: Claude voice, chosen for each teacher. You can change it in the Voice list.'; fillVoices(); }
   else useBrowserVoice();
@@ -1140,7 +1143,7 @@ async function startServer(){
   memberUI(); if(!MEMBER) return false;
   try{ const me = await serverPost(BASE + 'api/kv-admin', {action:'me'}); ADMIN = !!me.admin; }catch(e){ ADMIN = false; }
   familyUI(); loadApproved();
-  if(SRV.voice){ V.kind = 'eleven'; $('#voiceNote').textContent = 'Voice: natural ElevenLabs teacher voices. Change a teacher’s voice in the Voice list.'; fillVoices(); }
+  if(SRV.voice){ V.kind = 'eleven'; $('#voiceNote').textContent = 'Voices: Ella for women teachers, Jeremy for men teachers (American, ElevenLabs).'; fillVoices(); }
   if(SRV.ai){ SAMPLE = serverSample; setMode(true, 'Lessons and answers come from Claude through the Digital Valley Academy server.'); }
   return SRV.ai || SRV.voice; }
 
@@ -1155,7 +1158,7 @@ async function loadChildProgress(child){ const {data, error} = await sb().from('
   for(const r of data) store.set('kv_p_' + child.id + '_' + r.unit_key, {heard:r.heard, ex:r.ex, quizBest:r.quiz_best, quizTotal:r.quiz_total, at:Date.parse(r.updated_at)}); return data; }
 async function loadApproved(){ if(!sb()) return; const {data} = await sb().from('kv_lessons').select('key').limit(5000); if(data) APPROVED = new Set(data.map(r=>r.key)); }
 async function familyUI(){ const box = $('#profiles'); if(!box || !MEMBER || !sb()) return; box.hidden = false; $('#joinForm').hidden = true;
-  const {data:consent, error:cErr} = await sb().from('kv_consent').select('parent,accepted_at').maybeSingle();
+  let consent = null, cErr = null; try{ ({data:consent, error:cErr} = await sb().from('kv_consent').select('parent,accepted_at').maybeSingle()); }catch(e){ cErr = e; }
   if(cErr){ console.warn('family features unavailable', cErr.message); box.hidden = true; $('#joinForm').hidden = false; return; }
   if(!consent){ box.innerHTML = `<h3>Parent or guardian consent</h3>
     <p>Digital Valley Academy accounts belong to a parent or guardian. Children learn under your account with a profile that holds only their first name and grade. Lessons are taught by AI teachers, reviewed by our staff, and can still contain mistakes. You can see your children’s progress and delete a child’s profile and all of its data at any time.</p>
