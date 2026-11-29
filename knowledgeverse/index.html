@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="kv-base" content="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledgeverse Online School</title>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/sora-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/sora-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/sora-latin-700-normal.woff2) format('woff2')}
+/* VOICE occasion: a visit to the library of the future, where an AI professor teaches in person; calm, confident, high-tech
+   IDEA the Knowledgeverse Library: towering shelves of light, a glowing atrium, a holographic professor projected above his dais
+   PICTURE lobby: perspective library hall with light-shelves and a holo-globe; classroom: Professor Atlas as a living hologram
+   COLOUR night-library graphite ground, holo-cyan for knowledge and the professor, warm gold for people and listening, coral for live speech
+   TYPE Sora for titles and signage, Inter for reading
+   LAYOUT laptop: hologram stage | teaching screen | student seat panel; 760px: two columns; phone: stacked, lobby card full-width */
+:root{color-scheme:dark;
+--bg:light-dark(#edf2f8,#060a11);--bg2:light-dark(#dfe8f3,#0a1220);--stone:light-dark(#e4ecf5,#0f1828);--wall:light-dark(#e9f0f7,#0a111c);
+--card:light-dark(#ffffff,#0c1420);--ink:light-dark(#0c1624,#e8f1ff);--mute:light-dark(#53627a,#8ea3c0);--line:light-dark(#cfdae7,#1b2a40);
+--lapis:light-dark(#0878a8,#47d7ff);--lapis2:light-dark(#d9f1fb,#0e2a3b);--onlapis:light-dark(#ffffff,#03121c);--gold:light-dark(#9a6a10,#f3c66e);
+--live:#ff6a4d;--ok:light-dark(#0f7a4c,#5be3a4);--warn:light-dark(#a25200,#ffb86b);--screen:#070d17;--screenInk:#e6f1ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lapis);outline-offset:2px}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.app{min-height:100%;display:grid;grid-template-rows:auto 1fr;position:relative;isolation:isolate;
+ background:radial-gradient(1100px 480px at 50% -8%,color-mix(in srgb,var(--lapis) 16%,transparent),transparent 70%),linear-gradient(var(--bg2),var(--bg) 60%)}
+.app::before{content:"";position:fixed;left:-20%;right:-20%;bottom:0;height:48vh;pointer-events:none;z-index:-1;
+ background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--lapis) 14%,transparent) 0 1px,transparent 1px 90px),repeating-linear-gradient(0deg,color-mix(in srgb,var(--lapis) 14%,transparent) 0 1px,transparent 1px 90px);
+ transform:perspective(700px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px max(2vw,16px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{display:block;font:700 19px/1 Sora,sans-serif;letter-spacing:.06em}
+.brand small{display:block;color:var(--mute);font-size:12px;margin-top:4px;letter-spacing:.02em}
+.orb{width:36px;height:36px;border-radius:50%;flex:none;position:relative;background:radial-gradient(circle at 50% 50%,#eaffff 0 8%,#47d7ff 22%,#0b3a55 58%,#06131f 72%);box-shadow:0 0 18px color-mix(in srgb,#47d7ff 55%,transparent)}
+.orb::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid #47d7ff;border-color:#47d7ff transparent #f3c66e transparent;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lesson{flex:1;min-width:220px}
+.lesson h1{font-size:clamp(17px,2vw,21px)}
+.prog{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--mute)}
+.bar{flex:1;max-width:260px;height:6px;border-radius:6px;background:var(--stone);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lapis),var(--gold));transition:width .4s;box-shadow:0 0 10px var(--lapis)}
+.tb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn:hover{border-color:var(--lapis)}
+.btn.pri{background:var(--lapis);border-color:var(--lapis);color:var(--onlapis);box-shadow:0 0 22px color-mix(in srgb,var(--lapis) 35%,transparent)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:default}
+.mode{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.mode i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.mode.m-live i{background:var(--ok);box-shadow:0 0 8px var(--ok)}.mode.m-demo i{background:var(--warn)}
+.hall{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr) minmax(0,.85fr);gap:16px;padding:16px max(2vw,16px) 24px;align-items:start}
+.panel{background:color-mix(in srgb,var(--card) 86%,transparent);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.22)}
+/* hologram stage (always a dark theatre) */
+.stage{position:relative;overflow:hidden;padding:0 0 14px}
+.scene{position:relative;aspect-ratio:1/1;background:#050a12;color:#8fe9ff;border-radius:18px 18px 0 0;overflow:hidden}
+.scene[data-state=listening]{color:#f3c66e}
+.scene[data-state=thinking] #holo{animation:think 1.2s ease-in-out infinite}
+@keyframes think{50%{opacity:.7}}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.ring{animation:orbit 9s linear infinite}.ring.r2{animation-duration:14s;animation-direction:reverse}
+.scene[data-state=speaking] .ring{animation-duration:3s}.scene[data-state=speaking] .ring.r2{animation-duration:5s}
+@keyframes orbit{to{stroke-dashoffset:-400}}
+.rise{animation:rise 4s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:0}20%{opacity:.9}to{transform:translateY(-230px);opacity:0}}
+.hud{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.hud span{padding:4px 9px;border-radius:999px;font:600 11px/1.4 Sora,sans-serif;letter-spacing:.08em;color:#bff4ff;background:rgba(6,20,32,.7);border:1px solid rgba(71,215,255,.35)}
+.plate{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px 0}
+.nameplate b{display:block;font:700 15px Sora,sans-serif}
+.nameplate span{font-size:12.5px;color:var(--mute)}
+.speaking{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(6,14,24,.78);border:1px solid rgba(71,215,255,.3);color:#bff4ff;font-size:12.5px;font-weight:600}
+.scene[data-state=speaking] ~ .speaking,.speaking.on{background:var(--live);border-color:var(--live);color:#fff}
+.speaking.listen{background:#3a2c0c;border-color:#f3c66e;color:#f3c66e}
+.eq{display:flex;gap:3px;align-items:flex-end;height:14px}
+.eq i{width:3px;background:currentColor;border-radius:2px;height:4px}
+.speaking.on .eq i{animation:eq .7s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s!important}.eq i:nth-child(3){animation-delay:.3s!important}.eq i:nth-child(4){animation-delay:.45s!important}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.subs{margin:12px 14px 0;min-height:76px;padding:12px 14px;border-radius:14px;background:var(--screen);color:var(--screenInk);font-size:16px;line-height:1.5;border:1px solid #16324a;box-shadow:inset 0 0 30px rgba(71,215,255,.06)}
+.subs small{display:block;color:#6fcbe8;font:600 11.5px Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.audio{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 14px 0}
+.audio select{max-width:100%;min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 8px;font-size:14px}
+.vnote{margin:8px 14px 0;font-size:13px;color:var(--mute)}
+/* teaching screen */
+.board{padding:14px;display:grid;gap:12px}
+.chapters{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px}
+.chapters button{flex:none;scroll-snap-align:start;min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:left;font-size:13.5px;max-width:200px}
+.chapters button b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.chapters button.on{border-color:var(--lapis);background:var(--lapis2);box-shadow:0 0 16px color-mix(in srgb,var(--lapis) 22%,transparent)}
+.chapters button.done b::after{content:" · done";color:var(--ok)}
+.glass{background:linear-gradient(160deg,#0b1626,#070d17 60%);color:var(--screenInk);border-radius:16px;padding:16px;position:relative;overflow:hidden;border:1px solid #17324b}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(143,233,255,.06) 50%,transparent 60%)}
+.glass h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:4px}
+.glass .lead{color:#a9c3e3;margin:0 0 12px}
+.demo{background:#0a1422;border:1px solid #1d3550;border-radius:14px;padding:12px;min-height:250px}
+.demo svg text{font-family:Inter,sans-serif}
+.demo .cap{font-size:12.5px;color:#7f9ab8;margin:8px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dinput{flex:1;min-width:180px;min-height:44px;border-radius:10px;border:1px solid #2a4566;background:#060c16;color:#fff;padding:0 12px;font-size:16px}
+.dbtn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #2f5478;background:#10233a;color:#e8f6ff;font-weight:600}
+.dbtn.pri{background:#47d7ff;border-color:#47d7ff;color:#03121c}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0;padding:0;list-style:none}
+.points li{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14.5px;border-left:3px solid var(--lapis)}
+.points li b{display:block;font-family:Sora,sans-serif;font-size:14px;color:var(--lapis)}
+.ex{padding:14px;border-radius:14px;border:1px dashed var(--lapis);background:color-mix(in srgb,var(--lapis2) 40%,transparent)}
+.ex h3{font-size:16px;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin-top:8px}
+.opt{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:left;font-size:14.5px}
+.demo .opt{background:#0f1c2e;border-color:#24405f;color:#e8f1ff!important}
+.opt.sel{border-color:var(--lapis);background:var(--lapis2)}
+.opt.right{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.wrong{border-color:var(--live);box-shadow:inset 0 0 0 1px var(--live)}
+.fb{margin:8px 0 0;font-size:14.5px;font-weight:500}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--live)}
+/* student seat panel */
+.side{display:grid;grid-template-rows:auto auto auto 1fr auto;max-height:calc(100vh - 110px);position:sticky;top:96px}
+.side h3{font-size:16px}
+.sideh{padding:14px 14px 8px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.seat{display:flex;align-items:center;gap:10px;margin:0 14px 10px;padding:8px 10px;border-radius:14px;background:color-mix(in srgb,var(--gold) 10%,transparent);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.seat .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 15px Sora,sans-serif;background:var(--gold);color:#1d1404;flex:none}
+.seat b{display:block;font-size:14.5px}.seat small{color:var(--mute);font-size:12.5px}
+.seat button{margin-left:auto}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 14px 10px}
+.quick button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:13.5px;font-weight:600;text-align:left;padding:6px 10px}
+.quick button:hover{border-color:var(--lapis);box-shadow:0 0 12px color-mix(in srgb,var(--lapis) 20%,transparent)}
+.chat{overflow-y:auto;padding:4px 14px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.msg{max-width:92%;padding:10px 12px;border-radius:14px;font-size:14.5px;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:color-mix(in srgb,var(--gold) 18%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-bottom-right-radius:4px}
+.msg.at{align-self:flex-start;background:var(--lapis2);border:1px solid color-mix(in srgb,var(--lapis) 25%,transparent);border-bottom-left-radius:4px}
+.msg .tag{display:block;font-size:11.5px;font-weight:600;margin-bottom:3px;color:var(--mute)}
+.msg.me .tag{color:var(--gold)}
+.msg.at .tag.t-live{color:var(--ok)}.msg.at .tag.t-demo{color:var(--warn)}
+.ask{padding:10px 14px 14px;display:grid;gap:8px;border-top:1px solid var(--line)}
+.askrow{display:flex;gap:6px}
+.askrow input{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.mic{width:46px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.mic.on{background:var(--gold);border-color:var(--gold);color:#1d1404;box-shadow:0 0 16px var(--gold)}
+.mic svg{width:20px;height:20px}
+.hint{font-size:12.5px;color:var(--mute)}
+/* library lobby (always night) */
+.lobby{position:fixed;inset:0;z-index:9;background:#04080f;color:#e8f1ff;overflow:auto}
+.lobby[hidden]{display:none}
+#lobbyArt{position:fixed;inset:0}#lobbyArt svg{width:100%;height:100%;display:block}
+.lobbyUI{position:relative;min-height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:16px;padding:18px max(3vw,16px)}
+.lbrand{display:flex;align-items:center;gap:12px}
+.lbrand b{display:block;font:700 22px/1 Sora,sans-serif;letter-spacing:.08em}
+.lbrand small{display:block;font:600 11.5px Sora,sans-serif;letter-spacing:.18em;color:#8fe9ff;margin-top:5px}
+.lcard{align-self:end;justify-self:center;width:min(760px,100%);padding:22px;border-radius:22px;background:rgba(6,14,26,.72);border:1px solid rgba(71,215,255,.28);backdrop-filter:blur(14px);box-shadow:0 0 60px rgba(71,215,255,.12),0 30px 80px rgba(0,0,0,.5)}
+.kicker{display:block;font:600 12px Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f3c66e;margin-bottom:8px}
+.lcard h2{font-size:clamp(26px,4vw,40px)}
+.lcard p{color:#a9c3e3;margin:8px 0 0}
+.halls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin-top:16px}
+.hc{padding:10px 12px;border-radius:14px;border:1px solid #1d3550;background:rgba(10,22,38,.8);text-align:left;color:#c9d8ec}
+.hc b{display:block;font:600 14px Sora,sans-serif;color:#e8f1ff}
+.hc small{font-size:12.5px}
+.hc.on{border-color:#47d7ff;box-shadow:0 0 20px rgba(71,215,255,.25)}
+.hc .st{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:12px;color:#5be3a4;margin-top:4px}
+.hc .st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.hc.soon{opacity:.6}.hc.soon .st{color:#8ea3c0}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:16px;padding:14px;border-radius:16px;background:rgba(243,198,110,.07);border:1px solid rgba(243,198,110,.3)}
+.pass label{display:grid;gap:6px;font:600 12px Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f3c66e}
+.pass input{min-height:48px;border-radius:12px;border:1px solid #3a4d66;background:#060c16;color:#fff;padding:0 14px;font:500 17px Inter,sans-serif;letter-spacing:0;text-transform:none}
+.pass .row{grid-column:1/-1}
+.pass .btn{background:#0f1c2e;border-color:#2a4566;color:#e8f1ff}
+.pass .btn.pri{background:#47d7ff;border-color:#47d7ff;color:#03121c}
+.lfoot{margin:0;text-align:center;font-size:12.5px;color:#7f9ab8}
+@media (max-width:1180px){.hall{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.side{grid-column:1/-1;position:static;max-height:none}.chat{max-height:380px}}
+@media (max-width:760px){.hall{grid-template-columns:minmax(0,1fr)}.scene{aspect-ratio:1/1}.lesson{order:3;flex-basis:100%}.pass{grid-template-columns:1fr}.lcard{padding:16px}.halls{grid-template-columns:1fr 1fr;gap:6px}.hc{padding:8px 10px}.hc b{font-size:13px}.lcard p{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.sch{padding:16px max(2vw,16px) 28px;display:grid;gap:16px;width:100%;max-width:1440px;margin:0 auto;align-content:start}
+.gsel{min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 8px;font-weight:600;font-size:14px}
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.subj{display:grid;gap:2px;align-content:start;text-align:left;padding:14px 14px 12px 18px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);position:relative;overflow:hidden;min-height:122px;backdrop-filter:blur(8px)}
+.subj::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--tc)}
+.subj:hover,.subj.on{border-color:var(--tc);box-shadow:0 0 24px color-mix(in srgb,var(--tc) 28%,transparent)}
+.sorb{width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle,#fff 0 10%,var(--tc) 38%,transparent 72%);margin-bottom:6px;box-shadow:0 0 16px color-mix(in srgb,var(--tc) 70%,transparent)}
+.subj b{font:600 15.5px/1.25 Sora,sans-serif}
+.subj small{color:var(--mute);font-size:13px}
+.subj .meta{font-size:12.5px;color:var(--mute);margin-top:6px}
+.units{padding:16px}
+.uhead{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.uhead .sorb{width:40px;height:40px;margin:0}
+.ulist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px}
+.unit{display:grid;gap:4px;align-content:start;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);min-height:100px}
+.unit:hover{border-color:var(--lapis);box-shadow:0 0 16px color-mix(in srgb,var(--lapis) 18%,transparent)}
+.unit .un{font-size:11.5px;color:var(--mute);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.unit b{font-size:15px;line-height:1.3}
+.chip{justify-self:start;margin-top:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}
+.chip.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.chip.live{color:var(--lapis);border-color:color-mix(in srgb,var(--lapis) 45%,transparent)}
+.chip.off{color:var(--mute)}
+.notice{font-size:12.5px;color:var(--mute);margin:0;max-width:900px}
+.scene{color:var(--tc,#8fe9ff)}
+.slide{display:grid;gap:14px;align-content:center;justify-items:center;min-height:240px;text-align:center;padding:12px}
+.sl-k{font:600 12px Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tc2,#8fe9ff)}
+.sl-p{font:600 clamp(19px,2.3vw,27px)/1.3 Sora,sans-serif;margin:0;color:#fff;max-width:30ch}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:28px;height:4px;border-radius:4px;background:#1d3550}.dots i.on{background:#47d7ff;box-shadow:0 0 8px #47d7ff}
+.points li.cur{border-color:var(--lapis);box-shadow:0 0 14px color-mix(in srgb,var(--lapis) 22%,transparent)}
+.vtabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.vtabs button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #2a4566;background:#0c1828;color:#cfe2f7;font-size:13.5px;font-weight:600}
+.vtabs button[aria-selected=true]{background:#47d7ff;border-color:#47d7ff;color:#03121c}
+.vtabs .vk{margin-left:auto;font:600 11.5px Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7f9ab8}
+.vpane{border-radius:12px;overflow:hidden;background:#06101c;border:1px solid #17324b;min-height:280px;display:grid}
+.vimg{width:100%;height:auto;max-height:420px;object-fit:contain;display:block;background:#0b1626}
+.v3wrap{position:relative;width:100%;height:clamp(280px,38vw,420px);touch-action:none}
+.v3c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.v3c:active{cursor:grabbing}
+.v3labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.v3l{position:absolute;left:0;top:0;pointer-events:auto;padding:3px 8px;border-radius:999px;border:1px solid rgba(143,233,255,.5);background:rgba(4,14,26,.82);color:#e8f6ff;font-size:12px;font-weight:600;white-space:nowrap;transition:opacity .2s}
+.v3l:hover{border-color:#f3c66e;color:#f3c66e}
+.v3hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:#8ea3c0;background:rgba(4,14,26,.7);padding:3px 8px;border-radius:8px;pointer-events:none}
+.v3load{display:grid;place-items:center;height:100%;color:#8ea3c0}
+.pass{grid-template-columns:minmax(0,1fr) minmax(0,190px)}
+.pass input,.pass select{min-height:48px;border-radius:12px;border:1px solid #3a4d66;background:#060c16;color:#fff;padding:0 14px;font:500 17px Inter,sans-serif;letter-spacing:0;text-transform:none}
+.err{grid-column:1/-1;color:#ff8f7a;font-size:13px;min-height:0}
+.err:empty{display:none}
+.member{display:grid;gap:6px;margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(71,215,255,.35);background:rgba(71,215,255,.06);color:#cfe2f7;font-size:14px}
+.member b{color:#e8f6ff}.member .mrow{display:flex;gap:8px;flex-wrap:wrap}.member input{flex:1;min-width:150px;min-height:44px;border-radius:10px;border:1px solid #3a4d66;background:#060c16;color:#fff;padding:0 12px;font-size:16px}
+.member .btn{background:#0f1c2e;border-color:#2a4566;color:#e8f1ff}.member .err{color:#ff8f7a;font-size:13px}.member .err:empty{display:none}
+.member>span+button,.member>span:first-child+button{justify-self:start}
+</style>
+</head>
+<body>
+<div class="lobby" id="welcome">
+  <div id="lobbyArt" aria-hidden="true"></div>
+  <div class="lobbyUI">
+    <div class="lbrand"><div class="orb" aria-hidden="true"></div><div><b>KNOWLEDGEVERSE</b><small>THE UNIVERSE OF HUMAN KNOWLEDGE</small></div></div>
+    <div class="lcard">
+      <span class="kicker">Knowledgeverse Online School · United States curriculum</span>
+      <h2>Explore. Learn. Experience. Discover.</h2>
+      <p>An online school for grades 1 to 11. Choose your grade, pick from 11 subjects and learn face to face with AI teachers who explain out loud, answer your questions and check what you have learned.</p>
+      <div class="halls">
+        <div class="hc on"><b>Grades 1–11</b><span class="st">Elementary to high school</span></div>
+        <div class="hc on"><b>11 subjects</b><span class="st">4 units per grade</span></div>
+        <div class="hc on"><b>11 AI teachers</b><span class="st">One per subject</span></div>
+        <div class="hc on"><b>US curriculum</b><span class="st">Common Core · NGSS · C3</span></div>
+      </div>
+      <div class="member" id="memberBox" hidden></div>
+      <form class="pass" id="joinForm" novalidate>
+        <label for="vName">Student first name<input id="vName" maxlength="30" autocomplete="given-name" placeholder="e.g. Sara (optional)"></label>
+        <label for="vGrade">Your grade<select id="vGrade"><option value="">Choose…</option></select></label>
+        <div class="row"><button class="btn pri" type="submit">Enter the school with sound</button><button class="btn" type="button" id="quietBtn">Enter without sound</button></div>
+        <span class="err" id="joinErr" role="alert"></span>
+        <span class="hint" style="grid-column:1/-1;color:#8ea3c0">The teachers are AI. Your name and grade are kept only on this device. Knowledgeverse is a learning platform, not an accredited school.</span>
+      </form>
+    </div>
+    <p class="lfoot">Developed by Global Institute of People · A Digital Valley Institution</p>
+  </div>
+</div>
+
+<div class="app" id="school" hidden>
+  <header class="top">
+    <div class="brand"><div class="orb" aria-hidden="true"></div><div><b>KNOWLEDGEVERSE</b><small>Online School · United States curriculum</small></div></div>
+    <div class="lesson"><h1 id="schTitle">Choose a subject</h1><div class="prog"><span id="stuLine"></span></div></div>
+    <div class="tb"><span class="mode" id="aiMode2"><i></i><span>Checking AI…</span></span><label class="hint" for="gradeSel">Grade</label><select class="gsel" id="gradeSel"></select><button class="btn sm" id="changeStu">Change student</button></div>
+  </header>
+  <main class="sch">
+    <div class="subjects" id="subjects" aria-label="Subjects"></div>
+    <section class="panel units" id="units" aria-live="polite"></section>
+    <p class="notice">Units follow the usual order of US school courses, using the frameworks named on each subject. States and school districts set their own exact standards. Lessons are written by AI teachers and can contain mistakes. Check important facts with a teacher or textbook. Knowledgeverse is not an accredited school and does not award grades or diplomas.</p>
+  </main>
+</div>
+
+<div class="app" id="app" hidden>
+  <header class="top">
+    <div class="brand"><div class="orb" aria-hidden="true"></div><div><b>KNOWLEDGEVERSE</b><small id="crumb">Online School</small></div></div>
+    <div class="lesson"><h1 id="lessonTitle"></h1><div class="prog"><span id="progTxt">0% complete</span><div class="bar" aria-hidden="true"><i id="progBar"></i></div></div></div>
+    <div class="tb"><span class="mode" id="aiMode" title="How the AI teacher answers questions"><i></i><span>Checking AI…</span></span><button class="btn sm" id="fsBtn">Fullscreen</button><button class="btn sm" id="leaveBtn">Back to school</button></div>
+  </header>
+
+  <main class="hall">
+    <section class="panel stage" aria-label="AI teacher">
+      <div class="scene" id="sceneBox" data-state="idle"><div id="scene" style="position:absolute;inset:0"></div>
+        <div class="hud" aria-hidden="true"><span>AI TEACHER</span><span>HOLOGRAM LIVE</span></div></div>
+      <div class="plate"><div class="nameplate"><b id="tName">Professor Atlas</b><span id="tRole">AI teacher</span></div>
+        <div class="speaking" id="speaking" aria-live="polite"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="stateTxt">Ready</span></div></div>
+      <div class="subs" aria-live="polite"><small id="subsLbl">Subtitles</small><span id="subs"></span></div>
+      <div class="audio">
+        <button class="btn pri sm" id="playBtn">Play</button>
+        <button class="btn sm" id="pauseBtn" disabled>Pause</button>
+        <button class="btn sm" id="replayBtn">Replay</button>
+        <button class="btn sm" id="stopBtn" disabled>Stop</button>
+        <label class="hint" for="rate">Speed</label>
+        <select id="rate"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select>
+        <label class="hint" for="voiceSel">Voice</label><select id="voiceSel" style="max-width:190px"></select>
+      </div>
+      <p class="vnote" id="voiceNote">Voice: checking…</p>
+    </section>
+
+    <section class="panel board" aria-label="Teaching screen">
+      <nav class="chapters" id="chapters" aria-label="Lesson parts"></nav>
+      <div class="glass">
+        <h2 id="chTitle"></h2>
+        <p class="lead" id="chLead"></p>
+        <div class="demo" id="demo"></div>
+      </div>
+      <ul class="points" id="points"></ul>
+      <div class="ex" id="exercise"></div>
+    </section>
+
+    <aside class="panel side" aria-label="Your seat in the classroom">
+      <div class="sideh"><h3 id="talkTitle">Talk with your teacher</h3><span class="hint">Interrupt any time</span></div>
+      <div class="seat" id="seat"></div>
+      <div class="quick">
+        <button data-q="raise">✋ Raise a question</button>
+        <button data-q="repeat">Repeat explanation</button>
+        <button data-q="simple">Explain more simply</button>
+        <button data-q="example">Give me an example</button>
+        <button data-q="test">Test my knowledge</button>
+        <button data-q="continue">Continue lesson</button>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <form class="ask" id="askForm">
+        <div class="askrow"><input id="askIn" autocomplete="off" placeholder="Ask your teacher anything" aria-label="Your question"><button type="button" class="mic" id="micBtn" aria-label="Ask by voice" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn pri" type="submit">Ask</button></div>
+        <span class="hint" id="micNote"></span>
+      </form>
+    </aside>
+  </main>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WELCOME = 'Welcome to Knowledgeverse! I am Professor Atlas, your AI professor. Today, we are exploring Artificial Intelligence, a technology that is transforming the future of humanity. You can interrupt me, ask questions and participate in this lesson at any time. Let’s begin!';
+/* ---------- school catalogue: 11 subjects × grades 1–11 × 4 units (typical US scope and sequence) ---------- */
+const GRADES = 11;
+const SUBJ = [
+ {id:'ela', name:'English Language Arts', teacher:'Ms. Lexa', short:'LEXA', look:'f', voice:'airy', color:'#ffa58a', frame:'Common Core ELA', units:
+ `Phonics and word families|Reading stories: characters and setting|Writing complete sentences|Nouns, verbs and capital letters;
+  Reading fluency and long vowels|Fables and their lessons|Writing a personal narrative|Plurals, adjectives and adverbs;
+  Main idea and key details|Poetry and figurative language|Opinion writing|Prefixes, suffixes and verb tenses;
+  Theme in stories and myths|Text structure in nonfiction|Writing an informative report|Commas, quotations and complex sentences;
+  Comparing characters and texts|Summarizing nonfiction|Research writing with sources|Figurative language and idioms;
+  Point of view and the narrator|Central idea and evidence|Argument writing basics|Pronouns and sentence variety;
+  Literary elements and conflict|Analyzing arguments|Writing a literary analysis|Phrases, clauses and word choice;
+  Theme and character development|Evaluating claims and evidence|Narrative techniques|Active and passive voice;
+  English 9: short stories and the novel|English 9: rhetoric and persuasion|English 9: the argumentative essay|English 9: grammar for clarity and style;
+  English 10: world literature|English 10: Shakespeare and drama|English 10: the research paper|English 10: analyzing seminal speeches;
+  English 11: American literature, colonial to modern|English 11: rhetorical analysis|English 11: the college application essay|English 11: synthesis and research`},
+ {id:'math', name:'Mathematics', teacher:'Mr. Axiom', short:'AXIOM', look:'m', voice:'rounded', color:'#6fb6ff', frame:'Common Core Mathematics', units:
+ `Addition and subtraction within 20|Place value to 120|Measuring length and telling time|Shapes and halves;
+  Adding and subtracting within 1000|Place value to 1000|Money and time|Arrays and the idea of multiplication;
+  Multiplication and division|Fractions on a number line|Area and perimeter|Rounding and measurement;
+  Multi-digit multiplication|Long division|Equivalent fractions and decimals|Angles and lines;
+  Adding and subtracting fractions|Multiplying and dividing decimals|Volume|The coordinate plane;
+  Ratios and rates|Dividing fractions|Expressions and equations|Statistics and data;
+  Proportional relationships|Operations with integers|Equations and inequalities|Probability;
+  Linear equations and functions|Systems of equations|The Pythagorean theorem|Transformations and exponents;
+  Algebra I: linear functions|Algebra I: systems and inequalities|Algebra I: polynomials and factoring|Algebra I: quadratic functions;
+  Geometry: proofs and congruence|Geometry: similarity and trigonometry|Geometry: circles|Geometry: area and volume;
+  Algebra II: polynomial functions|Algebra II: exponential and logarithmic functions|Algebra II: trigonometric functions|Algebra II: probability and statistics`},
+ {id:'sci', name:'Science', teacher:'Dr. Nova', short:'NOVA', look:'f', voice:'glassy', color:'#5be3a4', frame:'Next Generation Science Standards (NGSS)', units:
+ `Light and sound|Plant and animal parts|Patterns in the sky|Parents and offspring;
+  Properties of matter|Habitats and biodiversity|Earth's landforms and water|Seeds and pollination;
+  Forces and motion|Life cycles and traits|Weather and climate|Fossils and past environments;
+  Energy and waves|Plant and animal structures|Erosion and Earth's surface|Natural resources;
+  Matter and its interactions|Ecosystems and food webs|Earth's systems|Stars and the solar system;
+  Cells and living things|Weather and the water cycle|Plate tectonics|Thermal energy;
+  Chemical reactions|Energy flow in ecosystems|Earth's resources and human impact|Human body systems;
+  Forces, motion and Newton's laws|Waves and electromagnetic radiation|Genetics and evolution|Space and the universe;
+  Biology: cells and biochemistry|Biology: genetics and DNA|Biology: evolution|Biology: ecology;
+  Chemistry: atoms and the periodic table|Chemistry: chemical bonding|Chemistry: reactions and stoichiometry|Chemistry: acids, bases and solutions;
+  Physics: motion and forces|Physics: energy and momentum|Physics: electricity and magnetism|Physics: waves and light`},
+ {id:'soc', name:'Social Studies and History', teacher:'Mr. Chronos', short:'CHRONOS', look:'m', voice:'buttery', color:'#f3c66e', frame:'C3 Framework for Social Studies', units:
+ `Me, my family and my school|Rules and good citizens|Maps and globes|Holidays and traditions;
+  Communities: urban, suburban and rural|Producers and consumers|Map skills|Heroes and changemakers;
+  Our local community and government|Native peoples of America|Goods and services|Regions of the United States;
+  Our state's history and geography|Native American nations|Explorers and early settlement|How state government works;
+  Colonial America|The American Revolution|The Constitution|The young nation and westward expansion;
+  Ancient Mesopotamia and Egypt|Ancient India and China|Ancient Greece|Ancient Rome;
+  The medieval world and Islamic civilizations|African kingdoms|The Renaissance and Reformation|The age of exploration;
+  Founding the United States|The Constitution and Bill of Rights|Expansion and reform|Civil War and Reconstruction;
+  World geography and cultures|Civics: how government works|Rights and responsibilities of citizens|Economics basics;
+  World history: the age of revolutions|Industrialization and imperialism|The world wars|The Cold War and globalization;
+  US history: Reconstruction to 1900|The Progressive Era and the 1920s|The Great Depression and World War II|Civil rights to the present`},
+ {id:'cs', name:'Computer Science and AI', teacher:'Professor Atlas', short:'ATLAS', look:'m', voice:'rounded', color:'#47d7ff', frame:'CSTA K–12 Computer Science Standards', units:
+ `Using a computer safely|Sequences and algorithms|Patterns and loops|Being kind online;
+  Unplugged coding|Finding and fixing bugs|Data and pictographs|Digital citizenship;
+  Block coding with loops|Events and conditions|How the internet works|Passwords and privacy;
+  Variables in block code|Designing a simple game|Collecting data|What is AI?;
+  Functions and procedures|Animations and interactive stories|Binary: how computers store data|AI in everyday life;
+  Introduction to text-based coding|Building web pages with HTML|Networks and cybersecurity|How machines learn;
+  Python basics|Data and visualization|App design|The ethics of AI;
+  Python: lists and loops|Algorithms and efficiency|Cybersecurity threats|Building a simple chatbot;
+  Introduction to Artificial Intelligence|Programming fundamentals|Data science basics|Digital privacy;
+  Object-oriented programming|Web development|Networks and the internet|AI agents;
+  Computer science principles|Algorithms and data structures|Machine learning projects|Careers in computing`},
+ {id:'spa', name:'Spanish', teacher:'Señora Luna', short:'LUNA', look:'f', voice:'airy', color:'#ff8fb1', frame:'ACTFL World-Readiness Standards', note:'Teach mainly in English, introducing Spanish words and phrases with their pronunciation and English meaning.', units:
+ `Greetings and colors|Numbers 1 to 20|My family|Classroom words;
+  Animals and food|Days and months|Parts of the body|Simple songs and stories;
+  My home|Weather and seasons|Numbers to 100|Clothing;
+  Daily routines|School subjects|Hobbies|Hispanic cultures: Mexico;
+  My town|Telling time|Likes and dislikes|Hispanic cultures: Spain;
+  Introducing and describing people|Present tense regular verbs|Food and restaurants|Hispanic cultures: the Caribbean;
+  Ser and estar|Shopping and prices|Sports and free time|Hispanic cultures: Central America;
+  Stem-changing verbs|Travel and directions|Reflexive verbs|Hispanic cultures: South America;
+  Spanish I: the present tense|Spanish I: the preterite|Spanish I: describing people and places|Spanish I: culture project;
+  Spanish II: preterite and imperfect|Spanish II: commands|Spanish II: health and the body|Spanish II: Hispanic literature;
+  Spanish III: the subjunctive mood|Spanish III: future and conditional|Spanish III: current events|Spanish III: film and art`},
+ {id:'health', name:'Health and Wellness', teacher:'Coach Vita', short:'VITA', look:'f', voice:'glassy', color:'#7ee0c8', frame:'National Health Education Standards', units:
+ `Healthy habits and handwashing|Feelings and friends|Safety at home and school|Food groups;
+  Caring for teeth and hygiene|Exercise and play|Personal safety|Why sleep matters;
+  Reading food labels|Managing emotions|Being a good friend|Germs and staying well;
+  Body systems basics|Stress and coping|Preventing bullying|Water and hydration;
+  Growing and changing|Making healthy decisions|Media and screen time|First aid basics;
+  Nutrition and energy|Mental health awareness|Handling peer pressure|Physical fitness;
+  Healthy relationships|Substance awareness|Setting goals|Staying safe online;
+  Managing stress|Nutrition choices|Communication and conflict|Planning your fitness;
+  Mental and emotional health|Nutrition and wellness|Preventing substance use|First aid and CPR basics;
+  Healthy relationships and respect|Disease prevention|Health and the media|A personal fitness plan;
+  Health careers|Community and public health|Navigating health care|Lifelong wellness`},
+ {id:'art', name:'Visual Arts', teacher:'Ms. Muse', short:'MUSE', look:'f', voice:'airy', color:'#c9a8ff', frame:'National Core Arts Standards', units:
+ `Lines and shapes|Primary colors|Collage|Art from around the world;
+  Patterns|Mixing colors|Clay and sculpture|Self-portraits;
+  Texture|Warm and cool colors|Printmaking|Famous painters;
+  Perspective basics|Value and shading|Weaving and fiber art|Art and culture;
+  Proportion|Landscape drawing|Mixed media|Art history: the Renaissance;
+  Elements of art|Principles of design|Graphic design|Art history: ancient art;
+  Drawing from observation|Digital art|Pop art and modern art|How to critique art;
+  Portrait drawing|Painting techniques|Architecture and design|Art and identity;
+  Art I: drawing foundations|Art I: color theory|Art I: 3D design|Art I: building a portfolio;
+  Art II: painting|Art II: digital illustration|Art II: art history survey|Art II: portfolio development;
+  Art III: finding your style|Art III: photography|Art III: planning an exhibition|Art III: the college portfolio`},
+ {id:'music', name:'Music', teacher:'Maestro Aria', short:'ARIA', look:'m', voice:'buttery', color:'#ffc2e0', frame:'National Core Arts Standards (Music)', units:
+ `Beat and rhythm|High and low sounds|Singing together|Instruments of the orchestra;
+  Quarter and eighth notes|Melody|Dynamics: loud and soft|Music from many cultures;
+  Reading the staff|Recorder basics|Tempo|American folk songs;
+  Rhythm patterns|Harmony basics|Composers from Bach to Mozart|The beginnings of jazz;
+  Reading notes fluently|Chords|American music history|Composing a short song;
+  Scales|Playing in an ensemble|Music and technology|World music;
+  Intervals and chords|Songwriting|Film and game music|Blues and rock history;
+  Music production basics|Musical theater|Hip hop and pop history|Performance skills;
+  Music theory I|Music history: Baroque and Classical|Music technology|Ensemble performance;
+  Music theory II|Music history: Romantic to modern|Composition|Careers in music;
+  Advanced music theory|Arranging music|American music traditions|Senior recital project`},
+ {id:'fin', name:'Financial Literacy and Economics', teacher:'Mr. Mercer', short:'MERCER', look:'m', voice:'rounded', color:'#b6e36b', frame:'National Standards for Personal Financial Education', units:
+ `Needs and wants|Coins and bills|Saving money|Jobs in my community;
+  Earning money|Spending choices|Saving for a goal|What banks do;
+  Budgeting basics|Making change|Goods and services|Giving and sharing;
+  Earning income|Budgets and trade-offs|Interest made simple|Entrepreneurs;
+  Bank accounts|Smart shopping|Credit basics|Starting a small business;
+  Supply and demand|Budgeting for a goal|Saving and investing basics|Consumer rights;
+  Income and taxes|Banking and digital payments|Credit and debt|Entrepreneurship;
+  Investing basics|Insurance|Avoiding scams|Careers and the cost of education;
+  Personal finance: budgeting|Paychecks and taxes|Banking and credit scores|Saving and investing;
+  Economics: how markets work|Economics: money and banking|Economics: government and the economy|Global trade;
+  Paying for college|Loans and interest|Investing and retirement|Business plan project`},
+ {id:'eng', name:'Engineering and Technology', teacher:'Ms. Bolt', short:'BOLT', look:'f', voice:'glassy', color:'#ffb35c', frame:'NGSS Engineering Design and ITEEA Standards', units:
+ `What engineers do|Building with simple materials|Pushes and pulls|Designing a paper bridge;
+  Simple machines|The design process|Building a shelter|Measuring and testing;
+  Levers and pulleys|Circuits with batteries|Designing a boat|Famous inventions;
+  Electricity and circuits|Renewable energy|Coding robots|Building a prototype;
+  Structures and forces|Designing a water filter|Robotics basics|Product design;
+  The engineering design process|3D design and modeling|Energy transfer|Robotics challenge;
+  Mechanical engineering|Electrical engineering|Environmental engineering|Designing for people;
+  Aerospace basics|Coding microcontrollers|Sustainable design|Team engineering project;
+  Introduction to engineering design|CAD and 3D printing|Electronics|Engineering ethics;
+  Principles of engineering|Robotics and automation|Materials science|Capstone prototype;
+  Civil and architectural engineering|Biomedical engineering|Data and the Internet of Things|Senior design challenge`}];
+SUBJ.forEach(s=>{ s.g = s.units.split(';').map(x=>x.split('|').map(y=>y.trim())); });
+const AI_CH = [
+ {t:'What is Artificial Intelligence?', lead:'Systems that learn patterns from data and use them to make useful decisions.',
+  say:[['Let me start with a simple idea. Artificial Intelligence is any computer system that does something we would normally call intelligent: recognising a face, understanding a sentence, or deciding what to do next.','input'],
+       ['Every AI system follows the same three steps you can see on the screen. First, it receives information. A photo, a sound, or a sentence you type.','input'],
+       ['Second, it processes that information with a model. The model is a very large set of numbers, tuned so that it recognises patterns it has seen many times before.','model'],
+       ['Third, it produces an output: a label, an answer, a prediction or an action.','output'],
+       ['Try it yourself. Type a short product review into the demonstration, and watch a tiny model decide whether it sounds positive or negative. It is simple, but it is the same idea that powers the AI you use every day.','try']],
+  points:[['Input','AI starts from data: text, images, sound, numbers.'],['Model','Learned patterns, stored as numbers, turn input into meaning.'],['Output','A prediction, answer or action that helps a person.'],['Not magic','AI finds patterns; it does not understand the world the way you do.']],
+  simple:'Think of AI as a very fast student who has looked at millions of examples. When you show it something new, it compares it with everything it has seen and makes its best guess. Information goes in, the model thinks, and an answer comes out.',
+  example:'Your phone’s photo app is a perfect example. It has seen millions of pictures of dogs, beaches and birthdays. When you search for “beach”, it looks at the colours and shapes in each of your photos and finds the ones that match the pattern of a beach, even though nobody labelled them for you.',
+  faq:[[['difference','between','software','program'],'Normal software follows rules a programmer wrote by hand. AI software learns its rules from examples. A calculator always does exactly what it was told; an AI that recognises faces worked out what faces look like by studying thousands of them.'],
+       [['conscious','feel','think','alive','understand'],'Today’s AI does not feel or understand in the human sense. It is extraordinarily good at patterns: predicting the next word, spotting a tumour in a scan. That can look like understanding, but it is a different kind of capability.']],
+  ex:{type:'pick', q:'Which of these use AI? Select all that do.', opts:[['A spam filter that learns from emails you mark',1],['A pocket calculator',0],['Face unlock on a phone',1],['A light switch',0],['A translation app',1]]}},
+ {t:'How do AI systems learn?', lead:'By making a guess, measuring the error, and adjusting, millions of times.',
+  say:[['So how does a machine learn? Exactly the way you learned to throw a ball: try, see how far off you were, and adjust.','intro'],
+       ['On the screen you have two kinds of dots, blue and orange. The line is the model’s current guess at where the boundary between them lies. Right now it is wrong.','data'],
+       ['Press Train. Each round, the model looks at the dots it got wrong and nudges the line a little. Watch the accuracy climb.','train'],
+       ['This is called supervised learning, because every example comes with the right answer. There is also unsupervised learning, where the AI finds groups on its own, and reinforcement learning, where it learns from rewards, like a game score.','types'],
+       ['Large language models learn the same way, just at enormous scale: billions of examples and billions of adjustable numbers.','scale']],
+  points:[['Data','Examples are the textbook the AI studies from.'],['Error','The model measures how wrong each guess is.'],['Adjust','It nudges its numbers to be a little less wrong.'],['Repeat','Millions of small corrections become real skill.']],
+  simple:'The AI makes a guess, checks the answer, and fixes itself a little. Then it does it again and again. After enough practice, its guesses become very good.',
+  example:'A bank teaches an AI to spot fraud by showing it millions of past card payments, each marked “normal” or “fraud”. Every time the AI guesses wrong, it adjusts. After training, it can flag a suspicious payment in a fraction of a second.',
+  faq:[[['data','how much','examples'],'It depends on the task. A simple classifier can learn from a few hundred examples. Modern language models study text measured in trillions of words, which is why they need such large computers.'],
+       [['bias','fair','unfair'],'An AI learns whatever is in its data, including unfairness. If past hiring data favoured one group, a model trained on it can repeat that. That is why careful data, testing and human oversight matter.']],
+  ex:{type:'match', q:'Match each example to its type of learning.', items:[['Photos labelled “cat” or “dog”','Supervised'],['Grouping customers with no labels','Unsupervised'],['A robot rewarded for not falling over','Reinforcement']], choices:['Supervised','Unsupervised','Reinforcement']}},
+ {t:'What are AI agents?', lead:'AI that does not just answer, but plans and takes actions with tools to reach a goal.',
+  say:[['Now for one of the most exciting ideas in AI: agents. A chatbot answers your question. An agent takes your goal and works on it.','intro'],
+       ['Agents run in a loop. They perceive the situation, think about a plan, act using tools, then observe the result and decide what to do next.','loop'],
+       ['On the screen, an agent has been asked to organise a team meeting next Tuesday. Press Run agent and follow each step: checking calendars, finding a room, sending the invitations.','run'],
+       ['Notice that it checks its own work and stops to ask before doing anything important. Good agents keep a human in charge of the decisions that matter.','human']],
+  points:[['Goal','You describe the outcome, not every step.'],['Plan','The agent breaks the goal into steps.'],['Tools','It uses calendars, search, email or software to act.'],['Oversight','Important actions are confirmed by a person.']],
+  simple:'An agent is an AI helper that can do things, not just talk. You give it a job, it makes a plan, uses apps to do the steps, and checks with you before anything important.',
+  example:'A travel agent AI could take “get me to Dubai for the conference on the 12th”, compare flights, check your calendar, hold the best option and ask you to confirm before paying.',
+  faq:[[['safe','danger','control','trust'],'Safety comes from limits: agents should only have the tools a task needs, keep a record of what they did, and ask a human before spending money, deleting data or contacting people.'],
+       [['chatbot','difference'],'A chatbot replies. An agent pursues a goal across several steps, using tools and checking results along the way.']],
+  ex:{type:'order', q:'Put the agent loop in the right order. Click the steps one by one.', items:['Perceive','Think','Act','Observe']}},
+ {t:'How is AI transforming businesses?', lead:'AI agents serve customers instantly while people handle what needs a human touch.',
+  say:[['Let us see an agent at work in a business. On the screen, a customer of a store in the Digital Valley Grand Mall asks where their order is.','intro'],
+       ['Press Play conversation. The AI agent understands the question, looks up the order in the company’s systems, checks the courier, and answers in seconds, at any hour.','run'],
+       ['When the customer wants something outside the rules, like a special refund, the agent hands over to a human colleague with the full story, so nobody has to repeat themselves.','handoff'],
+       ['This is the pattern in successful companies: AI handles the routine, people handle judgement and care. Customer service, sales, finance, logistics and research are all changing this way.','pattern']],
+  points:[['Speed','Routine questions answered in seconds, any hour.'],['Scale','One agent can help thousands of customers at once.'],['Handoff','Hard cases go to people with full context.'],['New work','Staff move to judgement, relationships and design.']],
+  simple:'Businesses use AI helpers to answer common questions straight away, day or night. When something is tricky, the AI passes it to a person.',
+  example:'An online electronics shop lets an AI agent answer “where is my order?”, change delivery addresses and explain warranties. Its human team now spends their time on complaints and on building relationships with business customers.',
+  faq:[[['jobs','job','replace','work'],'AI changes jobs more often than it removes them. Tasks that are repetitive get automated; work that needs judgement, empathy and creativity grows. The people who learn to work with AI benefit most.'],
+       [['small','start','my business','company'],'Start small: pick one repetitive task, such as answering common questions, try an AI tool on it with a person checking the results, and measure the time saved before expanding.']],
+  ex:{type:'pick', q:'Which tasks should the AI agent hand to a person? Select all.', opts:[['A grieving customer asking to cancel a late relative’s account',1],['“What are your opening hours?”',0],['A refund far above the company policy limit',1],['Tracking a parcel',0],['A legal threat from a customer',1]]}},
+ {t:'What will the future of humanity look like with AI?', lead:'Choices we make now decide whether AI widens or narrows human opportunity.',
+  say:[['Finally, let us look ahead. The timeline on the screen shows possibilities that researchers and educators are working towards, not certainties.','timeline'],
+       ['In education, every learner could have a patient tutor like me, in their own language. In health, earlier diagnosis. In science, faster discovery of medicines and materials.','gains'],
+       ['But the future is a choice. It depends on fairness, privacy, human oversight and making sure the benefits reach everyone, not only a few.','choices'],
+       ['That is why places like Knowledgeverse matter: when more people understand AI, more people can shape it. Choose the two priorities that matter most to you, and then test yourself with the quiz.','pick']],
+  points:[['Learning','A personal tutor for every learner, in every language.'],['Health','Earlier diagnosis and research at new speed.'],['Responsibility','Fairness, privacy and human oversight by design.'],['Access','Benefits shared widely, not held by a few.']],
+  simple:'AI could help everyone learn, stay healthy and discover new things. To get there, people need to make sure it is fair, safe and available to all.',
+  example:'Imagine a student in a village with no science teacher. With an AI tutor on a phone, she can learn chemistry in her own language, ask unlimited questions, and sit exams that open the door to university.',
+  faq:[[['danger','risk','bad','worry','afraid'],'The real risks are practical: mistakes people trust too much, misuse such as fraud, unfair decisions, and power concentrated in few hands. Each has answers: testing, laws, transparency and keeping people in charge.'],
+       [['when','soon','how long','year'],'Nobody can give exact dates. Some changes, like AI tutors and assistants, are already here. Others, in science and medicine, will arrive over the next decades as they are tested and proven safe.']],
+  ex:{type:'priorities', q:'Choose the two priorities that matter most to you for an AI future.', opts:['Education for everyone','Better health care','Fairness and no discrimination','Privacy and data protection','New jobs and skills','Climate and science']}}
+];
+const AI_QUIZ = [
+ {q:'What are the three basic steps of any AI system?', a:['Input, model, output','Plug, power, play','Search, copy, paste','Write, compile, print'], c:0, why:'Information goes in, the model processes it using learned patterns, and an output comes out.'},
+ {q:'How does a model improve during training?', a:['A programmer rewrites it daily','It measures its errors and adjusts its numbers','It searches the internet','It waits for updates'], c:1, why:'Learning is many small corrections: guess, measure the error, adjust.'},
+ {q:'What makes an AI agent different from a chatbot?', a:['It is faster at typing','It only works offline','It plans and uses tools to reach a goal','It never makes mistakes'], c:2, why:'Agents pursue goals across steps, acting with tools and checking results.'},
+ {q:'In good customer service, what should an AI agent do with a refund far above policy?', a:['Approve it automatically','Ignore the customer','Hand it to a person with the full context','Close the conversation'], c:2, why:'Agents handle the routine and pass judgement calls to people.'},
+ {q:'Which choice best helps AI benefit everyone?', a:['Keeping AI secret','Human oversight, fairness and wide access','Removing all rules','Letting AI decide everything'], c:1, why:'Fairness, oversight and access shape whether AI widens opportunity.'}];
+
+/* ---------- 3D model viewer (PlayCanvas, loaded only when a 3D model is opened) ---------- */
+const V3 = {app:null, cv:null, cam:null, root:null, items:[], labels:[], yaw:35, pitch:22, dist:12, drag:null, auto:true, box:null};
+function loadScript(src){ return new Promise((ok, no)=>{ const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+const hexCol = h=>{ const m = /^#?([0-9a-f]{6})$/i.exec(String(h||'')); const n = m ? parseInt(m[1], 16) : 0x47d7ff; return new pc.Color((n>>16 & 255)/255, (n>>8 & 255)/255, (n & 255)/255); };
+const clampN = (v, a, b, d)=>{ v = +v; return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d; };
+async function v3init(){
+  if(V3.app) return; if(!window.pc) await loadScript(LIB + 'playcanvas.min.js');
+  const cv = document.createElement('canvas'); cv.className = 'v3c'; cv.setAttribute('aria-label', '3D model. Drag to rotate, scroll or pinch to zoom.'); V3.cv = cv;
+  const app = new pc.Application(cv, {graphicsDeviceOptions:{antialias:true, alpha:false}}); V3.app = app;
+  app.setCanvasFillMode(pc.FILLMODE_NONE); app.setCanvasResolution(pc.RESOLUTION_AUTO);
+  app.scene.ambientLight = new pc.Color(.38, .42, .5);
+  const cam = new pc.Entity('cam'); cam.addComponent('camera', {clearColor:new pc.Color(.024, .05, .085), fov:42, nearClip:.05, farClip:200}); app.root.addChild(cam); V3.cam = cam;
+  const l1 = new pc.Entity(); l1.addComponent('light', {type:'directional', intensity:1.15, color:new pc.Color(1, .97, .92)}); l1.setEulerAngles(50, 35, 0); app.root.addChild(l1);
+  const l2 = new pc.Entity(); l2.addComponent('light', {type:'directional', intensity:.45, color:new pc.Color(.5, .8, 1)}); l2.setEulerAngles(-30, -140, 0); app.root.addChild(l2);
+  V3.root = new pc.Entity(); app.root.addChild(V3.root);
+  const P = new pc.Vec3();
+  app.on('update', dt=>{
+    if(V3.auto && !V3.drag) V3.yaw += dt*8;
+    for(const it of V3.items){ if(it.orbit) it.pivot.rotateLocal(0, it.orbit*dt, 0); if(it.spin) it.e.rotateLocal(0, it.spin*dt, 0); }
+    const y = V3.yaw*Math.PI/180, p = V3.pitch*Math.PI/180;
+    cam.setPosition(V3.dist*Math.cos(p)*Math.sin(y), V3.dist*Math.sin(p), V3.dist*Math.cos(p)*Math.cos(y)); cam.lookAt(0, 0, 0);
+    for(const L of V3.labels){ L.it.e.getWorldTransform().getTranslation(P); P.y += L.lift; const s = cam.camera.worldToScreen(P);
+      const behind = s.z < 0; L.el.style.transform = `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px) translate(-50%, -100%)`; L.el.style.opacity = behind ? 0 : 1; } });
+  const pts = new Map();
+  cv.addEventListener('pointerdown', e=>{ cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); V3.drag = true; V3.auto = false; });
+  cv.addEventListener('pointermove', e=>{ if(!pts.has(e.pointerId)) return; const [x0, y0] = pts.get(e.pointerId);
+    if(pts.size===1){ V3.yaw -= (e.clientX - x0)*.4; V3.pitch = Math.max(-80, Math.min(80, V3.pitch + (e.clientY - y0)*.3)); }
+    else { const o = [...pts.entries()].find(([id])=>id!==e.pointerId)[1], d0 = Math.hypot(x0 - o[0], y0 - o[1]), d1 = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if(d0 > 0) V3.dist = Math.max(2, Math.min(60, V3.dist*d0/d1)); }
+    pts.set(e.pointerId, [e.clientX, e.clientY]); });
+  const up = e=>{ pts.delete(e.pointerId); if(!pts.size) V3.drag = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', e=>{ e.preventDefault(); V3.dist = Math.max(2, Math.min(60, V3.dist*(1 + Math.sign(e.deltaY)*.1))); }, {passive:false});
+  new ResizeObserver(()=>{ if(V3.box && V3.cv.isConnected){ const r = V3.box.getBoundingClientRect(); if(r.width > 0) app.resizeCanvas(Math.round(r.width), Math.round(r.height)); } }).observe(document.body);
+  app.start(); }
+function ringMesh(device){ try{ return pc.Mesh.fromGeometry(device, new pc.TorusGeometry({tubeRadius:.025, ringRadius:1, segments:64, sides:8})); }catch(e){ return null; } }
+function v3scene(m){
+  V3.root.children.slice().forEach(c=>c.destroy()); V3.items = []; V3.labels.forEach(L=>L.el.remove()); V3.labels = [];
+  const TYPES = ['sphere','box','cylinder','cone','torus','capsule','ring','plane']; let R = 1;
+  for(const o of (m.objects||[]).slice(0, 18)){
+    const type = TYPES.includes(o.type) ? o.type : 'sphere', pos = (Array.isArray(o.pos) ? o.pos : [0,0,0]).map(v=>clampN(v, -9, 9, 0));
+    const sc = Array.isArray(o.scale) ? o.scale.map(v=>clampN(v, .02, 12, 1)) : [1,1,1].map(()=>clampN(o.scale ?? o.size, .02, 12, 1));
+    const pivot = new pc.Entity(); V3.root.addChild(pivot); const e = new pc.Entity(); pivot.addChild(e); e.setLocalPosition(...pos);
+    const mat = new pc.StandardMaterial(), c = hexCol(o.color); mat.diffuse = c; mat.emissive = new pc.Color(c.r*.18, c.g*.18, c.b*.18); mat.gloss = .55; mat.metalness = 0; mat.useMetalness = true;
+    if(o.opacity!=null && +o.opacity < 1){ mat.opacity = clampN(o.opacity, .15, 1, 1); mat.blendType = pc.BLEND_NORMAL; mat.depthWrite = false; }
+    mat.update();
+    if(type==='ring'){ const mesh = ringMesh(V3.app.graphicsDevice); if(mesh){ e.addComponent('render', {meshInstances:[new pc.MeshInstance(mesh, mat)]}); } else { e.addComponent('render', {type:'torus', material:mat}); } }
+    else e.addComponent('render', {type, material:mat});
+    e.setLocalScale(...sc); if(Array.isArray(o.rot)) e.setLocalEulerAngles(...o.rot.map(v=>clampN(v, -360, 360, 0)));
+    const it = {e, pivot, orbit:clampN(o.orbit, -180, 180, 0), spin:clampN(o.spin, -360, 360, 0)}; V3.items.push(it);
+    R = Math.max(R, Math.hypot(...pos) + Math.max(...sc)*.6);
+    if(o.label){ const el = document.createElement('button'); el.className = 'v3l'; el.type = 'button'; el.textContent = String(o.label).slice(0, 40); el.title = `Ask your teacher about ${el.textContent}`;
+      el.onclick = ()=>ask(`Tell me about the ${el.textContent} in this 3D model.`); V3.labelBox.appendChild(el); V3.labels.push({el, it, lift:Math.max(...sc)*.55 + .15}); } }
+  const bx = V3.box ? V3.box.getBoundingClientRect() : {width:4, height:3}, asp = bx.width/Math.max(1, bx.height);
+  V3.dist = Math.max(5, R*2.7*Math.max(1, 1.35/asp)); V3.yaw = 35; V3.pitch = 22; V3.auto = true; }
+async function show3D(box, m){
+  const wrap = document.createElement('div'); wrap.className = 'v3wrap'; box.innerHTML = ''; box.appendChild(wrap);
+  wrap.innerHTML = `<div class="v3load">Loading 3D model…</div>`;
+  try{ await v3init(); }catch(e){ wrap.innerHTML = `<p class="cap">The 3D viewer could not start in this browser.</p>`; return; }
+  if(!wrap.isConnected) return; wrap.innerHTML = ''; wrap.appendChild(V3.cv); const lb = document.createElement('div'); lb.className = 'v3labels'; wrap.appendChild(lb); V3.labelBox = lb; V3.box = wrap;
+  const r = wrap.getBoundingClientRect(); V3.app.resizeCanvas(Math.round(r.width), Math.round(r.height)); v3scene(m); V3.app.autoRender = true;
+  const hint = document.createElement('div'); hint.className = 'v3hint'; hint.textContent = 'Drag to rotate · scroll or pinch to zoom · tap a label to ask'; wrap.appendChild(hint); }
+function hide3D(){ if(V3.app){ V3.app.autoRender = false; } }
+/* ---------- state ---------- */
+const BASE = (document.querySelector('meta[name=kv-base]') || {}).content || '', LIB = BASE + 'lib/';
+let SRV = null, MEMBER = null;
+let CH = [], QUIZ = [], COURSE = null, T = SUBJ[4], aiLive = false, SAMPLE = null, GEN = null;
+const fresh = ()=>({ch:0, seg:0, heard:[], ex:[], quiz:null, playing:false, history:[], resumeAt:null, quizBest:null});
+let S = fresh();
+const store = { get(k, d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+let STU = store.get('kv_student', {name:'', grade:0}), SOUND = true, SEL = null;
+const save = ()=>{ if(COURSE) store.set('kv_p_' + COURSE.id, {heard:S.heard, ex:S.ex, quizBest:S.quizBest}); };
+const gradeOf = ()=>COURSE ? COURSE.grade : (STU.grade || 9);
+function progress(){ const tot = CH.length*2 + 2, n = new Set(S.heard).size + new Set(S.ex).size + (S.quizBest!=null ? 2 : 0), p = CH.length ? Math.min(100, Math.round(n/tot*100)) : 0;
+  $('#progBar').style.width = p + '%'; $('#progTxt').textContent = `${p}% complete${S.quizBest!=null ? ` · quiz ${S.quizBest}/${QUIZ.length}` : ''}`; renderChapters(); }
+const isBuilt = (s, g, k)=>s.id==='cs' && g===9 && k===0;
+const lessonKey = (s, g, k)=>`kv_l2_${s.id}_${g}_${k}`;
+const courseDone = (s, g, k)=>store.get(`kv_p_${s.id}-${g}-${k}`, {}).quizBest != null;
+
+/* ---------- Professor Atlas: holographic AI professor ---------- */
+{ const shelf = (x, w, flip)=>{ let s = ''; for(let r=0;r<7;r++){ const y = 40 + r*42; s += `<rect x="${x}" y="${y+34}" width="${w}" height="2" fill="currentColor" opacity=".25"/>`;
+    let cx = x + 2; while(cx < x + w - 6){ const q = Math.abs(Math.round(cx)) + 50, bw = 4 + ((q*7 + r*13) % 9), bh = 18 + ((q*3 + r*5) % 14), gold = ((q + r*11) % 7)===0; s += `<rect x="${cx}" y="${y+34-bh}" width="${bw}" height="${bh}" rx="1" fill="${gold ? '#f3c66e' : 'currentColor'}" opacity="${gold ? .55 : .12 + ((q + r) % 5)*.06}"/>`; cx += bw + 2; } } return s; };
+$('#scene').innerHTML = `<svg viewBox="50 100 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Holographic AI teacher projected above a dais in the classroom">
+ <defs><radialGradient id="hbg" cx="50%" cy="62%" r="70%"><stop offset="0" stop-color="#0d2a40"/><stop offset=".55" stop-color="#07131f"/><stop offset="1" stop-color="#03070d"/></radialGradient>
+ <linearGradient id="cone" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".5"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+ <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity=".1"/></linearGradient>
+ <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.2" fill="#fff" opacity=".12"/></pattern>
+ <filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="fig"><ellipse cx="200" cy="208" rx="47" ry="55"/><rect x="188" y="252" width="24" height="40"/><path d="M98 384 C102 324 142 300 200 296 C258 300 298 324 302 384z"/></clipPath></defs>
+ <rect width="400" height="410" fill="url(#hbg)"/>
+ <g opacity=".9">${shelf(-6, 112)}${shelf(294, 112)}</g>
+ <rect x="0" y="0" width="400" height="410" fill="url(#scan)" opacity=".25"/>
+ <polygon points="140,384 260,384 345,70 55,70" fill="url(#cone)" opacity=".35"/>
+ ${[150,175,205,230,255,185,220].map((x,i)=>`<circle class="rise" style="animation-delay:${i*.55}s" cx="${x}" cy="370" r="${1.2 + (i%3)*.6}" fill="currentColor"/>`).join('')}
+ <g id="holo" filter="url(#gl)">
+  <path d="M98 384 C102 324 142 300 200 296 C258 300 298 324 302 384z" fill="url(#hf)" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M168 302 L200 368 L148 334 M232 302 L200 368 L252 334" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".8"/>
+  <path d="M200 304 l-7 8 7 40 7-40z" fill="currentColor" opacity=".45"/>
+  <path d="M120 360 h22 l8 -8 h14 M280 356 h-20 l-8 -8 h-10" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/><circle cx="164" cy="352" r="2" fill="currentColor"/><circle cx="242" cy="348" r="2" fill="currentColor"/>
+  <rect x="214" y="318" width="66" height="15" rx="7.5" fill="#03121c" stroke="#f3c66e" stroke-width="1"/><text id="badgeTxt" x="247" y="329" text-anchor="middle" font-family="Sora" font-size="8" font-weight="700" fill="#f3c66e" letter-spacing="1">AI · ATLAS</text>
+  <rect x="188" y="252" width="24" height="44" rx="9" fill="url(#hf)" stroke="currentColor" stroke-width="1.2"/>
+  <path id="hairF" d="M156 188 C144 222 146 264 132 294 L162 294 C166 268 160 236 162 212Z M244 188 C256 222 254 264 268 294 L238 294 C234 268 240 236 238 212Z" fill="currentColor" opacity=".32" stroke="currentColor" stroke-width=".8" style="display:none"/>
+  <ellipse cx="200" cy="208" rx="47" ry="55" fill="url(#hf)" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M155 196 C152 154 184 146 202 147 C232 148 252 166 246 200 C242 180 230 168 210 166 C186 164 162 174 155 196z" fill="currentColor" opacity=".35"/>
+  ${[0,1,2,3,4].map(k=>`<path d="M${160+k*9} ${188-k*4} C${168+k*9} ${168-k*2} ${190+k*6} ${158} ${214+k*6} ${160+k*2}" fill="none" stroke="currentColor" stroke-width=".9" opacity=".7"/>`).join('')}
+  <path d="M153 214 h-8 v-14 h-6 M155 230 h-10 v10" fill="none" stroke="currentColor" stroke-width="1" opacity=".8"/><circle cx="139" cy="200" r="2.2" fill="currentColor"/><circle cx="145" cy="240" r="2.2" fill="currentColor"/>
+  <path d="M247 214 h8 v-14 h6" fill="none" stroke="currentColor" stroke-width="1" opacity=".8"/><circle cx="261" cy="200" r="2.2" fill="currentColor"/>
+  <g stroke="#e9fcff" stroke-width="1.6" fill="rgba(233,252,255,.06)"><rect x="164" y="195" width="31" height="21" rx="8"/><rect x="205" y="195" width="31" height="21" rx="8"/><path d="M195 204 h10" fill="none"/></g>
+  <path d="M168 188 q12 -6 23 -1 M209 187 q12 -5 23 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <g id="eyes"><ellipse cx="180" cy="206" rx="4.6" ry="4.6" fill="#f2feff"/><ellipse cx="220" cy="206" rx="4.6" ry="4.6" fill="#f2feff"/></g>
+  <path d="M200 212 q-5 14 -1 18 q4 1 7 -1" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+  <g id="mouth">${[...Array(9)].map((_,i)=>`<rect x="${186 + i*3.4}" y="243" width="2" height="2" rx="1" fill="#f2feff"/>`).join('')}</g>
+  <rect x="96" y="140" width="210" height="250" fill="url(#scan)" clip-path="url(#fig)"/>
+ </g>
+ <ellipse class="ring" cx="200" cy="210" rx="78" ry="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="60 14 6 14" opacity=".75"/>
+ <ellipse class="ring r2" cx="200" cy="232" rx="96" ry="20" fill="none" stroke="#f3c66e" stroke-width="1" stroke-dasharray="4 10 30 10" opacity=".6"/>
+ <ellipse cx="200" cy="388" rx="122" ry="18" fill="#071a28" stroke="currentColor" stroke-width="1.5"/>
+ <ellipse cx="200" cy="384" rx="92" ry="11" fill="none" stroke="currentColor" stroke-width="1" opacity=".6"/>
+ <ellipse cx="200" cy="384" rx="56" ry="6" fill="currentColor" opacity=".55" filter="url(#gl)"/>
+</svg>`; }
+const holo = $('#holo'), eyesEl = $('#eyes'), bars = [...document.querySelectorAll('#mouth rect')], sceneBox = $('#sceneBox');
+let talk = false, micOn = false, thinking = false, t0 = performance.now(), flick = 0;
+function setState(){ const st = talk ? 'speaking' : micOn ? 'listening' : thinking ? 'thinking' : 'idle'; sceneBox.dataset.state = st;
+  const sp = $('#speaking'); sp.classList.toggle('on', st==='speaking'); sp.classList.toggle('listen', st==='listening');
+  $('#stateTxt').textContent = {speaking:'Speaking', listening:'Listening to you', thinking:'Thinking…', idle:'Ready'}[st]; }
+function face(now){ const t = (now - t0)/1000;
+  eyesEl.setAttribute('transform', (t % 4.2) < .12 ? 'translate(0 206) scale(1 .12) translate(0 -206)' : '');
+  bars.forEach((b,i)=>{ const c = Math.abs(i-4), h = talk ? 2 + (Math.abs(Math.sin(t*12 + i*1.3))*.6 + Math.abs(Math.sin(t*7.1 + i))*.4)*(13 - c*2.4) : thinking ? 2 + (Math.sin(t*6 - i*.8) > .6 ? 3 : 0) : 2; b.setAttribute('height', h.toFixed(1)); b.setAttribute('y', (244 - h/2).toFixed(1)); });
+  if(flick <= 0 && Math.random() < .003) flick = 6; holo.setAttribute('opacity', flick-- > 0 ? (flick % 2 ? .55 : .9) : 1);
+  holo.setAttribute('transform', `translate(0 ${(Math.sin(t*1.2)*3).toFixed(2)})`);
+  requestAnimationFrame(face); }
+requestAnimationFrame(face);
+
+/* ---------- library lobby art ---------- */
+{ const W = 1600, H = 900, vx = 800, vy = 430; let g = '';
+  const P = (side, d, h)=>{ const f = 1/(1 + 3*d), x = side < 0 ? vx - vx*f : vx + vx*f, yt = vy - vy*f, yb = vy + (H - vy)*f; return [x.toFixed(1), (yb + (yt - yb)*h).toFixed(1)]; };
+  const quad = (side, a, b, h0, h1)=>[P(side,a,h0), P(side,b,h0), P(side,b,h1), P(side,a,h1)].map(p=>p.join(',')).join(' ');
+  let seed = 11; const rnd = ()=>(seed = seed*16807 % 2147483647)/2147483647;
+  const COL = ['#47d7ff','#2a8fd6','#8fe9ff','#1e5a8a','#47d7ff','#f3c66e'];
+  for(const side of [-1, 1]){
+    g += `<polygon points="${quad(side,0,1,0,1)}" fill="#071220"/>`;
+    for(let bay=0; bay<6; bay++){ const d0 = bay/6, d1 = (bay+1)/6;
+      g += `<polygon points="${quad(side,d0,d0+.006,.04,.92)}" fill="#1a3a58"/>`;
+      for(let r=0; r<7; r++){ const hb = .08 + r*.115; g += `<polygon points="${quad(side,d0,d1,hb-.008,hb)}" fill="#47d7ff" opacity="${.18 + .1*(1-bay/6)}"/>`;
+        let d = d0 + .012; while(d < d1 - .02){ const w = .008 + rnd()*.014, ht = hb + .05 + rnd()*.045, c = COL[Math.floor(rnd()*COL.length)]; g += `<polygon points="${quad(side,d,d+w,hb,ht)}" fill="${c}" opacity="${(.25 + rnd()*.55).toFixed(2)}"/>`; d += w + .003; } } }
+    g += `<polygon points="${quad(side,0,1,.94,1)}" fill="#0b1a2c"/>`; }
+  for(let i=-16; i<=16; i++) g += `<line x1="${vx}" y1="${vy}" x2="${vx + i*150}" y2="${H}" stroke="#1d4a66" stroke-opacity=".45"/>`;
+  for(let k=1; k<=12; k++){ const y = vy + (H - vy)*Math.pow(k/12, 2.2); g += `<line x1="0" y1="${y.toFixed(1)}" x2="${W}" y2="${y.toFixed(1)}" stroke="#1d4a66" stroke-opacity="${(.12 + k*.035).toFixed(2)}"/>`; }
+  const fw = P(1,1,0), ft = P(1,1,1), fx = 2*vx - fw[0];
+  const beams = [300, 560, 1040, 1300].map((x,i)=>`<polygon points="${x-30},0 ${x+30},0 ${x+120},${H} ${x-120},${H}" fill="url(#lb)" opacity="${i%2 ? .5 : .35}"/>`).join('');
+  const motes = [...Array(40)].map(()=>{ const x = (rnd()*W).toFixed(0), y = (200 + rnd()*600).toFixed(0), r = (1 + rnd()*2.2).toFixed(1), dur = (6 + rnd()*8).toFixed(1); return `<circle cx="${x}" cy="${y}" r="${r}" fill="${rnd() < .2 ? '#f3c66e' : '#8fe9ff'}" opacity=".7"><animate attributeName="cy" values="${y};${y-60};${y}" dur="${dur}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".2;.9;.2" dur="${dur}s" repeatCount="indefinite"/></circle>`; }).join('');
+  const globe = `<g transform="translate(800 250)" filter="url(#lg)"><circle r="78" fill="rgba(71,215,255,.06)" stroke="#47d7ff" stroke-width="2"/>
+    ${[-50,-25,0,25,50].map(y=>`<ellipse cy="${y}" rx="${Math.sqrt(78*78 - y*y).toFixed(1)}" ry="${(Math.sqrt(78*78 - y*y)*.18).toFixed(1)}" fill="none" stroke="#47d7ff" stroke-opacity=".5"/>`).join('')}
+    ${[0,1,2].map(k=>`<ellipse rx="20" ry="78" fill="none" stroke="#8fe9ff" stroke-opacity=".6"><animate attributeName="rx" values="78;0;78" dur="9s" begin="${-k*3}s" repeatCount="indefinite"/></ellipse>`).join('')}
+    <ellipse rx="120" ry="22" fill="none" stroke="#f3c66e" stroke-width="1.5" stroke-dasharray="40 16" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-280" dur="8s" repeatCount="indefinite"/></ellipse></g>`;
+  $('#lobbyArt').innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs>
+    <linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe9ff" stop-opacity=".22"/><stop offset="1" stop-color="#8fe9ff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="lsky" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#0f2d47"/><stop offset="1" stop-color="#03070d"/></radialGradient>
+    <radialGradient id="portal" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#bff4ff" stop-opacity=".9"/><stop offset=".5" stop-color="#47d7ff" stop-opacity=".35"/><stop offset="1" stop-color="#47d7ff" stop-opacity="0"/></radialGradient>
+    <filter id="lg" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <rect width="${W}" height="${H}" fill="url(#lsky)"/>${g}
+    <rect x="${fx}" y="${ft[1]}" width="${fw[0]-fx}" height="${fw[1]-ft[1]}" fill="#061423" stroke="#1d4a66"/>
+    <path d="M740 ${fw[1]} V390 a60 60 0 0 1 120 0 V${fw[1]}z" fill="url(#portal)" stroke="#8fe9ff" stroke-width="2" filter="url(#lg)"/>
+    <text x="800" y="${(+ft[1]) + 26}" text-anchor="middle" font-family="Sora" font-size="13" font-weight="600" letter-spacing="4" fill="#8fe9ff">KNOWLEDGEVERSE ONLINE SCHOOL</text>
+    ${beams}${globe}${motes}</svg>`; }
+
+
+function setTeacher(s){ T = s; $('#sceneBox').style.setProperty('--tc', s.color); $('#hairF').style.display = s.look==='f' ? '' : 'none'; $('#badgeTxt').textContent = 'AI · ' + s.short;
+  $('#tName').textContent = s.teacher; $('#tRole').textContent = `AI teacher · ${s.name}`; $('#talkTitle').textContent = `Talk with ${s.teacher}`; fillVoices(); }
+
+/* ---------- voice: Claude voice, else the browser's voice, else subtitles only ---------- */
+const V = {kind:'none', tts:null, rate:1, queue:[], cur:null, onEnd:null, token:0};
+function setTalking(on){ talk = on; setState(); $('#pauseBtn').disabled = !on && !V.paused; $('#stopBtn').disabled = !on && !V.paused; }
+function sentences(txt){ return (txt.match(/[^.!?]+[.!?]+["”’]?|\S[^.!?]*$/g) || [txt]).map(s=>s.trim()).filter(Boolean); }
+function setSub(text, label){ $('#subs').textContent = text; if(label) $('#subsLbl').textContent = label; }
+// Speak a list of {text, id}; cb(id) fires as each line starts. Resolves when finished or stopped.
+function speak(lines, onLineCb, label){
+  const my = ++V.token; V.paused = false; $('#pauseBtn').textContent = 'Pause';
+  return new Promise(res=>{
+    const done = ()=>{ if(my===V.token){ setTalking(false); } res(); };
+    if(V.kind==='claude'){
+      const ids = new Map(lines.map(l=>[l.id, l]));
+      V.lineCb = e=>{ if(my!==V.token) return; const l = ids.get(e.id); if(l){ setSub(l.text, label); onLineCb && onLineCb(l.id); } };
+      setTalking(true); V.tts.speak(lines.map(l=>({text:l.text, id:l.id, voice:claudeVoice()})), {language:'en', rate:V.rate}).then(done).catch(e=>{ if(e && ['not_granted','unavailable'].includes(e.code)){ useBrowserVoice('Claude voice is off here; using your browser’s voice.'); } if(e && e.code==='no_gesture') setSub('Press Play to hear Professor Atlas.'); done(); });
+      return; }
+    if(V.kind==='eleven'){
+      const audio = V.audio || (V.audio = new Audio()); const chunks = []; for(const l of lines){ const last = chunks[chunks.length-1]; if(last && last.text.length + l.text.length < 260) last.text += ' ' + l.text; else chunks.push({text:l.text, id:l.id}); }
+      let i = 0, next = elevenClip(chunks[0].text); setTalking(true);
+      const play = async ()=>{ if(my!==V.token) return res(); if(i>=chunks.length) return done(); const l = chunks[i++]; let url;
+        try{ url = await next; }catch(e){ if(my!==V.token) return res(); elevenFailed(e); setTalking(false); const rest = chunks.slice(i-1).map((c,k)=>({text:c.text, id:'fb'+k})); return speak(rest, onLineCb, label).then(res); }
+        if(my!==V.token) return res(); if(i < chunks.length) next = elevenClip(chunks[i].text); next && next.catch(()=>{});
+        setSub(l.text, label); onLineCb && onLineCb(l.id); audio.src = url; audio.playbackRate = V.rate; audio.onended = play; audio.onerror = play;
+        try{ await audio.play(); }catch(e){ setSub('Press Play to hear your teacher.', label); done(); } };
+      play(); return; }
+    if(V.kind==='browser'){
+      speechSynthesis.cancel(); let i = 0; setTalking(true);
+      const next = ()=>{ if(my!==V.token) return res(); if(i>=lines.length) return done(); const l = lines[i++], u = new SpeechSynthesisUtterance(l.text); u.rate = V.rate; const vc = pickBrowserVoice(); u.lang = vc ? vc.lang : 'en-US'; if(vc){ try{ u.voice = vc; }catch(e){} u.kvVoice = vc.name; } u.pitch = vc && vGender(vc)===T.look ? 1 : (T.look==='f' ? 1.25 : .85);
+        let st = 0; const fin = ()=>{ const min = l.text.length*40/V.rate, el = performance.now()-st; setTimeout(next, st && el < min*.4 ? min-el : 0); };
+        u.onstart = ()=>{ st = performance.now(); setSub(l.text, label); onLineCb && onLineCb(l.id); }; u.onend = fin; u.onerror = ()=>{ if(!st){ setSub(l.text, label); st = performance.now(); } fin(); }; speechSynthesis.speak(u); };
+      next(); return; }
+    // no voice: show subtitles at reading pace
+    let i = 0; setTalking(true);
+    const step = ()=>{ if(my!==V.token) return res(); if(V.paused){ setTimeout(step, 300); return; } if(i>=lines.length) return done(); const l = lines[i++]; setSub(l.text, label); onLineCb && onLineCb(l.id); setTimeout(step, Math.max(1800, l.text.length*55/V.rate)); };
+    step(); });
+}
+function stopSpeech(){ V.token++; V.paused = false; if(V.kind==='claude') V.tts.stop().catch(()=>{}); if(V.kind==='browser') speechSynthesis.cancel(); if(V.audio){ V.audio.onended = null; V.audio.pause(); } setTalking(false); $('#pauseBtn').textContent = 'Pause'; }
+function pauseSpeech(){ if(!talk && !V.paused) return; if(V.paused){ V.paused = false; if(V.kind==='claude') V.tts.resume().catch(()=>{}); if(V.kind==='browser') speechSynthesis.resume(); if(V.kind==='eleven' && V.audio) V.audio.play().catch(()=>{}); setTalking(true); $('#pauseBtn').textContent = 'Pause'; }
+  else { V.paused = true; if(V.kind==='claude') V.tts.pause().catch(()=>{}); if(V.kind==='browser') speechSynthesis.pause(); if(V.kind==='eleven' && V.audio) V.audio.pause(); talk = false; setState(); $('#pauseBtn').textContent = 'Resume'; } }
+function useBrowserVoice(note){ if('speechSynthesis' in window){ V.kind = 'browser'; speechSynthesis.onvoiceschanged = fillVoices; fillVoices(); $('#voiceNote').textContent = note || 'Voice: your browser’s built-in voice, matched to each teacher.'; }
+  else { V.kind = 'none'; $('#voiceNote').textContent = 'Voice is not available in this browser: subtitles show what your teacher says.'; fillVoices(); } }
+
+
+/* each teacher speaks with a voice that matches them: female teachers female voices, male teachers male voices; students can change it */
+const CLAUDE_VOICES = [['airy','Airy'],['glassy','Glassy'],['buttery','Buttery'],['rounded','Rounded']];
+const FEM = /female|woman|samantha|victoria|karen|moira|tessa|fiona|serena|zira|susan|hazel|libby|sonia|jenny|michelle|ava\b|allison|kate|emma|olivia|natasha|google us english/i;
+const MAL = /\bmale\b|daniel|george|\balex\b|fred|arthur|oliver|ryan|guy\b|david|mark\b|james|thomas|rishi|aaron|tom\b|google uk english male/i;
+const vGender = v=>FEM.test(v.name) ? 'f' : MAL.test(v.name) ? 'm' : '';
+const enVoices = ()=>('speechSynthesis' in window ? speechSynthesis.getVoices() : []).filter(v=>/^en/i.test(v.lang));
+function claudeVoice(){ const s = store.get('kv_voice_' + T.id, null); return CLAUDE_VOICES.some(([k])=>k===s) ? s : T.voice; }
+function pickBrowserVoice(){ const vs = enVoices(), s = store.get('kv_voice_' + T.id, null); if(s){ const m = vs.find(v=>v.name===s); if(m) return m; }
+  return vs.find(v=>vGender(v)===T.look && /en-US/i.test(v.lang)) || vs.find(v=>vGender(v)===T.look) || null; }
+function fillVoices(){ const sel = $('#voiceSel'); if(!sel) return;
+  if(V.kind==='eleven'){ const cur = elevenVoice(), def = SRV.teacherVoice[T.id], g = {f:'female', m:'male'};
+    sel.innerHTML = SRV.voices.filter(v=>v.gender===T.look).concat(SRV.voices.filter(v=>v.gender!==T.look)).map(v=>`<option value="${v.key}" ${v.key===cur ? 'selected' : ''}>${esc(v.name)} · ${g[v.gender]}${v.key===def ? ' (default)' : ''}</option>`).join(''); sel.disabled = false; }
+  else if(V.kind==='claude'){ const cur = claudeVoice(); sel.innerHTML = CLAUDE_VOICES.map(([k,n])=>`<option value="${k}" ${k===cur ? 'selected' : ''}>${n}${k===T.voice ? ' (default)' : ''}</option>`).join(''); sel.disabled = false; }
+  else if(V.kind==='browser'){ const vs = enVoices(), cur = pickBrowserVoice(); const g = {f:'female', m:'male'};
+    sel.innerHTML = vs.length ? vs.map(v=>`<option value="${esc(v.name)}" ${cur && v.name===cur.name ? 'selected' : ''}>${esc(v.name.replace(/^(Microsoft|Google) /,''))}${vGender(v) ? ' · ' + g[vGender(v)] : ''}</option>`).join('') : '<option>Default voice</option>'; sel.disabled = !vs.length; }
+  else { sel.innerHTML = '<option>No voice</option>'; sel.disabled = true; } }
+
+/* natural ElevenLabs voices through the Knowledgeverse server (signed-in members only; the key never reaches this page) */
+const CLIPS = new Map();
+function elevenVoice(){ const s = store.get('kv_ev_' + T.id, null); return SRV && SRV.voices.some(v=>v.key===s) ? s : (SRV && SRV.teacherVoice[T.id]) || ''; }
+function elevenClip(text){ const voice = elevenVoice(), k = T.id + '|' + voice + '|' + text; if(CLIPS.has(k)) return CLIPS.get(k);
+  const p = (async ()=>{ const r = await fetch('/api/kv-tts', {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + await memberToken()}, body:JSON.stringify({teacher:T.id, voice, text})});
+    if(!r.ok){ let j = {}; try{ j = await r.json(); }catch(e){} throw {code:j.error || 'voice_failed'}; }
+    if((r.headers.get('content-type')||'').includes('json')) return (await r.json()).url; return URL.createObjectURL(await r.blob()); })();
+  p.catch(()=>CLIPS.delete(k)); CLIPS.set(k, p); if(CLIPS.size > 300) CLIPS.delete(CLIPS.keys().next().value); return p; }
+function elevenFailed(e){ const why = {rate_limited:'Natural voices are busy, so your browser voice is used for now.', sign_in:'Please sign in again to hear natural voices.', voice_key:'The ElevenLabs key in Vercel is not valid, so your browser voice is used.'}[e && e.code] || 'Natural voice could not load, so your browser voice is used for now.';
+  useBrowserVoice(why); }
+
+
+/* ---------- lesson playback ---------- */
+function lines(txt, prefix){ return sentences(txt).map((t,i)=>({text:t, id:prefix+'-'+i})); }
+const partWord = ()=>COURSE && COURSE.built ? 'Chapter' : 'Part';
+async function playChapter(from=0){
+  if(!CH.length) return; const c = CH[S.ch], ci = S.ch; if(!c) return; S.playing = true; $('#playBtn').textContent = 'Playing…';
+  for(let k=from; k<c.say.length; k++){ if(S.ch!==ci || !S.playing) return; S.seg = k; cue(c.say[k][1]);
+    const tok = V.token + 1; await speak(lines(c.say[k][0], `c${ci}s${k}`), null, `${T.teacher} · ${partWord()} ${ci+1}`); if(V.token!==tok || !S.playing) return; }
+  S.playing = false; S.seg = 0; $('#playBtn').textContent = 'Play'; if(!S.heard.includes(ci)){ S.heard.push(ci); save(); progress(); }
+  setSub(ci < CH.length-1 ? `${partWord()} complete. Try the exercise, ask a question, or press “Continue lesson”.` : 'Lesson complete. Ready for the quiz? Press “Test my knowledge”.', T.teacher); }
+function stopLesson(){ S.playing = false; stopSpeech(); $('#playBtn').textContent = 'Play'; }
+async function openingThenTeach(){ const tok = V.token + 1; await speak(lines(COURSE.opening, 'w'), null, T.teacher); if(V.token===tok) playChapter(0); }
+
+/* ---------- parts, demos, exercises ---------- */
+function renderChapters(){ $('#chapters').innerHTML = CH.map((c,i)=>`<button data-ch="${i}" class="${i===S.ch?'on':''} ${S.heard.includes(i)||S.ex.includes(i)?'done':''}" aria-current="${i===S.ch}"><b>${partWord()} ${i+1}</b>${esc(c.t)}</button>`).join('') + (QUIZ.length ? `<button data-ch="quiz" class="${S.ch==='quiz'?'on':''}"><b>Final</b>Quiz</button>` : '');
+  document.querySelectorAll('#chapters [data-ch]').forEach(b=>b.onclick = ()=>{ stopLesson(); if(b.dataset.ch==='quiz') return openQuiz(); openChapter(+b.dataset.ch); playChapter(0); }); }
+function openChapter(i){ S.ch = i; S.seg = 0; const c = CH[i]; $('#chTitle').textContent = `${i+1}. ${c.t}`; $('#chLead').textContent = COURSE.built ? c.lead : '';
+  $('#points').innerHTML = c.points.map(([a,b],k)=>`<li class="${!COURSE.built && k===i ? 'cur' : ''}"><b>${esc(a)}</b>${esc(b)}</li>`).join('');
+  if(COURSE.built){ hide3D(); DEMO[i](); } else genSlide(i); renderExercise(i); renderChapters();
+  const btn = document.querySelector(`#chapters [data-ch="${i}"]`); if(btn) btn.scrollIntoView({block:'nearest', inline:'nearest'}); }
+function svgOk(s){ if(typeof s!=='string' || !/^\s*<svg[\s>]/i.test(s) || s.length > 60000) return null; if(!/xmlns=/.test(s)) s = s.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"'); return s; }
+function genSlide(i){ const c = CH[i]; cue = ()=>{}; hide3D();
+  const has3 = c.model && Array.isArray(c.model.objects) && c.model.objects.length > 0, svg = svgOk(c.svg);
+  const tabs = [has3 && ['3d', '3D model'], svg && ['img', 'Illustration'], ['key', 'Key idea']].filter(Boolean);
+  $('#demo').innerHTML = `<div class="vtabs" role="tablist" aria-label="Lesson visuals">${tabs.map(([k,n],j)=>`<button role="tab" data-v="${k}" aria-selected="${j===0}">${n}</button>`).join('')}<span class="vk">Part ${i+1} of ${CH.length}</span></div><div class="vpane" id="vpane"></div>
+    <p class="cap">Lesson${svg ? ', illustration' : ''}${has3 ? ' and 3D model' : ''} made by ${esc(T.teacher)}, an AI teacher, for grade ${COURSE.grade}. AI can make mistakes, so check important facts with a teacher or textbook.</p>`;
+  const show = k=>{ document.querySelectorAll('.vtabs [data-v]').forEach(b=>b.setAttribute('aria-selected', b.dataset.v===k)); const p = $('#vpane'); hide3D();
+    if(k==='3d') show3D(p, c.model);
+    else if(k==='img') p.innerHTML = `<img class="vimg" alt="Illustration: ${esc(c.t)}" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`;
+    else p.innerHTML = `<div class="slide" style="--tc2:${T.color}"><span class="sl-k">Key idea</span><p class="sl-p">${esc(c.lead)}</p><div class="dots">${CH.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div></div>`; };
+  document.querySelectorAll('.vtabs [data-v]').forEach(b=>b.onclick = ()=>show(b.dataset.v)); show(tabs[0][0]); }
+let cue = ()=>{};
+const DEMO = [
+ ()=>{ $('#demo').innerHTML = `<svg viewBox="0 0 600 170" width="100%" role="img" aria-label="Input, model, output pipeline"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6f8fd8"/></marker></defs>
+    ${[['in',20,'Input','text · image · sound'],['model',220,'Model','learned patterns'],['out',420,'Output','answer · label · action']].map(([id,x,a,b])=>`<g id="st-${id}"><rect x="${x}" y="40" width="160" height="90" rx="16" fill="#1b2740" stroke="#3a4d78" stroke-width="2"/><text x="${x+80}" y="80" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">${a}</text><text x="${x+80}" y="106" text-anchor="middle" fill="#9fb3e6" font-size="13">${b}</text></g>`).join('')}
+    <path d="M182 85 H216 M382 85 H416" stroke="#6f8fd8" stroke-width="3" marker-end="url(#ar)"/>${[0,1,2,3,4].map(k=>`<circle cx="${250+k*25}" cy="${70+(k%2)*30}" r="5" fill="#7fe0c8" opacity=".85"/>`).join('')}<circle id="tok" cx="100" cy="85" r="8" fill="#ffd36b"/></svg>
+    <div class="row" style="margin-top:8px"><input class="dinput" id="rev" value="The battery lasts all day and the screen is beautiful" aria-label="Review text"><button class="dbtn pri" id="revGo">Run the model</button></div>
+    <p id="revOut" style="margin:10px 0 0;font-weight:600"></p><p class="cap">A tiny word-pattern model running in your browser, for illustration. Real systems learn millions of patterns.</p>`;
+   const POS = ['love','great','beautiful','excellent','good','fast','amazing','happy','perfect','recommend','lasts','best','easy','helpful'], NEG = ['bad','slow','broken','terrible','poor','hate','awful','late','worst','disappointed','cracked','expensive','problem','never'];
+   const run = ()=>{ const w = $('#rev').value.toLowerCase().match(/[a-z']+/g)||[], p = w.filter(x=>POS.includes(x)), n = w.filter(x=>NEG.includes(x)), sc = p.length - n.length, conf = Math.min(96, 55 + Math.abs(sc)*12);
+     const tok = $('#tok'); let k = 0; const anim = ()=>{ k += .04; tok.setAttribute('cx', 100 + Math.min(1,k)*400); if(k < 1) requestAnimationFrame(anim); else if($('#revOut')) $('#revOut').textContent = `Output: ${sc>0 ? 'Positive' : sc<0 ? 'Negative' : 'Neutral'} (${sc===0 ? 50 : conf}% confidence) · patterns found: ${[...p.map(x=>'+'+x), ...n.map(x=>'−'+x)].join(', ') || 'none'}`; }; anim(); };
+   $('#revGo').onclick = run;
+   cue = k=>{ ['in','model','out'].forEach(id=>{ const r = document.querySelector(`#st-${id} rect`); if(r) r.setAttribute('stroke', (k==='input'&&id==='in')||(k==='model'&&id==='model')||(k==='output'&&id==='out') ? '#ffd36b' : '#3a4d78'); }); if(k==='try') run(); }; },
+ ()=>{ $('#demo').innerHTML = `<canvas id="cv" style="width:100%;height:230px;display:block;border-radius:10px;background:#0c121c" aria-label="Two groups of dots and a learned boundary line"></canvas>
+    <div class="row" style="margin-top:8px"><button class="dbtn pri" id="trainGo">Train</button><button class="dbtn" id="trainStep">One round</button><button class="dbtn" id="trainReset">New data</button><span id="acc" style="font-weight:600"></span></div><p class="cap">A real perceptron learning in your browser: each round it adjusts its line using the dots it got wrong.</p>`;
+   const cv = $('#cv'), cx = cv.getContext('2d'); let pts = [], w = [0,0,0], ep = 0, timer = null;
+   const rnd = (()=>{ let s = 7; return ()=>(s = s*16807 % 2147483647)/2147483647; })();
+   const gen = ()=>{ pts = []; for(let i=0;i<60;i++){ const c = i%2, x = rnd(), y = rnd(); const ok = c ? x + y*.8 > .95 + (rnd()-.5)*.25 : x + y*.8 < .85 + (rnd()-.5)*.25; if(ok) pts.push([x,y,c?1:-1]); else i--; } w = [.3,-.6,.1]; ep = 0; };
+   const acc = ()=>Math.round(pts.filter(([x,y,c])=>Math.sign(w[0]*x + w[1]*y + w[2]) === c).length/pts.length*100);
+   const draw = ()=>{ if(!cv.isConnected){ clearInterval(timer); return; } const W = cv.clientWidth, H = cv.clientHeight; cv.width = W*devicePixelRatio; cv.height = H*devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); cx.clearRect(0,0,W,H);
+     for(const [x,y,c] of pts){ cx.beginPath(); cx.arc(12 + x*(W-24), H-12 - y*(H-24), 6, 0, 7); cx.fillStyle = c>0 ? '#ffb347' : '#5b8cff'; cx.fill(); if(Math.sign(w[0]*x + w[1]*y + w[2]) !== c){ cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.stroke(); } }
+     if(Math.abs(w[1]) > 1e-6){ const f = x=>-(w[0]*x + w[2])/w[1]; cx.beginPath(); cx.moveTo(12, H-12 - f(0)*(H-24)); cx.lineTo(W-12, H-12 - f(1)*(H-24)); cx.strokeStyle = '#7fe0c8'; cx.lineWidth = 3; cx.stroke(); }
+     if($('#acc')) $('#acc').textContent = `Round ${ep} · accuracy ${acc()}%`; };
+   const round = ()=>{ for(const [x,y,c] of pts){ if(Math.sign(w[0]*x + w[1]*y + w[2]) !== c){ w[0] += .08*c*x; w[1] += .08*c*y; w[2] += .08*c; } } ep++; draw(); };
+   const train = ()=>{ clearInterval(timer); let n = 0; timer = setInterval(()=>{ round(); if(++n >= 25 || acc() >= 98) clearInterval(timer); }, 160); };
+   $('#trainGo').onclick = train; $('#trainStep').onclick = round; $('#trainReset').onclick = ()=>{ clearInterval(timer); gen(); draw(); };
+   gen(); new ResizeObserver(draw).observe(cv); cue = k=>{ if(k==='train') train(); }; },
+ ()=>{ const steps = [['Perceive','Read the goal and the team’s calendars','calendar.read(team, next Tuesday)'],['Think','Plan: find a common free hour, then a room, then invite','plan → 3 steps'],['Act','Book room “Orion” 10:00–11:00','rooms.book("Orion", Tue 10:00)'],['Observe','Room confirmed; Sara is travelling, so add a video link','result: 1 conflict found'],['Act','Ask the manager before sending 6 invitations','ask_human("Send invites?") → Yes'],['Done','Invitations sent, agenda attached','email.send(6) ✓']];
+   $('#demo').innerHTML = `<p style="margin:0 0 8px;font-weight:600">Goal: “Organise a team meeting next Tuesday.”</p><ol id="ag" style="margin:0;padding-left:20px;display:grid;gap:6px">${steps.map(([a,b,c],i)=>`<li data-i="${i}" style="opacity:.35;transition:opacity .3s"><b style="color:#ffd36b">${a}</b> — ${b}<br><code style="color:#7fe0c8;font-size:13px">${c}</code></li>`).join('')}</ol>
+    <div class="row" style="margin-top:10px"><button class="dbtn pri" id="agRun">Run agent</button><button class="dbtn" id="agStep">Next step</button><button class="dbtn" id="agReset">Reset</button></div><p class="cap">Simulated agent with example tools, for teaching. A real agent would call your actual calendar and email.</p>`;
+   let k = 0, tm = null; const show = ()=>{ if(!$('#ag')) clearInterval(tm); document.querySelectorAll('#ag li').forEach(li=>li.style.opacity = +li.dataset.i < k ? 1 : .35); };
+   const step = ()=>{ if(k < steps.length){ k++; show(); } }; const run = ()=>{ clearInterval(tm); tm = setInterval(()=>{ step(); if(k >= steps.length) clearInterval(tm); }, 1100); };
+   $('#agRun').onclick = run; $('#agStep').onclick = step; $('#agReset').onclick = ()=>{ clearInterval(tm); k = 0; show(); }; cue = c=>{ if(c==='run') run(); if(c==='loop'){ k = 4; show(); } }; },
+ ()=>{ const convo = [['c','Hi, where is my order DV-1042? It was meant to arrive yesterday.'],['t','Looking up order DV-1042 in the store system…'],['t','Checking courier status…'],['a','Thanks for waiting! Your headphones left our warehouse on Monday. The courier had a delay at the depot; it is out for delivery now and should reach you before 6 pm today. I have sent you the tracking link.'],['c','Can I get a refund for the shipping?'],['a','I can refund the AED 25 delivery fee now as an apology. It will reach your card in 3 to 5 days.'],['c','Actually I want a full refund and to keep the item.'],['t','Request is outside policy → handing over to a person with the full history'],['h','Hi, I’m Maya from customer care. I have read everything, so no need to repeat. Let’s sort this out together.']];
+   $('#demo').innerHTML = `<div id="cs" style="display:grid;gap:6px;max-height:260px;overflow-y:auto"></div><div class="row" style="margin-top:10px"><button class="dbtn pri" id="csRun">Play conversation</button><button class="dbtn" id="csReset">Reset</button></div>
+    <div class="row" style="margin-top:10px;gap:14px;font-size:14px"><span>First answer: <b style="color:#7fe0c8">4 seconds</b></span><span>Hours: <b style="color:#7fe0c8">24/7</b></span><span>Handed to a person: <b style="color:#ffd36b">when judgement is needed</b></span></div><p class="cap">Illustrative store, order and timings in the Digital Valley Grand Mall.</p>`;
+   let k = 0, tm = null; const style = {c:'justify-self:end;background:#3d6dff;color:#fff', a:'background:#1d2a44', t:'color:#8ea0c4;font-size:13px;font-style:italic', h:'background:#3a2d12;border:1px solid #d9b45a'};
+   const who = {c:'Customer', a:'AI agent', t:'', h:'Maya (human colleague)'};
+   const show = ()=>{ if(!$('#cs')){ clearInterval(tm); return; } $('#cs').innerHTML = convo.slice(0,k).map(([r,x])=>`<div style="max-width:88%;padding:8px 10px;border-radius:10px;${style[r]}">${who[r] ? `<b style="font-size:12px;display:block;color:#9fb3e6">${who[r]}</b>` : ''}${esc(x)}</div>`).join(''); $('#cs').scrollTop = 1e6; };
+   const run = ()=>{ clearInterval(tm); tm = setInterval(()=>{ if(k < convo.length){ k++; show(); } else clearInterval(tm); }, 1300); };
+   $('#csRun').onclick = run; $('#csReset').onclick = ()=>{ clearInterval(tm); k = 0; show(); }; cue = c=>{ if(c==='run') run(); if(c==='handoff'){ k = convo.length; show(); } }; },
+ ()=>{ const ev = [['Today','AI assistants and tutors in everyday tools'],['Next few years','Personal tutors in every language; agents handling routine work'],['Coming decade','Faster drug and materials discovery; earlier diagnosis'],['Long term','New industries and jobs we cannot name yet']];
+   $('#demo').innerHTML = `<div style="position:relative;padding:8px 0 4px"><div style="position:absolute;left:12px;right:12px;top:24px;height:6px;border-radius:6px;background:linear-gradient(90deg,#3d6dff,#7fe0c8,#ffd36b)"></div>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative">${ev.map(([a,b],i)=>`<div class="tl" data-i="${i}" style="padding-top:34px;transition:opacity .3s"><span style="position:absolute;top:18px;width:18px;height:18px;border-radius:50%;background:#ffd36b;border:3px solid #0f1520"></span><b style="display:block;color:#ffd36b;font-size:14px">${a}</b><span style="font-size:13.5px;color:#cfd9f2">${b}</span></div>`).join('')}</div></div>
+    <p class="cap">Possibilities discussed by researchers and educators, not forecasts. Each depends on choices about safety, fairness and access.</p>
+    <div class="row" style="margin-top:10px">${['Fairness','Privacy','Human oversight','Access for all'].map(x=>`<span style="padding:6px 10px;border-radius:999px;border:1px solid #3a4d78;font-size:13.5px">${x}</span>`).join('')}</div>`;
+   cue = c=>{ document.querySelectorAll('.tl').forEach(el=>el.style.opacity = c==='timeline' ? (+el.dataset.i <= 1 ? 1 : .5) : 1); }; }];
+
+function renderExercise(i){ const e = CH[i].ex, el = $('#exercise');
+  if(e.type==='mcq'){ const draw = ()=>{ let done = false; el.innerHTML = `<h3>Check your understanding</h3><p style="margin:0">${esc(e.q)}</p><div class="opts">${e.options.map((t,k)=>`<button class="opt" data-k="${k}">${esc(t)}</button>`).join('')}</div><p class="fb" id="exFb"></p><div class="row"><button class="btn sm" id="exRetry" hidden>Try again</button></div>`;
+      el.querySelectorAll('.opt').forEach(b=>b.onclick = ()=>{ if(done) return; done = true; const ok = +b.dataset.k===e.answer; el.querySelectorAll('.opt').forEach(x=>{ if(+x.dataset.k===e.answer && ok) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); });
+        $('#exFb').className = 'fb ' + (ok ? 'good' : 'bad'); $('#exFb').textContent = ok ? 'Correct! ' + (e.why||'') : 'Not quite. Think about it once more and try again.'; $('#exRetry').hidden = ok; $('#exRetry').onclick = draw; exDone(i, ok);
+        speak(lines(ok ? 'Correct! ' + (e.why||'') : 'Not quite. Have another try.', 'x'+i+Date.now()), null, T.teacher); }); }; draw(); }
+  if(e.type==='pick'){ el.innerHTML = `<h3>Exercise</h3><p style="margin:0">${esc(e.q)}</p><div class="opts">${e.opts.map(([t],k)=>`<button class="opt" data-k="${k}" aria-pressed="false">${esc(t)}</button>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn sm pri" id="exGo">Check</button></div><p class="fb" id="exFb"></p>`;
+    el.querySelectorAll('.opt').forEach(b=>b.onclick = ()=>{ b.classList.toggle('sel'); b.setAttribute('aria-pressed', b.classList.contains('sel')); });
+    $('#exGo').onclick = ()=>{ let ok = 0; el.querySelectorAll('.opt').forEach(b=>{ const r = e.opts[+b.dataset.k][1], s = b.classList.contains('sel'); b.classList.remove('right','wrong'); if(r) b.classList.add(s ? 'right' : 'wrong'); else if(s) b.classList.add('wrong'); if(!!r===s) ok++; });
+      const all = ok===e.opts.length; $('#exFb').className = 'fb ' + (all ? 'good' : 'bad'); $('#exFb').textContent = all ? 'Excellent, all correct!' : `${ok} of ${e.opts.length} right. Green outlines show the correct answers.`; exDone(i, all); }; }
+  if(e.type==='match'){ el.innerHTML = `<h3>Exercise</h3><p style="margin:0">${esc(e.q)}</p><div style="display:grid;gap:8px;margin-top:8px">${e.items.map(([t],k)=>`<label class="row" style="justify-content:space-between;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)"><span>${esc(t)}</span><select id="mt${k}" style="min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px"><option value="">Choose…</option>${e.choices.map(c=>`<option>${c}</option>`).join('')}</select></label>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn sm pri" id="exGo">Check</button></div><p class="fb" id="exFb"></p>`;
+    $('#exGo').onclick = ()=>{ const ok = e.items.filter(([,a],k)=>$('#mt'+k).value===a).length, all = ok===e.items.length; $('#exFb').className = 'fb ' + (all ? 'good' : 'bad'); $('#exFb').textContent = all ? 'Perfect matching!' : `${ok} of ${e.items.length} correct. Hint: “supervised” means the answers are given.`; exDone(i, all); }; }
+  if(e.type==='order'){ let got = []; const draw = ()=>{ el.innerHTML = `<h3>Exercise</h3><p style="margin:0">${esc(e.q)}</p><div class="opts">${[...e.items].sort().map(t=>`<button class="opt ${got.includes(t)?'sel':''}" data-t="${t}">${got.includes(t) ? (got.indexOf(t)+1)+'. ' : ''}${t}</button>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn sm" id="exReset">Start again</button></div><p class="fb" id="exFb"></p>`;
+      el.querySelectorAll('.opt').forEach(b=>b.onclick = ()=>{ if(!got.includes(b.dataset.t)) got.push(b.dataset.t); draw(); if(got.length===e.items.length){ const all = got.every((t,k)=>t===e.items[k]); $('#exFb').className = 'fb ' + (all ? 'good' : 'bad'); $('#exFb').textContent = all ? 'Exactly right: perceive, think, act, observe, and repeat.' : 'Not quite. An agent first perceives, then thinks, then acts, then observes the result.'; exDone(i, all); } });
+      $('#exReset').onclick = ()=>{ got = []; draw(); }; }; draw(); }
+  if(e.type==='priorities'){ let sel = []; const draw = ()=>{ el.innerHTML = `<h3>Exercise</h3><p style="margin:0">${esc(e.q)}</p><div class="opts">${e.opts.map(t=>`<button class="opt ${sel.includes(t)?'sel':''}" data-t="${t}">${t}</button>`).join('')}</div><p class="fb" id="exFb"></p>`;
+      el.querySelectorAll('.opt').forEach(b=>b.onclick = ()=>{ sel = sel.includes(b.dataset.t) ? sel.filter(x=>x!==b.dataset.t) : [...sel, b.dataset.t].slice(-2); draw(); if(sel.length===2){ $('#exFb').className = 'fb good'; $('#exFb').textContent = `Your priorities: ${sel.join(' and ')}. Professor Atlas will comment in the chat.`; exDone(i, true); ask(`My two priorities for an AI future are ${sel[0]} and ${sel[1]}. Can you comment briefly on why they matter?`, 'prio'); } }); }; draw(); } }
+function exDone(i, ok){ if(ok && !S.ex.includes(i)){ S.ex.push(i); save(); progress(); } }
+
+
+
+/* ---------- quiz ---------- */
+function openQuiz(){ if(!QUIZ.length) return; stopLesson(); hide3D(); S.ch = 'quiz'; renderChapters(); S.quiz = {i:0, score:0, ans:null}; $('#chTitle').textContent = 'Test your knowledge';
+  $('#chLead').textContent = `${QUIZ.length} questions on this lesson. ${T.teacher} explains every answer.`; $('#points').innerHTML = ''; $('#exercise').innerHTML = `<p style="margin:0" class="hint">Tip: you can still ask ${esc(T.teacher)} questions in your seat panel.</p>`; cue = ()=>{}; drawQ();
+  speak(lines(`Let us see what you have learned. ${QUIZ.length} questions. Take your time.`, 'q'), null, T.teacher); }
+function drawQ(){ const Q = S.quiz, d = $('#demo'), N = QUIZ.length;
+  if(Q.i >= N){ S.quizBest = Math.max(S.quizBest||0, Q.score); save(); progress(); const msg = Q.score===N ? 'Outstanding: a perfect score!' : Q.score >= Math.ceil(N*.6) ? 'Well done: you have the key ideas.' : 'A good start. Replay a part and try again.';
+    d.innerHTML = `<div class="quiz"><h3 style="font-size:28px">${Q.score} / ${N}</h3><p style="margin:0">${msg}</p><div class="row"><button class="dbtn pri" id="qAgain">Try again</button><button class="dbtn" id="qBack">Back to part 1</button><button class="dbtn" id="qSchool">Choose another unit</button></div></div>`;
+    $('#qAgain').onclick = openQuiz; $('#qBack').onclick = ()=>openChapter(0); $('#qSchool').onclick = goSchool; speak(lines(`You scored ${Q.score} out of ${N}. ${msg}`, 'qr'), null, T.teacher); return; }
+  const q = QUIZ[Q.i]; d.innerHTML = `<div class="quiz"><span class="qcount">Question ${Q.i+1} of ${N}</span><h3 style="font-size:20px">${esc(q.q)}</h3><div class="opts">${q.a.map((t,k)=>`<button class="opt" data-k="${k}">${esc(t)}</button>`).join('')}</div><p class="fb" id="qFb" style="color:#fff"></p><div class="row"><button class="dbtn pri" id="qNext" hidden>${Q.i<N-1 ? 'Next question' : 'See my score'}</button></div></div>`;
+  d.querySelectorAll('.opt').forEach(b=>b.onclick = ()=>{ if(Q.ans!=null) return; Q.ans = +b.dataset.k; const ok = Q.ans===q.c; if(ok) Q.score++; d.querySelectorAll('.opt').forEach(x=>{ if(+x.dataset.k===q.c) x.classList.add('right'); else if(x===b) x.classList.add('wrong'); });
+    $('#qFb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.why; $('#qNext').hidden = false; speak(lines((ok ? 'Correct! ' : 'Not quite. ') + q.why, 'qa'+Q.i), null, T.teacher); });
+  $('#qNext').onclick = ()=>{ Q.i++; Q.ans = null; drawQ(); }; }
+
+/* ---------- answering questions: live Claude answers when allowed, otherwise clearly labelled demonstration answers ----------
+   To use your own server later, set window.KV_ATLAS_ENDPOINT to a URL that accepts {messages} and returns {text};
+   keep the Claude API key on that server, never in this page. */
+function setMode(live, why){ aiLive = live; for(const id of ['#aiMode','#aiMode2']){ const m = $(id); m.className = 'mode ' + (live ? 'm-live' : 'm-demo'); m.querySelector('span').textContent = live ? 'Live AI teachers (Claude)' : 'Demonstration mode'; m.title = why || ''; } }
+function chatAdd(who, text, tag){ const d = document.createElement('div'); d.className = 'msg ' + who; if(tag){ const t = document.createElement('span'); t.className = 'tag ' + tag[0]; t.textContent = tag[1]; d.appendChild(t); } const b = document.createElement('span'); b.textContent = text; d.appendChild(b); $('#chat').appendChild(d); $('#chat').scrollTop = 1e6; return b; }
+function demoAnswer(q, kind){ const c = typeof S.ch==='number' && CH[S.ch] ? CH[S.ch] : CH[0], ql = q.toLowerCase();
+  if(!c) return 'This lesson needs live AI. Please open Knowledgeverse inside Claude to take it.';
+  if(kind==='simple') return c.simple; if(kind==='example') return c.example;
+  if(kind==='prio') return 'Those are thoughtful choices. Each of them depends on people, not only on technology: on the rules we write, the data we choose, and who gets a seat at the table when AI is designed. Keep those priorities in mind as you continue learning.';
+  for(const ch of [c, ...CH]) for(const [keys, ans] of (ch.faq||[])) if(keys.some(k=>ql.includes(k))) return ans;
+  return `That is a good question. In demonstration mode I can only answer questions close to this lesson, so let me connect it to what we are studying. ${c.simple}`; }
+async function ask(q, kind){
+  q = String(q||'').trim(); if(!q) return; if(S.playing){ S.resumeAt = {ch:S.ch, seg:S.seg}; } stopLesson();
+  if(kind!=='prio') chatAdd('me', q, ['', STU.name || 'You']); const g = gradeOf(), part = typeof S.ch==='number' && CH[S.ch] ? `, currently on "${CH[S.ch].t}"` : '';
+  if(aiLive && SAMPLE){
+    const bubble = chatAdd('at', 'Thinking…', ['t-live', `${T.teacher} · live answer (Claude)`]);
+    const rules = `You are ${T.teacher}, the AI ${T.name} teacher at Knowledgeverse Online School (by the Global Institute of People, a Digital Valley institution), which follows the typical United States school curriculum (${T.frame}). You are teaching grade ${g}, unit "${COURSE ? COURSE.unit : ''}"${part}. The student is in grade ${g} (about ${g+5} to ${g+6} years old)${STU.name ? ` and their first name is ${STU.name}` : ''}. Answer as a warm, patient teacher speaking aloud: plain spoken English at a grade ${g} level, no markdown, no lists, ${g<=3 ? '25 to 60' : '40 to 110'} words unless asked for more, one concrete example where helpful, and if useful end with one short question to check understanding. Be accurate and honest about uncertainty. Keep everything age-appropriate. If the student mentions being hurt, unsafe or very upset, kindly encourage them to talk to a parent, teacher or another trusted adult right away. ${T.note||''} ${kind==='simple' ? 'Explain the current part again much more simply.' : kind==='example' ? 'Give one vivid real-world example that illustrates the current part.' : ''}`;
+    const turns = [{role:'user', content:rules}, ...S.history.slice(-6), {role:'user', content:q}];
+    thinking = true; setState();
+    try{ const ctl = new AbortController(); S.askCtl = ctl;
+      const {text} = await SAMPLE(turns, {cache:false, modelTier:'quick', signal:ctl.signal, onText:({text})=>{ bubble.textContent = text; $('#chat').scrollTop = 1e6; }});
+      thinking = false; setState(); bubble.textContent = text; S.history.push({role:'user', content:q}, {role:'assistant', content:text}); await speak(lines(text, 'a'+Date.now()), null, `${T.teacher} · answering your question`);
+    }catch(e){ thinking = false; setState(); if(e && e.code==='cancelled') return; if(e && ['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code)) setMode(false, 'Live AI was not allowed in this view.');
+      bubble.parentNode.remove(); const t = demoAnswer(q, kind); chatAdd('at', t, ['t-demo', e && e.code==='rate_limited' ? 'Demonstration answer (live AI is busy, try again soon)' : 'Demonstration answer (scripted)']); await speak(lines(t, 'd'+Date.now()), null, `${T.teacher} · demonstration answer`); }
+  } else { const t = demoAnswer(q, kind); chatAdd('at', t, ['t-demo','Demonstration answer (scripted, not live AI)']); await speak(lines(t, 'd'+Date.now()), null, `${T.teacher} · demonstration answer`); }
+  if(S.resumeAt) setSub('Press “Continue lesson” to pick up where we left off, or ask another question.', T.teacher); }
+
+/* ---------- lessons written live by the AI teacher ---------- */
+function useLesson(L){
+  CH = L.parts.map(p=>({t:p.heading, lead:p.point, say:[[p.say, '']], points:L.parts.map(x=>[x.heading, x.point]), simple:L.simple, example:L.example, faq:[], svg:p.illustration, model:p.model, ex:{type:'mcq', q:p.check.q, options:p.check.options, answer:p.check.answer, why:p.check.why}}));
+  QUIZ = L.quiz.map(q=>({q:q.q, a:q.options, c:q.answer, why:q.why}));
+  COURSE.opening = `Hello${STU.name ? ' ' + STU.name : ''}! I am ${T.teacher}, your AI ${T.name} teacher. Today in grade ${COURSE.grade} we are learning about ${COURSE.unit.replace(/^[^:]+: /,'')}. ${L.lead} You can interrupt me, ask questions and take part at any time. Let's begin!`; }
+function validLesson(L){ const mc = q=>q && typeof q.q==='string' && Array.isArray(q.options) && q.options.length>=2 && Number.isInteger(q.answer) && q.answer>=0 && q.answer<q.options.length;
+  return L && typeof L.lead==='string' && Array.isArray(L.parts) && L.parts.length>=3 && L.parts.every(p=>p.heading && p.say && p.point && mc(p.check)) && Array.isArray(L.quiz) && L.quiz.length>=3 && L.quiz.every(mc); }
+function lessonPrompt(s, g, unit){ const words = g<=2 ? '35 to 55' : g<=5 ? '60 to 90' : '90 to 130';
+  return `Write one lesson for Knowledgeverse Online School, an online school that follows the typical United States school curriculum (${s.frame}).
+Subject: ${s.name}. Grade: ${g} (students about ${g+5} to ${g+6} years old). Unit: "${unit}".
+The lesson is spoken aloud by ${s.teacher}, an AI teacher, to one student. Write at a grade ${g} reading level: warm, clear, accurate, age-appropriate, plain text with no markdown and no emoji. ${s.note||''}
+Return ONLY valid JSON, no commentary, in exactly this shape:
+{"lead": "one sentence saying what the student will learn",
+ "simple": "a much simpler explanation of the whole lesson in 2 or 3 short sentences",
+ "example": "one vivid real-world example in 2 to 4 sentences",
+ "parts": [4 objects, each {"heading": "2 to 6 words", "say": "what the teacher says aloud for this part, ${words} words", "point": "the key takeaway in under 14 words", "check": {"q": "a question about this part", "options": ["4 short answers"], "answer": 0, "why": "one sentence explaining the right answer"},
+   "illustration": "a complete standalone SVG image as a string, with xmlns and viewBox=\"0 0 480 300\": a clear, labelled educational illustration of this part, made of simple shapes in bright colors on a dark navy background rect (#0b1626), with light text labels (font-family Arial, 13 to 18px, at most 5 words each). No script, no image, no foreignObject, no links.",
+   "model": null, or for parts where 3D helps understanding, a 3D scene: {"title": "short title", "objects": [up to 14 objects {"type": "sphere|box|cylinder|cone|torus|capsule|ring", "pos": [x, y, z] each between -6 and 6 with y up, "scale": a number or [x, y, z], "color": "#rrggbb", "label": "optional, 1 to 4 words", "orbit": optional degrees per second to revolve around the vertical axis through the center, "spin": optional degrees per second, "rot": optional [x, y, z] degrees, "opacity": optional 0.2 to 1}]}. A "ring" is a thin flat circle of radius 1 around the vertical axis; scale it to set the radius (good for orbits and paths). Build recognisable models from these shapes (for example an atom, a cell, the solar system, a molecule, a bridge, a 3D shape, a timeline of blocks, a map of landmarks)}],
+ "quiz": [5 objects {"q": "question", "options": ["4 short answers"], "answer": 0, "why": "one sentence"}]}
+"answer" is the index (0 to 3) of the correct option; vary which index is correct. Give at least 2 of the 4 parts a 3D model, and give every part an illustration.`; }
+async function buildLesson(s, g, k){
+  const unit = s.g[g-1][k], key = lessonKey(s, g, k), ctl = new AbortController(); GEN = ctl;
+  CH = []; QUIZ = []; renderChapters(); $('#points').innerHTML = ''; $('#exercise').innerHTML = ''; $('#chTitle').textContent = unit; $('#chLead').textContent = `${s.teacher} is preparing your grade ${g} lesson.`;
+  $('#demo').innerHTML = `<div class="slide"><span class="sl-k">Preparing your lesson</span><p class="sl-p" id="genTxt">${esc(s.teacher)} is writing today’s lesson…</p><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><p class="cap">Lessons are written live by the AI teacher for your grade, then saved on this device so they open instantly next time.</p></div>`;
+  thinking = true; setState(); setSub(`One moment, I am preparing your lesson on ${unit}.`, s.teacher);
+  if(SRV && SRV.ai && MEMBER){ try{ const L = await serverLesson(s, g, k, ctl); if(GEN!==ctl) return; store.set(key, L); thinking = false; setState(); useLesson(L); startCourse(false); }catch(e){ lessonFail(e); } return; }
+  try{ let n = 0; const {text} = await SAMPLE([{role:'user', content:lessonPrompt(s, g, unit)}], {cache:true, signal:ctl.signal, onText:({text})=>{ const m = Math.min(4, (text.match(/"heading"/g)||[]).length); if(m!==n){ n = m; const el = $('#genTxt'); if(el) el.textContent = `Writing part ${Math.min(4, n)} of 4…`; document.querySelectorAll('.slide .dots i').forEach((d,i)=>d.classList.toggle('on', i < Math.max(1,n))); } }});
+    if(GEN!==ctl) return; const L = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}')+1)); if(!validLesson(L)) throw {code:'bad_lesson'};
+    store.set(key, L); thinking = false; setState(); useLesson(L); startCourse(false);
+  }catch(e){ lessonFail(e); } }
+function lessonFail(e){ const ctl = GEN; thinking = false; setState(); if(e && (e.code==='cancelled' || e.name==='AbortError')) return; const s = COURSE.s, g = COURSE.grade, k = COURSE.k; if(e && ['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code)) setMode(false, 'Live AI was not allowed in this view.');
+    $('#demo').innerHTML = `<div class="slide"><span class="sl-k">Lesson not ready</span><p class="sl-p" style="font-size:20px">${e && e.code==='sign_in' ? 'Please sign in again to take this lesson.' : e && e.code==='not_granted' ? 'Live AI was not allowed, so the teacher cannot write this lesson.' : e && e.code==='rate_limited' ? 'The AI teachers are busy right now. Please try again in a minute.' : 'Something went wrong while writing the lesson.'}</p><div class="row" style="justify-content:center"><button class="dbtn pri" id="genRetry">Try again</button><button class="dbtn" id="genBack">Back to school</button></div></div>`;
+    $('#genRetry').onclick = ()=>openCourse(s, g, k); $('#genBack').onclick = goSchool; setSub('The lesson could not be prepared.', s.teacher); }
+function lessonUnavailable(){ CH = []; QUIZ = []; renderChapters(); $('#points').innerHTML = ''; $('#exercise').innerHTML = ''; $('#chTitle').textContent = COURSE.unit; $('#chLead').textContent = '';
+  $('#demo').innerHTML = `<div class="slide"><span class="sl-k">Live AI needed</span><p class="sl-p" style="font-size:20px">${esc(T.teacher)} writes this lesson live for your grade, and live AI is not available here.</p><p class="cap">Open Knowledgeverse inside Claude while signed in to take every unit. The full Introduction to AI course (grade 9 Computer Science) works everywhere.</p><div class="row" style="justify-content:center"><button class="dbtn pri" id="openAI">Open Introduction to AI</button><button class="dbtn" id="genBack">Back to school</button></div></div>`;
+  $('#openAI').onclick = ()=>openCourse(SUBJ.find(x=>x.id==='cs'), 9, 0); $('#genBack').onclick = goSchool; setSub('This lesson needs live AI.', T.teacher); }
+
+/* ---------- school ---------- */
+function showScreen(n){ $('#welcome').hidden = n!=='lobby'; $('#school').hidden = n!=='school'; $('#app').hidden = n!=='class'; window.scrollTo(0, 0); }
+function goSchool(){ stopLesson(); hide3D(); if(GEN){ GEN.abort(); GEN = null; } thinking = false; setState(); renderSchool(); showScreen('school'); }
+function renderSchool(){ const g = STU.grade; $('#gradeSel').value = g; $('#schTitle').textContent = `Grade ${g}: choose a subject`;
+  $('#stuLine').textContent = `${STU.name || 'Student'} · ${SUBJ.length} subjects · ${SUBJ.length*4} units this grade`;
+  $('#subjects').innerHTML = SUBJ.map(s=>{ const done = s.g[g-1].filter((u,k)=>courseDone(s,g,k)).length; return `<button class="subj ${SEL===s.id ? 'on' : ''}" data-s="${s.id}" style="--tc:${s.color}" aria-pressed="${SEL===s.id}"><span class="sorb" aria-hidden="true"></span><b>${esc(s.name)}</b><small>${esc(s.teacher)} · AI teacher</small><span class="meta">4 units · ${done} completed</span></button>`; }).join('');
+  document.querySelectorAll('.subj').forEach(b=>b.onclick = ()=>{ SEL = b.dataset.s; renderSchool(); $('#units').scrollIntoView({behavior:'smooth', block:'start'}); });
+  renderUnits(); }
+function renderUnits(){ const s = SUBJ.find(x=>x.id===SEL), g = STU.grade;
+  if(!s){ $('#units').innerHTML = `<p class="hint" style="margin:0">Pick a subject above to see the grade ${g} units and meet its AI teacher.</p>`; return; }
+  $('#units').innerHTML = `<div class="uhead" style="--tc:${s.color}"><span class="sorb" aria-hidden="true"></span><div><h2 style="font-size:20px">${esc(s.name)} · Grade ${g}</h2><span class="hint">${esc(s.teacher)}, AI teacher · ${esc(s.frame)}</span></div></div>
+   <div class="ulist">${s.g[g-1].map((u,k)=>{ const st = courseDone(s,g,k) ? ['ok','Completed'] : isBuilt(s,g,k) ? ['ok','Full course with live demos'] : store.get(lessonKey(s,g,k), null) ? ['ok','Lesson ready'] : aiLive ? ['live','Teacher writes it live'] : ['off','Needs live AI'];
+     return `<button class="unit" data-k="${k}"><span class="un">Unit ${k+1}</span><b>${esc(u)}</b><span class="chip ${st[0]}">${st[1]}</span></button>`; }).join('')}</div>`;
+  document.querySelectorAll('.unit').forEach(b=>b.onclick = ()=>openCourse(s, g, +b.dataset.k)); }
+function renderSeat(){ const n = STU.name || 'Student'; $('#seat').innerHTML = `<span class="av">${esc(n[0].toUpperCase())}</span><span><b>${esc(n)}</b><small>Grade ${STU.grade} · your seat</small></span>`; }
+function startCourse(autoplay){ openChapter(0); progress(); renderSeat();
+  const hi = COURSE.built ? `Hello${STU.name ? ' ' + STU.name : ''}, and welcome to class.` : '';
+  chatAdd('at', (hi ? hi + '\n\n' : '') + COURSE.opening, ['', `${T.teacher} · AI teacher`]);
+  if(autoplay && SOUND){ const tok = V.token + 1; (hi ? speak(lines(hi, 'hi'), null, T.teacher) : Promise.resolve()).then(()=>{ if(V.token===tok || !hi) openingThenTeach(); }); }
+  else setSub(SOUND ? 'Your lesson is ready. Press Play to start.' : COURSE.opening, T.teacher); }
+function openCourse(s, g, k){ stopLesson(); if(GEN){ GEN.abort(); GEN = null; } setTeacher(s);
+  const unit = s.g[g-1][k], id = `${s.id}-${g}-${k}`; COURSE = {id, s, grade:g, k, unit, built:isBuilt(s,g,k)};
+  S = Object.assign(fresh(), store.get('kv_p_' + id, {})); $('#lessonTitle').textContent = unit; $('#crumb').textContent = `Grade ${g} · ${s.name}`; $('#chat').innerHTML = ''; renderSeat(); showScreen('class'); $('#progBar').style.width = '0';
+  if(COURSE.built){ CH = AI_CH; QUIZ = AI_QUIZ; COURSE.opening = WELCOME; return startCourse(true); }
+  const L = store.get(lessonKey(s,g,k), null); if(L && validLesson(L)){ useLesson(L); return startCourse(true); }
+  if(!aiLive || !SAMPLE) return lessonUnavailable();
+  buildLesson(s, g, k); }
+
+/* ---------- student input: typing and voice ---------- */
+$('#askForm').onsubmit = e=>{ e.preventDefault(); const v = $('#askIn').value; $('#askIn').value = ''; ask(v); };
+$('#askIn').addEventListener('focus', ()=>{ if(talk && S.playing){ pauseSpeech(); setSub('I am listening. Type your question.', T.teacher); } });
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick = ()=>{ const k = b.dataset.q; if(!CH.length && k!=='raise') return;
+  if(k==='raise'){ if(S.playing){ S.resumeAt = {ch:S.ch, seg:S.seg}; } stopLesson(); const t = `Yes${STU.name ? ' ' + STU.name : ''}, I see your hand. Go ahead, what would you like to ask?`; chatAdd('at', t, ['', T.teacher]); speak(lines(t, 'r'), null, T.teacher); $('#askIn').focus(); }
+  if(k==='repeat'){ stopLesson(); if(typeof S.ch!=='number') openChapter(0); playChapter(0); }
+  if(k==='simple') ask('Can you explain this more simply?', 'simple');
+  if(k==='example') ask('Can you give me an example?', 'example');
+  if(k==='test') openQuiz();
+  if(k==='continue'){ const r = S.resumeAt; S.resumeAt = null; if(r && typeof r.ch==='number'){ if(S.ch!==r.ch) openChapter(r.ch); playChapter(r.seg); } else if(typeof S.ch==='number'){ const n = S.heard.includes(S.ch) && S.ch < CH.length-1 ? S.ch+1 : S.ch; openChapter(n); playChapter(0); } else { openChapter(0); playChapter(0); } } });
+let DICT = null, recog = null;
+function micUI(on){ micOn = on; setState(); $('#micBtn').classList.toggle('on', on); $('#micBtn').setAttribute('aria-label', on ? 'Stop listening' : 'Ask by voice'); $('#micNote').textContent = on ? 'Listening… speak your question, then press the mic again.' : $('#micNote').dataset.base || ''; }
+$('#micBtn').onclick = ()=>{
+  if(DICT){ if(DICT.active()){ DICT.stop().then(()=>{ const v = $('#askIn').value.trim(); if(v){ $('#askIn').value = ''; ask(v); } }).catch(()=>{}); return; }
+    if(talk) pauseSpeech(); $('#askIn').value = '';
+    DICT.start().catch(e=>{ $('#micNote').textContent = e && e.code==='not_granted' ? 'Microphone not allowed: type your question instead.' : 'Could not start the microphone. Type your question instead.'; }); return; }
+  if(recog){ if(recog.on){ recog.stop(); return; } if(talk) pauseSpeech(); $('#askIn').value = ''; try{ recog.start(); }catch(e){} } };
+function setupMic(){ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(SR){ recog = new SR(); recog.lang = 'en-US'; recog.interimResults = true; recog.onstart = ()=>{ recog.on = true; micUI(true); }; recog.onend = ()=>{ recog.on = false; micUI(false); const v = $('#askIn').value.trim(); if(v){ $('#askIn').value = ''; ask(v); } };
+    recog.onresult = e=>{ $('#askIn').value = [...e.results].map(r=>r[0].transcript).join(' '); }; recog.onerror = ()=>{ $('#micNote').textContent = 'Voice input is blocked here: please type your question.'; };
+    $('#micBtn').hidden = false; $('#micNote').dataset.base = 'Tap the microphone to ask by voice, or type.'; $('#micNote').textContent = $('#micNote').dataset.base; }
+  else { $('#micNote').textContent = 'Voice questions are not available in this browser; type your question.'; } }
+
+/* ---------- controls ---------- */
+$('#playBtn').onclick = ()=>{ if(V.paused){ pauseSpeech(); return; } if(S.playing || !CH.length) return; if(typeof S.ch!=='number') openChapter(0);
+  if(S.ch===0 && !S.seg && !S.heard.length && COURSE && !COURSE.started){ COURSE.started = true; openingThenTeach(); } else playChapter(S.seg || 0); };
+$('#pauseBtn').onclick = pauseSpeech;
+$('#stopBtn').onclick = ()=>{ stopLesson(); setSub('Stopped. Press Play to continue.', T.teacher); };
+$('#replayBtn').onclick = ()=>{ if(!CH.length) return; stopLesson(); if(typeof S.ch!=='number') openChapter(0); playChapter(0); };
+$('#voiceSel').onchange = e=>{ store.set((V.kind==='eleven' ? 'kv_ev_' : 'kv_voice_') + T.id, e.target.value); stopLesson(); const t = `Hello, I am ${T.teacher}. Is this voice right for me?`; setSub(t, T.teacher); speak(lines(t, 'vt' + Date.now()), null, T.teacher); };
+$('#rate').onchange = e=>{ V.rate = +e.target.value; if(V.kind==='claude' && V.tts.setRate) V.tts.setRate(V.rate).catch(()=>{}); };
+$('#fsBtn').onclick = ()=>{ const d = document; if(d.fullscreenElement) d.exitFullscreen().catch(()=>{}); else d.documentElement.requestFullscreen().catch(()=>{ $('#fsBtn').textContent = 'Fullscreen blocked here'; }); };
+document.addEventListener('fullscreenchange', ()=>{ $('#fsBtn').textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen'; });
+$('#leaveBtn').onclick = goSchool;
+$('#changeStu').onclick = ()=>{ $('#vName').value = STU.name; $('#vGrade').value = STU.grade || ''; showScreen('lobby'); };
+const gOpts = [...Array(GRADES)].map((_,i)=>`<option value="${i+1}">Grade ${i+1}</option>`).join('');
+$('#vGrade').insertAdjacentHTML('beforeend', gOpts); $('#gradeSel').innerHTML = gOpts;
+$('#gradeSel').onchange = e=>{ STU.grade = +e.target.value; store.set('kv_student', STU); renderSchool(); };
+$('#vName').value = STU.name || ''; $('#vGrade').value = STU.grade || '';
+$('#vGrade').onchange = ()=>{ $('#joinErr').textContent = ''; };
+function join(sound){ const g = +$('#vGrade').value; if(!g){ $('#joinErr').textContent = 'Choose your grade first.'; $('#vGrade').focus(); return; }
+  STU = {name:$('#vName').value.replace(/[^\p{L}\p{M}' -]/gu,'').trim().slice(0,30), grade:g}; store.set('kv_student', STU); SOUND = sound; V.rate = g<=3 ? .9 : 1; $('#rate').value = g<=3 ? '0.85' : '1';
+  if(sound && V.kind==='browser'){ try{ speechSynthesis.speak(new SpeechSynthesisUtterance('')); }catch(e){} }
+  goSchool(); }
+$('#joinForm').onsubmit = e=>{ e.preventDefault(); join(true); };
+$('#quietBtn').onclick = ()=>join(false);
+
+/* ---------- start ---------- */
+setTeacher(SUBJ[4]); setMode(false, 'Checking whether live AI is allowed here.');
+(async ()=>{
+  const C = window.claude && window.claude.use ? window.claude : null;
+  if(!C && await startServer()){ if(V.kind!=='eleven') useBrowserVoice(); setupMic(); if(!SRV.ai) setMode(false, 'Live AI is not switched on for this site yet.'); if(!$('#school').hidden) renderUnits(); return; }
+  if(!C && SRV) memberUI();
+  const [tts, dict, sample] = C ? await Promise.all(['tts','dictation','sample'].map(n=>C.use(n).catch(()=>null))) : [null,null,null];
+  if(tts){ V.kind = 'claude'; V.tts = tts; tts.onLine(e=>V.lineCb && V.lineCb(e)); tts.onState(({state})=>{ if(state==='idle' && !V.paused) setTalking(false); if(state==='speaking') setTalking(true); }); $('#voiceNote').textContent = 'Voice: Claude voice, chosen for each teacher. You can change it in the Voice list.'; fillVoices(); }
+  else useBrowserVoice();
+  if(dict){ DICT = dict; dict.onFinal(({text})=>{ const i = $('#askIn'); i.value = (i.value + text).replace(/^\s+/,''); }); dict.onPartial(({text})=>{ if(text) $('#micNote').textContent = 'Hearing: ' + text; }); dict.onState(({state, reason})=>{ micUI(state==='listening' || state==='starting'); if(state==='idle' && reason==='viewer_stopped'){ const v = $('#askIn').value.trim(); if(v){ $('#askIn').value = ''; ask(v); } } });
+    $('#micBtn').hidden = false; $('#micNote').dataset.base = 'Tap the microphone to ask by voice, then tap again to send. Or type.'; $('#micNote').textContent = $('#micNote').dataset.base; }
+  else setupMic();
+  if(sample){ SAMPLE = sample; setMode(true, 'Lessons and answers come from Claude. The first one asks your permission.'); }
+  else if(window.KV_ATLAS_ENDPOINT){ SAMPLE = async (turns, o)=>{ const r = await fetch(window.KV_ATLAS_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({messages:turns})}); if(!r.ok) throw {code:'upstream_error'}; const j = await r.json(); o && o.onText && o.onText({text:j.text, delta:j.text}); return {text:j.text}; }; setMode(true, 'Answers come from the Knowledgeverse server.'); }
+  else setMode(false, 'Live AI is not available here, so only the built course and scripted answers work.');
+  if(!$('#school').hidden) renderUnits();
+})();
+
+/* ---------- Knowledgeverse server (Vercel site): member sign-in, Claude lessons and answers, natural voices ---------- */
+async function memberToken(){ const {data} = await DVB.sb.auth.getSession(); if(!data.session) throw {code:'sign_in'}; return data.session.access_token; }
+async function serverPost(path, payload, signal){ const r = await fetch(path, {method:'POST', signal, headers:{'Content-Type':'application/json', Authorization:'Bearer ' + await memberToken()}, body:JSON.stringify(payload)});
+  let j = {}; try{ j = await r.json(); }catch(e){} if(!r.ok) throw {code:j.error || 'server'}; return j; }
+async function serverLesson(s, g, k, ctl){ const el = $('#genTxt'); if(el) el.textContent = `${s.teacher} is writing today’s lesson. This can take a minute or two the first time.`;
+  const j = await serverPost('/api/kv-ai', {mode:'lesson', subject:s.id, grade:g, unit:k}, ctl.signal); if(!validLesson(j.lesson)) throw {code:'bad_lesson'}; return j.lesson; }
+const serverSample = async (turns, o)=>{ const j = await serverPost('/api/kv-ai', {mode:'answer', messages:turns}, o && o.signal); o && o.onText && o.onText({text:j.text, delta:j.text}); return {text:j.text}; };
+function memberUI(){ const box = $('#memberBox'); if(!box) return; box.hidden = !SRV;
+  if(!SRV) return;
+  if(MEMBER){ box.innerHTML = `<span>Signed in as <b>${esc(MEMBER.email)}</b>${SRV.ai || SRV.voice ? ` · ${[SRV.ai && 'live AI teachers', SRV.voice && 'natural voices'].filter(Boolean).join(' and ')} are on` : ''}.</span><button type="button" class="btn sm" id="signOut">Sign out</button>`;
+    $('#signOut').onclick = async ()=>{ await DVB.auth.signOut(); location.reload(); }; return; }
+  box.innerHTML = `<b>Sign in with your Digital Valley account</b><span>Members get live AI teachers and natural teacher voices.</span>
+    <div class="mrow"><input id="mEmail" type="email" autocomplete="email" placeholder="Email" aria-label="Email"><input id="mPass" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><button type="button" class="btn" id="mGo">Sign in</button></div>
+    <span class="err" id="mErr" role="alert"></span><a href="${BASE || '/'}" class="hint" style="color:#8fe9ff">No account yet? Create one free on Digital Valley</a>`;
+  $('#mGo').onclick = async ()=>{ const em = $('#mEmail').value.trim(), pw = $('#mPass').value; if(!em || !pw){ $('#mErr').textContent = 'Enter your email and password.'; return; }
+    $('#mGo').disabled = true; try{ await DVB.auth.signIn(em, pw); location.reload(); }catch(e){ $('#mErr').textContent = (e && e.message) || 'Sign in failed.'; $('#mGo').disabled = false; } }; }
+async function startServer(){
+  try{ const r = await fetch(BASE + 'api/kv-status'); if(!r.ok) return false; SRV = await r.json(); }catch(e){ return false; }
+  try{ await loadScript(LIB + 'supabase.js'); await loadScript(LIB + 'dv-backend.js'); const {data} = await DVB.sb.auth.getSession(); MEMBER = data.session ? {email:data.session.user.email} : null; }catch(e){ MEMBER = null; }
+  memberUI(); if(!MEMBER) return false;
+  if(SRV.voice){ V.kind = 'eleven'; $('#voiceNote').textContent = 'Voice: natural ElevenLabs teacher voices. Change a teacher’s voice in the Voice list.'; fillVoices(); }
+  if(SRV.ai){ SAMPLE = serverSample; setMode(true, 'Lessons and answers come from Claude through the Knowledgeverse server.'); }
+  return SRV.ai || SRV.voice; }
+
+}
+</script>
+</body>
+</html>

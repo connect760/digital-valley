@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/kv-ai.js": { "maxDuration": 300 },
+    "api/kv-tts.js": { "maxDuration": 60 },
+    "api/kv-status.js": { "maxDuration": 10 }
+  },
   "headers": [
     { "source": "/(lib|fonts|avatars)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
   ]

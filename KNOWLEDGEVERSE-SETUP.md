@@ -1,0 +1,31 @@
+# Knowledgeverse Online School: switching on natural voices and live AI teachers
+
+The school lives at **/knowledgeverse/** on this site. Secret keys go ONLY into Vercel. Never paste them into chats, emails or code.
+
+## 1. ElevenLabs (natural teacher voices)
+1. Sign in at elevenlabs.io, open **Developers → API Keys** (or your profile's API Keys page) and create a new key.
+   Give it access to **Text to Speech** only, and set a monthly credit limit if offered.
+2. In Vercel: **Project → Settings → Environment Variables → Add**
+   - Name: `ELEVENLABS_API_KEY`  Value: your key  Environments: Production (and Preview if you like)
+
+## 2. Anthropic (live AI teachers: lessons and answers)
+1. Create an API key at console.anthropic.com (**API Keys**). Add billing credit there.
+2. In Vercel add `ANTHROPIC_API_KEY` with that key.
+
+## 3. Shared lesson and audio storage (saves your credits)
+Each lesson and each spoken line is created once and then shared by every student.
+1. In Supabase: **Project Settings → API Keys** and copy the **secret / service_role** key.
+2. In Vercel add `SUPABASE_SERVICE_ROLE_KEY` with that key. (It stays on the server; never share it.)
+
+## 4. Redeploy
+Vercel → Deployments → latest → **Redeploy**. Open `/knowledgeverse/`, sign in with your Digital Valley account,
+and the badge should read "Live AI teachers (Claude)", with natural voices in every classroom.
+
+## Optional settings
+- `KV_VOICES`: change any teacher's voice, for example `{"sci":"<ElevenLabs voice id>","math":"<voice id>"}`
+  (subject ids: ela, math, sci, soc, cs, spa, health, art, music, fin, eng). Voices from the ElevenLabs Voice Library
+  may need to be added to "My Voices" first.
+- `ELEVENLABS_MODEL`: default `eleven_multilingual_v2` (best quality). `eleven_flash_v2_5` is faster and cheaper.
+- `KV_LESSON_MODEL` (default `claude-sonnet-5-5`) and `KV_ANSWER_MODEL` (default `claude-haiku-5-5`).
+
+Only signed-in members can use voices and AI, and each member is rate-limited, so strangers cannot spend your credits.
