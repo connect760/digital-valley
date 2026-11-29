@@ -29,3 +29,13 @@ and the badge should read "Live AI teachers (Claude)", with natural voices in ev
 - `KV_LESSON_MODEL` (default `claude-sonnet-5-5`) and `KV_ANSWER_MODEL` (default `claude-haiku-5-5`).
 
 Only signed-in members can use voices and AI, and each member is rate-limited, so strangers cannot spend your credits.
+
+## Lesson review (staff)
+Every AI-written lesson waits for a GIP admin to approve it before students see it. Admins see **Review lessons** in the
+school header: open a lesson, check the words, illustration, 3D model and quiz, then approve or reject. Use
+**Prepare lessons** to have a whole subject and grade written in advance. Set `KV_REVIEW=off` only if you decide to skip review.
+
+## Families
+The account holder is the parent or guardian. They confirm they are 18 or older and give consent, then add children
+(first name and grade only). Progress is saved to the account, and the parent dashboard shows a gradebook and printable
+report cards. Deleting a child removes all of that child's data.

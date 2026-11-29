@@ -8,6 +8,9 @@
     },
     "api/kv-status.js": {
       "maxDuration": 10
+    },
+    "api/kv-admin.js": {
+      "maxDuration": 300
     }
   },
   "headers": [

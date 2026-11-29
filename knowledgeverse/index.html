@@ -229,6 +229,42 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1
 .member .btn{background:#0f1c2e;border-color:#2a4566;color:#e8f1ff}.member .err{color:#ff8f7a;font-size:13px}.member .err:empty{display:none}
 .member>span+button,.member>span:first-child+button{justify-self:start}
 @media (max-width:760px){.pass{grid-template-columns:1fr}}
+
+.family{display:grid;gap:10px;margin-top:14px;padding:14px;border-radius:16px;border:1px solid rgba(243,198,110,.35);background:rgba(243,198,110,.06);color:#cfe2f7}
+.family h3{font-size:17px;color:#fff}.family p{margin:0;font-size:14.5px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;cursor:pointer}.ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#47d7ff}
+.family .err{color:#ff8f7a;font-size:13px}.family .err:empty{display:none}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.kid{display:grid;justify-items:start;gap:2px;padding:12px;border-radius:14px;border:1px solid #2a4566;background:#0a1626;color:#e8f6ff;text-align:left;min-height:96px}
+.kid:hover{border-color:#f3c66e;box-shadow:0 0 18px rgba(243,198,110,.25)}
+.kid .av,.kidhead .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 16px Sora,sans-serif;background:#f3c66e;color:#1d1404}
+.kid small{color:#8ea3c0}
+.kid.add{grid-column:span 2;gap:6px;min-width:0}.kid.add input,.kid.add select{width:100%;min-height:40px;border-radius:10px;border:1px solid #3a4d66;background:#060c16;color:#fff;padding:0 10px;font-size:15px}
+.kid.add .btn{background:#0f1c2e;border-color:#2a4566;color:#e8f1ff}
+.family .row .btn{background:#0f1c2e;border-color:#2a4566;color:#e8f1ff}
+.mbar{display:block;height:4px;border-radius:4px;background:var(--stone);margin-top:6px;overflow:hidden}.mbar i{display:block;height:100%;background:var(--tc)}
+.unit{cursor:default}
+.lsns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.lsn{display:grid;gap:2px;text-align:left;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;min-height:52px}
+.lsn small{font-weight:500;font-size:11.5px;color:var(--mute);line-height:1.25}
+.lsn.ok small{color:var(--ok)}.lsn.live small{color:var(--lapis)}
+.lsn:hover{border-color:var(--lapis)}
+.reviewbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px max(2vw,16px);background:#3a2c0c;border-bottom:1px solid #f3c66e;color:#ffe9b8;font-size:14px}
+.reviewbar b{font-family:Sora,sans-serif;color:#f3c66e}.reviewbar .row{margin-left:auto}
+.reviewbar .btn{background:#1d1404;border-color:#f3c66e;color:#ffe9b8}.reviewbar .btn.pri{background:#f3c66e;color:#1d1404}
+.rtabs button{min-height:40px}
+.rlist{display:grid;gap:8px}.ritem{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.ritem>div:first-child{display:grid;gap:2px;flex:1;min-width:240px}
+.plog{display:grid;gap:4px;font-size:14px;padding-left:22px}.plog .ok{color:var(--ok)}.plog .bad{color:var(--live)}
+.kidcard{padding:16px;display:grid;gap:12px}
+.kidhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.kidhead h2{font-size:20px}.kidact{margin-left:auto}
+.book{width:100%;border-collapse:collapse;font-size:14px}.book th,.book td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.book th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.report{overflow-x:auto}.rhead{display:none}
+.lvl{padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line)}.lvl.l4{color:var(--ok);border-color:var(--ok)}.lvl.l3{color:var(--lapis);border-color:var(--lapis)}.lvl.l2{color:var(--warn);border-color:var(--warn)}.lvl.l1{color:var(--live);border-color:var(--live)}
+@media print{body *{visibility:hidden}.kidcard.printme .report,.kidcard.printme .report *{visibility:visible}.kidcard.printme .report{position:absolute;left:0;top:0;width:100%;color:#000}
+ .rhead{display:flex;justify-content:space-between;margin-bottom:12px;font-size:16px}.book th,.book td{border-color:#bbb;color:#000}.lvl{border-color:#888!important;color:#000!important}.app::before{display:none}}
+@media (max-width:760px){.kid.add{grid-column:1/-1}.book{font-size:12.5px}.book th:nth-child(2),.book td:nth-child(2),.book th:nth-child(6),.book td:nth-child(6){display:none}}
 </style>
 </head>
 <body>
@@ -242,11 +278,12 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1
       <p>An online school for grades 1 to 11. Choose your grade, pick from 11 subjects and learn face to face with AI teachers who explain out loud, answer your questions and check what you have learned.</p>
       <div class="halls">
         <div class="hc on"><b>Grades 1–11</b><span class="st">Elementary to high school</span></div>
-        <div class="hc on"><b>11 subjects</b><span class="st">4 units per grade</span></div>
+        <div class="hc on"><b>11 subjects</b><span class="st">12 lessons each per grade</span></div>
         <div class="hc on"><b>11 AI teachers</b><span class="st">One per subject</span></div>
         <div class="hc on"><b>US curriculum</b><span class="st">Common Core · NGSS · C3</span></div>
       </div>
       <div class="member" id="memberBox" hidden></div>
+      <div class="family" id="profiles" hidden></div>
       <form class="pass" id="joinForm" novalidate>
         <label for="vName">Student first name<input id="vName" maxlength="30" autocomplete="given-name" placeholder="e.g. Sara (optional)"></label>
         <label for="vGrade">Your grade<select id="vGrade"><option value="">Choose…</option></select></label>
@@ -263,7 +300,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1
   <header class="top">
     <div class="brand"><div class="orb" aria-hidden="true"></div><div><b>DIGITAL VALLEY ACADEMY</b><small>Online School · United States curriculum</small></div></div>
     <div class="lesson"><h1 id="schTitle">Choose a subject</h1><div class="prog"><span id="stuLine"></span></div></div>
-    <div class="tb"><span class="mode" id="aiMode2"><i></i><span>Checking AI…</span></span><label class="hint" for="gradeSel">Grade</label><select class="gsel" id="gradeSel"></select><button class="btn sm" id="changeStu">Change student</button></div>
+    <div class="tb"><span class="mode" id="aiMode2"><i></i><span>Checking AI…</span></span><label class="hint" for="gradeSel">Grade</label><select class="gsel" id="gradeSel"></select><button class="btn sm" id="parentBtn" hidden>Parent dashboard</button><button class="btn sm" id="reviewBtn" hidden>Review lessons</button><button class="btn sm" id="changeStu">Change student</button></div>
   </header>
   <main class="sch">
     <div class="subjects" id="subjects" aria-label="Subjects"></div>
@@ -279,6 +316,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1
     <div class="tb"><span class="mode" id="aiMode" title="How the AI teacher answers questions"><i></i><span>Checking AI…</span></span><button class="btn sm" id="fsBtn">Fullscreen</button><button class="btn sm" id="leaveBtn">Back to school</button></div>
   </header>
 
+  <div class="reviewbar" id="reviewBar" hidden></div>
   <main class="hall">
     <section class="panel stage" aria-label="AI teacher">
       <div class="scene" id="sceneBox" data-state="idle"><div id="scene" style="position:absolute;inset:0"></div>
@@ -327,6 +365,23 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1
       </form>
     </aside>
   </main>
+</div>
+
+<div class="app" id="parent" hidden>
+  <header class="top">
+    <div class="brand"><div class="orb" aria-hidden="true"></div><div><b>DIGITAL VALLEY ACADEMY</b><small>Parent dashboard</small></div></div>
+    <div class="lesson"><h1>Your children’s learning</h1><div class="prog"><span>Gradebook, report cards and profiles</span></div></div>
+    <div class="tb"><button class="btn sm" id="parentBack">Back to profiles</button></div>
+  </header>
+  <main class="sch" id="parentBody"></main>
+</div>
+<div class="app" id="review" hidden>
+  <header class="top">
+    <div class="brand"><div class="orb" aria-hidden="true"></div><div><b>DIGITAL VALLEY ACADEMY</b><small>Staff review · GIP admins</small></div></div>
+    <div class="lesson"><h1>Check AI lessons before students see them</h1><div class="prog"><span>Approve, reject or prepare lessons</span></div></div>
+    <div class="tb"><button class="btn sm" id="reviewBack">Back to school</button></div>
+  </header>
+  <main class="sch"><div class="vtabs rtabs" id="reviewTabs" role="tablist"></div><section class="panel units" id="reviewBody"></section></main>
 </div>
 
 <script>
@@ -604,13 +659,17 @@ const fresh = ()=>({ch:0, seg:0, heard:[], ex:[], quiz:null, playing:false, hist
 let S = fresh();
 const store = { get(k, d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 let STU = store.get('kv_student', {name:'', grade:0}), SOUND = true, SEL = null;
-const save = ()=>{ if(COURSE) store.set('kv_p_' + COURSE.id, {heard:S.heard, ex:S.ex, quizBest:S.quizBest}); };
+let CHILD = null, ADMIN = false, APPROVED = new Set(), REVIEWING = null;
+const LESSONS = ['Learn', 'Practice', 'Apply'];
+const pKey = id=>'kv_p_' + (CHILD ? CHILD.id + '_' : '') + id;
+const save = ()=>{ if(!COURSE) return; const v = {heard:S.heard, ex:S.ex, quizBest:S.quizBest, quizTotal:QUIZ.length, at:Date.now()}; store.set(pKey(COURSE.id), v); syncProgress(COURSE.id, v); };
 const gradeOf = ()=>COURSE ? COURSE.grade : (STU.grade || 9);
 function progress(){ const tot = CH.length*2 + 2, n = new Set(S.heard).size + new Set(S.ex).size + (S.quizBest!=null ? 2 : 0), p = CH.length ? Math.min(100, Math.round(n/tot*100)) : 0;
   $('#progBar').style.width = p + '%'; $('#progTxt').textContent = `${p}% complete${S.quizBest!=null ? ` · quiz ${S.quizBest}/${QUIZ.length}` : ''}`; renderChapters(); }
-const isBuilt = (s, g, k)=>s.id==='cs' && g===9 && k===0;
-const lessonKey = (s, g, k)=>`kv_l2_${s.id}_${g}_${k}`;
-const courseDone = (s, g, k)=>store.get(`kv_p_${s.id}-${g}-${k}`, {}).quizBest != null;
+const isBuilt = (s, g, k, n=0)=>s.id==='cs' && g===9 && k===0 && n===0;
+const lessonKey = (s, g, k, n=0)=>`kv_l3_${s.id}_${g}_${k}_${n}`;
+const progOf = (s, g, k, n=0)=>store.get(pKey(`${s.id}-${g}-${k}-${n}`), {});
+const courseDone = (s, g, k, n=0)=>progOf(s, g, k, n).quizBest != null;
 
 /* ---------- Professor Atlas: holographic AI professor ---------- */
 { const shelf = (x, w, flip)=>{ let s = ''; for(let r=0;r<7;r++){ const y = 40 + r*42; s += `<rect x="${x}" y="${y+34}" width="${w}" height="2" fill="currentColor" opacity=".25"/>`;
@@ -766,7 +825,7 @@ function fillVoices(){ const sel = $('#voiceSel'); if(!sel) return;
 const CLIPS = new Map();
 function elevenVoice(){ const s = store.get('kv_ev_' + T.id, null); return SRV && SRV.voices.some(v=>v.key===s) ? s : (SRV && SRV.teacherVoice[T.id]) || ''; }
 function elevenClip(text){ const voice = elevenVoice(), k = T.id + '|' + voice + '|' + text; if(CLIPS.has(k)) return CLIPS.get(k);
-  const p = (async ()=>{ const r = await fetch('/api/kv-tts', {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + await memberToken()}, body:JSON.stringify({teacher:T.id, voice, text})});
+  const p = (async ()=>{ const r = await fetch(BASE + 'api/kv-tts', {method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + await memberToken()}, body:JSON.stringify({teacher:T.id, voice, text})});
     if(!r.ok){ let j = {}; try{ j = await r.json(); }catch(e){} throw {code:j.error || 'voice_failed'}; }
     if((r.headers.get('content-type')||'').includes('json')) return (await r.json()).url; return URL.createObjectURL(await r.blob()); })();
   p.catch(()=>CLIPS.delete(k)); CLIPS.set(k, p); if(CLIPS.size > 300) CLIPS.delete(CLIPS.keys().next().value); return p; }
@@ -915,12 +974,13 @@ async function ask(q, kind){
 function useLesson(L){
   CH = L.parts.map(p=>({t:p.heading, lead:p.point, say:[[p.say, '']], points:L.parts.map(x=>[x.heading, x.point]), simple:L.simple, example:L.example, faq:[], svg:p.illustration, model:p.model, ex:{type:'mcq', q:p.check.q, options:p.check.options, answer:p.check.answer, why:p.check.why}}));
   QUIZ = L.quiz.map(q=>({q:q.q, a:q.options, c:q.answer, why:q.why}));
-  COURSE.opening = `Hello${STU.name ? ' ' + STU.name : ''}! I am ${T.teacher}, your AI ${T.name} teacher. Today in grade ${COURSE.grade} we are learning about ${COURSE.unit.replace(/^[^:]+: /,'')}. ${L.lead} You can interrupt me, ask questions and take part at any time. Let's begin!`; }
+  COURSE.opening = `Hello${STU.name ? ' ' + STU.name : ''}! I am ${T.teacher}, your AI ${T.name} teacher. ${['Today', 'Let us practice', 'Today we put it to work'][COURSE.n||0]} in grade ${COURSE.grade}: ${COURSE.unit.replace(/^[^:]+: /,'')}${COURSE.n ? `, lesson ${COURSE.n+1}` : ''}. ${L.lead} You can interrupt me, ask questions and take part at any time. Let's begin!`; }
 function validLesson(L){ const mc = q=>q && typeof q.q==='string' && Array.isArray(q.options) && q.options.length>=2 && Number.isInteger(q.answer) && q.answer>=0 && q.answer<q.options.length;
   return L && typeof L.lead==='string' && Array.isArray(L.parts) && L.parts.length>=3 && L.parts.every(p=>p.heading && p.say && p.point && mc(p.check)) && Array.isArray(L.quiz) && L.quiz.length>=3 && L.quiz.every(mc); }
-function lessonPrompt(s, g, unit){ const words = g<=2 ? '35 to 55' : g<=5 ? '60 to 90' : '90 to 130';
+const STAGES = ['Lesson 1 of 3 (Learn): introduce the core ideas of the unit clearly, step by step.', 'Lesson 2 of 3 (Practice): go deeper with worked examples, common mistakes and practice.', 'Lesson 3 of 3 (Apply): apply the ideas to real-world problems and review the whole unit.'];
+function lessonPrompt(s, g, unit, n=0){ const words = g<=2 ? '35 to 55' : g<=5 ? '60 to 90' : '90 to 130';
   return `Write one lesson for Digital Valley Academy, an online school that follows the typical United States school curriculum (${s.frame}).
-Subject: ${s.name}. Grade: ${g} (students about ${g+5} to ${g+6} years old). Unit: "${unit}".
+Subject: ${s.name}. Grade: ${g} (students about ${g+5} to ${g+6} years old). Unit: "${unit}". ${STAGES[n] || STAGES[0]}
 The lesson is spoken aloud by ${s.teacher}, an AI teacher, to one student. Write at a grade ${g} reading level: warm, clear, accurate, age-appropriate, plain text with no markdown and no emoji. ${s.note||''}
 Return ONLY valid JSON, no commentary, in exactly this shape:
 {"lead": "one sentence saying what the student will learn",
@@ -931,50 +991,61 @@ Return ONLY valid JSON, no commentary, in exactly this shape:
    "model": null, or for parts where 3D helps understanding, a 3D scene: {"title": "short title", "objects": [up to 14 objects {"type": "sphere|box|cylinder|cone|torus|capsule|ring", "pos": [x, y, z] each between -6 and 6 with y up, "scale": a number or [x, y, z], "color": "#rrggbb", "label": "optional, 1 to 4 words", "orbit": optional degrees per second to revolve around the vertical axis through the center, "spin": optional degrees per second, "rot": optional [x, y, z] degrees, "opacity": optional 0.2 to 1}]}. A "ring" is a thin flat circle of radius 1 around the vertical axis; scale it to set the radius (good for orbits and paths). Build recognisable models from these shapes (for example an atom, a cell, the solar system, a molecule, a bridge, a 3D shape, a timeline of blocks, a map of landmarks)}],
  "quiz": [5 objects {"q": "question", "options": ["4 short answers"], "answer": 0, "why": "one sentence"}]}
 "answer" is the index (0 to 3) of the correct option; vary which index is correct. Give at least 2 of the 4 parts a 3D model, and give every part an illustration.`; }
-async function buildLesson(s, g, k){
-  const unit = s.g[g-1][k], key = lessonKey(s, g, k), ctl = new AbortController(); GEN = ctl;
+async function buildLesson(s, g, k, n=0){
+  const unit = s.g[g-1][k], key = lessonKey(s, g, k, n), ctl = new AbortController(); GEN = ctl;
   CH = []; QUIZ = []; renderChapters(); $('#points').innerHTML = ''; $('#exercise').innerHTML = ''; $('#chTitle').textContent = unit; $('#chLead').textContent = `${s.teacher} is preparing your grade ${g} lesson.`;
   $('#demo').innerHTML = `<div class="slide"><span class="sl-k">Preparing your lesson</span><p class="sl-p" id="genTxt">${esc(s.teacher)} is writing today’s lesson…</p><div class="dots"><i class="on"></i><i></i><i></i><i></i></div><p class="cap">Lessons are written live by the AI teacher for your grade, then saved on this device so they open instantly next time.</p></div>`;
   thinking = true; setState(); setSub(`One moment, I am preparing your lesson on ${unit}.`, s.teacher);
-  if(SRV && SRV.ai && MEMBER){ try{ const L = await serverLesson(s, g, k, ctl); if(GEN!==ctl) return; store.set(key, L); thinking = false; setState(); useLesson(L); startCourse(false); }catch(e){ lessonFail(e); } return; }
-  try{ let n = 0; const {text} = await SAMPLE([{role:'user', content:lessonPrompt(s, g, unit)}], {cache:true, signal:ctl.signal, onText:({text})=>{ const m = Math.min(4, (text.match(/"heading"/g)||[]).length); if(m!==n){ n = m; const el = $('#genTxt'); if(el) el.textContent = `Writing part ${Math.min(4, n)} of 4…`; document.querySelectorAll('.slide .dots i').forEach((d,i)=>d.classList.toggle('on', i < Math.max(1,n))); } }});
+  if(SRV && SRV.ai && MEMBER){ try{ let L = await serverLesson(s, g, k, n, ctl); if(GEN!==ctl) return; if(L.pending) return lessonPending(L.written); if(L.status==='approved' || !REVIEWING) store.set(key, L.lesson);
+      if(REVIEWING){ thinking = false; setState(); useLesson(L.lesson); startCourse(false); reviewBar(); return; } L = L.lesson; thinking = false; setState(); useLesson(L); startCourse(false); }catch(e){ lessonFail(e); } return; }
+  try{ let pc = 0; const {text} = await SAMPLE([{role:'user', content:lessonPrompt(s, g, unit, n)}], {cache:true, signal:ctl.signal, onText:({text})=>{ const m = Math.min(4, (text.match(/"heading"/g)||[]).length); if(m!==pc){ pc = m; const el = $('#genTxt'); if(el) el.textContent = `Writing part ${Math.min(4, pc)} of 4…`; document.querySelectorAll('.slide .dots i').forEach((d,i)=>d.classList.toggle('on', i < Math.max(1,pc))); } }});
     if(GEN!==ctl) return; const L = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}')+1)); if(!validLesson(L)) throw {code:'bad_lesson'};
     store.set(key, L); thinking = false; setState(); useLesson(L); startCourse(false);
   }catch(e){ lessonFail(e); } }
-function lessonFail(e){ const ctl = GEN; thinking = false; setState(); if(e && (e.code==='cancelled' || e.name==='AbortError')) return; const s = COURSE.s, g = COURSE.grade, k = COURSE.k; if(e && ['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code)) setMode(false, 'Live AI was not allowed in this view.');
+function lessonFail(e){ const ctl = GEN; thinking = false; setState(); if(e && (e.code==='cancelled' || e.name==='AbortError')) return; const s = COURSE.s, g = COURSE.grade, k = COURSE.k, n = COURSE.n; if(e && ['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code)) setMode(false, 'Live AI was not allowed in this view.');
     $('#demo').innerHTML = `<div class="slide"><span class="sl-k">Lesson not ready</span><p class="sl-p" style="font-size:20px">${e && e.code==='sign_in' ? 'Please sign in again to take this lesson.' : e && e.code==='not_granted' ? 'Live AI was not allowed, so the teacher cannot write this lesson.' : e && e.code==='rate_limited' ? 'The AI teachers are busy right now. Please try again in a minute.' : 'Something went wrong while writing the lesson.'}</p><div class="row" style="justify-content:center"><button class="dbtn pri" id="genRetry">Try again</button><button class="dbtn" id="genBack">Back to school</button></div></div>`;
-    $('#genRetry').onclick = ()=>openCourse(s, g, k); $('#genBack').onclick = goSchool; setSub('The lesson could not be prepared.', s.teacher); }
+    $('#genRetry').onclick = ()=>openCourse(s, g, k, n); $('#genBack').onclick = goSchool; setSub('The lesson could not be prepared.', s.teacher); }
+function lessonPending(written){ thinking = false; setState(); CH = []; QUIZ = []; renderChapters(); $('#points').innerHTML = ''; $('#exercise').innerHTML = '';
+  $('#demo').innerHTML = `<div class="slide"><span class="sl-k">In review</span><p class="sl-p" style="font-size:20px">${written ? `${esc(T.teacher)} has written this lesson.` : 'This lesson is written.'} A Digital Valley Academy staff member checks every lesson before students see it.</p><p class="cap">Please try another lesson for now. This one will appear as “Ready” once it is approved.</p><div class="row" style="justify-content:center"><button class="dbtn pri" id="genBack">Back to school</button></div></div>`;
+  $('#genBack').onclick = goSchool; setSub('This lesson is waiting for a staff check.', T.teacher); }
 function lessonUnavailable(){ CH = []; QUIZ = []; renderChapters(); $('#points').innerHTML = ''; $('#exercise').innerHTML = ''; $('#chTitle').textContent = COURSE.unit; $('#chLead').textContent = '';
   $('#demo').innerHTML = `<div class="slide"><span class="sl-k">Live AI needed</span><p class="sl-p" style="font-size:20px">${esc(T.teacher)} writes this lesson live for your grade, and live AI is not available here.</p><p class="cap">Open Digital Valley Academy inside Claude while signed in to take every unit. The full Introduction to AI course (grade 9 Computer Science) works everywhere.</p><div class="row" style="justify-content:center"><button class="dbtn pri" id="openAI">Open Introduction to AI</button><button class="dbtn" id="genBack">Back to school</button></div></div>`;
-  $('#openAI').onclick = ()=>openCourse(SUBJ.find(x=>x.id==='cs'), 9, 0); $('#genBack').onclick = goSchool; setSub('This lesson needs live AI.', T.teacher); }
+  $('#openAI').onclick = ()=>openCourse(SUBJ.find(x=>x.id==='cs'), 9, 0, 0); $('#genBack').onclick = goSchool; setSub('This lesson needs live AI.', T.teacher); }
 
 /* ---------- school ---------- */
-function showScreen(n){ $('#welcome').hidden = n!=='lobby'; $('#school').hidden = n!=='school'; $('#app').hidden = n!=='class'; window.scrollTo(0, 0); }
+function showScreen(n){ $('#welcome').hidden = n!=='lobby'; $('#school').hidden = n!=='school'; $('#app').hidden = n!=='class'; $('#parent').hidden = n!=='parent'; $('#review').hidden = n!=='review'; window.scrollTo(0, 0); }
 function goSchool(){ stopLesson(); hide3D(); if(GEN){ GEN.abort(); GEN = null; } thinking = false; setState(); renderSchool(); showScreen('school'); }
 function renderSchool(){ const g = STU.grade; $('#gradeSel').value = g; $('#schTitle').textContent = `Grade ${g}: choose a subject`;
-  $('#stuLine').textContent = `${STU.name || 'Student'} · ${SUBJ.length} subjects · ${SUBJ.length*4} units this grade`;
-  $('#subjects').innerHTML = SUBJ.map(s=>{ const done = s.g[g-1].filter((u,k)=>courseDone(s,g,k)).length; return `<button class="subj ${SEL===s.id ? 'on' : ''}" data-s="${s.id}" style="--tc:${s.color}" aria-pressed="${SEL===s.id}"><span class="sorb" aria-hidden="true"></span><b>${esc(s.name)}</b><small>${esc(s.teacher)} · AI teacher</small><span class="meta">4 units · ${done} completed</span></button>`; }).join('');
+  $('#stuLine').textContent = `${STU.name || 'Student'} · ${SUBJ.length} subjects · ${SUBJ.length*12} lessons this grade`; $('#reviewBtn').hidden = !ADMIN; $('#parentBtn').hidden = !MEMBER;
+  $('#subjects').innerHTML = SUBJ.map(s=>{ const gb = gradebook(s, g), done = gb.done; return `<button class="subj ${SEL===s.id ? 'on' : ''}" data-s="${s.id}" style="--tc:${s.color}" aria-pressed="${SEL===s.id}"><span class="sorb" aria-hidden="true"></span><b>${esc(s.name)}</b><small>${esc(s.teacher)} · AI teacher</small><span class="meta">${done} of 12 lessons done${gb.avg!=null ? ` · quiz average ${gb.avg}%` : ""}</span><span class="mbar" aria-hidden="true"><i style="width:${Math.round(done/12*100)}%"></i></span></button>`; }).join('');
   document.querySelectorAll('.subj').forEach(b=>b.onclick = ()=>{ SEL = b.dataset.s; renderSchool(); $('#units').scrollIntoView({behavior:'smooth', block:'start'}); });
   renderUnits(); }
 function renderUnits(){ const s = SUBJ.find(x=>x.id===SEL), g = STU.grade;
   if(!s){ $('#units').innerHTML = `<p class="hint" style="margin:0">Pick a subject above to see the grade ${g} units and meet its AI teacher.</p>`; return; }
   $('#units').innerHTML = `<div class="uhead" style="--tc:${s.color}"><span class="sorb" aria-hidden="true"></span><div><h2 style="font-size:20px">${esc(s.name)} · Grade ${g}</h2><span class="hint">${esc(s.teacher)}, AI teacher · ${esc(s.frame)}</span></div></div>
-   <div class="ulist">${s.g[g-1].map((u,k)=>{ const st = courseDone(s,g,k) ? ['ok','Completed'] : isBuilt(s,g,k) ? ['ok','Full course with live demos'] : store.get(lessonKey(s,g,k), null) ? ['ok','Lesson ready'] : aiLive ? ['live','Teacher writes it live'] : ['off','Needs live AI'];
-     return `<button class="unit" data-k="${k}"><span class="un">Unit ${k+1}</span><b>${esc(u)}</b><span class="chip ${st[0]}">${st[1]}</span></button>`; }).join('')}</div>`;
-  document.querySelectorAll('.unit').forEach(b=>b.onclick = ()=>openCourse(s, g, +b.dataset.k)); }
+   <div class="ulist">${s.g[g-1].map((u,k)=>`<div class="unit"><span class="un">Unit ${k+1}</span><b>${esc(u)}</b><div class="lsns">${LESSONS.map((L,n)=>{ const st = lessonState(s,g,k,n);
+       return `<button class="lsn ${st[0]}" data-k="${k}" data-n="${n}" title="${esc(st[1])}"><span>${n+1} · ${L}</span><small>${esc(st[1])}</small></button>`; }).join('')}</div></div>`).join('')}</div>`;
+  document.querySelectorAll('.lsn').forEach(b=>b.onclick = ()=>openCourse(s, g, +b.dataset.k, +b.dataset.n)); }
+function lessonState(s, g, k, n){ const p = progOf(s,g,k,n);
+  if(p.quizBest != null) return ['ok', `Done · quiz ${p.quizBest}/${p.quizTotal || 5}`];
+  if(isBuilt(s,g,k,n)) return ['ok', 'Ready · full course'];
+  if(store.get(lessonKey(s,g,k,n), null) || APPROVED.has(`${s.id}_${g}_${k}_${n}`)) return ['ok', 'Ready'];
+  return aiLive ? ['live', SRV && SRV.cache ? 'Not yet ready' : 'Written live'] : ['off', 'Needs live AI']; }
+function gradebook(s, g){ let done = 0, sum = 0, cnt = 0, last = 0; for(let k=0;k<4;k++) for(let n=0;n<3;n++){ const p = progOf(s,g,k,n); if(p.quizBest != null){ done++; sum += p.quizBest/(p.quizTotal||5); cnt++; } if(p.at > last) last = p.at; }
+  return {done, avg: cnt ? Math.round(sum/cnt*100) : null, last}; }
 function renderSeat(){ const n = STU.name || 'Student'; $('#seat').innerHTML = `<span class="av">${esc(n[0].toUpperCase())}</span><span><b>${esc(n)}</b><small>Grade ${STU.grade} · your seat</small></span>`; }
 function startCourse(autoplay){ openChapter(0); progress(); renderSeat();
   const hi = COURSE.built ? `Hello${STU.name ? ' ' + STU.name : ''}, and welcome to class.` : '';
   chatAdd('at', (hi ? hi + '\n\n' : '') + COURSE.opening, ['', `${T.teacher} · AI teacher`]);
   if(autoplay && SOUND){ const tok = V.token + 1; (hi ? speak(lines(hi, 'hi'), null, T.teacher) : Promise.resolve()).then(()=>{ if(V.token===tok || !hi) openingThenTeach(); }); }
   else setSub(SOUND ? 'Your lesson is ready. Press Play to start.' : COURSE.opening, T.teacher); }
-function openCourse(s, g, k){ stopLesson(); if(GEN){ GEN.abort(); GEN = null; } setTeacher(s);
-  const unit = s.g[g-1][k], id = `${s.id}-${g}-${k}`; COURSE = {id, s, grade:g, k, unit, built:isBuilt(s,g,k)};
-  S = Object.assign(fresh(), store.get('kv_p_' + id, {})); $('#lessonTitle').textContent = unit; $('#crumb').textContent = `Grade ${g} · ${s.name}`; $('#chat').innerHTML = ''; renderSeat(); showScreen('class'); $('#progBar').style.width = '0';
+function openCourse(s, g, k, n=0){ stopLesson(); if(GEN){ GEN.abort(); GEN = null; } setTeacher(s); if(!REVIEWING) $('#reviewBar').hidden = true;
+  const unit = s.g[g-1][k], id = `${s.id}-${g}-${k}-${n}`; COURSE = {id, s, grade:g, k, n, unit, built:isBuilt(s,g,k,n)};
+  S = Object.assign(fresh(), store.get(pKey(id), {})); $('#lessonTitle').textContent = `${unit} · Lesson ${n+1}: ${LESSONS[n]}`; $('#crumb').textContent = `Grade ${g} · ${s.name}`; $('#chat').innerHTML = ''; renderSeat(); showScreen('class'); $('#progBar').style.width = '0';
   if(COURSE.built){ CH = AI_CH; QUIZ = AI_QUIZ; COURSE.opening = WELCOME; return startCourse(true); }
-  const L = store.get(lessonKey(s,g,k), null); if(L && validLesson(L)){ useLesson(L); return startCourse(true); }
+  const L = !REVIEWING && store.get(lessonKey(s,g,k,n), null); if(L && validLesson(L)){ useLesson(L); return startCourse(true); }
   if(!aiLive || !SAMPLE) return lessonUnavailable();
-  buildLesson(s, g, k); }
+  buildLesson(s, g, k, n); }
 
 /* ---------- student input: typing and voice ---------- */
 $('#askForm').onsubmit = e=>{ e.preventDefault(); const v = $('#askIn').value; $('#askIn').value = ''; ask(v); };
@@ -1009,8 +1080,10 @@ $('#voiceSel').onchange = e=>{ store.set((V.kind==='eleven' ? 'kv_ev_' : 'kv_voi
 $('#rate').onchange = e=>{ V.rate = +e.target.value; if(V.kind==='claude' && V.tts.setRate) V.tts.setRate(V.rate).catch(()=>{}); };
 $('#fsBtn').onclick = ()=>{ const d = document; if(d.fullscreenElement) d.exitFullscreen().catch(()=>{}); else d.documentElement.requestFullscreen().catch(()=>{ $('#fsBtn').textContent = 'Fullscreen blocked here'; }); };
 document.addEventListener('fullscreenchange', ()=>{ $('#fsBtn').textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen'; });
-$('#leaveBtn').onclick = goSchool;
-$('#changeStu').onclick = ()=>{ $('#vName').value = STU.name; $('#vGrade').value = STU.grade || ''; showScreen('lobby'); };
+$('#leaveBtn').onclick = ()=>{ if(REVIEWING){ stopLesson(); REVIEWING = null; $('#reviewBar').hidden = true; return openReview('pending'); } goSchool(); };
+$('#parentBtn').onclick = ()=>openParent(); $('#reviewBtn').onclick = ()=>openReview('pending');
+$('#parentBack').onclick = ()=>{ showScreen('lobby'); familyUI(); }; $('#reviewBack').onclick = goSchool;
+$('#changeStu').onclick = ()=>{ if(MEMBER){ CHILD = null; $('#gradeSel').disabled = false; showScreen('lobby'); return familyUI(); } $('#vName').value = STU.name; $('#vGrade').value = STU.grade || ''; showScreen('lobby'); };
 const gOpts = [...Array(GRADES)].map((_,i)=>`<option value="${i+1}">Grade ${i+1}</option>`).join('');
 $('#vGrade').insertAdjacentHTML('beforeend', gOpts); $('#gradeSel').innerHTML = gOpts;
 $('#gradeSel').onchange = e=>{ STU.grade = +e.target.value; store.set('kv_student', STU); renderSchool(); };
@@ -1045,9 +1118,9 @@ setTeacher(SUBJ[4]); setMode(false, 'Checking whether live AI is allowed here.')
 async function memberToken(){ const {data} = await DVB.sb.auth.getSession(); if(!data.session) throw {code:'sign_in'}; return data.session.access_token; }
 async function serverPost(path, payload, signal){ const r = await fetch(path, {method:'POST', signal, headers:{'Content-Type':'application/json', Authorization:'Bearer ' + await memberToken()}, body:JSON.stringify(payload)});
   let j = {}; try{ j = await r.json(); }catch(e){} if(!r.ok) throw {code:j.error || 'server'}; return j; }
-async function serverLesson(s, g, k, ctl){ const el = $('#genTxt'); if(el) el.textContent = `${s.teacher} is writing today’s lesson. This can take a minute or two the first time.`;
-  const j = await serverPost('/api/kv-ai', {mode:'lesson', subject:s.id, grade:g, unit:k}, ctl.signal); if(!validLesson(j.lesson)) throw {code:'bad_lesson'}; return j.lesson; }
-const serverSample = async (turns, o)=>{ const j = await serverPost('/api/kv-ai', {mode:'answer', messages:turns}, o && o.signal); o && o.onText && o.onText({text:j.text, delta:j.text}); return {text:j.text}; };
+async function serverLesson(s, g, k, n, ctl){ const el = $('#genTxt'); if(el) el.textContent = `${s.teacher} is writing today’s lesson. This can take a minute or two the first time.`;
+  const j = await serverPost(BASE + 'api/kv-ai', {mode:'lesson', subject:s.id, grade:g, unit:k, lesson:n}, ctl.signal); if(j.status==='pending' && !j.lesson) return {pending:true, written:j.written}; if(!validLesson(j.lesson)) throw {code:'bad_lesson'}; return j; }
+const serverSample = async (turns, o)=>{ const j = await serverPost(BASE + 'api/kv-ai', {mode:'answer', messages:turns}, o && o.signal); o && o.onText && o.onText({text:j.text, delta:j.text}); return {text:j.text}; };
 function memberUI(){ const box = $('#memberBox'); if(!box) return; box.hidden = !SRV;
   if(!SRV) return;
   if(MEMBER){ box.innerHTML = `<span>Signed in as <b>${esc(MEMBER.email)}</b>${SRV.ai || SRV.voice ? ` · ${[SRV.ai && 'live AI teachers', SRV.voice && 'natural voices'].filter(Boolean).join(' and ')} are on` : ''}.</span><button type="button" class="btn sm" id="signOut">Sign out</button>`;
@@ -1061,9 +1134,96 @@ async function startServer(){
   try{ const r = await fetch(BASE + 'api/kv-status'); if(!r.ok) return false; SRV = await r.json(); }catch(e){ return false; }
   try{ await loadScript(LIB + 'supabase.js'); await loadScript(LIB + 'dv-backend.js'); const {data} = await DVB.sb.auth.getSession(); MEMBER = data.session ? {email:data.session.user.email} : null; }catch(e){ MEMBER = null; }
   memberUI(); if(!MEMBER) return false;
+  try{ const me = await serverPost(BASE + 'api/kv-admin', {action:'me'}); ADMIN = !!me.admin; }catch(e){ ADMIN = false; }
+  familyUI(); loadApproved();
   if(SRV.voice){ V.kind = 'eleven'; $('#voiceNote').textContent = 'Voice: natural ElevenLabs teacher voices. Change a teacher’s voice in the Voice list.'; fillVoices(); }
   if(SRV.ai){ SAMPLE = serverSample; setMode(true, 'Lessons and answers come from Claude through the Digital Valley Academy server.'); }
   return SRV.ai || SRV.voice; }
+
+/* ---------- families: the account holder is a parent or guardian; children have profiles with a first name and grade only ---------- */
+const CONSENT_VERSION = 'v1-2026-11';
+const sb = ()=>window.DVB && DVB.sb;
+let KIDS = [], syncT = null, syncQ = {};
+function syncProgress(id, v){ if(!CHILD || !MEMBER || !sb()) return; syncQ[id] = v; clearTimeout(syncT); syncT = setTimeout(async ()=>{ const q = syncQ; syncQ = {};
+  const rows = Object.entries(q).map(([k, p])=>({student:CHILD.id, unit_key:k, heard:p.heard, ex:p.ex, quiz_best:p.quizBest ?? null, quiz_total:p.quizTotal ?? null, updated_at:new Date(p.at || Date.now()).toISOString()}));
+  const {error} = await sb().from('kv_progress').upsert(rows); if(error){ console.warn('progress sync', error.message); Object.assign(syncQ, q); } }, 800); }
+async function loadChildProgress(child){ const {data, error} = await sb().from('kv_progress').select('unit_key,heard,ex,quiz_best,quiz_total,updated_at').eq('student', child.id); if(error) return [];
+  for(const r of data) store.set('kv_p_' + child.id + '_' + r.unit_key, {heard:r.heard, ex:r.ex, quizBest:r.quiz_best, quizTotal:r.quiz_total, at:Date.parse(r.updated_at)}); return data; }
+async function loadApproved(){ if(!sb()) return; const {data} = await sb().from('kv_lessons').select('key').limit(5000); if(data) APPROVED = new Set(data.map(r=>r.key)); }
+async function familyUI(){ const box = $('#profiles'); if(!box || !MEMBER || !sb()) return; box.hidden = false; $('#joinForm').hidden = true;
+  const {data:consent} = await sb().from('kv_consent').select('parent,accepted_at').maybeSingle();
+  if(!consent){ box.innerHTML = `<h3>Parent or guardian consent</h3>
+    <p>Digital Valley Academy accounts belong to a parent or guardian. Children learn under your account with a profile that holds only their first name and grade. Lessons are taught by AI teachers, reviewed by our staff, and can still contain mistakes. You can see your children’s progress and delete a child’s profile and all of its data at any time.</p>
+    <label class="ck"><input type="checkbox" id="cAdult"> I am the child’s parent or legal guardian and I am 18 or older.</label>
+    <label class="ck"><input type="checkbox" id="cAgree"> I consent to my children using Digital Valley Academy, including AI teachers that write lessons and answer their questions, and to their first name, grade and learning progress being stored with my account.</label>
+    <span class="err" id="cErr" role="alert"></span><div class="row"><button class="btn pri" type="button" id="cGo">I agree, continue</button></div>`;
+    $('#cGo').onclick = async ()=>{ if(!$('#cAdult').checked || !$('#cAgree').checked){ $('#cErr').textContent = 'Please tick both boxes to continue.'; return; }
+      const {error} = await sb().from('kv_consent').insert({version:CONSENT_VERSION, is_adult:true}); if(error){ $('#cErr').textContent = error.message; return; } familyUI(); }; return; }
+  const {data:kids} = await sb().from('kv_students').select('id,first_name,grade').order('created_at'); KIDS = kids || [];
+  box.innerHTML = `<h3>Who is learning today?</h3><div class="kids">${KIDS.map(k=>`<button type="button" class="kid" data-id="${k.id}"><span class="av">${esc(k.first_name[0].toUpperCase())}</span><b>${esc(k.first_name)}</b><small>Grade ${k.grade}</small></button>`).join('')}
+    <form class="kid add" id="addKid"><b>Add a child</b><input id="kName" maxlength="30" placeholder="First name" aria-label="Child's first name"><select id="kGrade" aria-label="Child's grade"><option value="">Grade…</option>${[...Array(GRADES)].map((_,i)=>`<option value="${i+1}">Grade ${i+1}</option>`).join('')}</select><button class="btn sm" type="submit">Add</button><span class="err" id="kErr" role="alert"></span></form></div>
+    <div class="row"><button type="button" class="btn" id="toParent">Parent dashboard and report cards</button><label class="ck" style="margin:0"><input type="checkbox" id="kSound" checked> Teachers speak out loud</label></div>`;
+  box.querySelectorAll('.kid[data-id]').forEach(b=>b.onclick = ()=>pickChild(KIDS.find(k=>k.id===b.dataset.id)));
+  $('#toParent').onclick = openParent;
+  $('#addKid').onsubmit = async e=>{ e.preventDefault(); const nm = $('#kName').value.replace(/[^\p{L}\p{M}' -]/gu,'').trim().slice(0,30), g = +$('#kGrade').value;
+    if(!nm || !g){ $('#kErr').textContent = 'Enter a first name and choose a grade.'; return; }
+    const {error} = await sb().from('kv_students').insert({first_name:nm, grade:g}); if(error){ $('#kErr').textContent = error.message; return; } familyUI(); }; }
+async function pickChild(k){ CHILD = k; STU = {name:k.first_name, grade:k.grade}; SOUND = $('#kSound') ? $('#kSound').checked : true; V.rate = k.grade<=3 ? .9 : 1; $('#rate').value = k.grade<=3 ? '0.85' : '1';
+  if(SOUND && V.kind==='browser'){ try{ speechSynthesis.speak(new SpeechSynthesisUtterance('')); }catch(e){} }
+  $('#gradeSel').disabled = true; $('#gradeSel').title = 'A parent can change the grade in the parent dashboard'; await Promise.all([loadChildProgress(k), loadApproved()]); goSchool(); }
+
+/* ---------- parent dashboard, gradebook and report card ---------- */
+function bookFor(rows, g){ const by = {}; for(const r of rows) by[r.unit_key] = r;
+  return SUBJ.map(s=>{ let done = 0, sum = 0, last = 0; for(let k=0;k<4;k++) for(let n=0;n<3;n++){ const r = by[`${s.id}-${g}-${k}-${n}`]; if(r && r.quiz_best != null){ done++; sum += r.quiz_best/(r.quiz_total||5); } if(r) last = Math.max(last, Date.parse(r.updated_at)); }
+    const avg = done ? Math.round(sum/done*100) : null; return {s, done, avg, last, level: avg==null ? 'Not started' : avg>=90 ? 'Excellent' : avg>=75 ? 'Good' : avg>=60 ? 'Developing' : 'Needs practice'}; }); }
+async function openParent(){ showScreen('parent'); const box = $('#parentBody'); box.innerHTML = '<p class="hint">Loading your family…</p>';
+  const {data:kids} = await sb().from('kv_students').select('id,first_name,grade,created_at').order('created_at'); KIDS = kids || [];
+  const {data:rows} = KIDS.length ? await sb().from('kv_progress').select('student,unit_key,quiz_best,quiz_total,updated_at').in('student', KIDS.map(k=>k.id)) : {data:[]};
+  if(!KIDS.length){ box.innerHTML = '<p>No child profiles yet. Go back and add a child to get started.</p>'; return; }
+  box.innerHTML = KIDS.map(k=>{ const mine = (rows||[]).filter(r=>r.student===k.id), book = bookFor(mine, k.grade), total = book.reduce((n,b)=>n+b.done,0), scored = book.filter(b=>b.avg!=null), avg = scored.length ? Math.round(scored.reduce((n,b)=>n+b.avg,0)/scored.length) : null;
+    return `<section class="panel kidcard" data-id="${k.id}"><div class="kidhead"><span class="av">${esc(k.first_name[0].toUpperCase())}</span><div><h2>${esc(k.first_name)}</h2><span class="hint">Grade ${k.grade} · ${total} of ${SUBJ.length*12} lessons completed${avg!=null ? ` · overall quiz average ${avg}%` : ''}</span></div>
+      <div class="row kidact"><label class="hint">Grade <select class="gsel kidGrade">${[...Array(GRADES)].map((_,i)=>`<option value="${i+1}" ${i+1===k.grade?'selected':''}>${i+1}</option>`).join('')}</select></label><button class="btn sm kidPrint" type="button">Print report card</button><button class="btn sm kidDel" type="button">Delete profile and data</button></div></div>
+      <div class="report"><div class="rhead"><b>Digital Valley Academy · Report card</b><span>${esc(k.first_name)} · Grade ${k.grade} · ${new Date().toLocaleDateString()}</span></div>
+      <table class="book"><thead><tr><th>Subject</th><th>AI teacher</th><th>Lessons</th><th>Quiz average</th><th>Level</th><th>Last active</th></tr></thead><tbody>${book.map(b=>`<tr><td>${esc(b.s.name)}</td><td>${esc(b.s.teacher)}</td><td>${b.done} / 12</td><td>${b.avg!=null ? b.avg + '%' : '–'}</td><td><span class="lvl l${b.avg==null?0:b.avg>=90?4:b.avg>=75?3:b.avg>=60?2:1}">${b.level}</span></td><td>${b.last ? new Date(b.last).toLocaleDateString() : '–'}</td></tr>`).join('')}</tbody></table>
+      <p class="hint rnote">Scores come from lesson quizzes taught by AI teachers. This report shows learning progress only; Digital Valley Academy is not an accredited school and does not award official grades.</p></div></section>`; }).join('');
+  box.querySelectorAll('.kidcard').forEach(c=>{ const id = c.dataset.id, k = KIDS.find(x=>x.id===id);
+    c.querySelector('.kidGrade').onchange = async e=>{ await sb().from('kv_students').update({grade:+e.target.value}).eq('id', id); openParent(); };
+    c.querySelector('.kidPrint').onclick = ()=>{ document.querySelectorAll('.kidcard').forEach(x=>x.classList.toggle('printme', x===c)); window.print(); };
+    c.querySelector('.kidDel').onclick = async ()=>{ if(!confirm(`Delete ${k.first_name}'s profile and all learning data? This cannot be undone.`)) return; await sb().from('kv_students').delete().eq('id', id);
+      for(const key of Object.keys(localStorage)) if(key.startsWith('kv_p_' + id)) try{ localStorage.removeItem(key); }catch(e){} openParent(); }; }); }
+
+/* ---------- staff review: GIP admins check every AI lesson before students see it ---------- */
+const keyName = key=>{ const [sid, g, k, n] = key.split('_'), s = SUBJ.find(x=>x.id===sid); return s ? `${s.name} · Grade ${g} · Unit ${+k+1}: ${s.g[g-1][k]} · Lesson ${+n+1} (${LESSONS[n]})` : key; };
+const adminPost = p=>serverPost(BASE + 'api/kv-admin', p);
+async function openReview(tab='pending'){ showScreen('review'); REVIEWING = null; const box = $('#reviewBody');
+  $('#reviewTabs').innerHTML = [['pending','Waiting for review'],['approved','Approved'],['prepare','Prepare lessons']].map(([k,n])=>`<button type="button" data-t="${k}" aria-selected="${k===tab}">${n}</button>`).join('');
+  $('#reviewTabs').querySelectorAll('button').forEach(b=>b.onclick = ()=>openReview(b.dataset.t));
+  if(tab==='prepare'){ box.innerHTML = `<p class="hint">The AI teacher writes each lesson (one to two minutes each). New lessons wait in the review list until you approve them.</p>
+      <div class="row"><select class="gsel" id="pSub">${SUBJ.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><select class="gsel" id="pGrade">${[...Array(GRADES)].map((_,i)=>`<option value="${i+1}">Grade ${i+1}</option>`).join('')}</select><button class="btn pri" type="button" id="pGo">Prepare all 12 lessons</button><button class="btn" type="button" id="pStop" hidden>Stop</button></div><ol class="plog" id="pLog"></ol>`;
+    let stop = false; $('#pStop').onclick = ()=>{ stop = true; };
+    $('#pGo').onclick = async ()=>{ stop = false; $('#pGo').disabled = true; $('#pStop').hidden = false; const sid = $('#pSub').value, g = +$('#pGrade').value, s = SUBJ.find(x=>x.id===sid);
+      for(let k=0;k<4 && !stop;k++) for(let n=0;n<3 && !stop;n++){ const li = document.createElement('li'); li.textContent = `Writing unit ${k+1}, lesson ${n+1}: ${s.g[g-1][k]}…`; $('#pLog').appendChild(li);
+        try{ const j = await adminPost({action:'generate', subject:sid, grade:g, unit:k, lesson:n}); li.textContent = `${j.existed ? 'Already written' : 'Written'}: unit ${k+1}, lesson ${n+1} · ${s.g[g-1][k]}`; li.className = 'ok'; }
+        catch(e){ li.textContent = `Could not write unit ${k+1}, lesson ${n+1} (${e.code || 'error'})`; li.className = 'bad'; } }
+      $('#pGo').disabled = false; $('#pStop').hidden = true; }; return; }
+  box.innerHTML = '<p class="hint">Loading…</p>';
+  try{ const {rows} = await adminPost({action:'list', status:tab});
+    box.innerHTML = rows.length ? `<div class="rlist">${rows.map(r=>`<div class="ritem" data-key="${r.key}"><div><b>${esc(keyName(r.key))}</b><span class="hint">${esc(r.lead || '')}</span><span class="hint">${tab==='pending' ? `Requested ${r.requests} time${r.requests===1?'':'s'} · written ${new Date(r.created_at).toLocaleString()}` : `Approved ${r.reviewed_at ? new Date(r.reviewed_at).toLocaleString() : ''}`}</span></div>
+        <div class="row"><button class="btn sm rPrev" type="button">Open and check</button>${tab==='pending' ? '<button class="btn sm pri rOk" type="button">Approve</button>' : ''}<button class="btn sm rNo" type="button">${tab==='pending' ? 'Reject and rewrite later' : 'Remove'}</button></div></div>`).join('')}</div>`
+      : `<p>${tab==='pending' ? 'Nothing is waiting. New lessons appear here when students request them or when you prepare them.' : 'No approved lessons yet.'}</p>`;
+    box.querySelectorAll('.ritem').forEach(it=>{ const key = it.dataset.key;
+      it.querySelector('.rPrev').onclick = ()=>previewLesson(key);
+      const ok = it.querySelector('.rOk'); if(ok) ok.onclick = async ()=>{ ok.disabled = true; await adminPost({action:'approve', key}); APPROVED.add(key); it.remove(); };
+      it.querySelector('.rNo').onclick = async ()=>{ if(!confirm('Remove this lesson? The AI teacher will write a new one next time it is requested.')) return; await adminPost({action:'reject', key}); APPROVED.delete(key); it.remove(); }; }); }
+  catch(e){ box.innerHTML = `<p class="err">${e.code==='not_admin' ? 'Your account is not a GIP admin.' : e.code==='storage_off' ? 'Add SUPABASE_SERVICE_ROLE_KEY in Vercel to switch on the review queue.' : 'Could not load the list.'}</p>`; } }
+async function previewLesson(key){ const [sid, g, k, n] = key.split('_'), s = SUBJ.find(x=>x.id===sid); REVIEWING = key;
+  try{ const j = await adminPost({action:'get', key}); if(!validLesson(j.data)) throw {code:'bad_lesson'}; openCourse(s, +g, +k, +n); if(GEN){ GEN.abort(); GEN = null; } thinking = false; setState(); useLesson(j.data); startCourse(false); reviewBar(j.status); }
+  catch(e){ alert('This lesson could not be opened.'); REVIEWING = null; } }
+function reviewBar(status){ const bar = $('#reviewBar'); bar.hidden = false; const key = REVIEWING;
+  bar.innerHTML = `<b>Staff check</b><span>${esc(keyName(key))}. Check every part: the words, the illustration, the 3D model, the check questions and the quiz.</span><div class="row">${status==='approved' ? '' : '<button class="btn sm pri" id="rbOk" type="button">Approve for students</button>'}<button class="btn sm" id="rbNo" type="button">Reject</button><button class="btn sm" id="rbBack" type="button">Back to review list</button></div>`;
+  const ok = $('#rbOk'); if(ok) ok.onclick = async ()=>{ await adminPost({action:'approve', key}); APPROVED.add(key); REVIEWING = null; bar.hidden = true; openReview('pending'); };
+  $('#rbNo').onclick = async ()=>{ if(!confirm('Reject this lesson?')) return; await adminPost({action:'reject', key}); REVIEWING = null; bar.hidden = true; openReview('pending'); };
+  $('#rbBack').onclick = ()=>{ stopLesson(); REVIEWING = null; bar.hidden = true; openReview('pending'); }; }
 
 }
 </script>

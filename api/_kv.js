@@ -38,6 +38,8 @@ async function member(req){ const h = req.headers.authorization || ''; const tok
 const hits = new Map();
 function limited(key, max, windowMs){ const now = Date.now(), a = (hits.get(key) || []).filter(t=>now - t < windowMs); if(a.length >= max){ hits.set(key, a); return true; } a.push(now); hits.set(key, a); if(hits.size > 5000) hits.clear(); return false; }
 
+async function isAdmin(uid){ if(!SB_SERVICE || !uid) return false; const r = await fetch(`${SB_URL}/rest/v1/dv_admins?user_id=eq.${encodeURIComponent(uid)}&select=user_id`, {headers:svc()}); if(!r.ok) return false; const j = await r.json(); return j.length > 0; }
+const REVIEW = (process.env.KV_REVIEW || 'on') !== 'off';   // lessons need GIP approval before students see them
 const sha = s=>crypto.createHash('sha256').update(s).digest('hex');
 const svc = ()=>({apikey:SB_SERVICE, Authorization:'Bearer ' + SB_SERVICE});
-module.exports = {SB_URL, SB_SERVICE, VOICES, TEACHER_VOICE, voiceFor, send, body, member, limited, sha, svc};
+module.exports = {isAdmin, REVIEW, SB_URL, SB_SERVICE, VOICES, TEACHER_VOICE, voiceFor, send, body, member, limited, sha, svc};
