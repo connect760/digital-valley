@@ -22,9 +22,9 @@ Vercel → Deployments → latest → **Redeploy**. Open `/knowledgeverse/`, sig
 and the badge should read "Live AI teachers (Claude)", with natural voices in every classroom.
 
 ## Optional settings
-- `KV_VOICES`: change any teacher's voice, for example `{"sci":"<ElevenLabs voice id>","math":"<voice id>"}`
-  (subject ids: ela, math, sci, soc, cs, spa, health, art, music, fin, eng). Voices from the ElevenLabs Voice Library
-  may need to be added to "My Voices" first.
+- Voices: every woman teacher uses one American female voice and every man teacher one American male voice.
+  Defaults are Sarah and Brian (until ElevenLabs retires them on 31 Dec 2026), then Talia and Sawyer; voices in your
+  account labelled American are preferred. To choose exact voices, set `KV_VOICE_FEMALE` and `KV_VOICE_MALE` to voice ids.
 - `ELEVENLABS_MODEL`: default `eleven_multilingual_v2` (best quality). `eleven_flash_v2_5` is faster and cheaper.
 - `KV_LESSON_MODEL` (default `claude-sonnet-5-5`) and `KV_ANSWER_MODEL` (default `claude-haiku-5-5`).
 

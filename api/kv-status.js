@@ -1,7 +1,6 @@
-// Tells the page which services are switched on and which teacher voices to offer. Never returns any key.
-module.exports = async (req, res)=>{ const {send, VOICES, TEACHER_VOICE, SB_SERVICE, accountVoices} = require('./_kv');
-  const acc = await accountVoices();
-  let voices = Object.entries(VOICES).map(([k,v])=>({key:k, name:v.name, gender:v.g, about:v.d})), teacherVoice = {...TEACHER_VOICE};
-  if(acc && acc.us && acc.us.length){ voices = acc.us.map(v=>({key:v.id, name:v.name, gender:v.g, about:[v.d, 'American'].filter(Boolean).join(', ')}));
-    for(const [t, id] of Object.entries(acc.assign || {})) teacherVoice[t] = id; }
-  send(res, 200, {ai: !!process.env.ANTHROPIC_API_KEY, voice: !!process.env.ELEVENLABS_API_KEY, cache: !!SB_SERVICE, accountVoices: !!(acc && acc.us && acc.us.length), voices, teacherVoice}); };
+// Tells the page which services are switched on and which two American voices are used. Never returns any key.
+module.exports = async (req, res)=>{ const {send, SB_SERVICE, accountVoices, genderVoice, TEACHER_GENDER} = require('./_kv');
+  await accountVoices(); const f = genderVoice('f'), m = genderVoice('m');
+  send(res, 200, {ai: !!process.env.ANTHROPIC_API_KEY, voice: !!process.env.ELEVENLABS_API_KEY, cache: !!SB_SERVICE,
+    voices: [{key:'f', name:`${f.name} (American female)`, gender:'f', about:''}, {key:'m', name:`${m.name} (American male)`, gender:'m', about:''}],
+    teacherVoice: TEACHER_GENDER}); };

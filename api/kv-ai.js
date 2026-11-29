@@ -48,7 +48,7 @@ async function handler(req, res){
       let L; try{ L = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)); }catch(e){ return send(res, 502, {error:'bad_lesson'}); }
       if(!validLesson(L)) return send(res, 502, {error:'bad_lesson'});
       if(SB_SERVICE){ const w = await fetch(`${SB_URL}/rest/v1/kv_lessons`, {method:'POST', headers:{...svc(), 'Content-Type':'application/json', Prefer:'resolution=ignore-duplicates'}, body:JSON.stringify({key, data:L, model:LESSON_MODEL, status:'pending'})}); if(!w.ok) console.error('lesson cache', w.status);
-        if(REVIEW && !admin) return send(res, 200, {status:'pending', written:true}); }
+        if(w.ok && REVIEW && !admin) return send(res, 200, {status:'pending', written:true}); }
       return send(res, 200, {lesson:L, status: SB_SERVICE ? 'pending' : 'unreviewed'});
     }
     if(b.mode === 'answer'){
