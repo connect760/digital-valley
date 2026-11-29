@@ -659,7 +659,10 @@ const fresh = ()=>({ch:0, seg:0, heard:[], ex:[], quiz:null, playing:false, hist
 let S = fresh();
 const store = { get(k, d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 let STU = store.get('kv_student', {name:'', grade:0}), SOUND = true, SEL = null;
-let CHILD = null, ADMIN = false, APPROVED = new Set(), REVIEWING = null;
+let CHILD = null, ADMIN = false, APPROVED = new Set(), REVIEWING = null, LIBRARY = new Set();
+const libKey = (s, g, k, n)=>`${s.id}_${g}_${k}_${n}`;
+async function loadLibrary(){ try{ const r = await fetch(BASE + 'lessons/index.json', {cache:'no-cache'}); if(r.ok){ const j = await r.json(); LIBRARY = new Set(j.lessons || []); } }catch(e){} }
+async function libraryLesson(s, g, k, n){ const r = await fetch(BASE + `lessons/${libKey(s,g,k,n)}.json`); if(!r.ok) throw {code:'missing'}; const L = await r.json(); if(!validLesson(L)) throw {code:'bad_lesson'}; return L; }
 const LESSONS = ['Learn', 'Practice', 'Apply'];
 const pKey = id=>'kv_p_' + (CHILD ? CHILD.id + '_' : '') + id;
 const save = ()=>{ if(!COURSE) return; const v = {heard:S.heard, ex:S.ex, quizBest:S.quizBest, quizTotal:QUIZ.length, at:Date.now()}; store.set(pKey(COURSE.id), v); syncProgress(COURSE.id, v); };
@@ -1036,7 +1039,7 @@ function renderUnits(){ const s = SUBJ.find(x=>x.id===SEL), g = STU.grade;
 function lessonState(s, g, k, n){ const p = progOf(s,g,k,n);
   if(p.quizBest != null) return ['ok', `Done · quiz ${p.quizBest}/${p.quizTotal || 5}`];
   if(isBuilt(s,g,k,n)) return ['ok', 'Ready · full course'];
-  if(store.get(lessonKey(s,g,k,n), null) || APPROVED.has(`${s.id}_${g}_${k}_${n}`)) return ['ok', 'Ready'];
+  if(LIBRARY.has(libKey(s,g,k,n)) || store.get(lessonKey(s,g,k,n), null) || APPROVED.has(`${s.id}_${g}_${k}_${n}`)) return ['ok', 'Ready'];
   return aiLive ? ['live', SRV && SRV.cache ? 'Not yet ready' : 'Written live'] : ['off', 'Needs live AI']; }
 function gradebook(s, g){ let done = 0, sum = 0, cnt = 0, last = 0; for(let k=0;k<4;k++) for(let n=0;n<3;n++){ const p = progOf(s,g,k,n); if(p.quizBest != null){ done++; sum += p.quizBest/(p.quizTotal||5); cnt++; } if(p.at > last) last = p.at; }
   return {done, avg: cnt ? Math.round(sum/cnt*100) : null, last}; }
@@ -1050,6 +1053,7 @@ function openCourse(s, g, k, n=0){ stopLesson(); if(GEN){ GEN.abort(); GEN = nul
   const unit = s.g[g-1][k], id = `${s.id}-${g}-${k}-${n}`; COURSE = {id, s, grade:g, k, n, unit, built:isBuilt(s,g,k,n)};
   S = Object.assign(fresh(), store.get(pKey(id), {})); $('#lessonTitle').textContent = `${unit} · Lesson ${n+1}: ${LESSONS[n]}`; $('#crumb').textContent = `Grade ${g} · ${s.name}`; $('#chat').innerHTML = ''; renderSeat(); showScreen('class'); $('#progBar').style.width = '0';
   if(COURSE.built){ CH = AI_CH; QUIZ = AI_QUIZ; COURSE.opening = WELCOME.replace('I am Professor Atlas, your AI professor', `I am ${T.teacher}, your AI teacher`); return startCourse(true); }
+  if(!REVIEWING && LIBRARY.has(libKey(s,g,k,n))){ const tok = COURSE; CH = []; QUIZ = []; renderChapters(); $('#points').innerHTML = ''; $('#exercise').innerHTML = ''; $('#chTitle').textContent = unit; $('#chLead').textContent = ''; $('#demo').innerHTML = `<div class="slide"><span class="sl-k">Opening your lesson</span><p class="sl-p">${esc(T.teacher)} is getting ready…</p></div>`; libraryLesson(s,g,k,n).then(L=>{ if(COURSE!==tok) return; useLesson(L); startCourse(true); }).catch(()=>{ if(COURSE!==tok) return; if(aiLive && SAMPLE) buildLesson(s, g, k, n); else lessonUnavailable(); }); return; }
   const L = !REVIEWING && store.get(lessonKey(s,g,k,n), null); if(L && validLesson(L)){ useLesson(L); return startCourse(true); }
   if(!aiLive || !SAMPLE) return lessonUnavailable();
   buildLesson(s, g, k, n); }
@@ -1105,7 +1109,7 @@ $('#joinForm').onsubmit = e=>{ e.preventDefault(); join(true); };
 $('#quietBtn').onclick = ()=>join(false);
 
 /* ---------- start ---------- */
-setTeacher(SUBJ[4]); setMode(false, 'Checking whether live AI is allowed here.');
+setTeacher(SUBJ[4]); setMode(false, 'Checking whether live AI is allowed here.'); loadLibrary().then(()=>{ if(!$('#school').hidden) renderSchool(); });
 (async ()=>{
   const C = window.claude && window.claude.use ? window.claude : null;
   if(!C && await startServer()){ if(V.kind!=='eleven') useBrowserVoice(); setupMic(); if(!SRV.ai) setMode(false, 'Live AI is not switched on for this site yet.'); if(!$('#school').hidden) renderUnits(); return; }
