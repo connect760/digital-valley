@@ -22,13 +22,11 @@ const VOICES = {
   eddie:   {id:'l7kNoIfnJKPg7779LI2t', name:'Eddie', g:'m', d:'natural, helpful'},
   warren:  {id:'7QN34D2r3hCNwbOYIeK0', name:'Warren', g:'m', d:'laid-back, cool'}};
 // Two voices only: one American female voice for the women teachers and one American male voice for the men.
-// Defaults: Sarah (American female) and Brian (American male), ElevenLabs default voices; ElevenLabs retires those on
-// 31 Dec 2026, so from 2027 their official replacements Talia and Sawyer are used. If the account lists voices labelled
-// American, those are used first. To choose exact voices set KV_VOICE_FEMALE and KV_VOICE_MALE (voice ids) in Vercel.
+// Chosen from the school's ElevenLabs account (both labelled American, made for educational narration):
+//   Bella - Professional, Bright, Warm (female) and Clinton - Executive American Male (male).
+// To change them, set KV_VOICE_FEMALE and KV_VOICE_MALE (voice ids) in Vercel.
 const TEACHER_GENDER = {ela:'f', sci:'f', spa:'f', health:'f', art:'f', eng:'f', math:'m', soc:'m', cs:'m', music:'m', fin:'m'};
-const LEGACY = Date.now() < Date.UTC(2027, 0, 1);
-const DEFAULT_VOICE = {f: LEGACY ? {id:'EXAVITQu4vr4xnSDxMaL', name:'Sarah'} : {id:'OZ0L6eISlOejga3XjDFt', name:'Talia'},
-                       m: LEGACY ? {id:'nPczCjzI2devNBz1zQrb', name:'Brian'} : {id:'8dEUmyPMdDdK91vboYih', name:'Sawyer'}};
+const DEFAULT_VOICE = {f:{id:'hpp4J3VqNfWAUOO0d1Us', name:'Bella'}, m:{id:'ZF7Ng6hYSXU5QiOXbbSZ', name:'Clinton'}};
 const ENV_VOICE = {f: process.env.KV_VOICE_FEMALE || '', m: process.env.KV_VOICE_MALE || ''};
 let ACC = {at:0, pick:null};
 async function accountVoices(){ const KEY = process.env.ELEVENLABS_API_KEY; if(!KEY) return null; if(ACC.pick && Date.now() - ACC.at < 3600e3) return ACC;
@@ -36,7 +34,7 @@ async function accountVoices(){ const KEY = process.env.ELEVENLABS_API_KEY; if(!
     if(!r.ok){ console.error('voices list', r.status); return null; } const j = await r.json();
     const us = (j.voices || []).map(v=>{ const L = v.labels || {}, gen = String(L.gender || '').toLowerCase(); return {id:v.voice_id, name:v.name, g: gen.startsWith('f') ? 'f' : gen.startsWith('m') ? 'm' : '', accent:String(L.accent || '').toLowerCase()}; })
       .filter(v=>v.g && /americ|^us\b|u\.s/.test(v.accent));
-    const pick = {}; for(const g of ['f','m']) pick[g] = us.find(v=>v.id === DEFAULT_VOICE[g].id) || us.find(v=>v.g === g) || null;
+    const pick = {}; for(const g of ['f','m']) pick[g] = us.find(v=>v.id === DEFAULT_VOICE[g].id) || DEFAULT_VOICE[g];
     ACC = {at:Date.now(), pick}; return ACC; }catch(e){ console.error('voices list', e.message); return null; } }
 function genderVoice(g){ if(/^[A-Za-z0-9]{10,40}$/.test(ENV_VOICE[g])) return {id:ENV_VOICE[g], name: g==='f' ? 'American female voice' : 'American male voice'};
   return (ACC.pick && ACC.pick[g]) || DEFAULT_VOICE[g]; }
