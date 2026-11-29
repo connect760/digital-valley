@@ -1158,7 +1158,7 @@ function syncProgress(id, v){ if(!CHILD || !MEMBER || !sb()) return; syncQ[id] =
   const {error} = await sb().from('kv_progress').upsert(rows); if(error){ console.warn('progress sync', error.message); Object.assign(syncQ, q); } }, 800); }
 async function loadChildProgress(child){ const {data, error} = await sb().from('kv_progress').select('unit_key,heard,ex,quiz_best,quiz_total,updated_at').eq('student', child.id); if(error) return [];
   for(const r of data) store.set('kv_p_' + child.id + '_' + r.unit_key, {heard:r.heard, ex:r.ex, quizBest:r.quiz_best, quizTotal:r.quiz_total, at:Date.parse(r.updated_at)}); return data; }
-async function loadApproved(){ if(!sb()) return; const {data} = await sb().from('kv_lessons').select('key').limit(5000); if(data) APPROVED = new Set(data.map(r=>r.key)); }
+async function loadApproved(){ if(!sb()) return; const {data} = await sb().from('academy_lessons').select('key').limit(5000); if(data) APPROVED = new Set(data.map(r=>r.key)); }
 async function familyUI(){ const box = $('#profiles'); if(!box || !MEMBER || !sb()) return; box.hidden = false; $('#joinForm').hidden = true;
   let consent = null, cErr = null; try{ ({data:consent, error:cErr} = await sb().from('kv_consent').select('parent,accepted_at').maybeSingle()); }catch(e){ cErr = e; }
   if(cErr){ console.warn('family features unavailable', cErr.message); box.hidden = true; $('#joinForm').hidden = false; return; }
