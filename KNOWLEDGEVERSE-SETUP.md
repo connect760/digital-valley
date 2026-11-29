@@ -22,7 +22,7 @@ Vercel → Deployments → latest → **Redeploy**. Open `/knowledgeverse/`, sig
 and the badge should read "Live AI teachers (Claude)", with natural voices in every classroom.
 
 ## Optional settings
-- Voices: every woman teacher uses Bella (American female) and every man teacher Clinton (American male), from the
+- Voices: every woman teacher uses Bella (American female) and every man teacher Jeremy (American male), from the
   school's ElevenLabs account. To choose others, set `KV_VOICE_FEMALE` and `KV_VOICE_MALE` to voice ids.
 - `ELEVENLABS_MODEL`: default `eleven_multilingual_v2` (best quality). `eleven_flash_v2_5` is faster and cheaper.
 - `KV_LESSON_MODEL` (default `claude-sonnet-5-5`) and `KV_ANSWER_MODEL` (default `claude-haiku-5-5`).
