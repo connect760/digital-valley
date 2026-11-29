@@ -2,7 +2,7 @@
 /* ---------- school catalogue: 11 subjects × grades 1–11 × 4 units (typical US scope and sequence) ---------- */
 const GRADES = 11;
 const SUBJ = [
- {id:'ela', name:'English Language Arts', teacher:'Ms. Lexa', short:'LEXA', look:'f', voice:'airy', color:'#ffa58a', frame:'Common Core ELA', units:
+ {id:'ela', name:'English Language Arts', teacher:'Teacher Ella', short:'ELLA', look:'f', voice:'airy', color:'#ffa58a', frame:'Common Core ELA', units:
  `Phonics and word families|Reading stories: characters and setting|Writing complete sentences|Nouns, verbs and capital letters;
   Reading fluency and long vowels|Fables and their lessons|Writing a personal narrative|Plurals, adjectives and adverbs;
   Main idea and key details|Poetry and figurative language|Opinion writing|Prefixes, suffixes and verb tenses;
@@ -14,7 +14,7 @@ const SUBJ = [
   English 9: short stories and the novel|English 9: rhetoric and persuasion|English 9: the argumentative essay|English 9: grammar for clarity and style;
   English 10: world literature|English 10: Shakespeare and drama|English 10: the research paper|English 10: analyzing seminal speeches;
   English 11: American literature, colonial to modern|English 11: rhetorical analysis|English 11: the college application essay|English 11: synthesis and research`},
- {id:'math', name:'Mathematics', teacher:'Mr. Axiom', short:'AXIOM', look:'m', voice:'rounded', color:'#6fb6ff', frame:'Common Core Mathematics', units:
+ {id:'math', name:'Mathematics', teacher:'Teacher Jeremy', short:'JEREMY', look:'m', voice:'rounded', color:'#6fb6ff', frame:'Common Core Mathematics', units:
  `Addition and subtraction within 20|Place value to 120|Measuring length and telling time|Shapes and halves;
   Adding and subtracting within 1000|Place value to 1000|Money and time|Arrays and the idea of multiplication;
   Multiplication and division|Fractions on a number line|Area and perimeter|Rounding and measurement;
@@ -26,7 +26,7 @@ const SUBJ = [
   Algebra I: linear functions|Algebra I: systems and inequalities|Algebra I: polynomials and factoring|Algebra I: quadratic functions;
   Geometry: proofs and congruence|Geometry: similarity and trigonometry|Geometry: circles|Geometry: area and volume;
   Algebra II: polynomial functions|Algebra II: exponential and logarithmic functions|Algebra II: trigonometric functions|Algebra II: probability and statistics`},
- {id:'sci', name:'Science', teacher:'Dr. Nova', short:'NOVA', look:'f', voice:'glassy', color:'#5be3a4', frame:'Next Generation Science Standards (NGSS)', units:
+ {id:'sci', name:'Science', teacher:'Teacher Ella', short:'ELLA', look:'f', voice:'glassy', color:'#5be3a4', frame:'Next Generation Science Standards (NGSS)', units:
  `Light and sound|Plant and animal parts|Patterns in the sky|Parents and offspring;
   Properties of matter|Habitats and biodiversity|Earth's landforms and water|Seeds and pollination;
   Forces and motion|Life cycles and traits|Weather and climate|Fossils and past environments;
@@ -38,7 +38,7 @@ const SUBJ = [
   Biology: cells and biochemistry|Biology: genetics and DNA|Biology: evolution|Biology: ecology;
   Chemistry: atoms and the periodic table|Chemistry: chemical bonding|Chemistry: reactions and stoichiometry|Chemistry: acids, bases and solutions;
   Physics: motion and forces|Physics: energy and momentum|Physics: electricity and magnetism|Physics: waves and light`},
- {id:'soc', name:'Social Studies and History', teacher:'Mr. Chronos', short:'CHRONOS', look:'m', voice:'buttery', color:'#f3c66e', frame:'C3 Framework for Social Studies', units:
+ {id:'soc', name:'Social Studies and History', teacher:'Teacher Jeremy', short:'JEREMY', look:'m', voice:'buttery', color:'#f3c66e', frame:'C3 Framework for Social Studies', units:
  `Me, my family and my school|Rules and good citizens|Maps and globes|Holidays and traditions;
   Communities: urban, suburban and rural|Producers and consumers|Map skills|Heroes and changemakers;
   Our local community and government|Native peoples of America|Goods and services|Regions of the United States;
@@ -50,7 +50,7 @@ const SUBJ = [
   World geography and cultures|Civics: how government works|Rights and responsibilities of citizens|Economics basics;
   World history: the age of revolutions|Industrialization and imperialism|The world wars|The Cold War and globalization;
   US history: Reconstruction to 1900|The Progressive Era and the 1920s|The Great Depression and World War II|Civil rights to the present`},
- {id:'cs', name:'Computer Science and AI', teacher:'Professor Atlas', short:'ATLAS', look:'m', voice:'rounded', color:'#47d7ff', frame:'CSTA K–12 Computer Science Standards', units:
+ {id:'cs', name:'Computer Science and AI', teacher:'Teacher Jeremy', short:'JEREMY', look:'m', voice:'rounded', color:'#47d7ff', frame:'CSTA K–12 Computer Science Standards', units:
  `Using a computer safely|Sequences and algorithms|Patterns and loops|Being kind online;
   Unplugged coding|Finding and fixing bugs|Data and pictographs|Digital citizenship;
   Block coding with loops|Events and conditions|How the internet works|Passwords and privacy;
@@ -62,7 +62,7 @@ const SUBJ = [
   Introduction to Artificial Intelligence|Programming fundamentals|Data science basics|Digital privacy;
   Object-oriented programming|Web development|Networks and the internet|AI agents;
   Computer science principles|Algorithms and data structures|Machine learning projects|Careers in computing`},
- {id:'spa', name:'Spanish', teacher:'Señora Luna', short:'LUNA', look:'f', voice:'airy', color:'#ff8fb1', frame:'ACTFL World-Readiness Standards', note:'Teach mainly in English, introducing Spanish words and phrases with their pronunciation and English meaning.', units:
+ {id:'spa', name:'Spanish', teacher:'Teacher Ella', short:'ELLA', look:'f', voice:'airy', color:'#ff8fb1', frame:'ACTFL World-Readiness Standards', note:'Teach mainly in English, introducing Spanish words and phrases with their pronunciation and English meaning.', units:
  `Greetings and colors|Numbers 1 to 20|My family|Classroom words;
   Animals and food|Days and months|Parts of the body|Simple songs and stories;
   My home|Weather and seasons|Numbers to 100|Clothing;
@@ -74,7 +74,7 @@ const SUBJ = [
   Spanish I: the present tense|Spanish I: the preterite|Spanish I: describing people and places|Spanish I: culture project;
   Spanish II: preterite and imperfect|Spanish II: commands|Spanish II: health and the body|Spanish II: Hispanic literature;
   Spanish III: the subjunctive mood|Spanish III: future and conditional|Spanish III: current events|Spanish III: film and art`},
- {id:'health', name:'Health and Wellness', teacher:'Coach Vita', short:'VITA', look:'f', voice:'glassy', color:'#7ee0c8', frame:'National Health Education Standards', units:
+ {id:'health', name:'Health and Wellness', teacher:'Teacher Ella', short:'ELLA', look:'f', voice:'glassy', color:'#7ee0c8', frame:'National Health Education Standards', units:
  `Healthy habits and handwashing|Feelings and friends|Safety at home and school|Food groups;
   Caring for teeth and hygiene|Exercise and play|Personal safety|Why sleep matters;
   Reading food labels|Managing emotions|Being a good friend|Germs and staying well;
@@ -86,7 +86,7 @@ const SUBJ = [
   Mental and emotional health|Nutrition and wellness|Preventing substance use|First aid and CPR basics;
   Healthy relationships and respect|Disease prevention|Health and the media|A personal fitness plan;
   Health careers|Community and public health|Navigating health care|Lifelong wellness`},
- {id:'art', name:'Visual Arts', teacher:'Ms. Muse', short:'MUSE', look:'f', voice:'airy', color:'#c9a8ff', frame:'National Core Arts Standards', units:
+ {id:'art', name:'Visual Arts', teacher:'Teacher Ella', short:'ELLA', look:'f', voice:'airy', color:'#c9a8ff', frame:'National Core Arts Standards', units:
  `Lines and shapes|Primary colors|Collage|Art from around the world;
   Patterns|Mixing colors|Clay and sculpture|Self-portraits;
   Texture|Warm and cool colors|Printmaking|Famous painters;
@@ -98,7 +98,7 @@ const SUBJ = [
   Art I: drawing foundations|Art I: color theory|Art I: 3D design|Art I: building a portfolio;
   Art II: painting|Art II: digital illustration|Art II: art history survey|Art II: portfolio development;
   Art III: finding your style|Art III: photography|Art III: planning an exhibition|Art III: the college portfolio`},
- {id:'music', name:'Music', teacher:'Maestro Aria', short:'ARIA', look:'m', voice:'buttery', color:'#ffc2e0', frame:'National Core Arts Standards (Music)', units:
+ {id:'music', name:'Music', teacher:'Teacher Jeremy', short:'JEREMY', look:'m', voice:'buttery', color:'#ffc2e0', frame:'National Core Arts Standards (Music)', units:
  `Beat and rhythm|High and low sounds|Singing together|Instruments of the orchestra;
   Quarter and eighth notes|Melody|Dynamics: loud and soft|Music from many cultures;
   Reading the staff|Recorder basics|Tempo|American folk songs;
@@ -110,7 +110,7 @@ const SUBJ = [
   Music theory I|Music history: Baroque and Classical|Music technology|Ensemble performance;
   Music theory II|Music history: Romantic to modern|Composition|Careers in music;
   Advanced music theory|Arranging music|American music traditions|Senior recital project`},
- {id:'fin', name:'Financial Literacy and Economics', teacher:'Mr. Mercer', short:'MERCER', look:'m', voice:'rounded', color:'#b6e36b', frame:'National Standards for Personal Financial Education', units:
+ {id:'fin', name:'Financial Literacy and Economics', teacher:'Teacher Jeremy', short:'JEREMY', look:'m', voice:'rounded', color:'#b6e36b', frame:'National Standards for Personal Financial Education', units:
  `Needs and wants|Coins and bills|Saving money|Jobs in my community;
   Earning money|Spending choices|Saving for a goal|What banks do;
   Budgeting basics|Making change|Goods and services|Giving and sharing;
@@ -122,7 +122,7 @@ const SUBJ = [
   Personal finance: budgeting|Paychecks and taxes|Banking and credit scores|Saving and investing;
   Economics: how markets work|Economics: money and banking|Economics: government and the economy|Global trade;
   Paying for college|Loans and interest|Investing and retirement|Business plan project`},
- {id:'eng', name:'Engineering and Technology', teacher:'Ms. Bolt', short:'BOLT', look:'f', voice:'glassy', color:'#ffb35c', frame:'NGSS Engineering Design and ITEEA Standards', units:
+ {id:'eng', name:'Engineering and Technology', teacher:'Teacher Ella', short:'ELLA', look:'f', voice:'glassy', color:'#ffb35c', frame:'NGSS Engineering Design and ITEEA Standards', units:
  `What engineers do|Building with simple materials|Pushes and pulls|Designing a paper bridge;
   Simple machines|The design process|Building a shelter|Measuring and testing;
   Levers and pulleys|Circuits with batteries|Designing a boat|Famous inventions;
