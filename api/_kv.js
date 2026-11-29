@@ -1,4 +1,4 @@
-// Shared helpers for the Knowledgeverse server functions. Secrets come only from Vercel environment variables.
+// Shared helpers for the Digital Valley Academy server functions. Secrets come only from Vercel environment variables.
 const crypto = require('crypto');
 const SB_URL = process.env.SUPABASE_URL || 'https://gpvobpwqqyvnpunbokvd.supabase.co';
 const SB_PUBLIC = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_vUbTYqatYuQfe_uWD3GfIA_jRJkWvYd';

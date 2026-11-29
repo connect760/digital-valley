@@ -1,4 +1,4 @@
-// Course catalogue shared with the Knowledgeverse page (generated from the page's catalogue).
+// Course catalogue shared with the Digital Valley Academy page (generated from the page's catalogue).
 /* ---------- school catalogue: 11 subjects × grades 1–11 × 4 units (typical US scope and sequence) ---------- */
 const GRADES = 11;
 const SUBJ = [

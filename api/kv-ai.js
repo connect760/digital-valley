@@ -3,9 +3,9 @@
 const {SB_URL, SB_SERVICE, send, body, member, limited, svc} = require('./_kv');
 const {SUBJ} = require('./_kv-catalog');
 const LESSON_MODEL = process.env.KV_LESSON_MODEL || 'claude-sonnet-5-5', ANSWER_MODEL = process.env.KV_ANSWER_MODEL || 'claude-haiku-5-5';
-const SAFETY = 'You are an AI teacher at Knowledgeverse Online School, which teaches children and teenagers in grades 1 to 11 using the typical United States curriculum. Stay a teacher: answer only school-learning questions, keep everything accurate, kind and age-appropriate, never ask for personal information, and if a student mentions being hurt, unsafe or very upset, gently tell them to talk to a parent, teacher or another trusted adult right away.';
+const SAFETY = 'You are an AI teacher at Digital Valley Academy, which teaches children and teenagers in grades 1 to 11 using the typical United States curriculum. Stay a teacher: answer only school-learning questions, keep everything accurate, kind and age-appropriate, never ask for personal information, and if a student mentions being hurt, unsafe or very upset, gently tell them to talk to a parent, teacher or another trusted adult right away.';
 function lessonPrompt(s, g, unit){ const words = g<=2 ? '35 to 55' : g<=5 ? '60 to 90' : '90 to 130';
-  return `Write one lesson for Knowledgeverse Online School, an online school that follows the typical United States school curriculum (${s.frame}).
+  return `Write one lesson for Digital Valley Academy, an online school that follows the typical United States school curriculum (${s.frame}).
 Subject: ${s.name}. Grade: ${g} (students about ${g+5} to ${g+6} years old). Unit: "${unit}".
 The lesson is spoken aloud by ${s.teacher}, an AI teacher, to one student. Write at a grade ${g} reading level: warm, clear, accurate, age-appropriate, plain text with no markdown and no emoji. ${s.note||''}
 Return ONLY valid JSON, no commentary, in exactly this shape:

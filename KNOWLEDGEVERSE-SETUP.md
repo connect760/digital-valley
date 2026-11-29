@@ -1,4 +1,4 @@
-# Knowledgeverse Online School: switching on natural voices and live AI teachers
+# Digital Valley Academy: switching on natural voices and live AI teachers
 
 The school lives at **/knowledgeverse/** on this site. Secret keys go ONLY into Vercel. Never paste them into chats, emails or code.
 

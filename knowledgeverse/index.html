@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="kv-base" content="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Knowledgeverse Online School</title>
+<title>Digital Valley Academy</title>
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2')}
@@ -14,7 +14,7 @@
 @font-face{font-family:'Sora';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/sora-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Sora';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/sora-latin-700-normal.woff2) format('woff2')}
 /* VOICE occasion: a visit to the library of the future, where an AI professor teaches in person; calm, confident, high-tech
-   IDEA the Knowledgeverse Library: towering shelves of light, a glowing atrium, a holographic professor projected above his dais
+   IDEA the Digital Valley Academy Library: towering shelves of light, a glowing atrium, a holographic professor projected above his dais
    PICTURE lobby: perspective library hall with light-shelves and a holo-globe; classroom: Professor Atlas as a living hologram
    COLOUR night-library graphite ground, holo-cyan for knowledge and the professor, warm gold for people and listening, coral for live speech
    TYPE Sora for titles and signage, Inter for reading
@@ -228,15 +228,16 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1
 .member b{color:#e8f6ff}.member .mrow{display:flex;gap:8px;flex-wrap:wrap}.member input{flex:1;min-width:150px;min-height:44px;border-radius:10px;border:1px solid #3a4d66;background:#060c16;color:#fff;padding:0 12px;font-size:16px}
 .member .btn{background:#0f1c2e;border-color:#2a4566;color:#e8f1ff}.member .err{color:#ff8f7a;font-size:13px}.member .err:empty{display:none}
 .member>span+button,.member>span:first-child+button{justify-self:start}
+@media (max-width:760px){.pass{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="lobby" id="welcome">
   <div id="lobbyArt" aria-hidden="true"></div>
   <div class="lobbyUI">
-    <div class="lbrand"><div class="orb" aria-hidden="true"></div><div><b>KNOWLEDGEVERSE</b><small>THE UNIVERSE OF HUMAN KNOWLEDGE</small></div></div>
+    <div class="lbrand"><div class="orb" aria-hidden="true"></div><div><b>DIGITAL VALLEY ACADEMY</b><small>ONLINE SCHOOL · GRADES 1–11</small></div></div>
     <div class="lcard">
-      <span class="kicker">Knowledgeverse Online School · United States curriculum</span>
+      <span class="kicker">Digital Valley Academy · United States curriculum</span>
       <h2>Explore. Learn. Experience. Discover.</h2>
       <p>An online school for grades 1 to 11. Choose your grade, pick from 11 subjects and learn face to face with AI teachers who explain out loud, answer your questions and check what you have learned.</p>
       <div class="halls">
@@ -251,7 +252,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1
         <label for="vGrade">Your grade<select id="vGrade"><option value="">Choose…</option></select></label>
         <div class="row"><button class="btn pri" type="submit">Enter the school with sound</button><button class="btn" type="button" id="quietBtn">Enter without sound</button></div>
         <span class="err" id="joinErr" role="alert"></span>
-        <span class="hint" style="grid-column:1/-1;color:#8ea3c0">The teachers are AI. Your name and grade are kept only on this device. Knowledgeverse is a learning platform, not an accredited school.</span>
+        <span class="hint" style="grid-column:1/-1;color:#8ea3c0">The teachers are AI. Your name and grade are kept only on this device. Digital Valley Academy is a learning platform, not an accredited school.</span>
       </form>
     </div>
     <p class="lfoot">Developed by Global Institute of People · A Digital Valley Institution</p>
@@ -260,20 +261,20 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1
 
 <div class="app" id="school" hidden>
   <header class="top">
-    <div class="brand"><div class="orb" aria-hidden="true"></div><div><b>KNOWLEDGEVERSE</b><small>Online School · United States curriculum</small></div></div>
+    <div class="brand"><div class="orb" aria-hidden="true"></div><div><b>DIGITAL VALLEY ACADEMY</b><small>Online School · United States curriculum</small></div></div>
     <div class="lesson"><h1 id="schTitle">Choose a subject</h1><div class="prog"><span id="stuLine"></span></div></div>
     <div class="tb"><span class="mode" id="aiMode2"><i></i><span>Checking AI…</span></span><label class="hint" for="gradeSel">Grade</label><select class="gsel" id="gradeSel"></select><button class="btn sm" id="changeStu">Change student</button></div>
   </header>
   <main class="sch">
     <div class="subjects" id="subjects" aria-label="Subjects"></div>
     <section class="panel units" id="units" aria-live="polite"></section>
-    <p class="notice">Units follow the usual order of US school courses, using the frameworks named on each subject. States and school districts set their own exact standards. Lessons are written by AI teachers and can contain mistakes. Check important facts with a teacher or textbook. Knowledgeverse is not an accredited school and does not award grades or diplomas.</p>
+    <p class="notice">Units follow the usual order of US school courses, using the frameworks named on each subject. States and school districts set their own exact standards. Lessons are written by AI teachers and can contain mistakes. Check important facts with a teacher or textbook. Digital Valley Academy is not an accredited school and does not award grades or diplomas.</p>
   </main>
 </div>
 
 <div class="app" id="app" hidden>
   <header class="top">
-    <div class="brand"><div class="orb" aria-hidden="true"></div><div><b>KNOWLEDGEVERSE</b><small id="crumb">Online School</small></div></div>
+    <div class="brand"><div class="orb" aria-hidden="true"></div><div><b>DIGITAL VALLEY ACADEMY</b><small id="crumb">Online School</small></div></div>
     <div class="lesson"><h1 id="lessonTitle"></h1><div class="prog"><span id="progTxt">0% complete</span><div class="bar" aria-hidden="true"><i id="progBar"></i></div></div></div>
     <div class="tb"><span class="mode" id="aiMode" title="How the AI teacher answers questions"><i></i><span>Checking AI…</span></span><button class="btn sm" id="fsBtn">Fullscreen</button><button class="btn sm" id="leaveBtn">Back to school</button></div>
   </header>
@@ -331,7 +332,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1
 <script>
 {
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const WELCOME = 'Welcome to Knowledgeverse! I am Professor Atlas, your AI professor. Today, we are exploring Artificial Intelligence, a technology that is transforming the future of humanity. You can interrupt me, ask questions and participate in this lesson at any time. Let’s begin!';
+const WELCOME = 'Welcome to Digital Valley Academy! I am Professor Atlas, your AI professor. Today, we are exploring Artificial Intelligence, a technology that is transforming the future of humanity. You can interrupt me, ask questions and participate in this lesson at any time. Let’s begin!';
 /* ---------- school catalogue: 11 subjects × grades 1–11 × 4 units (typical US scope and sequence) ---------- */
 const GRADES = 11;
 const SUBJ = [
@@ -519,7 +520,7 @@ const AI_CH = [
   say:[['Finally, let us look ahead. The timeline on the screen shows possibilities that researchers and educators are working towards, not certainties.','timeline'],
        ['In education, every learner could have a patient tutor like me, in their own language. In health, earlier diagnosis. In science, faster discovery of medicines and materials.','gains'],
        ['But the future is a choice. It depends on fairness, privacy, human oversight and making sure the benefits reach everyone, not only a few.','choices'],
-       ['That is why places like Knowledgeverse matter: when more people understand AI, more people can shape it. Choose the two priorities that matter most to you, and then test yourself with the quiz.','pick']],
+       ['That is why places like Digital Valley Academy matter: when more people understand AI, more people can shape it. Choose the two priorities that matter most to you, and then test yourself with the quiz.','pick']],
   points:[['Learning','A personal tutor for every learner, in every language.'],['Health','Earlier diagnosis and research at new speed.'],['Responsibility','Fairness, privacy and human oversight by design.'],['Access','Benefits shared widely, not held by a few.']],
   simple:'AI could help everyone learn, stay healthy and discover new things. To get there, people need to make sure it is fair, safe and available to all.',
   example:'Imagine a student in a village with no science teacher. With an AI tutor on a phone, she can learn chemistry in her own language, ask unlimited questions, and sit exams that open the door to university.',
@@ -695,7 +696,7 @@ requestAnimationFrame(face);
     <rect width="${W}" height="${H}" fill="url(#lsky)"/>${g}
     <rect x="${fx}" y="${ft[1]}" width="${fw[0]-fx}" height="${fw[1]-ft[1]}" fill="#061423" stroke="#1d4a66"/>
     <path d="M740 ${fw[1]} V390 a60 60 0 0 1 120 0 V${fw[1]}z" fill="url(#portal)" stroke="#8fe9ff" stroke-width="2" filter="url(#lg)"/>
-    <text x="800" y="${(+ft[1]) + 26}" text-anchor="middle" font-family="Sora" font-size="13" font-weight="600" letter-spacing="4" fill="#8fe9ff">KNOWLEDGEVERSE ONLINE SCHOOL</text>
+    <text x="800" y="${(+ft[1]) + 26}" text-anchor="middle" font-family="Sora" font-size="13" font-weight="600" letter-spacing="4" fill="#8fe9ff">DIGITAL VALLEY ACADEMY</text>
     ${beams}${globe}${motes}</svg>`; }
 
 
@@ -761,7 +762,7 @@ function fillVoices(){ const sel = $('#voiceSel'); if(!sel) return;
     sel.innerHTML = vs.length ? vs.map(v=>`<option value="${esc(v.name)}" ${cur && v.name===cur.name ? 'selected' : ''}>${esc(v.name.replace(/^(Microsoft|Google) /,''))}${vGender(v) ? ' · ' + g[vGender(v)] : ''}</option>`).join('') : '<option>Default voice</option>'; sel.disabled = !vs.length; }
   else { sel.innerHTML = '<option>No voice</option>'; sel.disabled = true; } }
 
-/* natural ElevenLabs voices through the Knowledgeverse server (signed-in members only; the key never reaches this page) */
+/* natural ElevenLabs voices through the Digital Valley Academy server (signed-in members only; the key never reaches this page) */
 const CLIPS = new Map();
 function elevenVoice(){ const s = store.get('kv_ev_' + T.id, null); return SRV && SRV.voices.some(v=>v.key===s) ? s : (SRV && SRV.teacherVoice[T.id]) || ''; }
 function elevenClip(text){ const voice = elevenVoice(), k = T.id + '|' + voice + '|' + text; if(CLIPS.has(k)) return CLIPS.get(k);
@@ -889,7 +890,7 @@ function drawQ(){ const Q = S.quiz, d = $('#demo'), N = QUIZ.length;
 function setMode(live, why){ aiLive = live; for(const id of ['#aiMode','#aiMode2']){ const m = $(id); m.className = 'mode ' + (live ? 'm-live' : 'm-demo'); m.querySelector('span').textContent = live ? 'Live AI teachers (Claude)' : 'Demonstration mode'; m.title = why || ''; } }
 function chatAdd(who, text, tag){ const d = document.createElement('div'); d.className = 'msg ' + who; if(tag){ const t = document.createElement('span'); t.className = 'tag ' + tag[0]; t.textContent = tag[1]; d.appendChild(t); } const b = document.createElement('span'); b.textContent = text; d.appendChild(b); $('#chat').appendChild(d); $('#chat').scrollTop = 1e6; return b; }
 function demoAnswer(q, kind){ const c = typeof S.ch==='number' && CH[S.ch] ? CH[S.ch] : CH[0], ql = q.toLowerCase();
-  if(!c) return 'This lesson needs live AI. Please open Knowledgeverse inside Claude to take it.';
+  if(!c) return 'This lesson needs live AI. Please open Digital Valley Academy inside Claude to take it.';
   if(kind==='simple') return c.simple; if(kind==='example') return c.example;
   if(kind==='prio') return 'Those are thoughtful choices. Each of them depends on people, not only on technology: on the rules we write, the data we choose, and who gets a seat at the table when AI is designed. Keep those priorities in mind as you continue learning.';
   for(const ch of [c, ...CH]) for(const [keys, ans] of (ch.faq||[])) if(keys.some(k=>ql.includes(k))) return ans;
@@ -899,7 +900,7 @@ async function ask(q, kind){
   if(kind!=='prio') chatAdd('me', q, ['', STU.name || 'You']); const g = gradeOf(), part = typeof S.ch==='number' && CH[S.ch] ? `, currently on "${CH[S.ch].t}"` : '';
   if(aiLive && SAMPLE){
     const bubble = chatAdd('at', 'Thinking…', ['t-live', `${T.teacher} · live answer (Claude)`]);
-    const rules = `You are ${T.teacher}, the AI ${T.name} teacher at Knowledgeverse Online School (by the Global Institute of People, a Digital Valley institution), which follows the typical United States school curriculum (${T.frame}). You are teaching grade ${g}, unit "${COURSE ? COURSE.unit : ''}"${part}. The student is in grade ${g} (about ${g+5} to ${g+6} years old)${STU.name ? ` and their first name is ${STU.name}` : ''}. Answer as a warm, patient teacher speaking aloud: plain spoken English at a grade ${g} level, no markdown, no lists, ${g<=3 ? '25 to 60' : '40 to 110'} words unless asked for more, one concrete example where helpful, and if useful end with one short question to check understanding. Be accurate and honest about uncertainty. Keep everything age-appropriate. If the student mentions being hurt, unsafe or very upset, kindly encourage them to talk to a parent, teacher or another trusted adult right away. ${T.note||''} ${kind==='simple' ? 'Explain the current part again much more simply.' : kind==='example' ? 'Give one vivid real-world example that illustrates the current part.' : ''}`;
+    const rules = `You are ${T.teacher}, the AI ${T.name} teacher at Digital Valley Academy (by the Global Institute of People, a Digital Valley institution), which follows the typical United States school curriculum (${T.frame}). You are teaching grade ${g}, unit "${COURSE ? COURSE.unit : ''}"${part}. The student is in grade ${g} (about ${g+5} to ${g+6} years old)${STU.name ? ` and their first name is ${STU.name}` : ''}. Answer as a warm, patient teacher speaking aloud: plain spoken English at a grade ${g} level, no markdown, no lists, ${g<=3 ? '25 to 60' : '40 to 110'} words unless asked for more, one concrete example where helpful, and if useful end with one short question to check understanding. Be accurate and honest about uncertainty. Keep everything age-appropriate. If the student mentions being hurt, unsafe or very upset, kindly encourage them to talk to a parent, teacher or another trusted adult right away. ${T.note||''} ${kind==='simple' ? 'Explain the current part again much more simply.' : kind==='example' ? 'Give one vivid real-world example that illustrates the current part.' : ''}`;
     const turns = [{role:'user', content:rules}, ...S.history.slice(-6), {role:'user', content:q}];
     thinking = true; setState();
     try{ const ctl = new AbortController(); S.askCtl = ctl;
@@ -918,7 +919,7 @@ function useLesson(L){
 function validLesson(L){ const mc = q=>q && typeof q.q==='string' && Array.isArray(q.options) && q.options.length>=2 && Number.isInteger(q.answer) && q.answer>=0 && q.answer<q.options.length;
   return L && typeof L.lead==='string' && Array.isArray(L.parts) && L.parts.length>=3 && L.parts.every(p=>p.heading && p.say && p.point && mc(p.check)) && Array.isArray(L.quiz) && L.quiz.length>=3 && L.quiz.every(mc); }
 function lessonPrompt(s, g, unit){ const words = g<=2 ? '35 to 55' : g<=5 ? '60 to 90' : '90 to 130';
-  return `Write one lesson for Knowledgeverse Online School, an online school that follows the typical United States school curriculum (${s.frame}).
+  return `Write one lesson for Digital Valley Academy, an online school that follows the typical United States school curriculum (${s.frame}).
 Subject: ${s.name}. Grade: ${g} (students about ${g+5} to ${g+6} years old). Unit: "${unit}".
 The lesson is spoken aloud by ${s.teacher}, an AI teacher, to one student. Write at a grade ${g} reading level: warm, clear, accurate, age-appropriate, plain text with no markdown and no emoji. ${s.note||''}
 Return ONLY valid JSON, no commentary, in exactly this shape:
@@ -944,7 +945,7 @@ function lessonFail(e){ const ctl = GEN; thinking = false; setState(); if(e && (
     $('#demo').innerHTML = `<div class="slide"><span class="sl-k">Lesson not ready</span><p class="sl-p" style="font-size:20px">${e && e.code==='sign_in' ? 'Please sign in again to take this lesson.' : e && e.code==='not_granted' ? 'Live AI was not allowed, so the teacher cannot write this lesson.' : e && e.code==='rate_limited' ? 'The AI teachers are busy right now. Please try again in a minute.' : 'Something went wrong while writing the lesson.'}</p><div class="row" style="justify-content:center"><button class="dbtn pri" id="genRetry">Try again</button><button class="dbtn" id="genBack">Back to school</button></div></div>`;
     $('#genRetry').onclick = ()=>openCourse(s, g, k); $('#genBack').onclick = goSchool; setSub('The lesson could not be prepared.', s.teacher); }
 function lessonUnavailable(){ CH = []; QUIZ = []; renderChapters(); $('#points').innerHTML = ''; $('#exercise').innerHTML = ''; $('#chTitle').textContent = COURSE.unit; $('#chLead').textContent = '';
-  $('#demo').innerHTML = `<div class="slide"><span class="sl-k">Live AI needed</span><p class="sl-p" style="font-size:20px">${esc(T.teacher)} writes this lesson live for your grade, and live AI is not available here.</p><p class="cap">Open Knowledgeverse inside Claude while signed in to take every unit. The full Introduction to AI course (grade 9 Computer Science) works everywhere.</p><div class="row" style="justify-content:center"><button class="dbtn pri" id="openAI">Open Introduction to AI</button><button class="dbtn" id="genBack">Back to school</button></div></div>`;
+  $('#demo').innerHTML = `<div class="slide"><span class="sl-k">Live AI needed</span><p class="sl-p" style="font-size:20px">${esc(T.teacher)} writes this lesson live for your grade, and live AI is not available here.</p><p class="cap">Open Digital Valley Academy inside Claude while signed in to take every unit. The full Introduction to AI course (grade 9 Computer Science) works everywhere.</p><div class="row" style="justify-content:center"><button class="dbtn pri" id="openAI">Open Introduction to AI</button><button class="dbtn" id="genBack">Back to school</button></div></div>`;
   $('#openAI').onclick = ()=>openCourse(SUBJ.find(x=>x.id==='cs'), 9, 0); $('#genBack').onclick = goSchool; setSub('This lesson needs live AI.', T.teacher); }
 
 /* ---------- school ---------- */
@@ -1035,12 +1036,12 @@ setTeacher(SUBJ[4]); setMode(false, 'Checking whether live AI is allowed here.')
     $('#micBtn').hidden = false; $('#micNote').dataset.base = 'Tap the microphone to ask by voice, then tap again to send. Or type.'; $('#micNote').textContent = $('#micNote').dataset.base; }
   else setupMic();
   if(sample){ SAMPLE = sample; setMode(true, 'Lessons and answers come from Claude. The first one asks your permission.'); }
-  else if(window.KV_ATLAS_ENDPOINT){ SAMPLE = async (turns, o)=>{ const r = await fetch(window.KV_ATLAS_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({messages:turns})}); if(!r.ok) throw {code:'upstream_error'}; const j = await r.json(); o && o.onText && o.onText({text:j.text, delta:j.text}); return {text:j.text}; }; setMode(true, 'Answers come from the Knowledgeverse server.'); }
+  else if(window.KV_ATLAS_ENDPOINT){ SAMPLE = async (turns, o)=>{ const r = await fetch(window.KV_ATLAS_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({messages:turns})}); if(!r.ok) throw {code:'upstream_error'}; const j = await r.json(); o && o.onText && o.onText({text:j.text, delta:j.text}); return {text:j.text}; }; setMode(true, 'Answers come from the Digital Valley Academy server.'); }
   else setMode(false, 'Live AI is not available here, so only the built course and scripted answers work.');
   if(!$('#school').hidden) renderUnits();
 })();
 
-/* ---------- Knowledgeverse server (Vercel site): member sign-in, Claude lessons and answers, natural voices ---------- */
+/* ---------- Digital Valley Academy server (Vercel site): member sign-in, Claude lessons and answers, natural voices ---------- */
 async function memberToken(){ const {data} = await DVB.sb.auth.getSession(); if(!data.session) throw {code:'sign_in'}; return data.session.access_token; }
 async function serverPost(path, payload, signal){ const r = await fetch(path, {method:'POST', signal, headers:{'Content-Type':'application/json', Authorization:'Bearer ' + await memberToken()}, body:JSON.stringify(payload)});
   let j = {}; try{ j = await r.json(); }catch(e){} if(!r.ok) throw {code:j.error || 'server'}; return j; }
@@ -1061,7 +1062,7 @@ async function startServer(){
   try{ await loadScript(LIB + 'supabase.js'); await loadScript(LIB + 'dv-backend.js'); const {data} = await DVB.sb.auth.getSession(); MEMBER = data.session ? {email:data.session.user.email} : null; }catch(e){ MEMBER = null; }
   memberUI(); if(!MEMBER) return false;
   if(SRV.voice){ V.kind = 'eleven'; $('#voiceNote').textContent = 'Voice: natural ElevenLabs teacher voices. Change a teacher’s voice in the Voice list.'; fillVoices(); }
-  if(SRV.ai){ SAMPLE = serverSample; setMode(true, 'Lessons and answers come from Claude through the Knowledgeverse server.'); }
+  if(SRV.ai){ SAMPLE = serverSample; setMode(true, 'Lessons and answers come from Claude through the Digital Valley Academy server.'); }
   return SRV.ai || SRV.voice; }
 
 }
