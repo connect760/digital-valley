@@ -23,10 +23,10 @@ const VOICES = {
   warren:  {id:'7QN34D2r3hCNwbOYIeK0', name:'Warren', g:'m', d:'laid-back, cool'}};
 // Two voices only: one American female voice for the women teachers and one American male voice for the men.
 // Chosen from the school's ElevenLabs account (both labelled American, made for educational narration):
-//   Bella - Professional, Bright, Warm (female) and Jeremy - Warm, Trustworthy, Sincere (male).
+//   Ella - Soft Soothing Female Voice (female, American) and Jeremy - Warm, Trustworthy, Sincere (male).
 // To change them, set KV_VOICE_FEMALE and KV_VOICE_MALE (voice ids) in Vercel.
 const TEACHER_GENDER = {ela:'f', sci:'f', spa:'f', health:'f', art:'f', eng:'f', math:'m', soc:'m', cs:'m', music:'m', fin:'m'};
-const DEFAULT_VOICE = {f:{id:'hpp4J3VqNfWAUOO0d1Us', name:'Bella'}, m:{id:'EwzF7Z2UMSib9JaKx0Kg', name:'Jeremy'}};
+const DEFAULT_VOICE = {f:{id:'MX0URTwXZSc0YLXuD9IN', name:'Ella'}, m:{id:'EwzF7Z2UMSib9JaKx0Kg', name:'Jeremy'}};
 const ENV_VOICE = {f: process.env.KV_VOICE_FEMALE || '', m: process.env.KV_VOICE_MALE || ''};
 let ACC = {at:0, pick:null};
 async function accountVoices(){ const KEY = process.env.ELEVENLABS_API_KEY; if(!KEY) return null; if(ACC.pick && Date.now() - ACC.at < 3600e3) return ACC;
