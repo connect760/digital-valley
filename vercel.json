@@ -1,53 +1,79 @@
 {
-  "functions": {
-    "api/kv-ai.js": {
-      "maxDuration": 300
-    },
-    "api/kv-tts.js": {
-      "maxDuration": 60
-    },
-    "api/kv-status.js": {
-      "maxDuration": 10
-    },
-    "api/kv-admin.js": {
-      "maxDuration": 300
-    }
-  },
-  "headers": [
-    {
-      "source": "/(lib|fonts|avatars)/(.*)",
+  "services": {
+    "site": {
+      "root": "./",
+      "functions": {
+        "api/kv-ai.js": {
+          "maxDuration": 300
+        },
+        "api/kv-tts.js": {
+          "maxDuration": 60
+        },
+        "api/kv-status.js": {
+          "maxDuration": 10
+        },
+        "api/kv-admin.js": {
+          "maxDuration": 300
+        }
+      },
       "headers": [
         {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800"
+          "source": "/(lib|fonts|avatars)/(.*)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=604800"
+            }
+          ]
+        }
+      ],
+      "rewrites": [
+        {
+          "source": "/academy",
+          "destination": "/knowledgeverse/index.html"
+        },
+        {
+          "source": "/academy/",
+          "destination": "/knowledgeverse/index.html"
         }
       ]
+    },
+    "promoters": {
+      "root": "promoters/",
+      "framework": "nextjs",
+      "buildCommand": "npm run vercel-build"
     }
-  ],
+  },
   "rewrites": [
     {
-      "source": "/academy",
-      "destination": "/knowledgeverse/index.html"
-    },
-    {
-      "source": "/academy/",
-      "destination": "/knowledgeverse/index.html"
-    },
-    {
       "source": "/promoters",
-      "destination": "https://dv-promoter.vercel.app/promoters"
+      "destination": {
+        "service": "promoters"
+      }
     },
     {
-      "source": "/promoters/:path*",
-      "destination": "https://dv-promoter.vercel.app/promoters/:path*"
+      "source": "/promoters/(.*)",
+      "destination": {
+        "service": "promoters"
+      }
     },
     {
       "source": "/promoter",
-      "destination": "https://dv-promoter.vercel.app/promoters"
+      "destination": {
+        "service": "promoters"
+      }
     },
     {
-      "source": "/promoter/:path*",
-      "destination": "https://dv-promoter.vercel.app/promoters/:path*"
+      "source": "/promoter/(.*)",
+      "destination": {
+        "service": "promoters"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "site"
+      }
     }
   ]
 }
