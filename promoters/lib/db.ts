@@ -10,6 +10,12 @@ async function createPool() {
   // Use a session-mode connection (Supabase session pooler, port 5432) so this setting holds.
   const schema = schemaName();
   if (schema) p.on('connect', (c) => { c.query(`SET search_path TO ${schema}, public, extensions`); });
+  // On the live site, make sure the tables and basics exist (cheap when already done).
+  if (process.env.VERCEL) {
+    const { migrate, liveSetup } = await import('./setup.mjs');
+    const c = await p.connect();
+    try { await migrate(c); await liveSetup(c); } finally { c.release(); }
+  }
   return p;
 }
 export async function q<T extends QueryResultRow = any>(sql: string, params: unknown[] = []): Promise<T[]> {

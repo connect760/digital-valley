@@ -6,8 +6,18 @@
 import pg from 'pg';
 const LOCAL = 'postgres://dv:dv@localhost:5432/dvpromoters';
 let cached, rpcConfig;
+// On the live Vercel site with no database settings: prove to Supabase (function promoters-db-config) that this is
+// the production digital-valley deployment, using Vercel's signed OIDC identity token, and receive the app's login.
+const CONFIG_FUNCTION = 'https://gpvobpwqqyvnpunbokvd.supabase.co/functions/v1/promoters-db-config';
+async function viaVercelIdentity() {
+  let token = process.env.VERCEL_OIDC_TOKEN;
+  if (!token) { const { getVercelOidcToken } = await import('@vercel/oidc'); token = await getVercelOidcToken(); }
+  const r = await fetch(CONFIG_FUNCTION, { method: 'POST', headers: { 'x-vercel-oidc': token } });
+  if (!r.ok) throw new Error(`Supabase refused the promoter database login (HTTP ${r.status}).`);
+  return (rpcConfig = await r.json());
+}
 export function schemaName() {
-  const s = process.env.DB_SCHEMA || (process.env.DATABASE_URL ? '' : (process.env.PROMOTERS_DB_PASSWORD || process.env.SUPABASE_URL ? 'promoters' : ''));
+  const s = process.env.DB_SCHEMA || (process.env.DATABASE_URL ? '' : (process.env.PROMOTERS_DB_PASSWORD || process.env.SUPABASE_URL || process.env.VERCEL ? 'promoters' : ''));
   if (s && !/^[a-z_][a-z0-9_]*$/.test(s)) throw new Error('bad DB_SCHEMA');
   return s;
 }
@@ -17,6 +27,7 @@ async function candidates() {
   // The app's own Supabase login (role promoters_app, which can only use the promoters schema): only its password is secret.
   if (process.env.PROMOTERS_DB_PASSWORD) return poolerUrls({ user: 'promoters_app', ref: 'gpvobpwqqyvnpunbokvd', region: 'ap-northeast-1', password: process.env.PROMOTERS_DB_PASSWORD });
   const base = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if ((!base || !key) && process.env.VERCEL) return poolerUrls(await viaVercelIdentity());
   if (!base || !key) return [LOCAL];
   const headers = { apikey: key, 'Content-Type': 'application/json' };
   if (key.startsWith('eyJ')) headers.Authorization = `Bearer ${key}`;
@@ -62,4 +73,4 @@ export async function bootstrapAdmin() {
   return { email: 'admin@digitalvalley.space', passwordHash: 'scrypt$184763d097614cdc1edb2d4c932becf6$caf42d024d15dcf9c68b5c4fd89f41de95e53f1361171e26e1f96a3540b8b8166cb45f9673569516136072a440cca1bd8fba0f07769a426827ae25780781159f', temporary: true };
 }
 // True when this environment has some way to reach a real database (used to skip setup on preview builds without one).
-export const hasDatabaseConfig = () => !!(process.env.DATABASE_URL || process.env.PROMOTERS_DB_PASSWORD || (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY));
+export const hasDatabaseConfig = () => !!(process.env.DATABASE_URL || process.env.PROMOTERS_DB_PASSWORD || (process.env.VERCEL_ENV === 'production') || (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY));
