@@ -51,7 +51,7 @@ Postgres as the job queue (`agent_jobs`) + Vercel Cron (daily) — no Redis need
 
 * Hosting: the `digital-valley` Vercel project, service `godi` (see root `vercel.json`), path `/godi`, cron `/godi/api/cron` daily 02:00 UTC.
 * Database: Supabase project `gpvobpwqqyvnpunbokvd`, private schema `godi`, owned by role `godi_app` (no access to other schemas; RLS on, no grants to `anon`/`authenticated`).
-* Connection: the app reads its login from Supabase via `rpc/godi_db_config` (service key only) using the project's existing `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`, or `GODI_DB_PASSWORD` directly.
+* Connection: the app proves it is the production `digital-valley` Vercel deployment with Vercel's signed OIDC token to the Supabase function `godi-db-config` (source in `supabase/functions/`), which returns the `godi_app` login from Vault. Alternatives: `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (rpc `godi_db_config`) or `GODI_DB_PASSWORD`.
 * On first request the app applies migrations and live setup itself.
 
 Recommended Vercel environment variables (Project → Settings → Environment Variables):
