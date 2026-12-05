@@ -6,14 +6,15 @@
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
-    "db:migrate": "node scripts/migrate.mjs",
+    "db:migrate": "node scripts/gen-migrations.mjs && node scripts/migrate.mjs",
     "db:seed": "node scripts/seed.mjs",
     "test": "node --test --test-concurrency=1 tests/e2e.test.mjs",
-    "vercel-build": "node scripts/build-setup.mjs && next build",
+    "vercel-build": "node scripts/gen-migrations.mjs && node scripts/build-setup.mjs && next build",
     "db:setup-live": "node scripts/setup-live.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
+    "@vercel/oidc": "^5.0.1",
     "next": "^16.5.0",
     "pg": "^8.23.1",
     "react": "^19.3.1",
