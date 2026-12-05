@@ -6,7 +6,7 @@ import { DEFAULT_SETTINGS, PROGRAMME } from './programme.mjs';
 
 export async function migrate(client, log = console.log) {
   const s = schemaName();
-  if (s) { await client.query(`CREATE SCHEMA IF NOT EXISTS ${s}`); await client.query(`SET search_path TO ${s}, public, extensions`); }
+  if (s) { await client.query(`DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = '${s}') THEN EXECUTE 'CREATE SCHEMA ${s}'; END IF; END $$`); await client.query(`SET search_path TO ${s}, public, extensions`); }
   await client.query('BEGIN');
   try {
     await client.query('SELECT pg_advisory_xact_lock(904417)');

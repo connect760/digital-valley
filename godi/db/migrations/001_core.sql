@@ -1,7 +1,7 @@
 -- GODI 2.0 core schema. Runs inside the app's own schema (search_path set by the migrator).
 -- Every personal-data table carries timestamps, provenance (source_id / is_demo) and is reachable only by the app's
 -- server connection (see 002_lockdown.sql).
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
+-- gen_random_uuid() is built into PostgreSQL 13+; no extension needed (the app role cannot create extensions).
 
 -- ---------- Organisation, people, access ----------
 CREATE TABLE organizations (
