@@ -34,20 +34,20 @@
       "destination": "/knowledgeverse/index.html"
     },
     {
-      "source": "/promoter",
-      "destination": "https://dv-promoter.vercel.app/promoter"
-    },
-    {
-      "source": "/promoter/:path*",
-      "destination": "https://dv-promoter.vercel.app/promoter/:path*"
-    },
-    {
       "source": "/promoters",
-      "destination": "https://dv-promoter.vercel.app/promoter"
+      "destination": "https://dv-promoter.vercel.app/promoters"
     },
     {
       "source": "/promoters/:path*",
-      "destination": "https://dv-promoter.vercel.app/promoter/:path*"
+      "destination": "https://dv-promoter.vercel.app/promoters/:path*"
+    },
+    {
+      "source": "/promoter",
+      "destination": "https://dv-promoter.vercel.app/promoters"
+    },
+    {
+      "source": "/promoter/:path*",
+      "destination": "https://dv-promoter.vercel.app/promoters/:path*"
     }
   ]
 }
