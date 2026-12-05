@@ -32,6 +32,22 @@
     {
       "source": "/academy/",
       "destination": "/knowledgeverse/index.html"
+    },
+    {
+      "source": "/promoter",
+      "destination": "https://dv-promoter.vercel.app/promoter"
+    },
+    {
+      "source": "/promoter/:path*",
+      "destination": "https://dv-promoter.vercel.app/promoter/:path*"
+    },
+    {
+      "source": "/promoters",
+      "destination": "https://dv-promoter.vercel.app/promoter"
+    },
+    {
+      "source": "/promoters/:path*",
+      "destination": "https://dv-promoter.vercel.app/promoter/:path*"
     }
   ]
 }
