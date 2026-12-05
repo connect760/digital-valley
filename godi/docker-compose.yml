@@ -1,0 +1,20 @@
+# Local stack: Postgres + GODI.  docker compose up --build  →  http://localhost:3001/godi
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: godi }
+    volumes: [godi-db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 3s, retries: 20 }
+    ports: ["5432:5432"]
+  app:
+    build: .
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/godi
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: change-me-now-2026
+      PAYMENT_WEBHOOK_SECRET: local-dev-secret
+      CRON_SECRET: local-cron-secret
+      ALLOWED_ORIGINS: localhost:3001
+    ports: ["3001:3001"]
+volumes: { godi-db: {} }

@@ -1,0 +1,33 @@
+name: GODI CI
+on:
+  push: { paths: ['godi/**', '.github/workflows/godi-ci.yml'] }
+  pull_request: { paths: ['godi/**'] }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: godi } }
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: godi }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/godi
+      ADMIN_EMAIL: admin@gip.test
+      ADMIN_PASSWORD: AdminPass2026!
+      PAYMENT_WEBHOOK_SECRET: testsecret
+      CRON_SECRET: cronsecret
+      ALLOWED_ORIGINS: localhost:3001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci || npm install
+      - run: npm test
+      - run: npx tsc --noEmit
+      - run: npm run db:migrate
+      - run: npm run build
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: (npm start &) && npx wait-on http://localhost:3001/godi/login
+      - run: npm run test:e2e

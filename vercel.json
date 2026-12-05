@@ -42,9 +42,26 @@
       "root": "promoters/",
       "framework": "nextjs",
       "buildCommand": "npm run vercel-build"
+    },
+    "godi": {
+      "root": "godi/",
+      "framework": "nextjs",
+      "buildCommand": "npm run vercel-build"
     }
   },
   "rewrites": [
+    {
+      "source": "/godi",
+      "destination": {
+        "service": "godi"
+      }
+    },
+    {
+      "source": "/godi/(.*)",
+      "destination": {
+        "service": "godi"
+      }
+    },
     {
       "source": "/promoters",
       "destination": {
@@ -74,6 +91,12 @@
       "destination": {
         "service": "site"
       }
+    }
+  ],
+  "crons": [
+    {
+      "path": "/godi/api/cron",
+      "schedule": "0 2 * * *"
     }
   ]
 }
