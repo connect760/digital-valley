@@ -2,7 +2,9 @@ import Link from 'next/link';
 import { publicEnquiryAction } from '@/app/actions';
 import { setting } from '@/lib/db';
 import { PROGRAMME, CONSENT_WORDING } from '@/lib/programme.mjs';
+import Script from 'next/script';
 import { Advisor } from '@/components/Advisor';
+const VOICE_AGENT_ID = process.env.NEXT_PUBLIC_GODI_VOICE_AGENT_ID || 'agent_8701m93sq5vne51a24fgx62s4b0e';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'AI Architect & Strategic Advisor Certification — Global Institute of People', description: 'Develop the strategic and technical capability to design, evaluate and deploy intelligent systems. 30 days of self-study. USD 400.', robots: { index: true } };
 
@@ -94,7 +96,12 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
       {/* Advisor + Apply */}
       <section className="border-t border-line bg-ink-900/60">
         <div className="max-w-[1200px] mx-auto px-5 py-16 grid lg:grid-cols-2 gap-8 items-start">
-          <div id="advisor" className="scroll-mt-20"><Advisor /></div>
+          <div id="advisor" className="scroll-mt-20 grid gap-3"><Advisor />
+            <p className="text-[13px] text-muted">Prefer to talk? Use the voice button at the bottom of the page — it is the same AI advisor, by voice (ElevenLabs). It will ask your permission before saving anything.</p>
+            {/* @ts-expect-error custom element from the ElevenLabs widget */}
+            <elevenlabs-convai agent-id={VOICE_AGENT_ID}></elevenlabs-convai>
+            <Script src="https://unpkg.com/@elevenlabs/convai-widget-embed" strategy="lazyOnload" />
+          </div>
           <div id="apply" className="scroll-mt-20">
             <h2 className="font-display text-[28px] sm:text-[34px] font-semibold tracking-tight">Apply for admission</h2>
             <p className="text-soft mt-2 mb-6 text-[15px]">Takes two minutes. Admissions reviews every application personally and replies by your preferred method.</p>
