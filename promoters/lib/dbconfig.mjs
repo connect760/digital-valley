@@ -54,3 +54,5 @@ export async function bootstrapAdmin() {
   if (rpcConfig?.admin_email && rpcConfig?.admin_password) return { email: rpcConfig.admin_email, password: rpcConfig.admin_password, temporary: true };
   return null;
 }
+// True when this environment has some way to reach a real database (used to skip setup on preview builds without one).
+export const hasDatabaseConfig = () => !!(process.env.DATABASE_URL || (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY));

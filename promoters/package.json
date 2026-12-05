@@ -9,7 +9,7 @@
     "db:migrate": "node scripts/migrate.mjs",
     "db:seed": "node scripts/seed.mjs",
     "test": "node --test --test-concurrency=1 tests/e2e.test.mjs",
-    "vercel-build": "node scripts/migrate.mjs && node scripts/setup-live.mjs && next build",
+    "vercel-build": "node scripts/build-setup.mjs && next build",
     "db:setup-live": "node scripts/setup-live.mjs"
   },
   "dependencies": {
