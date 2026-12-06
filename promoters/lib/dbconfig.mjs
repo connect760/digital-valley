@@ -59,7 +59,7 @@ export async function scriptClient() {
   const client = new pg.Client({ connectionString: url, ssl: sslFor(url) });
   await client.connect();
   const s = schemaName();
-  if (s) { await client.query(`CREATE SCHEMA IF NOT EXISTS ${s}`); await client.query(`SET search_path TO ${s}, public, extensions`); }
+  if (s) { if (!(await client.query('SELECT 1 FROM pg_namespace WHERE nspname=$1', [s])).rowCount) await client.query(`CREATE SCHEMA ${s}`); await client.query(`SET search_path TO ${s}, public, extensions`); }
   return client;
 }
 // First administrator: ADMIN_EMAIL / ADMIN_PASSWORD, or the one-time login stored in Supabase Vault
