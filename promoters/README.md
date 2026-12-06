@@ -95,3 +95,9 @@ The main site (repo `connect760/digital-valley`) proxies `/promoters/*` to this 
 4. Merge the main-site PR that adds the `/promoters` rewrite.
 5. Sign in as the administrator → People: add supervisors, the enrolment officer and the safeguarding lead.
    Recruitment: accept applications and press **Create her account**. Each new account gets a one-time password and must set her own at first sign-in.
+
+### Live database connection (digital-valley project)
+The live site needs no database settings in Vercel. At build and at run time the app sends its Vercel OIDC identity
+token to the Supabase function `promoters-db-config`, which answers only production deployments of this project with
+the login for the private `promoters` schema (role `promoters_app`, password kept in Supabase Vault).
+On first use the app creates its tables, the 12 training modules, 10 teams and a one-time administrator login.
