@@ -2,13 +2,13 @@
    Any planet describes its district as a layout (frontage buildings, cross streets, flagship store,
    window displays, spawn and intro) and gets the same street, shop interior, product showcase,
    lighting presets, probes and quality standards. See ./standards.js and ../../ARCHITECTURE.md. */
-import { K, ent, sunLight, pointLight, generateBatches, rng } from '../kit.js';
+import { K, ent, sunLight, pointLight, generateBatches, rng, prim, sign } from '../kit.js';
 import { building } from './arch.js';
 import { buildStreet, LAMPS, ROAD, WALK, LINE } from './street.js';
 import { buildInterior, interiorWalk } from './interior.js';
 import { buildTraffic, buildPedestrians } from './traffic.js';
 import { bakeProbe, PRESETS, skyFn, sunDir, interiorFn, studioFn, jewelFn } from './lighting.js';
-import { setJewelEnv } from './materials.js';
+import { setJewelEnv, PRESET } from './materials.js';
 import { EMISSIVE_MATS } from './arch.js';
 import { BUILD } from './products.js';
 import * as Models from '../models.js';
@@ -42,7 +42,20 @@ export async function buildDistrict(app, step, L) {
       const corner = B.z1 === B1 ? (B.side > 0 ? '+x' : '-x') : B.z0 === B0 ? (B.side > 0 ? '-x' : '+x') : null;
       const out = building(holder, { id: B.id, type: B.type, w: f.w, depth: DEPTH, floors: B.floors, seed: i * 11 + 3, mansard: B.mansard, corner, baseH: BASE, interiorH: B.walkIn ? 7.5 : 0,
         storefront: { style: B.style, brand: B.brand, sub: B.sub, accent: B.accent, serif: B.serif, awning: B.awning, walkIn: !!B.walkIn } });
-      if (B.walkIn) { S.interior = buildInterior(holder, { w: f.w, brand: B.brand }); S.flagship = B; S.doorX = out.sf.doorX; }
+      if (B.walkIn) { S.interior = buildInterior(holder, { w: f.w, brand: B.brand }); S.flagship = B; S.doorX = out.sf.doorX;
+        // flagship windows: lit plinths with display-scale pieces that read from across the avenue
+        const inner = f.w - 1.8, KINDS = [['solitaire', 'p-ring', 'platinum'], ['halo', 'p-halo', 'platinum'], ['eternity', 'p-eternity', 'gold'], ['solitaire', 'p-ring-gold', 'gold']];
+        for (let k = 0, n = 0; k < out.sf.bays; k++) { if (k === out.sf.door) continue; const cx = -inner / 2 + (k + .5) * out.sf.bw, [kind, pid, metal] = KINDS[n++ % KINDS.length];
+          const pl = ent('window-plinth', holder, [cx, 0, -1.1]);
+          prim('cylinder', pl, [0, .55, 0], [.55, 1.1, .55], PRESET.polishedStone([.5, .5]), null, false); prim('cylinder', pl, [0, 1.11, 0], [.6, .02, .6], PRESET.brass(), null, false);
+          const h = ent('window-piece', pl, [0, 1.13, 0]); h.setLocalScale(16, 16, 16); const built = BUILD[kind](h, metal); h.tags.add('spin-slow');
+          S.items.push({ kind, productId: pid, holder: h, built });
+          if (!lowEnd) { const l = pointLight(pl, [0, 2.3, .6], '#f4f6ff', 2.2, 3.2); S.windowLights = (S.windowLights || []).concat(l); } }
+        // projecting blade signs either side of the entrance, legible along the avenue
+        const bx = out.sf.doorX + out.sf.bw / 2 + .1, draw = (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = 'rgba(18,14,10,.92)'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e8c77a'; g.lineWidth = 6; g.strokeRect(6, 6, w - 12, h - 12);
+          g.fillStyle = '#e8c77a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `400 ${h * .3}px Georgia, serif`; g.fillText(B.brand.toUpperCase(), w / 2, h * .36); g.font = `600 ${h * .14}px Inter, sans-serif`; g.fillStyle = '#f3ead8'; g.fillText('DIAMONDS · JEWELLERY · OPEN', w / 2, h * .72); };
+        for (const ry of [90, -90]) sign(holder, 2.8, 1, draw, [bx, 4.6, 1.5], ry, { px: 200, glow: 1.4 });
+      }
       // window displays (added after batching so items can turn)
       const WD = (L.windowDisplays || {})[B.merchant];
       if (WD && WD.kind === 'watch') for (const bay of out.sf.bayGroups) { const h = ent('disp', bay, [0, 1.3, -1.2]); h.setLocalScale(6, 6, 6); BUILD.watch(h); h.tags.add('spin-slow'); S.items.push({ kind: 'watch', productId: WD.productId, holder: h, built: { focus: [0, 0, 0], dist: .12, name: 'Dress watch' } }); }
@@ -89,7 +102,8 @@ export async function buildDistrict(app, step, L) {
   if (FB) { const IW = interiorWalk(FB.z1 - FB.z0);
     S.walk.rects.push(rectW(FB, [S.doorX - 1.1, S.doorX + 1.1, -1.2, .5]), rectW(FB, IW.floor)); S.walk.blocks.push(...IW.blocks.map(b => rectW(FB, b)));
     S.inside = (x, z) => { const [lx, lz] = toLocal(FB, x, z); return lz < -.4 && Math.abs(lx) < (FB.z1 - FB.z0) / 2 - .9; };
-    S.enterView = { pos: toWorld(FB, S.doorX * .4, 1.7, -4.6), look: toWorld(FB, 0, 1.2, -8.4) }; }
+    S.enterView = { pos: toWorld(FB, S.doorX * .4, 1.7, -4.6), look: toWorld(FB, 0, 1.2, -8.4) };
+    S.doorView = { pos: toWorld(FB, S.doorX, 1.7, 7), look: toWorld(FB, S.doorX, 2.2, 0) }; }
   else S.inside = () => false;
   S.isFree = (x, z) => S.walk.rects.some(([a, b, c, d]) => x >= a && x <= b && z >= c && z <= d) && !S.walk.blocks.some(([a, b, c, d]) => x >= a && x <= b && z >= c && z <= d);
   S.applyPreset = name => applyPreset(S, name);

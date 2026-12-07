@@ -46,7 +46,7 @@
     ],
     [
      "Cut",
-     "57 facets, ideal proportions: table 57 %, crown 34.5\u00b0, pavilion 40.8\u00b0"
+     "57 facets, ideal proportions: table 57 %, crown 34.5°, pavilion 40.8°"
     ],
     [
      "Metal",
@@ -81,6 +81,64 @@
    "desc": "Demonstration product."
   },
   {
+   "id": "p-eternity",
+   "merchant": "demo-jeweller",
+   "demo": true,
+   "name": "Eternity band, 22 round brilliants (demo)",
+   "model": "eternity",
+   "price": 3600,
+   "currency": "USD",
+   "mode": "buy",
+   "specs": [
+    [
+     "Stones",
+     "22 round brilliants, about 1.1 ct total (illustrative)"
+    ],
+    [
+     "Band",
+     "2.4 mm, platinum or yellow gold (illustrative)"
+    ],
+    [
+     "Certificate",
+     "A real merchant must upload a grading report before listing"
+    ]
+   ],
+   "desc": "Demonstration product. Diamonds set all the way round the band."
+  },
+  {
+   "id": "p-halo",
+   "merchant": "demo-jeweller",
+   "demo": true,
+   "name": "Halo engagement ring, 1 ct centre, platinum (demo)",
+   "model": "halo",
+   "price": 8900,
+   "currency": "USD",
+   "mode": "buy",
+   "specs": [
+    [
+     "Centre stone",
+     "Round brilliant, about 1.0 ct (illustrative)"
+    ],
+    [
+     "Halo",
+     "16 round brilliants, about 0.25 ct total (illustrative)"
+    ],
+    [
+     "Shoulders",
+     "10 pavé-set brilliants"
+    ],
+    [
+     "Metal",
+     "Platinum (illustrative)"
+    ],
+    [
+     "Certificate",
+     "A real merchant must upload a grading report before listing"
+    ]
+   ],
+   "desc": "Demonstration product. A centre diamond framed by a halo of small stones. Drag to turn it, pinch or scroll to zoom."
+  },
+  {
    "id": "p-pendant",
    "merchant": "demo-jeweller",
    "demo": true,
@@ -105,7 +163,7 @@
    "id": "p-earrings",
    "merchant": "demo-jeweller",
    "demo": true,
-   "name": "Stud earrings, 2 \u00d7 0.5 ct (demo)",
+   "name": "Stud earrings, 2 × 0.5 ct (demo)",
    "model": "studs",
    "price": 0,
    "currency": "USD",

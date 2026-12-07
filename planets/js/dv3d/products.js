@@ -59,4 +59,18 @@ export function watch(parent) {
   for (const y of [1, -1]) { prim('box', root, [0, y * 34 * s, -2 * s], [19 * s, 24 * s, 3.4 * s], strap, null, false); }
   return { root, focus: [0, 0, 0], dist: .12, name: 'Dress watch' };
 }
-export const BUILD = { solitaire, pendant, studs, bracelet, watch };
+/* halo ring: 1 ct centre stone ringed by 16 small brilliants, pavé shoulders */
+export function halo(parent, metal = 'platinum') {
+  const r = solitaire(parent, metal), M = PRESET[metal]();
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; stone(r.root, .0013, [Math.cos(a) * .0046, .0126, Math.sin(a) * .0046]); }
+  for (const sd of [-1, 1]) for (let k = 0; k < 5; k++) { const a = sd * (.42 + k * .12); stone(r.root, .0011, [Math.sin(a) * .0106, Math.cos(a) * .0106, 0], [0, 0, -a * 57.3]); }   // pavé shoulders
+  return { ...r, name: 'Halo ring' };
+}
+/* eternity band: 22 brilliants all the way round a 2.4 mm band */
+export function eternity(parent, metal = 'platinum') {
+  const root = ent('eternity', parent), M = PRESET[metal]();
+  meshEnt('band', root, torusMesh(.0092, .0012, 360, 96, 16), M, [0, 0, 0], [90, 0, 0]);
+  for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2; const h = ent('s', root, [Math.sin(a) * .0102, Math.cos(a) * .0102, 0]); h.setLocalEulerAngles(0, 0, -a * 57.3); stone(h, .0021, [0, .0002, 0]); }
+  return { root, focus: [0, 0, 0], dist: .07, name: 'Eternity band' };
+}
+export const BUILD = { solitaire, pendant, studs, bracelet, watch, halo, eternity };

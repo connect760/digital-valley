@@ -45,11 +45,12 @@ export class Controls {
   /* a cinematic sequence of glides [{pos, look, ms}], skippable by any input; onDone runs at the end or on skip */
   play(seq, onDone) {
     if (reduce || !seq.length) { const l = seq[seq.length - 1]; if (l) { this.glideTo(l.pos, l.look, 1); } onDone && onDone(); return; }
-    this.seq = { list: seq.slice(1), onDone, last: seq[seq.length - 1] }; this.glideTo(seq[0].pos, seq[0].look, seq[0].ms);
+    this.seq = { list: seq.slice(1), onDone, last: seq[seq.length - 1] }; this.glideTo(seq[0].pos, seq[0].look, seq[0].ms, true);
   }
-  skipSeq() { const q = this.seq; if (!q) return; this.seq = null; this.glideTo(q.last.pos, q.last.look, 1); this.glide.t = 1; q.onDone && q.onDone(); }
+  skipSeq() { const q = this.seq; if (!q) return; this.seq = null; this.glideTo(q.last.pos, q.last.look, 1, true); this.glide.t = 1; q.onDone && q.onDone(); }
   /* glide the street camera to a viewpoint (pos, look-at) */
-  glideTo(pos, look, ms = 1600) {
+  glideTo(pos, look, ms = 1600, fromSeq = false) {
+    if (!fromSeq && this.seq) { const q = this.seq; this.seq = null; q.onDone && q.onDone(); }   // a visit cancels the intro
     const to = new pc.Vec3(...pos), l = new pc.Vec3(...look);
     const dx = l.x - to.x, dz = l.z - to.z, dy = l.y - to.y;
     const yaw = Math.atan2(-dx, -dz) * 180 / Math.PI, pitch = Math.atan2(dy, Math.hypot(dx, dz)) * 180 / Math.PI;
@@ -67,7 +68,7 @@ export class Controls {
     if (this.glide) {
       const g = this.glide; g.t += dt * 1000; const t = ease(Math.min(1, g.t / g.ms));
       this.pos.lerp(g.from, g.to, t); this.yaw = lerp(g.y0, g.y1, t); this.pitch = lerp(g.p0, g.p1, t);
-      if (g.t >= g.ms) { this.glide = null; const q = this.seq; if (q) { const n = q.list.shift(); if (n) this.glideTo(n.pos, n.look, n.ms); else { this.seq = null; q.onDone && q.onDone(); } } }
+      if (g.t >= g.ms) { this.glide = null; const q = this.seq; if (q) { const n = q.list.shift(); if (n) this.glideTo(n.pos, n.look, n.ms, true); else { this.seq = null; q.onDone && q.onDone(); } } }
     } else if (this.enabled) {
       const k = this.keys, f = this.forward(), r = new pc.Vec3(-f.z, 0, f.x);
       let mx = (k.KeyD || k.ArrowRight ? 1 : 0) - (k.KeyA || k.ArrowLeft ? 1 : 0) + this.joy.x;
