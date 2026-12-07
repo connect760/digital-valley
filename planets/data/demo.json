@@ -1,0 +1,264 @@
+{
+ "_note": "DEMONSTRATION DATA. Fictional records for the Milky Way prototype. Every record has demo:true and is shown with a DEMO badge. Prices are illustrative. Do not treat as real merchants, people, projects or statistics.",
+ "merchants": {
+  "demo-jeweller": {
+   "id": "demo-jeweller",
+   "demo": true,
+   "name": "Halvane (demo brand)",
+   "unit": "fa-halvane",
+   "category": "Fine jewellery",
+   "accent": "#e8c77a",
+   "blurb": "A fictional demonstration jeweller. Shows how a jeweller presents certified stones, takes enquiries and receives purchase requests. Not a real business."
+  },
+  "demo-watchmaker": {
+   "id": "demo-watchmaker",
+   "demo": true,
+   "name": "Orrery & Vale (demo brand)",
+   "unit": "fa-orrery",
+   "category": "Timepieces",
+   "accent": "#b9c7d8",
+   "blurb": "A fictional demonstration watchmaker. Not a real business."
+  },
+  "demo-atelier": {
+   "id": "demo-atelier",
+   "demo": true,
+   "name": "Castellan (demo brand)",
+   "unit": "fa-castellan",
+   "category": "Leather goods",
+   "accent": "#c58b5a",
+   "blurb": "A fictional demonstration leather atelier. Not a real business."
+  }
+ },
+ "products": [
+  {
+   "id": "p-ring",
+   "merchant": "demo-jeweller",
+   "demo": true,
+   "name": "Solitaire ring, 1 ct round brilliant, platinum (demo)",
+   "model": "solitaire",
+   "price": 6400,
+   "currency": "USD",
+   "mode": "buy",
+   "specs": [
+    [
+     "Stone",
+     "Round brilliant, about 1.0 ct, 6.5 mm (illustrative)"
+    ],
+    [
+     "Cut",
+     "57 facets, ideal proportions: table 57 %, crown 34.5\u00b0, pavilion 40.8\u00b0"
+    ],
+    [
+     "Metal",
+     "Platinum, six-prong cathedral setting (illustrative)"
+    ],
+    [
+     "Certificate",
+     "A real merchant must upload a grading report before listing"
+    ]
+   ],
+   "desc": "Demonstration product. Shows the 3D inspection view: drag to turn the ring, pinch or scroll to zoom."
+  },
+  {
+   "id": "p-ring-gold",
+   "merchant": "demo-jeweller",
+   "demo": true,
+   "name": "Solitaire ring, yellow gold (demo)",
+   "model": "solitaire",
+   "price": 5200,
+   "currency": "USD",
+   "mode": "buy",
+   "specs": [
+    [
+     "Stone",
+     "Round brilliant (illustrative)"
+    ],
+    [
+     "Metal",
+     "18k yellow gold (illustrative)"
+    ]
+   ],
+   "desc": "Demonstration product."
+  },
+  {
+   "id": "p-pendant",
+   "merchant": "demo-jeweller",
+   "demo": true,
+   "name": "Drop pendant, round brilliant, platinum (demo)",
+   "model": "pendant",
+   "price": 2900,
+   "currency": "USD",
+   "mode": "buy",
+   "specs": [
+    [
+     "Stone",
+     "Brilliant-cut (illustrative)"
+    ],
+    [
+     "Chain",
+     "45 cm, white gold (illustrative)"
+    ]
+   ],
+   "desc": "Demonstration product."
+  },
+  {
+   "id": "p-earrings",
+   "merchant": "demo-jeweller",
+   "demo": true,
+   "name": "Stud earrings, 2 \u00d7 0.5 ct (demo)",
+   "model": "studs",
+   "price": 0,
+   "currency": "USD",
+   "mode": "quote",
+   "specs": [
+    [
+     "Pricing",
+     "Quote on request"
+    ]
+   ],
+   "desc": "Demonstration product. Quote-only items send an enquiry instead of a purchase request."
+  },
+  {
+   "id": "p-bracelet",
+   "merchant": "demo-jeweller",
+   "demo": true,
+   "name": "Line bracelet, 46 stones (demo)",
+   "model": "bracelet",
+   "price": 0,
+   "currency": "USD",
+   "mode": "quote",
+   "specs": [
+    [
+     "Stones",
+     "46 round brilliants (illustrative)"
+    ],
+    [
+     "Pricing",
+     "Quote on request"
+    ]
+   ],
+   "desc": "Demonstration product."
+  },
+  {
+   "id": "p-watch",
+   "merchant": "demo-watchmaker",
+   "demo": true,
+   "name": "Automatic dress watch, 39 mm (demo)",
+   "model": "watch",
+   "price": 3800,
+   "currency": "USD",
+   "mode": "buy",
+   "specs": [
+    [
+     "Case",
+     "Steel, 39 mm (illustrative)"
+    ],
+    [
+     "Movement",
+     "Automatic (illustrative)"
+    ]
+   ],
+   "desc": "Demonstration product."
+  },
+  {
+   "id": "p-bag",
+   "merchant": "demo-atelier",
+   "demo": true,
+   "name": "Structured tote (demo)",
+   "model": "bag",
+   "price": 890,
+   "currency": "USD",
+   "mode": "buy",
+   "specs": [
+    [
+     "Leather",
+     "Full-grain (illustrative)"
+    ],
+    [
+     "Made to order",
+     "3 to 4 weeks (illustrative)"
+    ]
+   ],
+   "desc": "Demonstration product."
+  }
+ ],
+ "directory": {
+  "projects": [
+   {
+    "id": "d-pj1",
+    "demo": true,
+    "title": "Cold-chain hub for smallholder produce (demo)",
+    "sector": "Agriculture",
+    "stage": "Idea",
+    "need": "Feasibility study, partners",
+    "planet": "hausa"
+   },
+   {
+    "id": "d-pj2",
+    "demo": true,
+    "title": "Solar-powered tailoring cooperative (demo)",
+    "sector": "Manufacturing",
+    "stage": "Pilot",
+    "need": "Equipment finance",
+    "planet": "hausa"
+   }
+  ],
+  "professionals": [
+   {
+    "id": "d-pr1",
+    "demo": true,
+    "name": "Demo Professional A",
+    "profession": "Agricultural economist",
+    "skills": [
+     "value chains",
+     "market research"
+    ],
+    "languages": [
+     "Hausa",
+     "English"
+    ],
+    "planet": "hausa"
+   },
+   {
+    "id": "d-pr2",
+    "demo": true,
+    "name": "Demo Professional B",
+    "profession": "Export compliance adviser",
+    "skills": [
+     "trade finance",
+     "customs"
+    ],
+    "languages": [
+     "English",
+     "French"
+    ],
+    "planet": "hausa"
+   },
+   {
+    "id": "d-pr3",
+    "demo": true,
+    "name": "Demo Professional C",
+    "profession": "Retail merchandiser",
+    "skills": [
+     "luxury retail",
+     "visual merchandising"
+    ],
+    "languages": [
+     "English"
+    ],
+    "planet": "america"
+   }
+  ],
+  "opportunities": [
+   {
+    "id": "d-op1",
+    "demo": true,
+    "title": "Co-investment sought for a leather processing upgrade (demo)",
+    "sector": "Leather",
+    "ticket": "USD 50k to 150k (illustrative)",
+    "planet": "hausa",
+    "status": "Draft, not reviewed"
+   }
+  ]
+ }
+}
