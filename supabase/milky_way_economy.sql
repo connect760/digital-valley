@@ -1,5 +1,5 @@
 -- Milky Way economic districts (Planet America · Fifth Avenue, Planet Hausa) — proposed schema.
--- STATUS: NOT APPLIED. Apply only after the project owner approves it. Until then the planet pages keep
+-- STATUS: APPLIED 2026-12-07 as migration milky_way_economy (approved by the project owner). Before it existed the planet pages kept
 -- records in the visitor's browser (store.js falls back to localStorage when mw_planets does not exist).
 --
 -- Principles

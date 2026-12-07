@@ -7,7 +7,7 @@ import { PRESET } from './materials.js';
 import { BUILD } from './products.js';
 const pc = window.pc;
 
-export function buildInterior(parent, { w, D = 17, H = 6.4 }) {
+export function buildInterior(parent, { w, D = 17, H = 6.4, brand = 'HALVANE' }) {
   const g = ent('interior', parent), X = w / 2 - .9;
   const walnut = PRESET.wood([.6, .6]), brass = PRESET.brass(), velvet = PRESET.velvet('#12161f', '#3c4a63'), black = PRESET.polishedStone([.5, .5]);
   // floor: large-format marble with a black stone border
@@ -29,7 +29,7 @@ export function buildInterior(parent, { w, D = 17, H = 6.4 }) {
   const onyx = mat({ map: PRESET.marbleWarm().diffuseMap, emap: PRESET.marbleWarm().diffuseMap, e: '#ffd9a8', ei: 1.4, g: .95, noCache: true });
   wbox(g, [0, 2.9, -D + .05], [8, 4.6, .08], onyx, { texel: [8, 4.6], shadows: false });
   wbox(g, [0, 2.9, -D + .02], [8.3, 4.9, .04], brass, { shadows: false });
-  sign(g, 5, .9, (gg, ww, hh) => { gg.clearRect(0, 0, ww, hh); gg.fillStyle = '#3a2a14'; gg.font = `400 ${hh * .66}px Georgia, "Times New Roman", serif`; gg.textAlign = 'center'; gg.textBaseline = 'middle'; gg.letterSpacing = '0.3em'; gg.fillText('HALVANE', ww / 2, hh / 2); }, [0, 3.9, -D + .12], 0, { px: 160, glow: .9 });
+  sign(g, 5, .9, (gg, ww, hh) => { gg.clearRect(0, 0, ww, hh); gg.fillStyle = '#3a2a14'; gg.font = `400 ${hh * .66}px Georgia, "Times New Roman", serif`; gg.textAlign = 'center'; gg.textBaseline = 'middle'; gg.letterSpacing = '0.3em'; gg.fillText(brand.toUpperCase(), ww / 2, hh / 2); }, [0, 3.9, -D + .12], 0, { px: 160, glow: .9 });
   // wall niches (lit display recesses) on both side walls
   const niches = [];
   for (const s of [-1, 1]) for (let z = -4; z > -D + 2; z -= 4.5) { const n = ent('niche', g, [s * (X - .05), 0, z]); n.setLocalEulerAngles(0, -s * 90, 0);
@@ -82,3 +82,8 @@ export function buildInterior(parent, { w, D = 17, H = 6.4 }) {
   place('solitaire', vit[3], [-.3, 1.0, 0], [0, 30, 0], 'p-ring-gold', 1, 'gold'); place('solitaire', vit[3], [.3, 1.0, 0], [0, -20, 0], 'p-ring');
   return { g, items, lights, hero };
 }
+
+/* walkable floor and furniture footprints of the standard flagship interior, in the storefront's local frame
+   ([lx0, lx1, lz0, lz1]; facade at lz = 0, interior towards -z). Used for walk collision on any planet. */
+export function interiorWalk(w, D = 17) { const X = w / 2 - .9; return { floor: [-X + .5, X - .5, -D + .4, -.6],
+  blocks: [[-5.8, -3.4, -6.2, -4.5], [3.4, 5.8, -6.2, -4.5], [-5.8, -3.4, -12.6, -10.9], [3.4, 5.8, -12.6, -10.9], [-.8, .8, -9.2, -7.6], [-6.8, -3.6, -15.8, -13.4], [3.4, 7.6, -16.4, -12.6]] }; }
