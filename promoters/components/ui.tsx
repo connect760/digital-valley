@@ -25,7 +25,7 @@ export function Bar({ value, max, tone = 'from-cyan-400 to-violet-500' }: { valu
   return <div className="h-2.5 rounded-full bg-white/10 overflow-hidden"><div className={`h-full rounded-full bg-gradient-to-r ${tone}`} style={{ width: `${pct}%` }} /></div>;
 }
 export function DemoBanner() {
-  if (process.env.DEMO_MODE === 'false') return null;
+  if (process.env.DEMO_MODE !== 'true') return null; // shown only on demo installs
   return <div className="text-center text-[11px] py-1 bg-amber-400/15 text-amber-200 border-b border-amber-300/20">Demonstration data · not real promoters, families or results</div>;
 }
 export function Avatar() {

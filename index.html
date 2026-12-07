@@ -314,6 +314,8 @@ body.in-padel #labels,body.in-padel #top,body.in-padel #hud,body.in-padel #help,
   <div id="brand"><div class="mark" aria-hidden="true"></div><div><b>Digital Valley</b><small>Global Institute of People</small></div></div>
   <nav id="nav" aria-label="Main">
     <button data-n="galaxy" class="on">Galaxy</button>
+    <button data-n="academy">Academy</button>
+    <button data-n="promoters">Promoters</button>
     <button data-n="planets">Planet Stations</button>
     <button data-n="explore">Explore</button>
     <button data-n="exchange">Scientific Exchange</button>
@@ -1041,6 +1043,8 @@ function statusHTML(){ return `
   <ul class="st part" style="margin-top:8px"><li>Stall editor and GLB/glTF upload</li><li>Investor dashboard and pitch scheduling</li><li>Research District; world interiors</li><li>GIP administration dashboard</li><li>Real validation committee workflow and real billing</li></ul>
   <ul class="st block" style="margin-top:8px"><li>Multiplayer, presence and messaging — needs the realtime server</li><li>GSIP data — needs GSIP API specification and credentials</li><li>Payments and escrow — needs a chosen provider</li><li>Shared ledger, stations and GSIP storage — need the server</li><li>NASA Exoplanet Archive query (hypothesis H2) — needs a connection</li></ul>`; }
 const NAV = {
+  academy:()=>{ location.href='/academy'; },
+  promoters:()=>{ location.href='/promoters'; },
   galaxy:()=>showGalaxy(),
   planets:()=>openPlanets(),
   explore:()=>openDirectory(),
