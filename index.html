@@ -314,6 +314,7 @@ body.in-padel #labels,body.in-padel #top,body.in-padel #hud,body.in-padel #help,
   <div id="brand"><div class="mark" aria-hidden="true"></div><div><b>Digital Valley</b><small>Global Institute of People</small></div></div>
   <nav id="nav" aria-label="Main">
     <button data-n="galaxy" class="on">Galaxy</button>
+    <button data-n="charter">Mission &amp; Charter</button>
     <button data-n="academy">Academy</button>
     <button data-n="promoters">Promoters</button>
     <button data-n="planets">Planet Stations</button>
@@ -390,7 +391,7 @@ body.in-padel #labels,body.in-padel #top,body.in-padel #hud,body.in-padel #help,
 <div id="gsip" role="dialog" aria-label="GSIP research workspace"></div>
 <div id="toast" class="glass" role="status"></div>
 <div id="fade"></div>
-<div id="loader"><div class="in"><div class="mark"></div><h1>Digital Valley</h1><p id="lstep">Preparing the Milky Way…</p><div id="bar"><i id="bari"></i></div></div></div>
+<div id="loader"><div class="in"><div class="mark"></div><h1>Digital Valley</h1><p style="color:#d9b45a;font:600 14px Inter,sans-serif;letter-spacing:.08em;margin:0 0 8px">ONE UNIVERSE · 1,000 PLANETS · ONE CONNECTED HUMANITY</p><p id="lstep">Preparing the Milky Way…</p><div id="bar"><i id="bari"></i></div></div></div>
 
 <script src="lib/playcanvas.min.js"></script>
 <script>
@@ -1043,6 +1044,7 @@ function statusHTML(){ return `
   <ul class="st part" style="margin-top:8px"><li>Stall editor and GLB/glTF upload</li><li>Investor dashboard and pitch scheduling</li><li>Research District; world interiors</li><li>GIP administration dashboard</li><li>Real validation committee workflow and real billing</li></ul>
   <ul class="st block" style="margin-top:8px"><li>Multiplayer, presence and messaging — needs the realtime server</li><li>GSIP data — needs GSIP API specification and credentials</li><li>Payments and escrow — needs a chosen provider</li><li>Shared ledger, stations and GSIP storage — need the server</li><li>NASA Exoplanet Archive query (hypothesis H2) — needs a connection</li></ul>`; }
 const NAV = {
+  charter:()=>{ location.href='/charter'; },
   academy:()=>{ location.href='/academy'; },
   promoters:()=>{ location.href='/promoters'; },
   galaxy:()=>showGalaxy(),
@@ -2166,6 +2168,11 @@ const DISTRICTS = [
 const distOf = id => DISTRICTS.find(d=>d.id===id) || DISTRICTS[0];
 const HOST_CATEGORIES = ['Trader or merchant','Importer or exporter','Business community leader','Entrepreneur','Startup founder','Investor','Scientist or researcher','Technology provider','Consultant','Education provider','Professional services','Hospitality or recreation'];
 const FAC_CATEGORIES = ['Trading showroom','Commercial showroom','Coworking campus','Research centre','Innovation district','Virtual office building','Exhibition centre','Service centre','Recreation & entertainment','Scientific showroom'];
+/* US sanctions waitlist (Charter Art. XIV). Applicants from these places can register interest, but nothing is activated until their status is cleared. GIP reviews this list as the law changes. */
+const WAITLIST_PLACES = ['Cuba','Iran','North Korea','Syria','Crimea','Donetsk','Luhansk','Russia','Belarus','Venezuela'];
+const WAITLIST_ALIASES = {'dprk':'North Korea','democratic people\'s republic of korea':'North Korea','republic of cuba':'Cuba','islamic republic of iran':'Iran','syrian arab republic':'Syria','russian federation':'Russia'};
+function waitlistPlace(c){ const t = String(c||'').trim().toLowerCase(); if(!t) return ''; if(WAITLIST_ALIASES[t]) return WAITLIST_ALIASES[t]; return WAITLIST_PLACES.find(w=>new RegExp('\\b'+w.toLowerCase()+'\\b').test(t)) || ''; }
+const WAITLIST_NOTE = place => `${place} is on the Digital Valley waitlist because it is under a United States embargo or restriction. Your application is saved, but it cannot be activated unless that status is cleared. See the Charter, Article XIV.`;
 const COUNTRIES = ['United Arab Emirates','Saudi Arabia','Qatar','Kuwait','Bahrain','Oman','Egypt','Jordan','Morocco','Nigeria','Kenya','South Africa','India','Pakistan','Bangladesh','China','Japan','South Korea','Singapore','Malaysia','Indonesia','Australia','United Kingdom','Germany','France','Italy','Spain','Netherlands','Switzerland','Sweden','Turkey','Russia','United States','Canada','Mexico','Brazil','Argentina'];
 const MODS = {
   reception:{n:'Reception & entrance', w:20, d:14, cap:4,  seats:0, c:'#4fd1ff'},
@@ -2549,7 +2556,8 @@ function editorStep(dt){
 
 /* ---- planet information page (Planet Charter) ---- */
 const CHARTER = [
-  'GIP owns, governs and administers every Digital Valley planet. Hosts receive a revocable virtual floor-area allocation, never land, property or celestial ownership.',
+  'GIP operates and administers every Digital Valley planet as part of its platform. A planet is a digital environment: it confers no political sovereignty, no ownership of a people and no authority over any real-world territory. Hosts receive a revocable virtual floor-area allocation, never land, property or celestial ownership.',
+  'Planet names honour the communities they represent, with community consultation, self-identification and consent. No community is a commercial asset of Digital Valley.',
   'Every facility needs GIP approval of its size, location, district, category and design, and activation after its first rental payment.',
   'Facilities must stay within their approved virtual floor area and occupancy limit (100 people per 5,000 sq ft).',
   'Commercial activity must be lawful, truthful and suited to the district. No deceptive sales, unlicensed investment solicitation or impersonation.',
@@ -2756,6 +2764,7 @@ async function submitApp(){
   for(let s=0; s<PFIELDS().length; s++){ const m = missing(s); if(m.length){ PORTAL.step = s; renderPortal(); return ptErr('Please complete: '+m.join(', ')); } }
   const d = PORTAL.draft; if(!/^\S+@\S+\.\S+$/.test(d.email||'')){ PORTAL.step = 0; renderPortal(); return ptErr('Please enter a valid email.'); }
   if(!(d.accTerms && d.accPrivacy && d.accCharter)) return ptErr('Please accept the platform terms, privacy notice and Planet Charter.');
+  const wl = waitlistPlace(d.country); if(wl){ d.status = 'waitlist'; d.waitlistPlace = wl; d.submittedAt = Date.now(); d.applicant = myKey(); audit(d, 'placed on sanctions waitlist', wl); await stSet(PCOLL(), myKey(), d); PORTAL.view = 'status'; renderPortal(); return toast('Saved on the waitlist. Nothing will be activated unless the status of '+wl+' is cleared.'); }
   d.status = 'submitted'; d.submittedAt = Date.now(); d.applicant = myKey(); audit(d, 'application submitted', PORTAL.kind==='mall' ? `${(UNIT_SIZES[d.unitSize]||UNIT_SIZES.standard).n} · ${mallDistrict(d.mdistrict).n}` : `${sqft(d.area)} requested · ${distOf(d.district).n}`);
   await stSet(PCOLL(), myKey(), d); PORTAL.view = 'status'; renderPortal(); toast('Application submitted to GIP. No charge has been made.');
 }
@@ -2764,6 +2773,7 @@ function renderAppStatus(el){
   const steps = [['Submitted', !!a.submittedAt], ['GIP review', ['info','approved','rejected'].includes(a.status)], ['Approved & quoted', a.status==='approved'], ['Paid', !!(f && (f.rent||{}).payments && f.rent.payments.some(p=>p.kind==='first'))], ['Active', !!(f && f.status==='active')]];
   el.innerHTML = `<section class="pt-form"><p class="pt-kick">Your Planet Host application</p><h2>${esc(a.org || 'Application')}</h2>
     <ol class="pt-track">${steps.map(([l,ok])=>`<li class="${ok?'ok':''}">${esc(l)}</li>`).join('')}</ol>
+    ${a.status==='waitlist' ? `<div class="pt-box bad"><b>On the waitlist</b><p>${esc(WAITLIST_NOTE(a.waitlistPlace||a.country||'This country'))}</p></div>` : ''}
     ${a.status==='rejected' ? `<div class="pt-box bad"><b>Not approved</b><p>${esc(a.decisionNote||'GIP was unable to approve this application.')}</p></div>` : ''}
     ${a.status==='info' ? `<div class="pt-box"><b>GIP has asked for more information</b><p>${esc((a.infoRequest||{}).text||'')}</p><form class="f" onsubmit="return false"><label>Your response<textarea id="ptInfo" maxlength="2000"></textarea></label><div class="row"><button class="btn pri" id="ptInfoBtn">Send response</button></div></form></div>` : ''}
     ${f && f.status==='quoted' ? `<div class="pt-box ok"><b>Approved — rental quotation</b><dl class="kv"><dt>Planet</dt><dd>${esc(PLANETS[f.planet].st)}</dd><dt>District</dt><dd>${esc(distOf(f.district).n)}</dd><dt>Floor area</dt><dd>${sqft(f.approvedArea)}</dd><dt>Monthly rent</dt><dd><b>${usd(f.rent.quote.monthly)}</b></dd></dl>
@@ -2873,6 +2883,7 @@ function bindCRM(){
     const msg = dec.msg.value.trim();
     if(act==='info'){ if(!msg) return toast('Write what information you need.'); a.status = 'info'; a.infoRequest = {text:msg, at:Date.now(), by:myKey()}; audit(a, 'information requested', msg.slice(0,120)); return stSet('apps', id, a); }
     if(act==='reject'){ a.status = 'rejected'; a.decisionNote = msg; audit(a, 'rejected', msg.slice(0,120)); return stSet('apps', id, a); }
+    if(act==='approve' && waitlistPlace(a.country)) return toast(WAITLIST_NOTE(waitlistPlace(a.country)));
     if(act==='approve'){ const p = PLANETS.find(x=>x.st===dec.planet.value || x.n===dec.planet.value); if(!p) return toast('Choose a planet.'); const area = +dec.area.value, district = dec.district.value;
       const cap = capacityCheck(p.i, district, area, id); if(cap) return toast(cap);
       const P = plotOf(area), cat = a.facCategory || FAC_CATEGORIES[0];
@@ -2936,7 +2947,14 @@ function openCommunities(msg=''){
    officials can recommend but never override GIP. In shared storage only GIP administrators (artifact Editors) can
    write governance records; department assignments then narrow what each administrator can do in the console. */
 const CONSTITUTION = [
-  ['GIP governs Digital Valley', 'The Global Institute of People (GIP), USA, owns Digital Valley and is its central governing authority.'],
+  ['GIP governs Digital Valley', 'Digital Valley is a private project of Global Institute of People LLC (GIP), USA, which owns the platform and is its central governing authority. VIP Network LLC, UAE, is a strategic partner. Ownership of both companies is held by their founder, Ahmer Hilal Shah.'],
+  ['Mission', 'To unite the world’s communities, professionals, scientists, entrepreneurs, businesses and institutions in one interconnected digital civilization, enabling them to collaborate, innovate, build enterprises, generate income, advance knowledge and create measurable economic and social progress for humanity.'],
+  ['One universe, 1,000 planets', 'The Digital Valley universe is called Milky Way. Its founding vision identifies 1,000 cultural and community identities, each with a dedicated digital planet reachable from Digital Valley. A planet confers no sovereignty, ownership of a people or authority over real territory.'],
+  ['Economic Councils', 'Every planet may establish an Economic Council that studies its community’s economy, develops commercially viable projects, mobilises professionals and publishes measurable progress reports against an approved plan.'],
+  ['Invited professionals', 'Each planet aims to invite up to 1,000 professionals and business people, together with scientists and educationists, to contribute through employment, consulting, research, enterprise, project leadership, volunteering or partnership.'],
+  ['Education', 'Digital Valley Academy is an online school from Grade 1 to Grade 11 following a United States curriculum, offered globally. It is not yet accredited and does not award official grades or diplomas.'],
+  ['Jobs and GDP', 'The goal of the platform is to create business opportunities and jobs and to add value to the GDP of each country it serves, measured by jobs, businesses, income, exports and investment. Goals are not guarantees.'],
+  ['Sanctions waitlist', 'As a United States project, Digital Valley follows US sanctions law. Countries and communities under US embargo or restriction are placed on a waitlist and are not activated unless their status is cleared.'],
   ['One constitution for every planet', 'All planets operate under this one global constitution. Planetary administrations act under authority delegated by GIP.'],
   ['Complete planetary ecosystems', 'Every planet may develop a complete economic and social ecosystem: commerce, science, investment, education, services and recreation.'],
   ['Global participation', 'Members can take part from anywhere, subject to applicable law and platform eligibility, through one global identity.'],
@@ -2946,7 +2964,20 @@ const CONSTITUTION = [
   ['Member protection', 'Members receive privacy, security, fair treatment and a right to appeal decisions that affect them.'],
   ['Accountable administration', 'Administrators act only within defined powers, and their actions are logged and auditable.'],
   ['Growth', 'GIP may expand and reorganize the platform in line with its governing documents and member agreements.']];
+const PILLARS = [['Global community representation','1,000 dedicated digital planets for 1,000 cultural and community identities, with consultation and consent.'],
+  ['Economic development','A planet Economic Council that turns research into projects, jobs, trade and investment.'],
+  ['Scientific advancement','Research collaboration based on evidence, integrity and recognised standards.'],
+  ['Global entrepreneurship','Founders connected with expertise, customers, suppliers, partners and investors.'],
+  ['Digital commerce and global markets','Storefronts for independent merchants, who keep control of their products, prices and fulfilment.'],
+  ['Education and human capital','Lifelong learning, certification and the Grade 1 to 11 Digital Valley Academy.'],
+  ['Artificial intelligence and technology','AI that serves people, respects privacy and keeps humans accountable.'],
+  ['Global investment and partnerships','Credible projects connected with capital through due diligence. No returns are guaranteed.'],
+  ['Cultural knowledge and human collaboration','Cultural exchange and heritage, with no community treated as an asset.'],
+  ['Measurable human progress','Jobs, businesses, income, research, students, investment, exports and economic value added.']];
 const CONST_NOTES = ['Digital Valley is a digital environment. Planets, districts and facilities are virtual experiences, not land or property.',
+  'Digital Valley is a private undertaking, not a government body, state or international organisation. It seeks government support and cooperation, but claims no government endorsement until one is agreed in writing.',
+  'Figures such as 1,000 planets, 1,000 professionals per planet, Planet Hausa’s 10% growth roadmap and GDP goals are ambitions, not guarantees or statements of current scale.',
+  'Digital Valley issues no currency, token or credit at this time, and nothing on the platform is an investment product or a promise of financial return.',
   'Platform decisions, including dispute outcomes, are internal decisions of GIP. They are not court judgments and do not replace the law.',
   'Membership, recognition or a role inside Digital Valley does not imply government endorsement or accreditation.'];
 const DEPTS = [
@@ -3003,8 +3034,12 @@ function openConstitution(sec){
   closePortal(); closeShop(); const el = $('#portalBody'); $('#portalSub').textContent = 'Digital Valley Constitution · GIP'; $('#portal').hidden = false; document.body.classList.add('in-portal');
   el.innerHTML = `<section class="pt-form" style="max-width:900px"><p class="pt-kick">Global Institute of People · USA</p><h2 style="font-size:clamp(28px,4vw,44px)">The Digital Valley Constitution</h2>
     <p>The founding principles that govern every planet, every administrator and every member.</p><input id="coQ" class="co-q" placeholder="Search the Constitution" aria-label="Search the Constitution">
-    <div class="co-tabs">${[['principles','Principles'],['gip','GIP & departments'],['planets','Planetary government'],['charter','Planet Charter'],['rights','Member rights & notes']].map(([k,l])=>`<button data-co="${k}" class="${(sec||'principles')===k?'on':''}">${l}</button>`).join('')}</div><div id="coBody"></div></section>`;
+    <div class="co-tabs">${[['mission','Mission & vision'],['principles','Principles'],['gip','GIP & departments'],['planets','Planetary government'],['charter','Planet Charter'],['rights','Member rights & notes']].map(([k,l])=>`<button data-co="${k}" class="${(sec||'mission')===k?'on':''}">${l}</button>`).join('')}</div><div id="coBody"></div></section>`;
   const body2 = $('#coBody'), render = k => { document.querySelectorAll('[data-co]').forEach(b=>b.classList.toggle('on', b.dataset.co===k));
+    if(k==='mission') body2.innerHTML = `<p class="pt-kick">One Universe. 1,000 Planets. One Connected Humanity.</p><h4>Mission</h4><p>${esc(CONSTITUTION[1][1])}</p><h4>Vision: One Planet for Every Community. One Universe for Humanity.</h4><p>A global digital civilization in which every recognised community can have a dedicated digital home, every professional can contribute to meaningful global projects, and every individual can reach education, skills and income.</p>
+      <h4>The ten foundational pillars</h4><ol class="co-list">${PILLARS.map(([t,d])=>`<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('')}</ol>
+      <h4>Planet Hausa: founding economic development initiative</h4><p>Planet Hausa is the first demonstration of the Economic Council model. Its proposed mission is to mobilise 1,000 professionals on Niger’s economic development, with a credible roadmap towards 10% annual real GDP growth. The target is an ambition, not a guaranteed result, and Planet Hausa respects the sovereignty of the countries where Hausa communities live.</p>
+      <p><a class="btn pri" href="/charter" target="_blank" rel="noopener">Read the full Foundational Charter</a></p>`;
     if(k==='principles') body2.innerHTML = `<ol class="co-list">${CONSTITUTION.map(([t,d],i)=>`<li><details${i<3?' open':''}><summary><b>Article ${i+1}.</b> ${esc(t)}</summary><p>${esc(d)}</p></details></li>`).join('')}</ol>`;
     if(k==='gip') body2.innerHTML = `<p>GIP exercises its authority through six departments, each with defined responsibilities. No administrator holds unlimited powers: every action is logged.</p><div class="co-grid">${DEPTS.map(d=>`<div class="co-card" style="border-color:${d.c}66"><b style="color:${d.c}">${esc(d.n)}</b><ul>${d.does.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
     if(k==='planets') body2.innerHTML = `<p>Each planet is administered under authority delegated by GIP. A Governor manages local operations but does not own the planet or hold independent sovereignty.</p>
@@ -3012,7 +3047,7 @@ function openConstitution(sec){
       <h4>Planetary administrators can never</h4><ul>${PROLE_LIMITS.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="pt-small">GIP appoints and removes planetary administrators, and retains final authority.</p>`;
     if(k==='charter') body2.innerHTML = `<ol class="charter">${CHARTER.map(c=>`<li>${esc(c)}</li>`).join('')}</ol><h4>Planet conduct rules</h4><ul>${PLANET_RULES.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
     if(k==='rights') body2.innerHTML = `<ul>${['Privacy: your information is used only for the service you asked for.','Security: report harassment, fraud or impersonation; reports are reviewed by people, not decided by AI alone.','Fair treatment: decisions affecting you are explained and recorded.','Appeal: you can appeal any enforcement or admission decision.','Ownership of your work: your creations and intellectual property stay yours, subject to platform terms.'].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Important notes</h4><ul>${CONST_NOTES.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`; };
-  document.querySelectorAll('[data-co]').forEach(b=>b.onclick = ()=>render(b.dataset.co)); render(sec||'principles');
+  document.querySelectorAll('[data-co]').forEach(b=>b.onclick = ()=>render(b.dataset.co)); render(sec||'mission');
   $('#coQ').oninput = e=>{ const q = e.target.value.trim().toLowerCase(); if(!q) return render('principles');
     const hits = [...CONSTITUTION.map(([t,d],i)=>[`Article ${i+1}. ${t}`, d]), ...DEPTS.map(d=>[d.n, d.does.join('. ')]), ...PROLES.map(r=>[r.n, r.does]), ...PROLE_LIMITS.map(x=>['Planetary administrators can never', x]), ...CHARTER.map((c,i)=>[`Charter ${i+1}`, c]), ...CONST_NOTES.map(n=>['Note', n])].filter(([a,b])=>(a+' '+b).toLowerCase().includes(q));
     document.querySelectorAll('[data-co]').forEach(b=>b.classList.remove('on')); body2.innerHTML = hits.length ? `<div class="list">${hits.map(([a,b])=>`<div class="item"><b>${esc(a)}</b><small>${esc(b)}</small></div>`).join('')}</div>` : '<p class="note">Nothing matches.</p>'; };
@@ -3562,6 +3597,7 @@ function renderMallStatus(el){
   const a = myApp() || PORTAL.draft, s = (STORE.data.stores||{})[myKey()];
   const steps = [['Submitted', !!a.submittedAt], ['GIP review', ['info','approved','rejected'].includes(a.status)], ['Storefront allocated', !!s], ['Open', !!(s && s.status==='active')]];
   el.innerHTML = `<section class="pt-form"><p class="pt-kick">Your Grand Mall application</p><h2>${esc(a.org || 'Application')}</h2><ol class="pt-track">${steps.map(([l,ok])=>`<li class="${ok?'ok':''}">${esc(l)}</li>`).join('')}</ol>
+    ${a.status==='waitlist' ? `<div class="pt-box bad"><b>On the waitlist</b><p>${esc(WAITLIST_NOTE(a.waitlistPlace||a.country||'This country'))}</p></div>` : ''}
     ${a.status==='rejected' ? `<div class="pt-box bad"><b>Not approved</b><p>${esc(a.decisionNote||'GIP was unable to approve this application.')}</p></div>` : ''}
     ${a.status==='info' ? `<div class="pt-box"><b>GIP has asked for more information</b><p>${esc((a.infoRequest||{}).text||'')}</p><form class="f" onsubmit="return false"><label>Your response<textarea id="ptInfo" maxlength="2000"></textarea></label><div class="row"><button class="btn pri" id="ptInfoBtn">Send response</button></div></form></div>` : ''}
     ${s && s.status==='quoted' ? `<div class="pt-box ok"><b>Approved — storefront offer</b><dl class="kv"><dt>District</dt><dd>${esc(mallDistrict(s.district).n)}</dd><dt>Unit</dt><dd>${esc((s.units||[]).join(', '))}</dd><dt>Size</dt><dd>${sqft(s.area)} virtual</dd><dt>Monthly rent</dt><dd><b>${usd(rentFor(s.area, s.rent.rate))}</b></dd><dt>Commission</dt><dd>${GIPCFG.mallCommission ? GIPCFG.mallCommission+'% of paid orders' : 'None at present'}</dd></dl>
@@ -3604,6 +3640,7 @@ function bindMallTab(){
   root.querySelectorAll('[data-ma]').forEach(b=>b.onclick = async ()=>{ const id = CRM.msel, a = clone(STORE.data.mallapps[id]), act = b.dataset.ma, f = $('#mDec'), msg = f.msg.value.trim();
     if(act==='info'){ if(!msg) return toast('Write what you need.'); a.status = 'info'; a.infoRequest = {text:msg, at:Date.now(), by:myKey()}; audit(a, 'information requested', msg.slice(0,120)); return stSet('mallapps', id, a); }
     if(act==='reject'){ a.status = 'rejected'; a.decisionNote = msg; audit(a, 'rejected', msg.slice(0,120)); return stSet('mallapps', id, a); }
+    if(waitlistPlace(a.country)) return toast(WAITLIST_NOTE(waitlistPlace(a.country)));
     const size = UNIT_SIZES[f.size.value], u = unitById(f.unit.value); if(!u) return toast('No free unit selected.'); const units = [u.id];
     if(size.units===2){ const nx = M_UNITS.find(x=>x.d===u.d && x.k===u.k+1) || M_UNITS.find(x=>x.d===u.d && x.k===u.k-1); if(!nx || !unitsFree().includes(nx)) return toast('A flagship needs two neighbouring free units in the same district.'); units.push(nx.id); }
     const st = {merchantId:id, units, district:u.d.id, area:size.area, name:f.name.value.trim().slice(0,50) || a.org || 'Store', tagline:'', accent:u.d.c, status:'quoted', products:[], replies:{},

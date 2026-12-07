@@ -71,7 +71,7 @@ for (const pr of promoters.filter(x => !x.junior || (process.env.JUNIOR_SALES_EN
     const phone = `+2507${String(80000000 + leadN * 37).slice(0, 8)}`;
     const lead = (await q(`INSERT INTO leads(ref, parent_name, phone, phone_normalized, preferred_channel, student_grade, location, source, assigned_promoter_id, enquiry_date, follow_up_date, status, consent_given, notes, is_demo, created_by)
       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,true,$13,true,$14) RETURNING id`,
-      [`L-${String(leadN).padStart(5, '0')}`, `${pick(parentFirst)} ${String.fromCharCode(65 + (leadN % 26))}. (Demo parent)`, phone, phone.replace(/\D/g, ''), pick(['whatsapp', 'phone', 'whatsapp', 'sms']), pick(['KG1', 'KG2', 'Grade 1', 'Grade 3', 'Grade 5', 'Grade 7', 'Grade 9', 'Grade 10']), pr.district, pick(['personal_network', 'community_event', 'referral', 'facebook', 'school_visit']), pr.pid,
+      [`L-${String(leadN).padStart(5, '0')}`, `${pick(parentFirst)} ${String.fromCharCode(65 + (leadN % 26))}. (Demo parent)`, phone, phone.replace(/\D/g, ''), pick(['whatsapp', 'phone', 'whatsapp', 'sms']), pick(['Grade 1', 'Grade 2', 'Grade 1', 'Grade 3', 'Grade 5', 'Grade 7', 'Grade 9', 'Grade 10']), pr.district, pick(['personal_network', 'community_event', 'referral', 'facebook', 'school_visit']), pr.pid,
        iso(addDays(today, -Math.floor(rnd() * 25))), ['interested', 'qualified', 'follow_up_required', 'contacted', 'application_started'].includes(status) ? iso(addDays(today, Math.floor(rnd() * 6) - 2)) : null, status, 'Demonstration lead', pr.u])).rows[0].id;
     await q(`INSERT INTO lead_assignments(lead_id, promoter_id) VALUES ($1,$2)`, [lead, pr.pid]);
     await q(`INSERT INTO consent_records(lead_id, subject, granted, method, recorded_by) VALUES ($1,'parent_contact',true,'verbal (demo)',$2)`, [lead, pr.u]);
@@ -105,7 +105,7 @@ for (const pr of promoters) {
 const teams = (await q('SELECT id, name FROM promoter_teams ORDER BY code')).rows;
 for (const t of teams) {
   const owner = promoters.find(x => x.team === t.id && !x.junior);
-  await q(`INSERT INTO campaigns(title, channel, objective, audience, status, owner_promoter_id, team_id, leads_generated, verified_enrolments, is_demo) VALUES ($1,'whatsapp','Invite parents to learn about online KG1–Grade 11 classes','Parents of primary school children in ${owner.district}','approved',$2,$3,$4,$5,true)`,
+  await q(`INSERT INTO campaigns(title, channel, objective, audience, status, owner_promoter_id, team_id, leads_generated, verified_enrolments, is_demo) VALUES ($1,'whatsapp','Invite parents to learn about online Grade 1–11 classes','Parents of primary school children in ${owner.district}','approved',$2,$3,$4,$5,true)`,
     [`${t.name} community WhatsApp drive (Demo)`, owner.pid, t.id, 5 + Math.floor(rnd() * 10), Math.floor(rnd() * 4)]);
 }
 // Spread demo timestamps over the past so 'today' reports start near zero.

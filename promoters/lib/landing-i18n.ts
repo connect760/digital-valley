@@ -3,7 +3,7 @@ import type { Locale } from './i18n';
 const en = {
   kicker: 'Digital Valley Academy · Growth Operations',
   title1: 'Rwanda Female', title2: 'Digital Promoter', title3: 'Programme',
-  lead: '50 young women in 10 teams, coached by one AI Chief Sales Officer, helping families discover American online education from KG1 to Grade 11.',
+  lead: '50 young women in 10 teams, coached by one AI Chief Sales Officer, helping families discover American online education from Grade 1 to Grade 11.',
   signIn: 'Sign in', open: 'Open my workspace', how: 'How it works',
   stats: [['50', 'promoters'], ['10', 'teams of five'], ['3', 'verified students a month per adult promoter'], ['12', 'training modules']],
   steps: [
@@ -18,13 +18,16 @@ const en = {
   safe: ['Trainees aged 16–17 focus on learning with a supervisor, with no sales targets.', 'No public rankings. Progress is private between you, your supervisor and your coach.', 'A private way to report any concern, handled by trained adults.', 'Family information is protected under Rwanda’s data protection law.'],
   join: 'Join the programme', joinTitle: 'Earn while you learn', joinBody: 'Young women aged 16 to 20 can apply. Under-18s need consent from a parent/guardian or the community leader who refers them.',
   rewards: [['50,000 RWF', 'food basket for your first verified student each month'], ['25,000 RWF', 'cash for every further verified student'], ['250,000 RWF', 'monthly maximum, basket included']],
+  missionTitle: 'Part of Digital Valley',
+  missionBody: 'Digital Valley is a private project of Global Institute of People LLC, USA, building one connected digital universe of 1,000 community planets for professionals, scientists, educators and businesses. Its goal is to create businesses and jobs and add value to every country it serves. Digital Valley Academy, its online school from Grade 1 to Grade 11 on a US curriculum, is the programme you promote.',
+  charter: 'Read the Digital Valley Charter',
   footer: 'Founded by the Global Institute of People (GIP), USA · Programme run by GIP RWANDA LTD',
   login: { sub: 'Sign in with your email or promoter code', id: 'Email or promoter code', pw: 'Password', btn: 'Sign in', back: '← Back' },
 };
 const rw: typeof en = {
   kicker: 'Digital Valley Academy · Ishami ry’Iterambere',
   title1: 'Gahunda y’Abakobwa', title2: 'Bamamaza mu Ikoranabuhanga', title3: 'mu Rwanda',
-  lead: 'Abakobwa 50 mu matsinda 10, bayoborwa na AI Chief Sales Officer umwe, bafasha imiryango kumenya uburezi bw’Abanyamerika bwo kuri murandasi kuva KG1 kugeza Grade 11.',
+  lead: 'Abakobwa 50 mu matsinda 10, bayoborwa na AI Chief Sales Officer umwe, bafasha imiryango kumenya uburezi bw’Abanyamerika bwo kuri murandasi kuva Grade 1 kugeza Grade 11.',
   signIn: 'Injira', open: 'Fungura aho nkorera', how: 'Uko bikora',
   stats: [['50', 'bamamaza'], ['10', 'amatsinda y’abantu batanu'], ['3', 'abanyeshuri bemejwe buri kwezi kuri buri wese ukuze'], ['12', 'amasomo y’amahugurwa']],
   steps: [
@@ -39,13 +42,16 @@ const rw: typeof en = {
   safe: ['Abafite imyaka 16–17 bibanda ku kwiga bari kumwe n’umugenzuzi, nta ntego zo kugurisha.', 'Nta rutonde rw’abarusha abandi rushyirwa ahagaragara. Iterambere ryawe ni ibanga hagati yawe, umugenzuzi wawe n’umutoza wawe.', 'Uburyo bwihariye bwo gutanga impungenge, zikemurwa n’abantu bakuru babihuguriwe.', 'Amakuru y’imiryango arinzwe n’itegeko ry’u Rwanda rirengera amakuru bwite.'],
   join: 'Injira muri gahunda', joinTitle: 'Iga kandi uhembwe', joinBody: 'Abakobwa bafite imyaka 16 kugeza 20 barashobora gusaba. Abatarageza ku myaka 18 bakeneye uruhushya rw’umubyeyi/umurera cyangwa umuyobozi wabohereje.',
   rewards: [['50,000 RWF', 'igitebo cy’ibiribwa ku munyeshuri wa mbere wemejwe buri kwezi'], ['25,000 RWF', 'mu mafaranga kuri buri munyeshuri wundi wemejwe'], ['250,000 RWF', 'ntarengwa ku kwezi, igitebo kirimo']],
+  missionTitle: 'Igice cya Digital Valley',
+  missionBody: 'Digital Valley ni umushinga wigenga wa Global Institute of People LLC, USA, wubaka isanzure rimwe ry’ikoranabuhanga rifite imibumbe 1,000 y’abaturage, ihuza abanyamwuga, abahanga, abarezi n’abacuruzi. Intego yayo ni uguhanga imirimo n’ubucuruzi no kongerera agaciro ubukungu bwa buri gihugu. Digital Valley Academy, ishuri ryayo ryo kuri murandasi kuva Grade 1 kugeza Grade 11 rikurikiza integanyanyigisho y’Abanyamerika, ni yo gahunda wamamaza.',
+  charter: 'Soma Amahame ya Digital Valley',
   footer: 'Yashinzwe na Global Institute of People (GIP), USA · Gahunda iyoborwa na GIP RWANDA LTD',
   login: { sub: 'Injira ukoresheje imeri cyangwa kode yawe', id: 'Imeri cyangwa kode', pw: 'Ijambo ry’ibanga', btn: 'Injira', back: '← Subira inyuma' },
 };
 const fr: typeof en = {
   kicker: 'Digital Valley Academy · Croissance',
   title1: 'Programme des', title2: 'Promotrices Numériques', title3: 'du Rwanda',
-  lead: '50 jeunes femmes en 10 équipes, accompagnées par un AI Chief Sales Officer, qui aident les familles à découvrir l’enseignement américain en ligne, de KG1 à Grade 11.',
+  lead: '50 jeunes femmes en 10 équipes, accompagnées par un AI Chief Sales Officer, qui aident les familles à découvrir l’enseignement américain en ligne, de Grade 1 à Grade 11.',
   signIn: 'Se connecter', open: 'Ouvrir mon espace', how: 'Comment ça marche',
   stats: [['50', 'promotrices'], ['10', 'équipes de cinq'], ['3', 'élèves vérifiés par mois pour chaque promotrice adulte'], ['12', 'modules de formation']],
   steps: [
@@ -60,6 +66,9 @@ const fr: typeof en = {
   safe: ['Les stagiaires de 16–17 ans se concentrent sur l’apprentissage avec un superviseur, sans objectif de vente.', 'Aucun classement public. Vos progrès restent entre vous, votre superviseur et votre coach.', 'Un moyen confidentiel de signaler toute inquiétude, traité par des adultes formés.', 'Les données des familles sont protégées par la loi rwandaise sur la protection des données.'],
   join: 'Rejoindre le programme', joinTitle: 'Apprendre et gagner', joinBody: 'Les jeunes femmes de 16 à 20 ans peuvent postuler. Les moins de 18 ans ont besoin du consentement d’un parent/tuteur ou du leader communautaire qui les recommande.',
   rewards: [['50 000 RWF', 'panier alimentaire pour votre premier élève vérifié du mois'], ['25 000 RWF', 'en espèces pour chaque élève vérifié en plus'], ['250 000 RWF', 'maximum par mois, panier compris']],
+  missionTitle: 'Une partie de Digital Valley',
+  missionBody: 'Digital Valley est un projet privé de Global Institute of People LLC, États-Unis, qui construit un univers numérique connecté de 1 000 planètes communautaires pour les professionnels, scientifiques, éducateurs et entreprises. Son objectif est de créer des entreprises et des emplois et d’ajouter de la valeur à chaque pays servi. Digital Valley Academy, son école en ligne de Grade 1 à Grade 11 selon un programme américain, est le programme que vous promouvez.',
+  charter: 'Lire la Charte de Digital Valley',
   footer: 'Fondé par le Global Institute of People (GIP), États-Unis · Programme géré par GIP RWANDA LTD',
   login: { sub: 'Connectez-vous avec votre e-mail ou votre code promotrice', id: 'E-mail ou code promotrice', pw: 'Mot de passe', btn: 'Se connecter', back: '← Retour' },
 };
