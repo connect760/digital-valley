@@ -35,6 +35,14 @@
         {
           "source": "/academy/",
           "destination": "/knowledgeverse/index.html"
+        },
+        {
+          "source": "/charter",
+          "destination": "/charter/index.html"
+        },
+        {
+          "source": "/charter/",
+          "destination": "/charter/index.html"
         }
       ]
     },

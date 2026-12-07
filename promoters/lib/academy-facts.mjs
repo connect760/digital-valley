@@ -3,7 +3,7 @@
 // recognition, outcome or guarantee claims unless they are documented and approved.
 export const ACADEMY = {
   name: 'Digital Valley Academy',
-  offer: 'American online education from KG1 to Grade 11',
+  offer: 'American online education from Grade 1 to Grade 11',
   // The ONLY product promoters may sell (management rule, Dec 2026).
   product: 'Digital Valley Academy membership (online school)',
   founder: 'Global Institute of People (GIP), USA',
@@ -15,12 +15,12 @@ export const ACADEMY = {
 
 export const TRAINING_MODULES = [
   { code: 'orientation', title: 'Digital Valley Academy orientation', title_rw: 'Kumenya Digital Valley Academy', summary: 'Who we are, what the Academy offers and how the promoter programme works.',
-    lesson: 'Digital Valley Academy offers American online education from KG1 to Grade 11. It was founded by the Global Institute of People (GIP) in the USA and is operated in Rwanda by GIP RWANDA LTD. Your role is to help families learn about the Academy honestly, answer their questions, and guide interested parents to the official registration at www.digitalvalley.space. A student only counts when the Academy has verified the registration.',
-    quiz: [ { q: 'Which grades does the Academy offer?', options: ['KG1 to Grade 11', 'Grade 1 to Grade 6 only', 'University courses'], answer: 0 },
+    lesson: 'Digital Valley Academy offers American online education from Grade 1 to Grade 11. It was founded by the Global Institute of People (GIP) in the USA and is operated in Rwanda by GIP RWANDA LTD. Your role is to help families learn about the Academy honestly, answer their questions, and guide interested parents to the official registration at www.digitalvalley.space. A student only counts when the Academy has verified the registration.',
+    quiz: [ { q: 'Which grades does the Academy offer?', options: ['Grade 1 to Grade 11', 'Grade 7 to Grade 9 only', 'University courses'], answer: 0 },
             { q: 'When does a student count towards your target?', options: ['When a parent says yes', 'When the Academy verifies the registration', 'When you send a message'], answer: 1 },
             { q: 'Who operates the Academy in Rwanda?', options: ['GIP RWANDA LTD', 'The Ministry of Education', 'A bank'], answer: 0 } ] },
   { code: 'k12', title: 'Understanding American K–12 education', title_rw: 'Gusobanukirwa uburezi bwa K–12 bw\'Abanyamerika', summary: 'How the American grade system works and how to explain it to parents.',
-    lesson: 'K–12 means kindergarten through Grade 12. The Academy covers KG1 to Grade 11. Grades follow age bands, and learning is organised by subjects such as English, mathematics, science and social studies. When a parent asks which grade fits their child, do not guess: share the child\'s age and current class, and let the Academy admissions team confirm placement.',
+    lesson: 'K–12 means kindergarten through Grade 12. The Academy covers Grade 1 to Grade 11. Grades follow age bands, and learning is organised by subjects such as English, mathematics, science and social studies. When a parent asks which grade fits their child, do not guess: share the child\'s age and current class, and let the Academy admissions team confirm placement.',
     quiz: [ { q: 'What does K–12 mean?', options: ['Kindergarten to Grade 12', 'Twelve subjects', 'A test score'], answer: 0 },
             { q: 'Who confirms a child\'s grade placement?', options: ['You decide', 'The Academy admissions team', 'The parent alone'], answer: 1 },
             { q: 'Highest grade the Academy offers today?', options: ['Grade 11', 'Grade 12', 'Grade 9'], answer: 0 } ] },

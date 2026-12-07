@@ -15,7 +15,7 @@ export default async function Campaigns() {
         <ActionForm action={createCampaign} className="space-y-3 mt-4">
           <div><label className="label" htmlFor="ct">Campaign title</label><input id="ct" name="title" className="input" required placeholder="e.g. Kicukiro parents WhatsApp week" /></div>
           <div><label className="label" htmlFor="cc">Channel</label><select id="cc" name="channel" className="input">{[['facebook', 'Facebook post'], ['instagram', 'Instagram'], ['whatsapp', 'WhatsApp message'], ['video', 'Short video script'], ['poster', 'Educational poster'], ['brochure', 'Parent brochure'], ['email', 'Email'], ['community', 'Community outreach'], ['referral', 'Referral campaign']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
-          <div><label className="label" htmlFor="co">Objective</label><input id="co" name="objective" className="input" required defaultValue="Invite parents to learn about online KG1–Grade 11 classes" /></div>
+          <div><label className="label" htmlFor="co">Objective</label><input id="co" name="objective" className="input" required defaultValue="Invite parents to learn about online Grade 1–11 classes" /></div>
           <div><label className="label" htmlFor="ca">Target audience</label><input id="ca" name="audience" className="input" required placeholder="Parents of primary school children in …" /></div>
           <div><label className="label" htmlFor="cb">Budget (RWF)</label><input id="cb" name="budget" type="number" min={0} defaultValue={0} className="input" /><p className="text-[11px] muted mt-1">Free (0) is recommended. Any spend needs programme manager approval.</p></div>
           <Submit>Generate draft & request approval</Submit>

@@ -30,7 +30,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<{ 
             <div className="grid grid-cols-2 gap-2"><div><label className="label" htmlFor="ph">Phone</label><input id="ph" name="phone" className="input" inputMode="tel" placeholder="078…" /></div><div><label className="label" htmlFor="em">Email</label><input id="em" name="email" type="email" className="input" /></div></div>
             <div className="grid grid-cols-2 gap-2">
               <div><label className="label" htmlFor="ch">Preferred channel</label><select id="ch" name="channel" className="input"><option value="whatsapp">WhatsApp</option><option value="phone">Phone call</option><option value="sms">SMS</option><option value="email">Email</option><option value="in_person">In person</option></select></div>
-              <div><label className="label" htmlFor="gr">Child's grade</label><select id="gr" name="grade" className="input"><option value="">Not sure</option>{['KG1', 'KG2', 'KG3', ...Array.from({ length: 11 }, (_, i) => `Grade ${i + 1}`)].map((g) => <option key={g}>{g}</option>)}</select></div>
+              <div><label className="label" htmlFor="gr">Child's grade</label><select id="gr" name="grade" className="input"><option value="">Not sure</option>{[...Array.from({ length: 11 }, (_, i) => `Grade ${i + 1}`)].map((g) => <option key={g}>{g}</option>)}</select></div>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div><label className="label" htmlFor="lo">Location</label><input id="lo" name="location" className="input" placeholder="District / sector" /></div>
