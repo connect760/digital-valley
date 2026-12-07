@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphics lab · Milky Way · Digital Valley</title>
+<style>
+@font-face{font-family:Sora;src:url(../../fonts/sora-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:Inter;src:url(../../fonts/inter-latin-400-normal.woff2) format("woff2");font-display:swap}@font-face{font-family:Inter;src:url(../../fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:dark;--bg:#03050f;--glass:rgba(9,15,42,.8);--line:rgba(120,160,255,.22);--ink:#e9eeff;--mute:#9aa6cc;--blue:#3d8bff;--gold:#d9b45a;--ok:#5be3a4;--warn:#ffb86b}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#0d1a4a,#03050f);color:var(--ink);font:14px/1.55 Inter,system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 80px}h1,h2{font-family:Sora,Inter,sans-serif}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:34px 0 8px}
+p{color:var(--mute)}a{color:#8fbaff}.card{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.btn{font:600 13px Inter,sans-serif;color:var(--ink);background:rgba(61,139,255,.12);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
+.note{border-left:3px solid var(--warn);padding:8px 12px;background:rgba(255,184,107,.08);border-radius:6px;color:#f3dcc0;font-size:13px}
+iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;background:#000}
+.f{display:grid;grid-template-columns:220px 1fr 64px;gap:8px 12px;align-items:center}.f small{display:block;color:var(--mute);font-size:12px}input[type=range]{width:100%}
+.big{font:700 42px Sora,Inter;color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+@media(max-width:640px){.f{grid-template-columns:1fr 54px}.f label{grid-column:1/-1}}
+</style></head><body><main>
+<p><a href="../?planet=america">← Back to Fifth Avenue</a></p>
+<h1>Graphics lab</h1>
+<p>Engine benchmark, DV-VQX quality report and the standard review views for the Fifth Avenue approval pieces. Every number on this page is measured on the device you open it on, or entered by a human reviewer. Nothing is pre-filled with invented results.</p>
+
+<h2>1 · Engine benchmark: PlayCanvas vs Three.js</h2>
+<div class="card"><p style="margin-top:0">Both engines draw the same scene: 900 separately drawn PBR buildings in 6 materials, 40 metal and glossy spheres, one shadow-casting sun, tone mapping and a moving camera. Each run lasts 10 seconds after a 2-second warm-up. Run it on a phone and a laptop to compare.</p>
+<button class="btn pri" id="run">Run both engines</button> <button class="btn" id="clear">Clear saved results</button> <span id="st" style="color:var(--mute);margin-left:8px"></span>
+<iframe id="fr" title="Benchmark scene" style="margin-top:12px"></iframe>
+<table style="margin-top:10px"><thead><tr><th>When</th><th>Engine</th><th>Avg fps</th><th>Avg frame</th><th>95th pct frame</th><th>Draw calls</th><th>Canvas</th></tr></thead><tbody id="res"></tbody></table>
+<p class="note" style="margin-top:12px">Recommendation so far: keep PlayCanvas (already in the site, free and MIT-licensed, built-in clustered lighting, batching, camera post-effects and WebGPU path). Switch only if these measurements on real target phones show Three.js clearly faster for this scene. Unreal Pixel Streaming remains a future option only, because it needs paid GPU servers.</p></div>
+
+<h2>2 · DV-VQX quality report</h2>
+<div class="card">
+<p style="margin-top:0">Q<sub>VQX</sub> = 100 × G<sup>0.16</sup> × M<sup>0.18</sup> × L<sup>0.20</sup> × T<sup>0.12</sup> × A<sup>0.08</sup> × C<sup>0.10</sup> × P<sup>0.06</sup> × R<sup>0.10</sup>. Each factor is a score from 0 to 1. Performance (P) can be filled from a measured run; the others are a reviewer's judgement, guided by the technical checklist under each one. This is a technical aid, not a substitute for the human approval of the three review pieces.</p>
+<div class="f" id="fac"></div>
+<div class="grid" style="margin-top:14px"><div><div style="color:var(--mute)">DV-VQX score</div><div class="big" id="q">–</div></div><div><div style="color:var(--mute)">Reviewer</div><input id="who" placeholder="Name" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:#0a1230;color:var(--ink)"></div>
+<div style="align-self:end"><button class="btn" id="save">Save report in this browser</button> <button class="btn" id="exp">Download JSON</button></div></div>
+<table style="margin-top:10px"><thead><tr><th>When</th><th>Reviewer</th><th>Score</th><th>Factors</th></tr></thead><tbody id="reps"></tbody></table>
+</div>
+
+<h2>3 · Standard review views (visual QA)</h2>
+<div class="card"><p style="margin-top:0">The same camera positions are used for every review so results can be compared between versions.</p>
+<div class="grid">
+<a class="btn" href="../?planet=america&view=street&time=golden">Street block · golden hour</a>
+<a class="btn" href="../?planet=america&view=street&time=morning">Street block · morning</a>
+<a class="btn" href="../?planet=america&view=street&time=night">Street block · night</a>
+<a class="btn" href="../?planet=america&view=inside">Halvane interior</a>
+<a class="btn" href="../?planet=america&place=p-ring">Product showcase · solitaire</a>
+<a class="btn" href="../?planet=america&place=p-watch">Product showcase · watch</a>
+<a class="btn" href="../?planet=america&view=street&stats=1&adaptive=0">Street with performance overlay</a>
+</div></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), K = 'mw:bench', R = 'mw:vqx';
+const load = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } };
+function table() { $('#res').innerHTML = load(K).map(r => `<tr><td>${new Date(r.at).toLocaleString()}</td><td>${r.engine}${r.backend ? ' (' + r.backend + ')' : ''} ${r.version || ''}</td><td>${r.fps}</td><td>${r.avgMs} ms</td><td>${r.p95Ms} ms</td><td>${r.drawCalls}</td><td>${r.w}×${r.h}</td></tr>`).join('') || '<tr><td colspan="7" style="color:var(--mute)">No runs on this device yet.</td></tr>'; }
+let queue = [];
+function next() { const e = queue.shift(); if (!e) { $('#st').textContent = 'Done.'; return; } $('#st').textContent = 'Running ' + e + '…'; $('#fr').src = `scene.html?engine=${e}&secs=10`; }
+addEventListener('message', ev => { if (!ev.data || !ev.data.bench) return; const all = load(K); all.unshift({ ...ev.data.bench, at: Date.now() }); localStorage.setItem(K, JSON.stringify(all.slice(0, 40))); table();
+  if (ev.data.bench.engine === 'playcanvas') { const p = Math.min(1, ev.data.bench.fps / 60); F.P.v = +p.toFixed(2); renderF(); } next(); });
+$('#run').onclick = () => { queue = ['playcanvas', 'three']; next(); };
+$('#clear').onclick = () => { localStorage.removeItem(K); table(); };
+const F = {
+  G: { n: 'Geometry', w: .16, c: 'Real architectural depth (piers, cornices, recessed windows), correct real-world scale, no visible faceting at review distance, LOD without popping.' },
+  M: { n: 'Materials', w: .18, c: 'Physically based values for all 14 presets, believable metal and stone response, glass with Fresnel, no plastic look.' },
+  L: { n: 'Lighting', w: .20, c: 'Consistent sun, sky and reflection probes per time of day, shop lighting that flatters products, soft shadows, no light leaks.' },
+  T: { n: 'Textures', w: .12, c: 'Even texel density, no stretching or obvious tiling, normal detail where it matters.' },
+  A: { n: 'Animation', w: .08, c: 'Traffic obeys signals, pedestrians walk naturally, smooth camera glides, no sliding feet.' },
+  C: { n: 'Camera & composition', w: .10, c: 'Cinematic intro, good framing of street, shop and product, close-up depth of field, comfortable controls.' },
+  P: { n: 'Performance', w: .06, c: 'Average fps divided by 60, capped at 1. Filled in automatically after a PlayCanvas benchmark run.' },
+  R: { n: 'Realism (human review)', w: .10, c: 'Overall: would a visitor believe this is a premium Fifth Avenue block, shop and product?' },
+};
+for (const k in F) F[k].v = .5;
+function renderF() {
+  $('#fac').innerHTML = Object.entries(F).map(([k, f]) => `<label for="f${k}"><b>${k} · ${f.n}</b> <small>weight ${f.w} · ${f.c}</small></label><input type="range" id="f${k}" min="0.05" max="1" step="0.01" value="${f.v}"><output>${f.v.toFixed(2)}</output>`).join('');
+  $('#fac').querySelectorAll('input').forEach(i => i.oninput = () => { F[i.id.slice(1)].v = +i.value; i.nextElementSibling.textContent = (+i.value).toFixed(2); score(); }); score(); }
+const score = () => { const q = 100 * Object.values(F).reduce((a, f) => a * Math.pow(f.v, f.w), 1); $('#q').textContent = q.toFixed(1); return q; };
+function reps() { $('#reps').innerHTML = load(R).map(r => `<tr><td>${new Date(r.at).toLocaleString()}</td><td>${(r.who || '–').replace(/[<>&]/g, '')}</td><td>${r.q.toFixed(1)}</td><td>${Object.entries(r.f).map(([k, v]) => k + ' ' + v).join(' · ')}</td></tr>`).join('') || '<tr><td colspan="4" style="color:var(--mute)">No saved reports yet.</td></tr>'; }
+$('#save').onclick = () => { const all = load(R); all.unshift({ at: Date.now(), who: $('#who').value, q: score(), f: Object.fromEntries(Object.entries(F).map(([k, f]) => [k, f.v])) }); localStorage.setItem(R, JSON.stringify(all.slice(0, 50))); reps(); };
+$('#exp').onclick = () => { const b = new Blob([JSON.stringify({ benchmarks: load(K), reports: load(R) }, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'dv-vqx-report.json'; a.click(); };
+table(); renderF(); reps();
+</script></body></html>
