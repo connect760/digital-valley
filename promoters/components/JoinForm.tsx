@@ -7,7 +7,7 @@ type Result = { ok?: string; error?: string; ref?: string; status?: string; exis
 
 // Public sign-up form. Keeps what the applicant typed when the server finds a problem, shows the consent
 // section only to 16- and 17-year-olds, and replaces itself with a confirmation and reference number on success.
-export function JoinForm({ T, districts, legal, legalVersion, countries }: { T: any; districts: string[]; legal: Doc[]; legalVersion: string; countries: { iso: string; name: string; dial: string; flag: string; full: boolean }[] }) {
+export function JoinForm({ T, districts, legal, legalVersion, countries }: { T: any; districts: string[]; legal: Doc[]; legalVersion: string; countries: { iso: string; name: string; dial: string; flag: string; full: boolean; reward: string | null }[] }) {
   const [country, setCountry] = useState('RW');
   const c = countries.find((x) => x.iso === country) || countries[0];
   const [state, run, pending] = useActionState(submitApplication as (s: Result, f: FormData) => Promise<Result>, null);
@@ -47,7 +47,8 @@ export function JoinForm({ T, districts, legal, legalVersion, countries }: { T: 
           <select id="j-co" name="country" className="input" value={country} onChange={(e) => setCountry(e.target.value)} required>
             {countries.map((x) => <option key={x.iso} value={x.iso}>{x.flag} {x.name}{x.full ? ' · waiting list' : ''}</option>)}
           </select>
-          {c.full && <p className="text-xs text-amber-200 mt-1">{T.capNote}</p>}</div>
+          {c.full && <p className="text-xs text-amber-200 mt-1">{T.capNote}</p>}
+          <div className="mt-2 rounded-2xl border border-emerald-300/40 bg-emerald-400/10 p-3 text-sm" aria-live="polite">💰 {c.reward ?? T.rewardsUsd}</div></div>
         <div className="grid grid-cols-2 gap-2">
           <div><label className="label" htmlFor="j-dob">{T.dob}</label><input id="j-dob" name="dob" type="date" className="input" required value={dob} onChange={(e) => setDob(e.target.value)} /></div>
           <div><label className="label" htmlFor="j-ph">{T.phone} (+{c.dial})</label><input id="j-ph" name="phone" className="input" inputMode="tel" placeholder={country === 'RW' ? '078 123 4567' : `+${c.dial} …`} required maxLength={20} autoComplete="tel" /></div>

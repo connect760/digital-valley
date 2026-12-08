@@ -7,13 +7,17 @@ import { JoinForm } from '@/components/JoinForm';
 import { LEGAL, LEGAL_VERSION } from '@/lib/legal';
 import { COUNTRIES, flag, PROMOTERS_PER_COUNTRY } from '@/lib/countries.mjs';
 import { q } from '@/lib/db';
+import { usdRates, localAmount, REWARD_USD } from '@/lib/fx';
 export const dynamic = 'force-dynamic';
 
 const DISTRICTS = ['Bugesera','Burera','Gakenke','Gasabo','Gatsibo','Gicumbi','Gisagara','Huye','Kamonyi','Karongi','Kayonza','Kicukiro','Kirehe','Muhanga','Musanze','Ngoma','Ngororero','Nyabihu','Nyagatare','Nyamagabe','Nyamasheke','Nyanza','Nyarugenge','Nyaruguru','Rubavu','Ruhango','Rulindo','Rusizi','Rutsiro','Rwamagana'];
 export default async function Join() {
   const loc = await pageLocale(); const T = joinText[loc];
   const active = Object.fromEntries((await q(`SELECT country, count(*)::int n FROM promoters WHERE status='active' GROUP BY country`)).map((r: any) => [r.country, r.n]));
-  const countries = COUNTRIES.map((c) => ({ iso: c.iso, name: c.name, dial: c.dial, flag: flag(c.iso), full: (active[c.iso] ?? 0) >= PROMOTERS_PER_COUNTRY }));
+  const rates = await usdRates();
+  const countries = COUNTRIES.map((c) => ({ iso: c.iso, name: c.name, dial: c.dial, flag: flag(c.iso), full: (active[c.iso] ?? 0) >= PROMOTERS_PER_COUNTRY,
+    reward: c.iso === 'RW' ? T.rewardsRw : (() => { const b = localAmount(REWARD_USD.basket, c.cur, rates), e = localAmount(REWARD_USD.extra, c.cur, rates), k = localAmount(REWARD_USD.target, c.cur, rates);
+      return b && e && k ? T.rewardsLocal.replace('{country}', c.name).replace('{basket}', b).replace('{extra}', e).replace('{target}', k) : null; })() }));
   return (
     <main className="min-h-dvh" lang={loc}>
       <header className="max-w-2xl mx-auto px-5 pt-5 flex items-center justify-between"><Link href="/" className="text-sm muted">{landing[loc].login.back}</Link><LangSwitch current={loc} /></header>

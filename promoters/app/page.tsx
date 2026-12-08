@@ -42,7 +42,7 @@ export default async function Landing() {
       <section className="max-w-5xl w-full mx-auto px-5 pt-14"><div className="glass p-6"><h2 className="text-xl font-bold">🌍 {L.missionTitle}</h2><p className="muted mt-2">{L.missionBody}</p><a href="https://www.digitalvalley.space/charter" className="btn btn-ghost btn-sm mt-3">{L.charter} →</a></div></section>
       <section id="join" className="max-w-5xl w-full mx-auto px-5 pt-14"><div className="glass-strong p-6 sm:p-8 grid lg:grid-cols-[1fr_1.2fr] gap-6 items-center">
         <div><h2 className="text-3xl font-extrabold grad-text">{L.joinTitle}</h2><p className="muted mt-2">{L.joinBody}</p><Link href="/join" className="btn btn-primary mt-4">{L.join} →</Link></div>
-        <div className="grid grid-cols-3 gap-3">{L.rewards.map(([n, d]) => <div key={d} className="glass p-4 text-center"><div className="text-xl sm:text-2xl font-extrabold text-emerald-300">{n}</div><div className="text-xs muted mt-1">{d}</div></div>)}</div>
+        <div className="grid grid-cols-3 gap-3">{L.rewards.map(([n, d]) => <div key={d} className="glass p-4 text-center"><div className="text-xl sm:text-2xl font-extrabold text-emerald-300">{n}</div><div className="text-xs muted mt-1">{d}</div></div>)}<p className="col-span-3 text-xs muted text-center">{L.rewardsNote}</p></div>
       </div></section>
       <section className="max-w-5xl w-full mx-auto px-5 pt-14 pb-6 text-center"><Link className="btn btn-primary text-base px-8" href={home}>{u ? L.open : L.signIn} →</Link></section>
       <footer className="max-w-5xl w-full mx-auto px-5 py-8 text-xs muted text-center">{L.footer} · <a className="underline" href="https://www.digitalvalley.space">digitalvalley.space</a></footer>

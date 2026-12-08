@@ -312,7 +312,7 @@ test('17. a girl from Kenya signs up with her country; managers can filter by co
   const ctx = await browser.newContext({ ...devices['iPhone 13'] }); const page = await ctx.newPage();
   await page.goto(`${BASE}/join`);
   await page.selectOption('#j-co', 'KE');
-  await page.getByText('+254').first().waitFor();
+  await page.getByText('+254').first().waitFor(); await page.getByText(/target of 3 verified students/).first().waitFor();
   const dob = new Date(Date.now() - 18.5 * 365.25 * 86400000).toISOString().slice(0, 10);
   await page.fill('#j-name', 'Kenya Applicant (Demo)'); await page.fill('#j-st', 'Nairobi Girls School (Demo)'); await page.fill('#j-dob', dob);
   await page.fill('#j-ph', '0712');
@@ -334,6 +334,6 @@ test('17. a girl from Kenya signs up with her country; managers can filter by co
 test('18. landing page speaks to every African country', async () => {
   const ctx = await browser.newContext({ ...devices['iPhone 13'] }); const page = await ctx.newPage();
   await page.goto(`${BASE}/`);
-  await page.getByText('For female students only · Aged 16 to 20').waitFor(); await page.getByText(/every African country/i).first().waitFor(); await shot(page, '18-landing');
+  await page.getByText('For female students only · Aged 16 to 20').waitFor(); await page.getByText('$68').first().waitFor(); await page.getByText(/every African country/i).first().waitFor(); await shot(page, '18-landing');
   await ctx.close();
 });
