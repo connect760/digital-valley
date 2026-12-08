@@ -10,7 +10,7 @@ const { chromium, devices } = createRequire(import.meta.url)('playwright');
 const BASE = process.env.BASE || 'http://localhost:3000/promoters';
 const PW = 'DemoPass2026!';
 const SHOTS = process.env.SHOTS; // directory for screenshots (optional)
-let browser;
+let browser, applicantPhone, applicantRef;
 before(async () => { browser = await chromium.launch(); });
 after(async () => { await browser?.close(); });
 
@@ -160,6 +160,7 @@ test('11. public sign-up: validation, under-18 consent, reference number, duplic
   for (const n of ['accept_terms', 'accept_safeguarding', 'data_consent']) await page.check(`input[name=${n}]`);
   await page.getByText(/Because you are 16 or 17/).waitFor();
   await page.selectOption('#j-ct', 'community_leader'); await page.fill('#j-cn', 'Leader (Demo)'); await page.fill('#j-cp', '0788000999'); await page.check('input[name=consent_ok]');
+  await page.fill('#j-pw', 'ApplicantPass26'); await page.fill('#j-pw2', 'ApplicantPass26');
   await page.getByRole('button', { name: 'Send my application' }).click();
   await page.getByText(/Rwandan mobile number/).waitFor();
   assert.equal(await page.inputValue('#j-name'), 'E2E Applicant (Demo)', 'typed values survive a server error');
@@ -169,15 +170,27 @@ test('11. public sign-up: validation, under-18 consent, reference number, duplic
   const ref = (await page.locator('text=/^DVA-\\d+$/').first().textContent()).trim();
   assert.match(ref, /^DVA-\d+$/);
   await shot(page, '12-join-page');
+  // She is signed in already and can open her own application page.
+  await page.getByRole('link', { name: 'Open my application' }).click(); await page.waitForURL(/application/);
+  await page.getByText(ref).first().waitFor(); await page.getByText('Received').first().waitFor();
+  await shot(page, '12a-my-application');
+  await page.getByRole('button', { name: 'Sign out' }).click(); await page.waitForURL(/login/);
   // Same phone again: no duplicate, she gets her existing reference.
   await page.goto(`${BASE}/join`);
   const adultDob = new Date(Date.now() - 19 * 365.25 * 86400000).toISOString().slice(0, 10);
   await page.fill('#j-name', 'E2E Applicant (Demo)'); await page.fill('#j-dob', adultDob); await page.fill('#j-ph', phone); await page.selectOption('#j-di', 'Gasabo');
   for (const n of ['accept_terms', 'accept_safeguarding', 'data_consent']) await page.check(`input[name=${n}]`);
+  await page.fill('#j-pw', 'SomethingElse26'); await page.fill('#j-pw2', 'SomethingElse26');
   await page.getByRole('button', { name: 'Send my application' }).click();
   await page.getByText(/already applied with this phone number/).waitFor();
   await page.getByText(ref).waitFor();
+  // Sign in later with her phone number and own password.
+  await page.goto(`${BASE}/login`); await page.fill('#identifier', phone); await page.fill('#password', 'ApplicantPass26');
+  await Promise.all([page.waitForURL(/application/), page.click('button[type=submit]')]);
+  await page.goto(`${BASE}/dashboard`); await page.waitForURL(/application/); // applicants cannot open the promoter area
+  await page.goto(`${BASE}/manager`); await page.waitForURL(/application/);
   await ctx.close();
+  applicantPhone = phone; applicantRef = ref;
   const m = await as('manager@demo.digitalvalley.space');
   await m.page.getByText('New sign-ups').first().waitFor();
   await m.page.getByText(ref).first().waitFor();
@@ -236,4 +249,23 @@ test('14. onboarding: manager creates an account from an accepted application; n
   await page.fill('#current', temp); await page.fill('#new', 'MyOwnPass2026'); await page.fill('#confirm', 'MyOwnPass2026');
   await Promise.all([page.waitForURL(/dashboard/), page.getByRole('button', { name: 'Save password' }).click()]);
   await page.getByText('My monthly mission').waitFor(); await ctx.close();
+});
+
+test('15. an accepted applicant keeps her own login and becomes a promoter', async () => {
+  const pg = createRequire(import.meta.url)('pg');
+  const db = new pg.Client({ connectionString: process.env.DATABASE_URL || 'postgres://dv:dv@localhost:5432/dvpromoters' }); await db.connect();
+  await db.query(`UPDATE promoters SET status='exited' WHERE code='DVP-049'`);
+  await db.query(`DELETE FROM team_members WHERE promoter_id=(SELECT id FROM promoters WHERE code='DVP-049')`);
+  await db.end();
+  const m = await as('manager@demo.digitalvalley.space');
+  await m.page.goto(`${BASE}/manager/recruitment?status=all&q=${applicantRef}`);
+  await m.page.locator('form', { has: m.page.locator('input[name=note]') }).first().getByRole('button', { name: 'Accept' }).click();
+  await m.page.goto(`${BASE}/manager/recruitment?status=accepted&q=${applicantRef}`);
+  await m.page.getByRole('button', { name: 'Create her account' }).click();
+  const msg = await m.page.getByRole('status').filter({ hasText: 'password she chose' }).textContent();
+  assert.match(msg, /now promoter DVP-\d+/); await m.ctx.close();
+  const ctx = await browser.newContext({ ...devices['iPhone 13'] }); const page = await ctx.newPage();
+  await page.goto(`${BASE}/login`); await page.fill('#identifier', applicantPhone); await page.fill('#password', 'ApplicantPass26');
+  await Promise.all([page.waitForURL(/dashboard/), page.click('button[type=submit]')]);
+  await page.getByText(/mission/i).first().waitFor(); await ctx.close();
 });

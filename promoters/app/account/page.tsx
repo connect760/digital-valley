@@ -5,7 +5,7 @@ import { changePassword } from '../actions';
 
 export default async function Account() {
   const u = await currentUser(); if (!u) redirect('/login');
-  const back = u.promoter ? '/promoters/dashboard' : '/promoters/manager';
+  const back = u.promoter ? '/promoters/dashboard' : u.role === 'applicant' ? '/promoters/application' : '/promoters/manager';
   return (
     <main className="min-h-dvh flex items-center justify-center p-4">
       <div className="glass-strong p-6 w-full max-w-md space-y-4">

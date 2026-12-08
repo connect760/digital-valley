@@ -9,7 +9,7 @@ import { landing } from '@/lib/landing-i18n';
 import { LangSwitch } from '@/components/LangSwitch';
 
 export default async function Login() {
-  const u = await currentUser(); if (u) redirect(u.promoter ? '/dashboard' : '/manager');
+  const u = await currentUser(); if (u && !u.mustChangePassword) redirect(u.promoter ? '/dashboard' : u.role === 'applicant' ? '/application' : '/manager');
   const loc = await pageLocale(); const L = landing[loc].login;
   return (
     <main className="min-h-dvh flex flex-col">
@@ -24,11 +24,12 @@ export default async function Login() {
           </div>
           <div className="glass-strong p-5">
             <ActionForm action={loginAction}>
-              <div><label className="label" htmlFor="identifier">{L.id}</label><input id="identifier" name="identifier" className="input" autoComplete="username" placeholder="DVP-001" required /></div>
+              <div><label className="label" htmlFor="identifier">{L.id}</label><input id="identifier" name="identifier" className="input" autoComplete="username" placeholder="078… or DVP-001" required /></div>
               <div><label className="label" htmlFor="password">{L.pw}</label><input id="password" name="password" type="password" className="input" autoComplete="current-password" required /></div>
               <Submit>{L.btn}</Submit>
             </ActionForm>
           </div>
+          <p className="text-sm text-center muted">{L.noAccount} <Link href="/join" className="underline text-cyan-300">{L.apply}</Link></p>
           {process.env.SHOW_DEMO_LOGINS === 'true' && (
             <div className="glass p-4 text-xs muted space-y-1">
               <div className="font-semibold text-white/80">Demo accounts (password <code>DemoPass2026!</code>)</div>

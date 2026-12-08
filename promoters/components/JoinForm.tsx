@@ -3,7 +3,7 @@ import { startTransition, useActionState, useMemo, useState } from 'react';
 import { submitApplication } from '@/app/actions';
 
 type Doc = { id: string; title: string; body: string[] };
-type Result = { ok?: string; error?: string; ref?: string; status?: string; existing?: boolean } | null;
+type Result = { ok?: string; error?: string; ref?: string; status?: string; existing?: boolean; signedIn?: boolean; canSignIn?: boolean; emailed?: boolean } | null;
 
 // Public sign-up form. Keeps what the applicant typed when the server finds a problem, shows the consent
 // section only to 16- and 17-year-olds, and replaces itself with a confirmation and reference number on success.
@@ -27,7 +27,12 @@ export function JoinForm({ T, districts, legal, legalVersion }: { T: any; distri
         <p className="muted">{state.existing ? T.already : T.successBody}</p>
         {state.ref && <div className="glass inline-block px-5 py-3"><div className="text-xs muted">{T.refLabel}</div><div className="text-2xl font-bold tracking-wide tabular-nums">{state.ref}</div>
           {state.status && <div className="text-xs mt-1 text-cyan-200">{T.appStatus}: {T.statusNames?.[state.status] ?? state.status}</div>}</div>}
-        <div><a href="/promoters" className="btn btn-ghost btn-sm">{T.home}</a></div>
+        {state.emailed && <p className="text-sm text-emerald-300">{T.emailedNote}</p>}
+        <div className="flex flex-wrap justify-center gap-2">
+          {state.signedIn ? <a href="/promoters/application" className="btn btn-primary">{T.openApp}</a>
+            : <a href="/promoters/login" className="btn btn-primary">{T.signInAgain}</a>}
+          <a href="/promoters" className="btn btn-ghost btn-sm">{T.home}</a>
+        </div>
       </section>
     );
   }
@@ -56,6 +61,12 @@ export function JoinForm({ T, districts, legal, legalVersion }: { T: any; distri
             <p className="text-xs muted"><a className="underline text-cyan-300" href="/promoters/join/consent-form" target="_blank" rel="noreferrer">Printable consent form</a></p>
           </fieldset>
         )}
+        <fieldset className="glass p-4 space-y-3"><legend className="text-sm font-semibold px-1">🔐 {T.pwHelp}</legend>
+          <div className="grid grid-cols-2 gap-2">
+            <div><label className="label" htmlFor="j-pw">{T.pw}</label><input id="j-pw" name="password" type="password" className="input" minLength={10} required autoComplete="new-password" /></div>
+            <div><label className="label" htmlFor="j-pw2">{T.pw2}</label><input id="j-pw2" name="password2" type="password" className="input" minLength={10} required autoComplete="new-password" /></div>
+          </div>
+        </fieldset>
         <div className="space-y-2">{legal.map((d) => <details key={d.id} className="glass p-3"><summary className="cursor-pointer text-sm font-semibold">📄 {d.title}</summary><div className="mt-2 space-y-2 text-sm muted">{d.body.map((p, i) => <p key={i}>{p}</p>)}</div></details>)}</div>
         <input type="hidden" name="legal_version" value={legalVersion} />
         <label className="flex gap-3 items-start text-sm"><input type="checkbox" name="accept_terms" className="mt-1 w-5 h-5" required />I have read and accept the Programme terms and reward rules.</label>

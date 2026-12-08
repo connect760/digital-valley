@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import { one, q } from './db';
 import { verifyPassword } from './password.mjs';
 
-export type Role = 'promoter' | 'supervisor' | 'manager' | 'verifier' | 'safeguarding_lead' | 'admin';
+export type Role = 'applicant' | 'promoter' | 'supervisor' | 'manager' | 'verifier' | 'safeguarding_lead' | 'admin';
 export type AgeCategory = 'junior' | 'promoter';
 export type SessionUser = {
   id: string; email: string; full_name: string; role: Role; locale: 'en' | 'rw' | 'fr';
@@ -26,12 +26,15 @@ export const categoryFor = (age: number): AgeCategory => (age < 18 ? 'junior' : 
 
 // Simple in-memory login throttle (per process). Use Redis in multi-instance deployments.
 const attempts = new Map<string, { n: number; until: number }>();
-export async function login(identifier: string, password: string): Promise<'locked' | 'promoter' | 'staff' | 'change_password' | null> {
+export async function login(identifier: string, password: string): Promise<'locked' | 'promoter' | 'applicant' | 'staff' | 'change_password' | null> {
   const key = identifier.trim().toLowerCase();
+  // Applicants and promoters can also sign in with the phone number they applied with.
+  const digits = key.replace(/\D/g, ''); const phone = /^[+\d\s()-]{9,}$/.test(key) ? (digits.startsWith('0') && digits.length === 10 ? '250' + digits.slice(1) : digits) : '';
   const a = attempts.get(key);
   if (a && a.until > Date.now() && a.n >= 5) return 'locked';
-  const u = await one(`SELECT u.id, u.password_hash, u.is_active, u.must_change_password, p.id pid FROM users u LEFT JOIN promoters p ON p.user_id = u.id
-    WHERE lower(u.email) = $1 OR lower(p.code) = $1`, [key]);
+  const u = await one(`SELECT u.id, u.role, u.password_hash, u.is_active, u.must_change_password, p.id pid FROM users u LEFT JOIN promoters p ON p.user_id = u.id
+    WHERE lower(u.email) = $1 OR lower(p.code) = $1 OR ($2 <> '' AND u.id IN (SELECT user_id FROM promoter_applications WHERE phone_normalized = $2 AND user_id IS NOT NULL))
+    ORDER BY (lower(u.email) = $1) DESC LIMIT 1`, [key, phone]);
   if (!u || !u.is_active || !verifyPassword(password, u.password_hash)) {
     const n = (a && a.until > Date.now() ? a.n : 0) + 1;
     attempts.set(key, { n, until: Date.now() + 15 * 60_000 });
@@ -45,7 +48,7 @@ export async function login(identifier: string, password: string): Promise<'lock
   await q(`INSERT INTO audit_logs(actor_user_id, action, entity, entity_id) VALUES ($1,'auth.login','user',$2)`, [u.id, u.id]);
   (await cookies()).set(COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/', maxAge: 12 * 3600 });
   if (u.must_change_password) return 'change_password';
-  return u.pid ? 'promoter' : 'staff';
+  return u.pid ? 'promoter' : u.role === 'applicant' ? 'applicant' : 'staff';
 }
 export async function logout() {
   const c = await cookies(); const t = c.get(COOKIE)?.value;
@@ -67,11 +70,11 @@ export async function currentUser(): Promise<SessionUser | null> {
 }
 export async function requireUser() { const u = await currentUser(); if (!u) redirect('/login'); if (u.mustChangePassword) redirect('/account'); return u; }
 export async function requirePromoter() {
-  const u = await requireUser(); if (!u.promoter) redirect('/manager'); return u as SessionUser & { promoter: NonNullable<SessionUser['promoter']> };
+  const u = await requireUser(); if (!u.promoter) redirect(u.role === 'applicant' ? '/application' : '/manager'); return u as SessionUser & { promoter: NonNullable<SessionUser['promoter']> };
 }
 export const MANAGEMENT_ROLES: Role[] = ['supervisor', 'manager', 'verifier', 'safeguarding_lead', 'admin'];
 export async function requireRole(roles: Role[]) {
-  const u = await requireUser(); if (!roles.includes(u.role)) redirect(u.promoter ? '/dashboard' : '/login'); return u;
+  const u = await requireUser(); if (!roles.includes(u.role)) redirect(u.promoter ? '/dashboard' : u.role === 'applicant' ? '/application' : '/login'); return u;
 }
 
 // Age-based permission matrix (spec §10). Enforced server-side in every action.
