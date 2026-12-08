@@ -1,7 +1,7 @@
 import { currentUser } from '@/lib/auth';
 import { q, audit } from '@/lib/db';
 export const dynamic = 'force-dynamic';
-const COLS = ['ref', 'created_at', 'status', 'full_name', 'date_of_birth', 'phone', 'email', 'district', 'school_or_status', 'motivation', 'heard_from', 'consent_type', 'guardian_name', 'guardian_phone', 'guardian_consent', 'accepted_terms', 'accepted_safeguarding', 'data_consent', 'legal_version', 'reviewer_note', 'reviewer', 'reviewed_at', 'promoter_code'];
+const COLS = ['ref', 'created_at', 'status', 'country', 'full_name', 'date_of_birth', 'phone', 'email', 'district', 'school_or_status', 'motivation', 'heard_from', 'consent_type', 'guardian_name', 'guardian_phone', 'guardian_consent', 'accepted_terms', 'accepted_safeguarding', 'data_consent', 'legal_version', 'reviewer_note', 'reviewer', 'reviewed_at', 'promoter_code'];
 const cell = (v: unknown) => { let s = v == null ? '' : v instanceof Date ? v.toISOString() : String(v); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 // Managers and administrators: download every sign-up (logged in the audit trail).
 export async function GET() {

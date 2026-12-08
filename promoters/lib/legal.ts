@@ -1,10 +1,10 @@
 // Legal texts shown at sign-up. DRAFT: to be reviewed by a Rwandan lawyer before real recruitment,
 // then translated into Kinyarwanda and French. Bump LEGAL_VERSION whenever the text changes.
-export const LEGAL_VERSION = '2026-12-05-draft';
+export const LEGAL_VERSION = '2026-12-08-draft';
 
 export const LEGAL: { id: string; title: string; body: string[] }[] = [
   { id: 'terms', title: 'Programme terms and reward rules', body: [
-    'The Rwanda Female Digital Promoter Programme is run by GIP RWANDA LTD (“the Company”), a company registered in Rwanda, for Digital Valley Academy, founded by the Global Institute of People (GIP), USA. It is open to young women aged 16 to 20 living in Rwanda.',
+    'The Rwanda Female Digital Promoter Programme is run by GIP RWANDA LTD (“the Company”), a company registered in Rwanda, for Digital Valley Academy, founded by the Global Institute of People (GIP), USA. It is open to young women aged 16 to 20 living in Rwanda. The programme is opening in other African countries (up to 50 promoters per country); for those countries, the local operator, reward plan and data-protection details are confirmed in writing before a participant starts, and these Rwandan terms apply only where they are compatible with local law.',
     'Taking part is voluntary. You may leave at any time by telling your supervisor. GIP RWANDA LTD may end your participation for dishonest, unsafe or abusive behaviour, after a fair hearing with your supervisor.',
     'Rewards: your first verified membership enrolment in a calendar month earns a food basket worth 50,000 RWF. Each further verified enrolment that month earns 25,000 RWF in cash, up to a maximum of 250,000 RWF a month in total, food basket included (that is, the basket plus up to 200,000 RWF cash, reached at 9 verified enrolments). Rewards are paid by the 10th of the following month by mobile money to your registered number, after management approval.',
     'A verified enrolment is a student registration made on the official Academy platform with your promoter code and confirmed by the Academy’s verification system. Leads, enquiries and unverified applications earn nothing. Duplicates count once. A reward for a registration later cancelled for false information is deducted from your next payout.',
@@ -23,7 +23,7 @@ export const LEGAL: { id: string; title: string; body: string[] }[] = [
   { id: 'safeguarding', title: 'Safeguarding and code of conduct', body: [
     'Your safety comes before any target. Meet families only in public places or with your supervisor present. Never visit a private home alone. Never share your home address.',
     'Participants aged 16 or 17 work only outside school hours, with their supervisor approving each outreach activity, and with consent from a parent/guardian or the community leader who referred them.',
-    'If anyone makes you feel unsafe, harasses you or pressures you, stop the conversation and use “Report a concern” in the app, or call 112 (emergency) or Isange One Stop Centre 3029. Reports are seen only by the safeguarding lead and handled by trained adults.',
+    'If anyone makes you feel unsafe, harasses you or pressures you, stop the conversation and use “Report a concern” in the app, or call 112 (emergency) or Isange One Stop Centre 3029 in Rwanda, or your country’s emergency number elsewhere. Reports are seen only by the safeguarding lead and handled by trained adults.',
     'Treat every family and every teammate with respect. Bullying, harassment, discrimination and dishonesty are not allowed.',
   ] },
 ];

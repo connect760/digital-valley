@@ -1,6 +1,6 @@
 // Database setup shared by the deploy scripts and the live app (which runs it once per server start).
 import { hashPassword } from './password.mjs';
-import { TRAINING_MODULES } from './academy-facts.mjs';
+import { MODULES_V2 as TRAINING_MODULES } from './academy-facts.mjs';
 import { MIGRATIONS } from './migrations.generated.mjs';
 import { bootstrapAdmin, schemaName } from './dbconfig.mjs';
 
@@ -26,11 +26,12 @@ export async function liveSetup(client, log = console.log) {
   const q = (sql, p) => client.query(sql, p);
   if (!(await q('SELECT 1 FROM departments LIMIT 1')).rowCount) await q(`INSERT INTO departments(name) VALUES ('Digital Valley Academy Growth Operations')`);
   for (const [i, m] of TRAINING_MODULES.entries())
-    await q(`INSERT INTO training_modules(seq, code, title, title_rw, summary, lesson, quiz) VALUES ($1,$2,$3,$4,$5,$6,$7)
-      ON CONFLICT (code) DO UPDATE SET seq=EXCLUDED.seq, title=EXCLUDED.title, title_rw=EXCLUDED.title_rw, summary=EXCLUDED.summary, lesson=EXCLUDED.lesson, quiz=EXCLUDED.quiz`,
-      [i + 1, m.code, m.title, m.title_rw, m.summary, m.lesson, JSON.stringify(m.quiz)]);
+    await q(`INSERT INTO training_modules(seq, code, title, title_rw, summary, lesson, quiz, content) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+      ON CONFLICT (code) DO UPDATE SET seq=EXCLUDED.seq, title=EXCLUDED.title, title_rw=EXCLUDED.title_rw, summary=EXCLUDED.summary, lesson=EXCLUDED.lesson, quiz=EXCLUDED.quiz, content=EXCLUDED.content`,
+      [i + 1, m.code, m.title, m.title_rw, m.summary, m.lesson, JSON.stringify(m.quiz), JSON.stringify(m.content)]);
   const names = ['Nebula', 'Horizon', 'Pulse', 'Orbit', 'Spark', 'Vertex', 'Aurora', 'Quantum', 'Comet', 'Lumen'];
   for (const [i, n] of names.entries()) await q(`INSERT INTO promoter_teams(code, name) VALUES ($1,$2) ON CONFLICT (code) DO NOTHING`, [`T${String(i + 1).padStart(2, '0')}`, `Team ${n}`]);
+  // Other countries get their ten teams when their first applicant is reviewed (ensureCountryTeams).
   const admin = await bootstrapAdmin();
   const hasAdmin = (await q(`SELECT 1 FROM users WHERE role='admin' LIMIT 1`)).rowCount > 0;
   if (admin && (!admin.passwordHash || !hasAdmin)) {
@@ -39,4 +40,12 @@ export async function liveSetup(client, log = console.log) {
     const r = await q(`INSERT INTO users(email, full_name, password_hash, role, must_change_password) VALUES ($1,$2,$3,'admin',$4) ON CONFLICT (email) DO NOTHING RETURNING id`, [email, process.env.ADMIN_NAME || 'Programme Administrator', admin.passwordHash || hashPassword(admin.password), admin.temporary]);
     if (r.rowCount) log(`Created administrator ${email}`);
   }
+}
+
+export const TEAM_NAMES = ['Nebula', 'Horizon', 'Pulse', 'Orbit', 'Spark', 'Vertex', 'Aurora', 'Quantum', 'Comet', 'Lumen'];
+/** Ten teams of five for a country (Rwanda keeps its original T01–T10). Idempotent. */
+export async function ensureCountryTeams(q, iso) {
+  if (iso === 'RW' || !/^[A-Z]{2}$/.test(iso)) return;
+  for (const [i, n] of TEAM_NAMES.entries())
+    await q(`INSERT INTO promoter_teams(code, name, country) VALUES ($1,$2,$3) ON CONFLICT (code) DO NOTHING`, [`${iso}-T${String(i + 1).padStart(2, '0')}`, `${iso} Team ${n}`, iso]);
 }

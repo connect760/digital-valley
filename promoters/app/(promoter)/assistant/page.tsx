@@ -6,8 +6,9 @@ import { ChatComposer } from '@/components/Chat';
 import { askCso } from '../../actions';
 import { CSO_IDENTITY } from '@/lib/ai/engine';
 
-export default async function Assistant() {
+export default async function Assistant({ searchParams }: { searchParams: Promise<{ prompt?: string }> }) {
   const u = await requirePromoter();
+  const prefill = ((await searchParams).prompt || '').slice(0, 500);
   const msgs = await q(`SELECT m.role, m.content, m.engine, m.created_at FROM ai_messages m JOIN ai_conversations c ON c.id=m.conversation_id WHERE c.promoter_id=$1 ORDER BY m.created_at DESC LIMIT 40`, [u.promoter.id]);
   msgs.reverse();
   const junior = !u.promoter.canSell; // learning-only until allowed to sell
@@ -26,7 +27,7 @@ export default async function Assistant() {
           ? <div key={i} className="flex justify-end"><div className="max-w-[85%] rounded-2xl rounded-br-md px-4 py-2.5 bg-gradient-to-br from-blue-600 to-violet-600 text-[15px]">{m.content}</div></div>
           : <div key={i} className="flex gap-2 items-start"><Avatar /><div className="glass p-3.5 max-w-[88%]"><Rich text={m.content} /><div className="text-[10px] muted mt-2">{m.engine === 'claude' ? 'AI-generated · check before using' : 'AI-CSO coach · drafts only, check before using'}</div></div></div>)}
       </div>
-      <ChatComposer action={askCso} quick={quick} />
+      <ChatComposer action={askCso} quick={quick} prefill={prefill} />
     </div>
   );
 }

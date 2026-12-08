@@ -16,10 +16,10 @@ export async function loginAction(_: unknown, f: FormData) {
   if (!r) {
     // Someone who applied before applicant logins existed: tell her where she stands instead of a bare failure.
     const { normPhone } = await import('@/lib/leads');
-    const id = str(f, 'identifier', 200); const pn = /^[+\d\s()-]{9,}$/.test(id) ? normPhone(id) : '';
-    const old = pn ? await one(`SELECT ref FROM promoter_applications WHERE phone_normalized=$1 AND user_id IS NULL ORDER BY created_at DESC LIMIT 1`, [pn]) : null;
+    const id = str(f, 'identifier', 200); const tail = /^[+\d\s()-]{9,}$/.test(id) ? id.replace(/\D/g, '').slice(-9) : '';
+    const old = tail.length === 9 ? await one(`SELECT ref FROM promoter_applications WHERE right(phone_normalized, 9)=$1 AND user_id IS NULL ORDER BY created_at DESC LIMIT 1`, [tail]) : null;
     if (old) return { error: `We have your application ${old.ref}, but it was sent before sign-in was available, so it has no password yet. The programme team will call you and give you a temporary password. You can also apply again with this number to set your own password.` };
-    return { error: 'That sign-in did not work. Check your phone number, email or promoter code, and your password.' };
+    return { error: 'That sign-in did not work. New here? Sign up first at Join: you choose your password when you sign up. Already signed up? Use the same email or phone number you signed up with, and your password.', signup: true };
   }
   redirect(r === 'change_password' ? '/account' : r === 'promoter' ? '/dashboard' : r === 'applicant' ? '/application' : '/manager');
 }
@@ -195,14 +195,17 @@ export async function submitApplication(_: unknown, f: FormData) {
   if (!name || !dob || !phone || !district) return { error: T.errFields };
   const { ageOn } = await import('@/lib/auth');
   const age = ageOn(dob); if (!(age >= 16 && age <= 20)) return { error: T.errAge };
-  const pn = normPhone(phone);
-  if (!/^2507[0-9]{8}$/.test(pn)) return { error: T.errPhone };
+  const { COUNTRY, intlPhone, validPhone } = await import('@/lib/countries.mjs');
+  const country = COUNTRY[str(f, 'country', 2)] ? str(f, 'country', 2) : 'RW';
+  const pn = intlPhone(phone, country);
+  const phoneErr = country === 'RW' ? T.errPhone : T.errPhoneAny.replace('{country}', COUNTRY[country].name).replace('{dial}', COUNTRY[country].dial);
+  if (!validPhone(pn, country)) return { error: phoneErr };
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return { error: T.errEmail };
   if (f.get('data_consent') !== 'on' || f.get('accept_terms') !== 'on' || f.get('accept_safeguarding') !== 'on') return { error: T.errData };
   const ctype = str(f, 'consent_type') === 'community_leader' ? 'community_leader' : 'guardian';
   const cName = str(f, 'consent_name', 120), cPhone = str(f, 'consent_phone', 30), cOk = f.get('consent_ok') === 'on';
   if (age < 18 && (!cName || !cPhone || !cOk)) return { error: T.errConsent };
-  if (age < 18 && !/^2507[0-9]{8}$/.test(normPhone(cPhone))) return { error: T.errPhone };
+  if (age < 18 && !validPhone(intlPhone(cPhone, country), country)) return { error: phoneErr };
   const password = String(f.get('password') ?? ''), password2 = String(f.get('password2') ?? '');
   if (password.length < 10) return { error: T.errPw };
   if (password !== password2) return { error: T.errPw2 };
@@ -210,10 +213,10 @@ export async function submitApplication(_: unknown, f: FormData) {
   // One open application per phone number: tell her it is already with the team instead of creating a duplicate.
   const existing = await one(`SELECT ref, status, user_id FROM promoter_applications WHERE phone_normalized=$1 AND status IN ('new','shortlisted','accepted') ORDER BY created_at DESC LIMIT 1`, [pn]);
   if (existing) return { ok: T.already, ref: existing.ref, status: existing.status, existing: true, canSignIn: !!existing.user_id };
-  const r = await one(`INSERT INTO promoter_applications(full_name, date_of_birth, phone, phone_normalized, email, district, school_or_status, motivation, heard_from, guardian_name, guardian_phone, guardian_consent, consent_type, data_consent, legal_version, accepted_terms, accepted_safeguarding, accepted_at)
-    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,true,$14,true,true,now()) RETURNING id, ref`,
+  const r = await one(`INSERT INTO promoter_applications(full_name, date_of_birth, phone, phone_normalized, email, district, school_or_status, motivation, heard_from, guardian_name, guardian_phone, guardian_consent, consent_type, data_consent, legal_version, accepted_terms, accepted_safeguarding, accepted_at, country)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,true,$14,true,true,now(),$15) RETURNING id, ref`,
     [name, dob, phone, pn, email || null, district, str(f, 'status', 120) || null, str(f, 'why', 1000) || null, str(f, 'heard', 80) || null,
-      age < 18 ? cName : null, age < 18 ? cPhone : null, age < 18 && cOk, age < 18 ? ctype : null, str(f, 'legal_version', 40) || null]);
+      age < 18 ? cName : null, age < 18 ? cPhone : null, age < 18 && cOk, age < 18 ? ctype : null, str(f, 'legal_version', 40) || null, country]);
   // Her own login, created now, so she can follow her application (it becomes her promoter account if accepted).
   const { hashPassword } = await import('@/lib/password.mjs');
   const loginEmail = email || `${r!.ref.toLowerCase()}@applicants.digitalvalley.space`;
@@ -221,7 +224,7 @@ export async function submitApplication(_: unknown, f: FormData) {
   try { uid = (await one(`INSERT INTO users(email, full_name, password_hash, role, locale) VALUES ($1,$2,$3,'applicant',$4) RETURNING id`, [loginEmail, name, hashPassword(password), await pageLocaleSafe()]))!.id; }
   catch { await q(`DELETE FROM promoter_applications WHERE id=$1`, [r!.id]); return { error: T.errEmailUsed }; }
   await q(`UPDATE promoter_applications SET user_id=$1 WHERE id=$2`, [uid, r!.id]);
-  await audit(null, 'recruitment.application', 'promoter_application', r!.id, { ref: r!.ref, age, district });
+  await audit(null, 'recruitment.application', 'promoter_application', r!.id, { ref: r!.ref, age, district, country });
   let emailed = false;
   if (email) {
     const { sendMail } = await import('@/lib/mail');
@@ -232,7 +235,7 @@ export async function submitApplication(_: unknown, f: FormData) {
   await login(pn, password); // signs her in straight away
   // Tell the programme team: a notification for every active manager and administrator.
   await q(`INSERT INTO notifications(user_id, title, body) SELECT id, $1, $2 FROM users WHERE role IN ('manager','admin') AND is_active`,
-    [`New sign-up ${r!.ref}`, `${name}, age ${age}, ${district}. Review it in Recruitment.`]).catch(() => {});
+    [`New sign-up ${r!.ref}`, `${name}, age ${age}, ${district}, ${COUNTRY[country].name}. Review it in Sign-ups.`]).catch(() => {});
   revalidatePath('/manager'); revalidatePath('/manager/recruitment');
   return { ok: T.ok, ref: r!.ref, status: 'new', signedIn: true, emailed };
 }
@@ -278,11 +281,14 @@ export async function createPromoterAccount(_: unknown, f: FormData) {
   const age = ageOn(a.date_of_birth);
   if (age < 16 || age > 20) return { error: 'Applicant is outside the 16–20 age range.' };
   const teamId = str(f, 'team_id', 64);
-  const team = await one(`SELECT pt.id, pt.name, count(tm.promoter_id)::int n FROM promoter_teams pt LEFT JOIN team_members tm ON tm.team_id=pt.id WHERE pt.id=$1 GROUP BY pt.id`, [teamId]);
+  const { PROMOTERS_PER_COUNTRY, countryName } = await import('@/lib/countries.mjs');
+  const country = a.country || 'RW';
+  const team = await one(`SELECT pt.id, pt.name, pt.country, count(tm.promoter_id)::int n FROM promoter_teams pt LEFT JOIN team_members tm ON tm.team_id=pt.id WHERE pt.id=$1 GROUP BY pt.id`, [teamId]);
   if (!team) return { error: 'Choose a team.' };
+  if (team.country !== country) return { error: `${team.name} is a ${countryName(team.country)} team; she applied from ${countryName(country)}.` };
   if (team.n >= 5) return { error: `${team.name} already has five members.` };
-  const active = await one(`SELECT count(*)::int n FROM promoters WHERE status='active'`);
-  if (active!.n >= 50) return { error: 'The programme already has 50 active promoters.' };
+  const active = await one(`SELECT count(*)::int n FROM promoters WHERE status='active' AND country=$1`, [country]);
+  if (active!.n >= PROMOTERS_PER_COUNTRY) return { error: `${countryName(country)} already has ${PROMOTERS_PER_COUNTRY} active promoters. She stays on the waiting list.` };
   const next = await one(`SELECT coalesce(max(substring(code from 5)::int), 0) + 1 n FROM promoters WHERE code ~ '^DVP-[0-9]+$'`);
   const code = `DVP-${String(next!.n).padStart(3, '0')}`;
   const consent = age < 18 ? !!a.guardian_consent : false;
@@ -296,7 +302,7 @@ export async function createPromoterAccount(_: unknown, f: FormData) {
     pw = tempPassword();
     uid = (await one(`INSERT INTO users(email, full_name, password_hash, role, must_change_password) VALUES ($1,$2,$3,'promoter',true) RETURNING id`, [email, a.full_name, hashPassword(pw)]))!.id;
   }
-  const pid = (await one(`INSERT INTO promoters(user_id, code, date_of_birth) VALUES ($1,$2,$3) RETURNING id`, [uid, code, a.date_of_birth]))!.id;
+  const pid = (await one(`INSERT INTO promoters(user_id, code, date_of_birth, country) VALUES ($1,$2,$3,$4) RETURNING id`, [uid, code, a.date_of_birth, country]))!.id;
   await q(`INSERT INTO promoter_profiles(promoter_id, district, phone, guardian_name, guardian_phone, guardian_consent, consent_type) VALUES ($1,$2,$3,$4,$5,$6,$7)`,
     [pid, a.district, a.phone, a.guardian_name, a.guardian_phone, consent, consent ? (a.consent_type || 'guardian') : null]);
   if (consent) await q(`INSERT INTO consent_records(promoter_id, subject, granted, method, recorded_by) VALUES ($1,'guardian_participation',true,$2,$3)`, [pid, `sign-up form (${a.consent_type || 'guardian'})`, u.id]);
@@ -306,9 +312,9 @@ export async function createPromoterAccount(_: unknown, f: FormData) {
   await q(`INSERT INTO sales_targets(promoter_id, month, target) VALUES ($1, date_trunc('month', now())::date, $2) ON CONFLICT DO NOTHING`, [pid, target]);
   await q(`UPDATE promoter_applications SET status='accepted', promoter_id=$1 WHERE id=$2`, [pid, a.id]);
   await q(`INSERT INTO notifications(user_id, title, body) VALUES ($1,'Welcome to Digital Valley!','Start with your first training module, then ask your AI coach for your plan.')`, [uid]);
-  await audit(u.id, 'account.promoter_created', 'promoter', pid, { code, team: team.name });
+  await audit(u.id, 'account.promoter_created', 'promoter', pid, { code, team: team.name, country });
   // No revalidatePath here: the one-time password must stay on screen (the list refreshes on the next visit).
-  if (a.email) { const { sendMail } = await import('@/lib/mail'); await sendMail(a.email, `Welcome to Digital Valley, ${code}`, `Hello ${a.full_name.split(' ')[0]},\n\nYou are now a Digital Valley promoter in ${team.name}. Your promoter code is ${code}.\n\nSign in at https://www.digitalvalley.space/promoters/login ${pw ? 'with the temporary password the programme team gives you' : 'with your phone number and the password you chose when you applied'}.\n\nDigital Valley Academy · GIP RWANDA LTD`); }
+  if (a.email) { const { sendMail } = await import('@/lib/mail'); await sendMail(a.email, `Welcome to Digital Valley, ${code}`, `Hello ${a.full_name.split(' ')[0]},\n\nYou are now a Digital Valley promoter in ${team.name}. Your promoter code is ${code}.\n\nSign in at https://www.digitalvalley.space/promoters/login ${pw ? 'with the temporary password the programme team gives you' : 'with your phone number and the password you chose when you applied'}.\n\nDigital Valley Academy`); }
   if (!pw) return { ok: `Done. ${a.full_name} is now promoter ${code} in ${team.name}. She signs in with her phone number and the password she chose when she applied, and will see her promoter dashboard.` };
   return { ok: `Account created. Promoter code ${code}, temporary password ${pw}. Give these to ${a.full_name} in person or by phone; she must choose a new password at first sign-in. This password is not shown again.` };
 }

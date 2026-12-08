@@ -7,7 +7,9 @@ type Result = { ok?: string; error?: string; ref?: string; status?: string; exis
 
 // Public sign-up form. Keeps what the applicant typed when the server finds a problem, shows the consent
 // section only to 16- and 17-year-olds, and replaces itself with a confirmation and reference number on success.
-export function JoinForm({ T, districts, legal, legalVersion }: { T: any; districts: string[]; legal: Doc[]; legalVersion: string }) {
+export function JoinForm({ T, districts, legal, legalVersion, countries }: { T: any; districts: string[]; legal: Doc[]; legalVersion: string; countries: { iso: string; name: string; dial: string; flag: string; full: boolean }[] }) {
+  const [country, setCountry] = useState('RW');
+  const c = countries.find((x) => x.iso === country) || countries[0];
   const [state, run, pending] = useActionState(submitApplication as (s: Result, f: FormData) => Promise<Result>, null);
   const [dob, setDob] = useState('');
   const age = useMemo(() => {
@@ -41,13 +43,20 @@ export function JoinForm({ T, districts, legal, legalVersion }: { T: any; distri
       <form className="space-y-3" noValidate={false} onSubmit={(e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); startTransition(() => run(fd)); }}>
         <input name="website" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />
         <div><label className="label" htmlFor="j-name">{T.name}</label><input id="j-name" name="full_name" className="input" required maxLength={120} autoComplete="name" /></div>
+        <div><label className="label" htmlFor="j-co">{T.country}</label>
+          <select id="j-co" name="country" className="input" value={country} onChange={(e) => setCountry(e.target.value)} required>
+            {countries.map((x) => <option key={x.iso} value={x.iso}>{x.flag} {x.name}{x.full ? ' · waiting list' : ''}</option>)}
+          </select>
+          {c.full && <p className="text-xs text-amber-200 mt-1">{T.capNote}</p>}</div>
         <div className="grid grid-cols-2 gap-2">
           <div><label className="label" htmlFor="j-dob">{T.dob}</label><input id="j-dob" name="dob" type="date" className="input" required value={dob} onChange={(e) => setDob(e.target.value)} /></div>
-          <div><label className="label" htmlFor="j-ph">{T.phone}</label><input id="j-ph" name="phone" className="input" inputMode="tel" placeholder="078 123 4567" required maxLength={20} autoComplete="tel" /></div>
+          <div><label className="label" htmlFor="j-ph">{T.phone} (+{c.dial})</label><input id="j-ph" name="phone" className="input" inputMode="tel" placeholder={country === 'RW' ? '078 123 4567' : `+${c.dial} …`} required maxLength={20} autoComplete="tel" /></div>
         </div>
         {age !== null && <p className={`text-xs ${outOfRange ? 'text-rose-300' : 'muted'}`}>{T.age}: {age}{outOfRange ? ` — ${T.errAge}` : ''}</p>}
         <div className="grid grid-cols-2 gap-2">
-          <div><label className="label" htmlFor="j-di">{T.district}</label><select id="j-di" name="district" className="input" required defaultValue=""><option value="" disabled>—</option>{districts.map((d) => <option key={d}>{d}</option>)}</select></div>
+          {country === 'RW'
+            ? <div><label className="label" htmlFor="j-di">{T.district}</label><select id="j-di" name="district" className="input" required defaultValue=""><option value="" disabled>—</option>{districts.map((d) => <option key={d}>{d}</option>)}</select></div>
+            : <div><label className="label" htmlFor="j-di">{T.region}</label><input id="j-di" name="district" className="input" required maxLength={60} placeholder={c.name} /></div>}
           <div><label className="label" htmlFor="j-em">{T.email}</label><input id="j-em" name="email" type="email" className="input" maxLength={120} autoComplete="email" /></div>
         </div>
         <div><label className="label" htmlFor="j-st">{T.status}</label><input id="j-st" name="status" className="input" maxLength={120} /></div>
@@ -72,7 +81,7 @@ export function JoinForm({ T, districts, legal, legalVersion }: { T: any; distri
         <label className="flex gap-3 items-start text-sm"><input type="checkbox" name="accept_terms" className="mt-1 w-5 h-5" required />I have read and accept the Programme terms and reward rules.</label>
         <label className="flex gap-3 items-start text-sm"><input type="checkbox" name="accept_safeguarding" className="mt-1 w-5 h-5" required />I have read and will follow the Safeguarding and code of conduct.</label>
         <label className="flex gap-3 items-start text-sm"><input type="checkbox" name="data_consent" className="mt-1 w-5 h-5" required />{T.data} (Privacy notice above.)</label>
-        <p className="text-[11px] muted">Legal texts version {legalVersion}. Full texts in Kinyarwanda and French are being prepared; ask the programme team if you need help reading them.</p>
+        <p className="text-[11px] muted">Legal texts version {legalVersion}.{country !== 'RW' ? ' These texts are written for Rwanda; the terms, rewards and data-protection details for your country are confirmed by the programme team before you start.' : ' Full texts in Kinyarwanda and French are being prepared; ask the programme team if you need help reading them.'}</p>
         {state?.error && <p role="alert" className="text-sm text-rose-300 glass px-3 py-2">{state.error}</p>}
         <button type="submit" className="btn btn-primary w-full" disabled={pending || outOfRange} aria-busy={pending}>{pending ? 'Sending…' : T.send}</button>
       </form>

@@ -35,5 +35,9 @@ export const MIGRATIONS = [
  {
   "name": "009_applicant_accounts.sql",
   "sql": "-- Applicants get their own login at sign-up (phone or email + the password they choose) so they can follow\n-- their application. When a manager accepts them, the same account becomes the promoter account.\nALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;\nALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('applicant','promoter','supervisor','manager','verifier','safeguarding_lead','admin'));\nALTER TABLE promoter_applications ADD COLUMN user_id uuid REFERENCES users(id) ON DELETE SET NULL;\nCREATE INDEX promoter_applications_user_idx ON promoter_applications(user_id);\nALTER TABLE promoter_applications ADD COLUMN email_sent_at timestamptz;\n"
+ },
+ {
+  "name": "010_countries_and_learning.sql",
+  "sql": "-- Pan-African programme: up to 50 promoters (10 teams of five) per African country.\n-- Existing records are Rwandan. Country = ISO 3166-1 alpha-2 code.\nALTER TABLE promoter_applications ADD COLUMN country text NOT NULL DEFAULT 'RW' CHECK (country ~ '^[A-Z]{2}$');\nALTER TABLE promoters ADD COLUMN country text NOT NULL DEFAULT 'RW' CHECK (country ~ '^[A-Z]{2}$');\nALTER TABLE promoter_teams ADD COLUMN country text NOT NULL DEFAULT 'RW' CHECK (country ~ '^[A-Z]{2}$');\nCREATE INDEX promoter_applications_country_idx ON promoter_applications(country, status);\nCREATE INDEX promoters_country_idx ON promoters(country, status);\n-- Training Academy v2: structured, interactive lesson content (sections, scenario, phrases, practice, takeaways).\nALTER TABLE training_modules ADD COLUMN content jsonb NOT NULL DEFAULT '{}'::jsonb;\nALTER TABLE training_progress ADD COLUMN scenario_done boolean NOT NULL DEFAULT false;\n"
  }
 ];

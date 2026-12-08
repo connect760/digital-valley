@@ -1,6 +1,6 @@
 // Seeds DEMONSTRATION data only. Every demo row has is_demo=true and demo names end in "(Demo)".
 import { hashPassword } from '../lib/password.mjs';
-import { TRAINING_MODULES } from '../lib/academy-facts.mjs';
+import { MODULES_V2 as TRAINING_MODULES } from '../lib/academy-facts.mjs';
 import { scriptClient } from '../lib/dbconfig.mjs';
 const db = await scriptClient();
 const DEMO_PW = process.env.DEMO_PASSWORD || 'DemoPass2026!';
@@ -22,7 +22,7 @@ await user('verifier@demo.digitalvalley.space', 'Enrolment Officer (Demo)', 'ver
 await user('safeguarding@demo.digitalvalley.space', 'Safeguarding Lead (Demo)', 'safeguarding_lead');
 
 for (const m of TRAINING_MODULES.map((m, i) => ({ ...m, seq: i + 1 })))
-  await q(`INSERT INTO training_modules(seq, code, title, title_rw, summary, lesson, quiz) VALUES ($1,$2,$3,$4,$5,$6,$7)`, [m.seq, m.code, m.title, m.title_rw, m.summary, m.lesson, JSON.stringify(m.quiz)]);
+  await q(`INSERT INTO training_modules(seq, code, title, title_rw, summary, lesson, quiz, content) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`, [m.seq, m.code, m.title, m.title_rw, m.summary, m.lesson, JSON.stringify(m.quiz), JSON.stringify(m.content)]);
 const modules = (await q('SELECT id, seq FROM training_modules ORDER BY seq')).rows;
 
 const first = ['Aline','Grace','Divine','Claudine','Esther','Ange','Sandrine','Josiane','Diane','Clarisse','Liliane','Vanessa','Gisele','Nadine','Brenda','Ariane','Keza','Teta','Ineza','Umutoni','Uwase','Mugisha','Ishimwe','Gaju','Shema','Iradukunda','Kamikazi','Mutesi','Ingabire','Uwimana','Benitha','Christine','Solange','Joella','Cynthia','Peace','Belyse','Olive','Yvette','Chantal','Delphine','Fiona','Hope','Joy','Linda','Mireille','Noella','Pacifique','Rosine','Sonia'];

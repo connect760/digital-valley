@@ -94,11 +94,26 @@ test('6. training quiz completes a module', async () => {
   await Promise.all([page.waitForURL(/learning\/[a-z-]+$/), page.locator('a', { hasText: 'Next' }).first().click()]);
   // answer using the known answer key
   const code = page.url().split('/').pop();
-  const { TRAINING_MODULES } = await import('../lib/academy-facts.mjs');
-  const mod = TRAINING_MODULES.find((m) => m.code === code);
-  for (let i = 0; i < mod.quiz.length; i++) await page.locator(`input[name=q${i}][value="${mod.quiz[i].answer}"]`).check();
-  await page.getByRole('button', { name: 'Check my answers' }).click();
-  await page.getByText('Module complete!').waitFor(); await ctx.close();
+  const { MODULES_V2 } = await import('../lib/academy-facts.mjs');
+  const mod = MODULES_V2.find((m) => m.code === code);
+  const next = () => page.getByRole('button', { name: /^(Start|Next) →$/ }).click();
+  await page.getByText('What you will learn').waitFor(); await shot(page, '05b-module-intro');
+  await next();
+  for (let i = 0; i < mod.content.sections.length; i++) await next();
+  // scenario: pick the good answer, see feedback
+  const good = mod.content.scenario.choices.find((c) => c.good);
+  await page.getByRole('button', { name: good.text }).click(); await page.getByText(good.feedback).waitFor(); await shot(page, '05c-scenario');
+  await next();                       // phrases
+  await next();                       // practice
+  await page.getByRole('link', { name: /Role-play with my AI-CSO/ }).waitFor();
+  await next();
+  for (let i = 0; i < mod.quiz.length; i++) {
+    await page.getByRole('button', { name: mod.quiz[i].options[mod.quiz[i].answer], exact: true }).click();
+    await page.getByText(mod.quiz[i].why).waitFor();
+    if (i < mod.quiz.length - 1) await next(); else await page.getByRole('button', { name: 'Finish the quiz' }).click();
+  }
+  await page.getByText('Module complete!').waitFor(); await shot(page, '05d-module-complete');
+  await page.goto(`${BASE}/learning`); await page.getByText('Your badges').waitFor(); await ctx.close();
 });
 
 test('7. campaign needs approval; manager approves it', async () => {
@@ -291,4 +306,34 @@ test('16. an applicant from before sign-in existed gets a login from a manager',
   await page.fill('#current', temp); await page.fill('#new', 'EarlyOwnPass26'); await page.fill('#confirm', 'EarlyOwnPass26');
   await Promise.all([page.waitForURL(/application/), page.getByRole('button', { name: 'Save password' }).click()]);
   await page.getByText(ref).first().waitFor(); await ctx.close();
+});
+
+test('17. a girl from Kenya signs up with her country; managers can filter by country', async () => {
+  const ctx = await browser.newContext({ ...devices['iPhone 13'] }); const page = await ctx.newPage();
+  await page.goto(`${BASE}/join`);
+  await page.selectOption('#j-co', 'KE');
+  await page.getByText('+254').first().waitFor();
+  const dob = new Date(Date.now() - 18.5 * 365.25 * 86400000).toISOString().slice(0, 10);
+  await page.fill('#j-name', 'Kenya Applicant (Demo)'); await page.fill('#j-dob', dob);
+  await page.fill('#j-ph', '0712');
+  await page.fill('#j-di', 'Nairobi'); await page.selectOption('#j-hd', { index: 2 });
+  for (const n of ['accept_terms', 'accept_safeguarding', 'data_consent']) await page.check(`input[name=${n}]`);
+  await page.fill('#j-pw', 'KenyaPass2026'); await page.fill('#j-pw2', 'KenyaPass2026');
+  await page.getByRole('button', { name: 'Send my application' }).click();
+  await page.getByText(/valid mobile number for Kenya/).waitFor();
+  await page.fill('#j-ph', '0712' + String(Date.now()).slice(-6));
+  await page.getByRole('button', { name: 'Send my application' }).click();
+  await page.getByText('Application received').waitFor(); await shot(page, '17-kenya-signup');
+  await ctx.close();
+  const m = await as('manager@demo.digitalvalley.space');
+  await m.page.goto(`${BASE}/manager/recruitment?c=KE&status=all`);
+  await m.page.getByText('Kenya Applicant (Demo)').first().waitFor(); await shot(m.page, '17b-recruitment-kenya');
+  await m.ctx.close();
+});
+
+test('18. landing page speaks to every African country', async () => {
+  const ctx = await browser.newContext({ ...devices['iPhone 13'] }); const page = await ctx.newPage();
+  await page.goto(`${BASE}/`);
+  await page.getByText(/every African country/i).first().waitFor(); await shot(page, '18-landing');
+  await ctx.close();
 });

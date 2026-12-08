@@ -1,4 +1,5 @@
 import { requireRole, MANAGEMENT_ROLES, ageOn } from '@/lib/auth';
+import { COUNTRY, flag, PROMOTERS_PER_COUNTRY } from '@/lib/countries.mjs';
 import { q } from '@/lib/db';
 import { institutionSnapshot, STATUS_LABEL } from '@/lib/metrics';
 import { enrichedRows, interventionFor } from '@/lib/ai/reports';
@@ -15,8 +16,8 @@ export default async function CommandCentre() {
   const need = rows.filter((r: any) => r.status === 'needs_support' || r.status === 'learning_support');
   const canRecruit = ['manager', 'admin', 'supervisor'].includes(u.role);
   const signup = canRecruit ? (await q(`SELECT count(*) FILTER (WHERE status='new')::int waiting, count(*) FILTER (WHERE created_at > now() - interval '1 day')::int today,
-      count(*) FILTER (WHERE created_at > now() - interval '7 days')::int week, count(*)::int total, count(*) FILTER (WHERE status='accepted')::int accepted FROM promoter_applications`))[0] : null;
-  const latest = canRecruit ? await q(`SELECT ref, full_name, date_of_birth, district, status, created_at, heard_from FROM promoter_applications ORDER BY created_at DESC LIMIT 6`) : [];
+      count(*) FILTER (WHERE created_at > now() - interval '7 days')::int week, count(*)::int total, count(*) FILTER (WHERE status='accepted')::int accepted, count(DISTINCT country)::int countries FROM promoter_applications`))[0] : null;
+  const latest = canRecruit ? await q(`SELECT ref, full_name, date_of_birth, district, country, status, created_at, heard_from FROM promoter_applications ORDER BY created_at DESC LIMIT 6`) : [];
   const approvals = await q(`SELECT a.*, u.full_name FROM approvals a LEFT JOIN users u ON u.id=a.requested_by WHERE a.status='pending' ORDER BY a.created_at LIMIT 10`);
   return (
     <>
@@ -37,7 +38,7 @@ export default async function CommandCentre() {
       {signup && (
         <Card>
           <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-            <div><H2>New sign-ups</H2><p className="text-xs muted -mt-2">Applications from the public page /promoters/join, newest first.</p></div>
+            <div><H2>New sign-ups</H2><p className="text-xs muted -mt-2">Applications from the public page /promoters/join, newest first. Up to {PROMOTERS_PER_COUNTRY} active promoters per African country.</p></div>
             <a href="/promoters/manager/recruitment" className="btn btn-primary btn-sm">Review sign-ups{signup.waiting ? ` (${signup.waiting} waiting)` : ''}</a>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-3">
@@ -45,11 +46,11 @@ export default async function CommandCentre() {
             <Stat label="Last 24 hours" value={signup.today} tone="cyan" />
             <Stat label="Last 7 days" value={signup.week} tone="blue" />
             <Stat label="Accepted" value={signup.accepted} tone="green" />
-            <Stat label="All sign-ups" value={signup.total} tone="violet" />
+            <Stat label={`All sign-ups · ${signup.countries} ${signup.countries === 1 ? 'country' : 'countries'}`} value={signup.total} tone="violet" />
           </div>
           {latest.length ? <ul className="divide-y divide-white/10">{latest.map((a: any) => (
             <li key={a.ref}><a href={`/promoters/manager/recruitment?status=${a.status}&q=${encodeURIComponent(a.ref)}`} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm hover:bg-white/5 rounded-lg px-2">
-              <span><b>{a.full_name}</b> <span className="muted">· {a.ref} · age {ageOn(a.date_of_birth)} · {a.district}{a.heard_from ? ` · via ${a.heard_from}` : ''}</span></span>
+              <span><b>{a.full_name}</b> <span className="muted">· {a.ref} · {flag(a.country)} {COUNTRY[a.country]?.name ?? a.country} · age {ageOn(a.date_of_birth)} · {a.district}{a.heard_from ? ` · via ${a.heard_from}` : ''}</span></span>
               <span className="flex items-center gap-2 text-xs"><span className={`chip ${a.status === 'new' ? 'bg-amber-400/20 text-amber-200' : a.status === 'accepted' ? 'bg-emerald-400/20 text-emerald-200' : 'bg-white/10'}`}>{a.status === 'new' ? 'waiting' : a.status}</span><span className="muted">{new Date(a.created_at).toLocaleString('en-GB', { timeZone: 'Africa/Kigali', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span></span>
             </a></li>))}</ul> : <Empty>No sign-ups yet. Share /promoters/join to start recruiting.</Empty>}
         </Card>

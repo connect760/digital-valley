@@ -1,6 +1,7 @@
 'use client';
 import { createContext, startTransition, useActionState, useContext, useEffect, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
+import Link from 'next/link';
 
 const PendingCtx = createContext(false);
 export function Submit({ children, className = 'btn btn-primary w-full' }: { children: React.ReactNode; className?: string }) {
@@ -20,6 +21,7 @@ export function ActionForm({ action, children, className = 'space-y-3', resetOnO
       <form ref={ref} className={className} onSubmit={(e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); startTransition(() => run(fd)); }}>
         {children}
         {state?.error && <p role="alert" className="text-sm text-rose-300">{state.error}</p>}
+        {state?.error && state?.signup ? <Link href="/join" className="btn btn-ghost w-full">Sign up now →</Link> : null}
         {typeof state?.ok === 'string' && <p role="status" className="text-sm text-emerald-300">{state.ok}</p>}
       </form>
     </PendingCtx.Provider>

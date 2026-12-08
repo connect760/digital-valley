@@ -64,7 +64,7 @@ export const TRAINING_MODULES = [
     quiz: [ { q: 'Can you promise guaranteed results?', options: ['Yes', 'No'], answer: 1 },
             { q: 'Pressure selling is…', options: ['Not allowed', 'Encouraged'], answer: 0 },
             { q: 'Personal payments from parents are…', options: ['Never accepted', 'Fine'], answer: 0 } ] },
-  { code: 'data-protection', title: 'Data protection', title_rw: 'Kurinda amakuru bwite', summary: 'Keeping family information safe (Rwanda Law No. 058/2021).',
+  { code: 'data-protection', title: 'Data protection', title_rw: 'Kurinda amakuru bwite', summary: 'Keeping family information safe under your country’s data protection law.',
     lesson: 'Rwanda\'s data protection law (Law No. 058/2021) protects personal information. Collect only what you need, get consent, keep it in the CRM, never share screenshots of family data, and never use the data for anything except Academy enquiries.',
     quiz: [ { q: 'Can you share screenshots of parent data?', options: ['No', 'Yes, with friends'], answer: 0 },
             { q: 'Before contacting a parent you need…', options: ['Their consent', 'Nothing'], answer: 0 },
@@ -75,3 +75,12 @@ export const TRAINING_MODULES = [
             { q: 'Who can see safeguarding reports?', options: ['Only safeguarding staff', 'All promoters'], answer: 0 },
             { q: 'Visiting a private home alone is…', options: ['Not allowed', 'Fine'], answer: 0 } ] },
 ];
+
+// Training Academy v2: merge the interactive content (lesson cards, scenario, phrases, practice, quiz with explanations).
+import { TRAINING_CONTENT } from './training-content.mjs';
+export const MODULES_V2 = TRAINING_MODULES.map((m) => {
+  const c = TRAINING_CONTENT[m.code];
+  if (!c) return { ...m, content: {} };
+  const lesson = c.sections.map((x) => `${x.title}. ${x.body.join(' ')}`).join('\n\n');
+  return { ...m, lesson, quiz: c.quiz, content: { minutes: c.minutes, objectives: c.objectives, sections: c.sections, scenario: c.scenario, phrases: c.phrases, practice: c.practice, roleplay: c.roleplay, takeaways: c.takeaways } };
+});

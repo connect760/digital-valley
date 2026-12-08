@@ -1,2 +1,4 @@
 export const ACADEMY: { name: string; offer: string; product: string; founder: string; operator: string; website: string; registrationUrl: string; forbiddenClaims: string[] };
 export const TRAINING_MODULES: { code: string; title: string; title_rw: string; summary: string; lesson: string; quiz: { q: string; options: string[]; answer: number }[] }[];
+export type ModuleContent = { minutes?: number; objectives?: string[]; sections?: { title: string; body: string[] }[]; scenario?: { situation: string; choices: { text: string; good: boolean; feedback: string }[] }; phrases?: { say: string; why: string }[]; practice?: string; roleplay?: string; takeaways?: string[] };
+export const MODULES_V2: { code: string; title: string; title_rw: string; summary: string; lesson: string; quiz: { q: string; options: string[]; answer: number; why?: string }[]; content: ModuleContent }[];
