@@ -179,29 +179,41 @@ export async function simulateRegistration(f: FormData) {
 export async function submitApplication(_: unknown, f: FormData) {
   const { joinText } = await import('@/lib/join-i18n');
   const { pageLocale } = await import('@/lib/lang');
+  const { normPhone } = await import('@/lib/leads');
   const T = joinText[await pageLocale()];
-  if (str(f, 'website')) return { ok: T.ok }; // honeypot
+  if (str(f, 'website')) return { ok: T.ok, ref: '' }; // honeypot: look successful, save nothing
   const name = str(f, 'full_name', 120), dob = str(f, 'dob', 10), phone = str(f, 'phone', 30), district = str(f, 'district', 60);
+  const email = str(f, 'email', 120).toLowerCase();
   if (!name || !dob || !phone || !district) return { error: T.errFields };
   const { ageOn } = await import('@/lib/auth');
   const age = ageOn(dob); if (!(age >= 16 && age <= 20)) return { error: T.errAge };
+  const pn = normPhone(phone);
+  if (!/^2507[0-9]{8}$/.test(pn)) return { error: T.errPhone };
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return { error: T.errEmail };
   if (f.get('data_consent') !== 'on' || f.get('accept_terms') !== 'on' || f.get('accept_safeguarding') !== 'on') return { error: T.errData };
   const ctype = str(f, 'consent_type') === 'community_leader' ? 'community_leader' : 'guardian';
   const cName = str(f, 'consent_name', 120), cPhone = str(f, 'consent_phone', 30), cOk = f.get('consent_ok') === 'on';
   if (age < 18 && (!cName || !cPhone || !cOk)) return { error: T.errConsent };
-  const recent = await one(`SELECT count(*)::int n FROM promoter_applications WHERE phone=$1 AND created_at > now() - interval '1 day'`, [phone]);
-  if (recent!.n > 0) return { ok: T.ok };
-  const r = await one(`INSERT INTO promoter_applications(full_name, date_of_birth, phone, email, district, school_or_status, motivation, guardian_name, guardian_phone, guardian_consent, consent_type, data_consent, legal_version, accepted_terms, accepted_safeguarding, accepted_at)
-    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,true,$12,true,true,now()) RETURNING id`,
-    [name, dob, phone, str(f, 'email', 120) || null, district, str(f, 'status', 120) || null, str(f, 'why', 1000) || null, cName || null, cPhone || null, cOk, cName ? ctype : null, str(f, 'legal_version', 40) || null]);
-  await audit(null, 'recruitment.application', 'promoter_application', r!.id);
-  return { ok: T.ok };
+  if (age < 18 && !/^2507[0-9]{8}$/.test(normPhone(cPhone))) return { error: T.errPhone };
+  // One open application per phone number: tell her it is already with the team instead of creating a duplicate.
+  const existing = await one(`SELECT ref, status FROM promoter_applications WHERE phone_normalized=$1 AND status IN ('new','shortlisted','accepted') ORDER BY created_at DESC LIMIT 1`, [pn]);
+  if (existing) return { ok: T.already, ref: existing.ref, status: existing.status, existing: true };
+  const r = await one(`INSERT INTO promoter_applications(full_name, date_of_birth, phone, phone_normalized, email, district, school_or_status, motivation, heard_from, guardian_name, guardian_phone, guardian_consent, consent_type, data_consent, legal_version, accepted_terms, accepted_safeguarding, accepted_at)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,true,$14,true,true,now()) RETURNING id, ref`,
+    [name, dob, phone, pn, email || null, district, str(f, 'status', 120) || null, str(f, 'why', 1000) || null, str(f, 'heard', 80) || null,
+      age < 18 ? cName : null, age < 18 ? cPhone : null, age < 18 && cOk, age < 18 ? ctype : null, str(f, 'legal_version', 40) || null]);
+  await audit(null, 'recruitment.application', 'promoter_application', r!.id, { ref: r!.ref, age, district });
+  // Tell the programme team: a notification for every active manager and administrator.
+  await q(`INSERT INTO notifications(user_id, title, body) SELECT id, $1, $2 FROM users WHERE role IN ('manager','admin') AND is_active`,
+    [`New sign-up ${r!.ref}`, `${name}, age ${age}, ${district}. Review it in Recruitment.`]).catch(() => {});
+  revalidatePath('/manager'); revalidatePath('/manager/recruitment');
+  return { ok: T.ok, ref: r!.ref, status: 'new' };
 }
 export async function reviewApplication(f: FormData) {
   const u = await requireRole(['manager', 'admin', 'supervisor']); const id = str(f, 'id', 64); const status = str(f, 'status');
   if (!['shortlisted', 'accepted', 'declined', 'new'].includes(status)) return;
-  await q(`UPDATE promoter_applications SET status=$1, reviewer_note=coalesce(nullif($2,''), reviewer_note) WHERE id=$3`, [status, str(f, 'note', 500), id]);
-  await audit(u.id, `recruitment.${status}`, 'promoter_application', id); revalidatePath('/manager/recruitment');
+  await q(`UPDATE promoter_applications SET status=$1, reviewer_note=coalesce(nullif($2,''), reviewer_note), reviewed_by=$4, reviewed_at=now() WHERE id=$3`, [status, str(f, 'note', 500), id, u.id]);
+  await audit(u.id, `recruitment.${status}`, 'promoter_application', id); revalidatePath('/manager/recruitment'); revalidatePath('/manager');
 }
 
 // ---------- Onboarding: accounts ----------

@@ -27,5 +27,9 @@ export const MIGRATIONS = [
  {
   "name": "007_onboarding.sql",
   "sql": "-- Real onboarding: link an accepted application to the promoter account created from it,\n-- and make new accounts change their temporary password at first sign-in.\nALTER TABLE promoter_applications ADD COLUMN promoter_id uuid REFERENCES promoters(id) ON DELETE SET NULL;\nALTER TABLE users ADD COLUMN must_change_password boolean NOT NULL DEFAULT false;\n"
+ },
+ {
+  "name": "008_signup_tracking.sql",
+  "sql": "-- Sign-up tracking: a reference number for every application, duplicate detection on the normalised phone,\n-- who reviewed it and when, and how the applicant heard about the programme.\nCREATE SEQUENCE IF NOT EXISTS promoter_application_ref_seq START 1001;\nALTER TABLE promoter_applications ADD COLUMN ref text DEFAULT ('DVA-' || nextval('promoter_application_ref_seq'));\nUPDATE promoter_applications SET ref = 'DVA-' || nextval('promoter_application_ref_seq') WHERE ref IS NULL;\nALTER TABLE promoter_applications ALTER COLUMN ref SET NOT NULL;\nALTER TABLE promoter_applications ADD CONSTRAINT promoter_applications_ref_key UNIQUE (ref);\nALTER TABLE promoter_applications ADD COLUMN phone_normalized text;\nUPDATE promoter_applications SET phone_normalized = CASE\n  WHEN regexp_replace(phone, '\\D', '', 'g') ~ '^0[0-9]{9}$' THEN '250' || substr(regexp_replace(phone, '\\D', '', 'g'), 2)\n  ELSE regexp_replace(phone, '\\D', '', 'g') END;\nCREATE INDEX promoter_applications_phone_idx ON promoter_applications(phone_normalized);\nALTER TABLE promoter_applications ADD COLUMN heard_from text;\nALTER TABLE promoter_applications ADD COLUMN reviewed_by uuid REFERENCES users(id) ON DELETE SET NULL;\nALTER TABLE promoter_applications ADD COLUMN reviewed_at timestamptz;\n"
  }
 ];

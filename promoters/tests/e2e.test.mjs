@@ -149,22 +149,49 @@ test('10. management screens render (screenshots)', async () => {
   await m.ctx.close();
 });
 
-test('11. public sign-up: legal forms required, under-18 consent required, application reaches recruitment', async () => {
+test('11. public sign-up: validation, under-18 consent, reference number, duplicate check, visible to managers', async () => {
   const ctx = await browser.newContext({ ...devices['iPhone 13'] }); const page = await ctx.newPage();
   await page.goto(`${BASE}/join`);
   const dob = new Date(Date.now() - 16.5 * 365.25 * 86400000).toISOString().slice(0, 10);
-  await page.fill('#j-name', 'E2E Applicant (Demo)'); await page.fill('#j-dob', dob); await page.fill('#j-ph', '0788' + String(Date.now()).slice(-6));
-  await page.selectOption('#j-di', 'Gasabo');
+  const phone = '0788' + String(Date.now()).slice(-6);
+  assert.equal(await page.locator('#j-cn').count(), 0, 'consent section hidden until the date of birth shows she is under 18');
+  await page.fill('#j-name', 'E2E Applicant (Demo)'); await page.fill('#j-dob', dob); await page.fill('#j-ph', '12345');
+  await page.selectOption('#j-di', 'Gasabo'); await page.selectOption('#j-hd', { index: 2 });
   for (const n of ['accept_terms', 'accept_safeguarding', 'data_consent']) await page.check(`input[name=${n}]`);
-  await page.getByRole('button', { name: 'Send my application' }).click();
-  await page.getByText(/need the consenting adult/).waitFor();
+  await page.getByText(/Because you are 16 or 17/).waitFor();
   await page.selectOption('#j-ct', 'community_leader'); await page.fill('#j-cn', 'Leader (Demo)'); await page.fill('#j-cp', '0788000999'); await page.check('input[name=consent_ok]');
   await page.getByRole('button', { name: 'Send my application' }).click();
-  await page.getByText(/application was received/).waitFor();
-  await shot(page, '12-join-page'); await ctx.close();
+  await page.getByText(/Rwandan mobile number/).waitFor();
+  assert.equal(await page.inputValue('#j-name'), 'E2E Applicant (Demo)', 'typed values survive a server error');
+  await page.fill('#j-ph', phone);
+  await page.getByRole('button', { name: 'Send my application' }).click();
+  await page.getByText('Application received').waitFor();
+  const ref = (await page.locator('text=/^DVA-\\d+$/').first().textContent()).trim();
+  assert.match(ref, /^DVA-\d+$/);
+  await shot(page, '12-join-page');
+  // Same phone again: no duplicate, she gets her existing reference.
+  await page.goto(`${BASE}/join`);
+  const adultDob = new Date(Date.now() - 19 * 365.25 * 86400000).toISOString().slice(0, 10);
+  await page.fill('#j-name', 'E2E Applicant (Demo)'); await page.fill('#j-dob', adultDob); await page.fill('#j-ph', phone); await page.selectOption('#j-di', 'Gasabo');
+  for (const n of ['accept_terms', 'accept_safeguarding', 'data_consent']) await page.check(`input[name=${n}]`);
+  await page.getByRole('button', { name: 'Send my application' }).click();
+  await page.getByText(/already applied with this phone number/).waitFor();
+  await page.getByText(ref).waitFor();
+  await ctx.close();
   const m = await as('manager@demo.digitalvalley.space');
-  await m.page.goto(`${BASE}/manager/recruitment`); await m.page.getByText('E2E Applicant (Demo)').first().waitFor();
-  await m.page.getByText('community leader Leader (Demo)').first().waitFor(); await m.ctx.close();
+  await m.page.getByText('New sign-ups').first().waitFor();
+  await m.page.getByText(ref).first().waitFor();
+  await m.page.getByRole('link', { name: /Sign-ups \(\d+ new\)/ }).first().waitFor();
+  await shot(m.page, '12b-command-centre-signups');
+  await m.page.goto(`${BASE}/manager/recruitment?q=${ref}`); await m.page.getByText('E2E Applicant (Demo)').first().waitFor();
+  await m.page.getByText('community leader Leader (Demo)').first().waitFor();
+  await m.page.locator('form', { has: m.page.locator('input[name=note]') }).first().getByRole('button', { name: 'Shortlist' }).click();
+  await m.page.goto(`${BASE}/manager/recruitment?status=shortlisted&q=${ref}`); await m.page.getByText(/Last reviewed by/).first().waitFor();
+  await shot(m.page, '12c-recruitment');
+  const csv = await m.page.request.get(`${BASE}/api/manager/applications.csv`); assert.equal(csv.status(), 200);
+  const body = await csv.text(); assert.ok(body.startsWith('ref,created_at,status') && body.includes(ref));
+  await m.ctx.close();
+  const anon = await fetch(`${BASE}/api/manager/applications.csv`); assert.equal(anon.status, 403);
 });
 
 test('12. rewards: manager approves the month and marks a payout paid', async () => {

@@ -8,6 +8,10 @@ const en = {
   data: 'I agree that GIP RWANDA LTD stores these details to review my application.', send: 'Send my application',
   ok: 'Thank you! Your application was received. The programme team will call you.',
   errAge: 'The programme is for ages 16 to 20.', errFields: 'Please fill in your name, date of birth, phone and district.', errConsent: 'Applicants aged 16 or 17 need the consenting adult\'s name, phone and agreement.', errData: 'Please accept the terms, the safeguarding code and the data agreement.',
+  errPhone: 'Enter a Rwandan mobile number, for example 078 123 4567.', errEmail: 'That email address does not look right. Leave it empty if you have none.',
+  heard: 'How did you hear about the programme? (optional)', heardOpts: ['A friend or family member', 'A community leader', 'My school', 'Social media', 'A Digital Valley event', 'Other'],
+  age: 'Your age', under18Show: 'Because you are 16 or 17, an adult must agree that you join.',
+  successTitle: 'Application received', successBody: 'Thank you. The programme team reviews every application and will call you on the number you gave. Keep your reference number.', refLabel: 'Your reference', already: 'You already applied with this phone number. Your application is being reviewed; the team will call you.', appStatus: 'Status', statusNames: { new: 'Received', shortlisted: 'Shortlisted', accepted: 'Accepted', declined: 'Not selected' }, home: 'Back to the start page',
 };
 const rw: typeof en = {
   title: 'Injira muri gahunda', lead: 'Ifunguriwe abakobwa bafite imyaka 16 kugeza 20 mu Rwanda. Iga ubumenyi mu ikoranabuhanga, utozwe na AI Chief Sales Officer, kandi uhembwe kuri buri muryango ufashije kwandikisha umunyeshuri.',
@@ -18,6 +22,10 @@ const rw: typeof en = {
   data: 'Nemera ko GIP RWANDA LTD ibika aya makuru kugira ngo isuzume ubusabe bwanjye.', send: 'Ohereza ubusabe',
   ok: 'Murakoze! Ubusabe bwanyu bwakiriwe. Itsinda rya gahunda rizabahamagara.',
   errAge: 'Gahunda ni iy’abafite imyaka 16 kugeza 20.', errFields: 'Uzuza amazina, itariki y’amavuko, telefoni n’akarere.', errConsent: 'Abafite imyaka 16 cyangwa 17 bakeneye amazina, telefoni n’uruhushya by’umuntu mukuru.', errData: 'Emeza amabwiriza, amategeko yo kurinda umutekano n’uburyo amakuru abikwa.',
+  errPhone: 'Andika nimero ya telefoni yo mu Rwanda, urugero 078 123 4567.', errEmail: 'Iyi email ntiyanditse neza. Yireke niba nta yo ufite.',
+  heard: 'Wamenye gahunda ute? (si ngombwa)', heardOpts: ['Inshuti cyangwa umuryango', 'Umuyobozi w’umudugudu', 'Ishuri ryanjye', 'Imbuga nkoranyambaga', 'Igikorwa cya Digital Valley', 'Ikindi'],
+  age: 'Imyaka yawe', under18Show: 'Kubera ko ufite imyaka 16 cyangwa 17, umuntu mukuru agomba kubyemera.',
+  successTitle: 'Ubusabe bwakiriwe', successBody: 'Murakoze. Itsinda rya gahunda risuzuma buri busabe kandi rizaguhamagara kuri nimero watanze. Bika nimero y’ubusabe bwawe.', refLabel: 'Nimero y’ubusabe', already: 'Wamaze gusaba ukoresheje iyi nimero. Ubusabe bwawe burimo gusuzumwa; itsinda rizaguhamagara.', appStatus: 'Aho bigeze', statusNames: { new: 'Bwakiriwe', shortlisted: 'Bwatoranyijwe', accepted: 'Bwemewe', declined: 'Ntibwatoranyijwe' }, home: 'Subira ahabanza',
 };
 const fr: typeof en = {
   title: 'Rejoindre le programme', lead: 'Ouvert aux jeunes femmes de 16 à 20 ans au Rwanda. Apprenez des compétences numériques, soyez accompagnée par un AI Chief Sales Officer et gagnez des récompenses pour chaque famille que vous aidez à inscrire un élève.',
@@ -28,5 +36,9 @@ const fr: typeof en = {
   data: 'J’accepte que GIP RWANDA LTD conserve ces informations pour étudier ma candidature.', send: 'Envoyer ma candidature',
   ok: 'Merci ! Votre candidature a bien été reçue. L’équipe du programme vous appellera.',
   errAge: 'Le programme est réservé aux 16–20 ans.', errFields: 'Indiquez votre nom, date de naissance, téléphone et district.', errConsent: 'Les candidates de 16 ou 17 ans doivent indiquer le nom, le téléphone et l’accord de l’adulte.', errData: 'Veuillez accepter les conditions, le code de protection et l’accord sur les données.',
+  errPhone: 'Indiquez un numéro mobile rwandais, par exemple 078 123 4567.', errEmail: 'Cette adresse e-mail semble incorrecte. Laissez vide si vous n’en avez pas.',
+  heard: 'Comment avez-vous connu le programme ? (facultatif)', heardOpts: ['Un ami ou un membre de la famille', 'Un leader communautaire', 'Mon école', 'Les réseaux sociaux', 'Un événement Digital Valley', 'Autre'],
+  age: 'Votre âge', under18Show: 'Comme vous avez 16 ou 17 ans, un adulte doit accepter que vous rejoigniez le programme.',
+  successTitle: 'Candidature reçue', successBody: 'Merci. L’équipe du programme examine chaque candidature et vous appellera au numéro indiqué. Gardez votre numéro de référence.', refLabel: 'Votre référence', already: 'Vous avez déjà postulé avec ce numéro. Votre candidature est en cours d’examen ; l’équipe vous appellera.', appStatus: 'Statut', statusNames: { new: 'Reçue', shortlisted: 'Présélectionnée', accepted: 'Acceptée', declined: 'Non retenue' }, home: 'Retour à l’accueil',
 };
 export const joinText: Record<Locale, typeof en> = { en, rw, fr };
