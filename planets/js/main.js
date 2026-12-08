@@ -24,6 +24,7 @@ const step = (msg, fn) => new Promise(r => { loadMsg.textContent = msg + '…'; 
 
 async function boot() {
   document.querySelectorAll('#nav [data-p]').forEach(a => a.classList.toggle('on', a.dataset.p === PLANET));
+  if (PLANET === 'america') { const h = document.querySelector('#nav [data-p=hausa]'); if (h) h.remove(); }
   $('#legalBtn').onclick = openLegal; $('#listBtn').onclick = () => setFlat(!document.body.classList.contains('flat'));
   wireAI(); wireSheet();
   [DEMO] = await Promise.all([loadDemo().catch(() => DEMO), store.init()]);
@@ -86,7 +87,7 @@ function perf(fps, app) {
 /* ================= labels ================= */
 function buildLabels() {
   const L = $('#labels'); L.innerHTML = '';
-  for (const p of S.places) { if (p.noTag || !p.tag) continue; const d = document.createElement('div'); d.className = 'tag'; d.innerHTML = `${esc(shortName(p))}${p.kind === 'available' ? '<small>Apply for this unit</small>' : p.status === 'preview' ? '<small>Preview</small>' : ''}`; d.onclick = () => visit(p); L.appendChild(d); p.el = d; }
+  for (const p of S.places) { if (p.noTag || !p.tag) continue; const d = document.createElement('div'); d.className = 'tag' + (p.walkIn ? ' flag' : ''); d.innerHTML = `${esc(shortName(p))}${p.kind === 'available' ? '<small>Apply for this unit</small>' : p.status === 'preview' ? '<small>Preview</small>' : ''}`; d.onclick = () => visit(p); L.appendChild(d); p.el = d; }
 }
 const shortName = p => p.kind === 'available' ? p.name.replace(' available', '') : p.name;
 const tmpV = new pc.Vec3();
@@ -140,7 +141,7 @@ const html = (el, s) => { el.insertAdjacentHTML('beforeend', s); return el.lastE
 /* ================= visiting a place ================= */
 function visit(p) {
   if (p.kind === 'product') return openProduct(p.productId, p.item);
-  if (p.kind === 'enter') { const v = S.scene.enterView; return S.controls.glideTo(v.pos, v.look, 1800); }
+  if (p.kind === 'enter') return enterShop();
   if (p.view && S.controls) S.controls.glideTo(p.view.pos, p.view.look, 1400);
   if (PLANET === 'galaxy') return planetCard(p);
   const open = {
@@ -532,6 +533,7 @@ function fifthTick(dt, cam) {
   sc.traffic && sc.traffic.update(dt); sc.people && sc.people.update(dt);
   if (sc.interior) for (const it of sc.interior.items) if (it.built.spark) it.built.spark.update(cam, tAcc);
   // reflection probe follows the camera: shop interior vs street (close-up manages its own)
+  shopUI();
   if (!S.inspect && sc.inside) { const p = S.controls.pos, inside = sc.inside(p.x, p.z) ? 'in' : 'out';
     if (S.probeState !== inside + sc.preset) { S.probeState = inside + sc.preset; K.app.scene.envAtlas = (inside === 'in' ? sc.probes.interior : sc.probes.street).atlas; } }
   if (S.inspect && S.inspect.item && K.frame && K.frame.dof && K.frame.dof.enabled) { const d = S.controls.orbit.dist; if (Math.abs(K.frame.dof.focusDistance - d) > d * .02) { K.frame.dof.focusDistance = d; K.frame.dof.focusRange = d * .5; } }
@@ -562,4 +564,29 @@ function timeOfDay() {
   el.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); S.scene.applyPreset(b.dataset.k); S.probeState = null; if (S.inspect && S.inspect.light) lightMode(S.inspect.light); };
   document.body.appendChild(el);
   const p = Q.get('time'); if (p && TOD.some(t => t[0] === p)) el.querySelector(`[data-k=${p}]`).click();
+}
+
+/* ================= jewellery shop: way in from the street, and a showcase list inside ================= */
+const brandName = b => b.charAt(0) + b.slice(1).toLowerCase();
+function enterShop() {
+  const sc = S.scene; if (!sc.enterView) return; closeSheet();
+  const p = S.controls.pos, inside = sc.inside(p.x, p.z);
+  S.controls.play(inside ? [{ ...sc.enterView, ms: 1200 }] : [{ ...sc.doorView, ms: 2200 }, { ...sc.enterView, ms: 2000 }]);
+}
+let uiState = '';
+function shopUI() {
+  const sc = S.scene; if (!sc.flagship) return;
+  const p = S.controls.pos, state = S.inspect ? 'inspect' : sc.inside(p.x, p.z) ? 'inside' : 'street';
+  if (state === uiState) return; uiState = state;
+  let cta = $('#cta'), sh = $('#showcase');
+  if (!cta) { cta = document.createElement('button'); cta.id = 'cta'; cta.className = 'btn gold';
+    cta.innerHTML = `<b>Enter ${esc(brandName(sc.flagship.brand))}</b><small>Diamond and jewellery shop · demo brand</small>`; cta.onclick = enterShop; document.body.appendChild(cta); }
+  if (!sh) { sh = document.createElement('section'); sh.id = 'showcase'; sh.className = 'glass'; sh.setAttribute('aria-label', 'Pieces on display');
+    const seen = new Map(); for (const it of [...sc.interior.items, ...sc.items]) if (!seen.has(it.productId)) seen.set(it.productId, it);
+    sh.innerHTML = `<h3>${esc(brandName(sc.flagship.brand))} showcase</h3><p>Tap a piece here or in a glass case to see it up close.</p><div class="pieces">${[...seen.keys()].map(id => { const pr = DEMO.products.find(x => x.id === id); return pr ? `<button class="btn sm" data-pid="${id}">${esc(pr.name.replace(/\s*\(demo\)/i, '').replace(/,.*$/, ''))}</button>` : ''; }).join('')}</div>
+      <button class="btn sm" id="shopOut">Back to the street</button>`;
+    sh.querySelectorAll('[data-pid]').forEach(b => b.onclick = () => openProduct(b.dataset.pid, seen.get(b.dataset.pid)));
+    sh.querySelector('#shopOut').onclick = () => { const l = sc.intro[sc.intro.length - 1]; S.controls.play([{ ...sc.doorView, ms: 1800 }, { pos: l.pos, look: l.look, ms: 2200 }]); };
+    document.body.appendChild(sh); }
+  cta.classList.toggle('on', state === 'street'); sh.classList.toggle('on', state === 'inside');
 }

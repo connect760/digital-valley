@@ -73,13 +73,32 @@ export function buildInterior(parent, { w, D = 17, H = 6.4, brand = 'HALVANE' })
   }
   // products: hero solitaire, vitrine pieces (added after batching so they can move)
   const items = [];
-  const place = (kind, parentE, pos, rot, productId, scale = 1, arg) => { const holder = ent('item', parentE, pos); if (rot) holder.setLocalEulerAngles(...rot); holder.setLocalScale(scale, scale, scale); const built = BUILD[kind](holder, arg); items.push({ kind, productId, holder, built }); return built; };
-  const heroB = place('solitaire', stand, [0, .05, 0], [0, 0, 0], 'p-ring');
+  const place = (kind, parentE, pos, rot, productId, scale = 2, arg) => { const holder = ent('item', parentE, pos); if (rot) holder.setLocalEulerAngles(...rot); holder.setLocalScale(scale, scale, scale); const built = BUILD[kind](holder, arg); items.push({ kind, productId, holder, built }); return built; };
+  const heroB = place('solitaire', stand, [0, .05, 0], [0, 0, 0], 'p-ring', 5);   // display-scale centrepiece so it reads across the room
   heroB.root.tags.add('spin');
-  place('pendant', vit[0], [0, .99, 0], [-90, 0, 0], 'p-pendant');
-  place('studs', vit[1], [0, 1.01, 0], [-80, 0, 0], 'p-earrings');
-  place('bracelet', vit[2], [0, 1.0, 0], [0, 0, 0], 'p-bracelet');
-  place('solitaire', vit[3], [-.3, 1.0, 0], [0, 30, 0], 'p-ring-gold', 1, 'gold'); place('solitaire', vit[3], [.3, 1.0, 0], [0, -20, 0], 'p-ring');
+  const rich = K.quality !== 'low';
+  // display props: velvet necklace busts, slotted ring trays, earring and watch pillows (static, batched later by the caller)
+  const bust = (p, pos) => { const b = ent('bust', p, pos); meshEnt('bust', b, latheMesh([[0, 0], [.09, 0], [.1, .02], [.05, .05], [.045, .16], [.11, .22], [.12, .25], [.06, .3], [.03, .33], [.028, .38], [0, .38]], 32), velvet, [0, 0, 0]); return b; };
+  const tray = (p, pos, w) => { const t = ent('tray', p, pos); wbox(t, [0, .015, 0], [w, .03, .12], velvet, { shadows: false }); wbox(t, [0, .001, 0], [w + .02, .004, .14], brass, { shadows: false }); return t; };
+  const pillow = (p, pos) => { const t = ent('pillow', p, pos); meshEnt('pillow', t, latheMesh([[0, 0], [.04, 0], [.05, .015], [.04, .03], [0, .032]], 24), velvet, [0, 0, 0], null, false); return t; };
+  // case 1 (front left): necklaces on busts
+  for (const [k, x] of [[0, -.6], [1, 0], [2, .6]]) { if (!rich && k !== 1) continue; const b = bust(vit[0], [x, .995, 0]); place('pendant', b, [0, .16, .055], [0, 0, 0], 'p-pendant', 1); }
+  // case 2 (front right): stud pairs on pillows and eternity bands in a tray
+  for (const x of rich ? [-.75, -.4] : [-.6]) { const t = pillow(vit[1], [x, .995, 0]); place('studs', t, [0, .035, 0], [-70, 0, 0], 'p-earrings'); }
+  { const t = tray(vit[1], [.35, .995, 0], .7); for (let k = 0; k < (rich ? 5 : 2); k++) place('eternity', t, [-.26 + k * .13, .03, 0], [0, 0, 0], 'p-eternity', 1, k % 2 ? 'gold' : 'platinum'); }
+  // case 3 (back left): bracelets and a dress watch
+  place('bracelet', vit[2], [-.45, 1.0, 0], [0, 0, 0], 'p-bracelet');
+  if (rich) place('bracelet', vit[2], [.05, 1.0, 0], [0, 40, 0], 'p-bracelet');
+  { const t = pillow(vit[2], [.6, .995, 0]); place('watch', t, [0, .03, 0], [-75, 0, 0], 'p-watch'); }
+  // case 4 (back right): engagement rings standing in a slotted tray
+  { const t = tray(vit[3], [0, .995, 0], 1.7); const n = rich ? 9 : 4;
+    for (let k = 0; k < n; k++) { const x = -.72 + k * (1.44 / (n - 1)), halo = k % 3 === 1, gold = k % 3 === 2;
+      place(halo ? 'halo' : 'solitaire', t, [x, .035, 0], [0, 0, 0], halo ? 'p-halo' : gold ? 'p-ring-gold' : 'p-ring', 1, gold ? 'gold' : 'platinum'); } }
+  // wall niches: one feature piece each on a lit plinth
+  const NICHE = [['halo', 'p-halo', 'platinum'], ['watch', 'p-watch'], ['pendant', 'p-pendant'], ['solitaire', 'p-ring-gold', 'gold'], ['eternity', 'p-eternity', 'gold'], ['studs', 'p-earrings']];
+  niches.forEach((n, k) => { if (!rich && k > 1) return; const [kind, id, metal] = NICHE[k % NICHE.length];
+    if (kind === 'pendant') { const b = bust(n, [0, .93, .25]); place('pendant', b, [0, .16, .055], [0, 0, 0], id, 1); return; }
+    const t = pillow(n, [0, .93, .25]); place(kind, t, [0, .035, 0], kind === 'watch' || kind === 'studs' ? [-75, 0, 0] : [0, 0, 0], id, 1, metal); });
   return { g, items, lights, hero };
 }
 
