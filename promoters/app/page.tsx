@@ -18,6 +18,7 @@ export default async function Landing() {
       <section className="max-w-5xl w-full mx-auto px-5 pt-10 sm:pt-16 pb-10 grid lg:grid-cols-[1.2fr_1fr] gap-10 items-center">
         <div className="space-y-6">
           <div className="flex items-center gap-2 text-sm muted"><span className="w-2 h-2 rounded-full bg-cyan-300 animate-pulse" />{L.kicker}</div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/50 bg-amber-300/15 px-4 py-2 text-sm sm:text-base font-bold text-amber-100">🎓 {L.who}</div>
           <h1 className="text-4xl sm:text-6xl font-extrabold leading-[1.05] tracking-tight">{L.title1} <span className="grad-text">{L.title2}</span> {L.title3}</h1>
           <p className="text-lg muted max-w-xl">{L.lead}</p>
           <div className="flex flex-wrap gap-3"><Link className="btn btn-primary text-base px-7" href={home}>{u ? L.open : L.signIn} →</Link><Link href="/join" className="btn btn-ghost">{L.join}</Link><a href="#how" className="btn btn-ghost">{L.how}</a></div>

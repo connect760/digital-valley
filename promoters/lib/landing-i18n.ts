@@ -1,9 +1,9 @@
 // Public landing and sign-in copy. Kinyarwanda is a first draft for native-speaker review.
 import type { Locale } from './i18n';
 const en = {
-  kicker: 'Digital Valley Academy · Growth Operations',
+  kicker: 'Digital Valley Academy · Growth Operations', who: 'For female students only · Aged 16 to 20',
   title1: 'African Female', title2: 'Digital Promoter', title3: 'Programme',
-  lead: '50 young women in every African country, in teams of five, coached by an AI Chief Sales Officer, helping families discover American online education from Grade 1 to Grade 11. We start in Rwanda and open country by country: Kenya, Tanzania and more.',
+  lead: '50 female students aged 16 to 20 in every African country, in teams of five, coached by an AI Chief Sales Officer, helping families discover American online education from Grade 1 to Grade 11. We start in Rwanda and open country by country: Kenya, Tanzania and more.',
   signIn: 'Sign in', open: 'Open my workspace', how: 'How it works',
   stats: [['50', 'promoters per African country'], ['10', 'teams of five in each country'], ['3', 'verified students a month per adult promoter'], ['12', 'interactive training modules']],
   steps: [
@@ -16,7 +16,7 @@ const en = {
   aiExamples: ['“I need three students this month. Help me achieve my target.”', '“Parents are not responding to my messages.”', '“Help me explain the Academy.”'],
   safeTitle: 'Safe, fair and supportive',
   safe: ['Trainees aged 16–17 focus on learning with a supervisor, with no sales targets.', 'No public rankings. Progress is private between you, your supervisor and your coach.', 'A private way to report any concern, handled by trained adults.', 'Family information is protected under the data protection law of each country.'],
-  join: 'Join the programme', joinTitle: 'Earn while you learn', joinBody: 'Young women aged 16 to 20 from any African country can apply; each country has up to 50 places. Under-18s need consent from a parent/guardian or the community leader who refers them.',
+  join: 'Join the programme', joinTitle: 'Earn while you learn', joinBody: 'Only female students aged 16 to 20 can apply, from any African country; each country has up to 50 places. Under-18s need consent from a parent/guardian or the community leader who refers them.',
   rewards: [['50,000 RWF', 'food basket for your first verified student each month (Rwanda)'], ['25,000 RWF', 'cash for every further verified student (Rwanda)'], ['Your country', 'reward plan announced before recruitment opens there']],
   missionTitle: 'Part of Digital Valley',
   missionBody: 'Digital Valley is a private project of Global Institute of People LLC, USA, building one connected digital universe of 1,000 community planets for professionals, scientists, educators and businesses. Its goal is to create businesses and jobs and add value to every country it serves. Digital Valley Academy, its online school from Grade 1 to Grade 11 on a US curriculum, is the programme you promote.',
@@ -25,9 +25,9 @@ const en = {
   login: { noAccount: 'Not a member yet?', apply: 'Apply to join', sub: 'Sign in with your phone number, email or promoter code', id: 'Phone, email or promoter code', pw: 'Password', btn: 'Sign in', back: '← Back' },
 };
 const rw: typeof en = {
-  kicker: 'Digital Valley Academy · Ishami ry’Iterambere',
+  kicker: 'Digital Valley Academy · Ishami ry’Iterambere', who: 'Ni iy’abanyeshuri b’abakobwa gusa · Bafite imyaka 16 kugeza 20',
   title1: 'Gahunda y’Abakobwa', title2: 'Bamamaza mu Ikoranabuhanga', title3: 'muri Afurika',
-  lead: 'Abakobwa 50 muri buri gihugu cya Afurika, mu matsinda y’abantu batanu, bayoborwa na AI Chief Sales Officer, bafasha imiryango kumenya uburezi bw’Abanyamerika bwo kuri murandasi kuva Grade 1 kugeza Grade 11. Dutangirira mu Rwanda, tugakomeza igihugu ku kindi: Kenya, Tanzania n’ibindi.',
+  lead: 'Abanyeshuri b’abakobwa 50 bafite imyaka 16 kugeza 20 muri buri gihugu cya Afurika, mu matsinda y’abantu batanu, bayoborwa na AI Chief Sales Officer, bafasha imiryango kumenya uburezi bw’Abanyamerika bwo kuri murandasi kuva Grade 1 kugeza Grade 11. Dutangirira mu Rwanda, tugakomeza igihugu ku kindi: Kenya, Tanzania n’ibindi.',
   signIn: 'Injira', open: 'Fungura aho nkorera', how: 'Uko bikora',
   stats: [['50', 'bamamaza kuri buri gihugu'], ['10', 'amatsinda y’abantu batanu muri buri gihugu'], ['3', 'abanyeshuri bemejwe buri kwezi kuri buri wese ukuze'], ['12', 'amasomo y’amahugurwa']],
   steps: [
@@ -40,7 +40,7 @@ const rw: typeof en = {
   aiExamples: ['“Nkeneye abanyeshuri batatu uku kwezi. Mfasha kugera ku ntego.”', '“Ababyeyi ntibasubiza ubutumwa bwanjye.”', '“Mfasha gusobanura Academy.”'],
   safeTitle: 'Umutekano, ubutabera n’ubufasha',
   safe: ['Abafite imyaka 16–17 bibanda ku kwiga bari kumwe n’umugenzuzi, nta ntego zo kugurisha.', 'Nta rutonde rw’abarusha abandi rushyirwa ahagaragara. Iterambere ryawe ni ibanga hagati yawe, umugenzuzi wawe n’umutoza wawe.', 'Uburyo bwihariye bwo gutanga impungenge, zikemurwa n’abantu bakuru babihuguriwe.', 'Amakuru y’imiryango arindwa n’amategeko arengera amakuru bwite y’igihugu cyose.'],
-  join: 'Injira muri gahunda', joinTitle: 'Iga kandi uhembwe', joinBody: 'Abakobwa bafite imyaka 16 kugeza 20 bo mu gihugu icyo ari cyo cyose cya Afurika barashobora gusaba; buri gihugu gifite imyanya 50. Abatarageza ku myaka 18 bakeneye uruhushya rw’umubyeyi/umurera cyangwa umuyobozi wabohereje.',
+  join: 'Injira muri gahunda', joinTitle: 'Iga kandi uhembwe', joinBody: 'Abanyeshuri b’abakobwa bafite imyaka 16 kugeza 20 gusa, bo mu gihugu icyo ari cyo cyose cya Afurika, ni bo bashobora gusaba; buri gihugu gifite imyanya 50. Abatarageza ku myaka 18 bakeneye uruhushya rw’umubyeyi/umurera cyangwa umuyobozi wabohereje.',
   rewards: [['50,000 RWF', 'igitebo cy’ibiribwa ku munyeshuri wa mbere wemejwe buri kwezi (Rwanda)'], ['25,000 RWF', 'mu mafaranga kuri buri munyeshuri wundi wemejwe (Rwanda)'], ['Igihugu cyawe', 'ibihembo bitangazwa mbere yo gutangira']],
   missionTitle: 'Igice cya Digital Valley',
   missionBody: 'Digital Valley ni umushinga wigenga wa Global Institute of People LLC, USA, wubaka isanzure rimwe ry’ikoranabuhanga rifite imibumbe 1,000 y’abaturage, ihuza abanyamwuga, abahanga, abarezi n’abacuruzi. Intego yayo ni uguhanga imirimo n’ubucuruzi no kongerera agaciro ubukungu bwa buri gihugu. Digital Valley Academy, ishuri ryayo ryo kuri murandasi kuva Grade 1 kugeza Grade 11 rikurikiza integanyanyigisho y’Abanyamerika, ni yo gahunda wamamaza.',
@@ -49,9 +49,9 @@ const rw: typeof en = {
   login: { noAccount: 'Nturaba umunyamuryango?', apply: 'Saba kwinjira', sub: 'Injira ukoresheje telefoni, imeri cyangwa kode yawe', id: 'Telefoni, imeri cyangwa kode', pw: 'Ijambo ry’ibanga', btn: 'Injira', back: '← Subira inyuma' },
 };
 const fr: typeof en = {
-  kicker: 'Digital Valley Academy · Croissance',
+  kicker: 'Digital Valley Academy · Croissance', who: 'Réservé aux étudiantes · De 16 à 20 ans',
   title1: 'Programme des', title2: 'Promotrices Numériques', title3: 'africaines',
-  lead: '50 jeunes femmes dans chaque pays africain, en équipes de cinq, accompagnées par un AI Chief Sales Officer, qui aident les familles à découvrir l’enseignement américain en ligne, de Grade 1 à Grade 11. Nous commençons au Rwanda, puis pays par pays : Kenya, Tanzanie et d’autres.',
+  lead: '50 étudiantes de 16 à 20 ans dans chaque pays africain, en équipes de cinq, accompagnées par un AI Chief Sales Officer, qui aident les familles à découvrir l’enseignement américain en ligne, de Grade 1 à Grade 11. Nous commençons au Rwanda, puis pays par pays : Kenya, Tanzanie et d’autres.',
   signIn: 'Se connecter', open: 'Ouvrir mon espace', how: 'Comment ça marche',
   stats: [['50', 'promotrices par pays africain'], ['10', 'équipes de cinq dans chaque pays'], ['3', 'élèves vérifiés par mois pour chaque promotrice adulte'], ['12', 'modules de formation interactifs']],
   steps: [
@@ -64,7 +64,7 @@ const fr: typeof en = {
   aiExamples: ['« J’ai besoin de trois élèves ce mois-ci. Aide-moi à atteindre mon objectif. »', '« Les parents ne répondent pas à mes messages. »', '« Aide-moi à présenter l’Academy. »'],
   safeTitle: 'Sûr, juste et bienveillant',
   safe: ['Les stagiaires de 16–17 ans se concentrent sur l’apprentissage avec un superviseur, sans objectif de vente.', 'Aucun classement public. Vos progrès restent entre vous, votre superviseur et votre coach.', 'Un moyen confidentiel de signaler toute inquiétude, traité par des adultes formés.', 'Les données des familles sont protégées par la loi sur la protection des données de chaque pays.'],
-  join: 'Rejoindre le programme', joinTitle: 'Apprendre et gagner', joinBody: 'Les jeunes femmes de 16 à 20 ans de tout pays africain peuvent postuler ; chaque pays compte jusqu’à 50 places. Les moins de 18 ans ont besoin du consentement d’un parent/tuteur ou du leader communautaire qui les recommande.',
+  join: 'Rejoindre le programme', joinTitle: 'Apprendre et gagner', joinBody: 'Seules les étudiantes de 16 à 20 ans, de tout pays africain, peuvent postuler ; chaque pays compte jusqu’à 50 places. Les moins de 18 ans ont besoin du consentement d’un parent/tuteur ou du leader communautaire qui les recommande.',
   rewards: [['50 000 RWF', 'panier alimentaire pour votre premier élève vérifié du mois (Rwanda)'], ['25 000 RWF', 'en espèces pour chaque élève vérifié en plus (Rwanda)'], ['Votre pays', 'plan de récompenses annoncé avant l’ouverture']],
   missionTitle: 'Une partie de Digital Valley',
   missionBody: 'Digital Valley est un projet privé de Global Institute of People LLC, États-Unis, qui construit un univers numérique connecté de 1 000 planètes communautaires pour les professionnels, scientifiques, éducateurs et entreprises. Son objectif est de créer des entreprises et des emplois et d’ajouter de la valeur à chaque pays servi. Digital Valley Academy, son école en ligne de Grade 1 à Grade 11 selon un programme américain, est le programme que vous promouvez.',

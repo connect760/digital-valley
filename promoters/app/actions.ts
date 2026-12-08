@@ -192,7 +192,8 @@ export async function submitApplication(_: unknown, f: FormData) {
   if (str(f, 'website')) return { ok: T.ok, ref: '' }; // honeypot: look successful, save nothing
   const name = str(f, 'full_name', 120), dob = str(f, 'dob', 10), phone = str(f, 'phone', 30), district = str(f, 'district', 60);
   const email = str(f, 'email', 120).toLowerCase();
-  if (!name || !dob || !phone || !district) return { error: T.errFields };
+  if (!name || !dob || !phone || !district || !str(f, 'status', 120)) return { error: T.errFields };
+  if (f.get('student_ok') !== 'on') return { error: T.errStudent };
   const { ageOn } = await import('@/lib/auth');
   const age = ageOn(dob); if (!(age >= 16 && age <= 20)) return { error: T.errAge };
   const { COUNTRY, intlPhone, validPhone } = await import('@/lib/countries.mjs');

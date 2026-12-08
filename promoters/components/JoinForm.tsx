@@ -59,7 +59,8 @@ export function JoinForm({ T, districts, legal, legalVersion, countries }: { T: 
             : <div><label className="label" htmlFor="j-di">{T.region}</label><input id="j-di" name="district" className="input" required maxLength={60} placeholder={c.name} /></div>}
           <div><label className="label" htmlFor="j-em">{T.email}</label><input id="j-em" name="email" type="email" className="input" maxLength={120} autoComplete="email" /></div>
         </div>
-        <div><label className="label" htmlFor="j-st">{T.status}</label><input id="j-st" name="status" className="input" maxLength={120} /></div>
+        <div><label className="label" htmlFor="j-st">{T.status}</label><input id="j-st" name="status" className="input" required maxLength={120} /></div>
+        <label className="flex gap-3 items-start text-sm rounded-2xl border border-amber-300/40 bg-amber-300/10 p-3"><input type="checkbox" name="student_ok" required className="mt-1 w-5 h-5" /><span className="font-semibold">{T.studentOk}</span></label>
         <div><label className="label" htmlFor="j-why">{T.why}</label><textarea id="j-why" name="why" rows={3} className="input" maxLength={1000} /></div>
         <div><label className="label" htmlFor="j-hd">{T.heard}</label><select id="j-hd" name="heard" className="input" defaultValue=""><option value="">—</option>{T.heardOpts.map((o: string) => <option key={o}>{o}</option>)}</select></div>
         {minor && (
