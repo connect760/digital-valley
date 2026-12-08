@@ -13,7 +13,14 @@ const str = (f: FormData, k: string, max = 500) => String(f.get(k) ?? '').trim()
 export async function loginAction(_: unknown, f: FormData) {
   const r = await login(str(f, 'identifier', 200), String(f.get('password') ?? ''));
   if (r === 'locked') return { error: 'Too many attempts. Please wait 15 minutes or ask your supervisor.' };
-  if (!r) return { error: 'That sign-in did not work. Check your phone number, email or promoter code, and your password.' };
+  if (!r) {
+    // Someone who applied before applicant logins existed: tell her where she stands instead of a bare failure.
+    const { normPhone } = await import('@/lib/leads');
+    const id = str(f, 'identifier', 200); const pn = /^[+\d\s()-]{9,}$/.test(id) ? normPhone(id) : '';
+    const old = pn ? await one(`SELECT ref FROM promoter_applications WHERE phone_normalized=$1 AND user_id IS NULL ORDER BY created_at DESC LIMIT 1`, [pn]) : null;
+    if (old) return { error: `We have your application ${old.ref}, but it was sent before sign-in was available, so it has no password yet. The programme team will call you and give you a temporary password. You can also apply again with this number to set your own password.` };
+    return { error: 'That sign-in did not work. Check your phone number, email or promoter code, and your password.' };
+  }
   redirect(r === 'change_password' ? '/account' : r === 'promoter' ? '/dashboard' : r === 'applicant' ? '/application' : '/manager');
 }
 export async function logoutAction() { await logout(); redirect('/login'); }
@@ -244,6 +251,22 @@ export async function reviewApplication(f: FormData) {
 }
 
 // ---------- Onboarding: accounts ----------
+// For applicants who signed up before they could choose a password: a temporary applicant login, shown once.
+export async function createApplicantLogin(_: unknown, f: FormData) {
+  const u = await requireRole(['manager', 'admin']);
+  const a = await one(`SELECT * FROM promoter_applications WHERE id=$1`, [str(f, 'id')]);
+  if (!a) return { error: 'Application not found.' };
+  if (a.user_id) return { error: 'She already has a login.' };
+  const { hashPassword } = await import('@/lib/password.mjs');
+  const { tempPassword } = await import('@/lib/accounts');
+  const email = (a.email && !(await one(`SELECT 1 FROM users WHERE lower(email)=$1`, [a.email.toLowerCase()])) ? a.email.toLowerCase() : `${a.ref.toLowerCase()}@applicants.digitalvalley.space`);
+  const pw = tempPassword();
+  const uid = (await one(`INSERT INTO users(email, full_name, password_hash, role, must_change_password) VALUES ($1,$2,$3,'applicant',true) RETURNING id`, [email, a.full_name, hashPassword(pw)]))!.id;
+  await q(`UPDATE promoter_applications SET user_id=$1 WHERE id=$2`, [uid, a.id]);
+  await audit(u.id, 'recruitment.applicant_login', 'promoter_application', a.id, { ref: a.ref });
+  // No revalidate here: a re-render would remove this card's form and, with it, the one-time password message.
+  return { ok: `Login created for ${a.full_name}. She signs in with her phone number ${a.phone} and the temporary password ${pw}, then chooses her own. Tell her by phone; this password is not shown again.` };
+}
 export async function createPromoterAccount(_: unknown, f: FormData) {
   const u = await requireRole(['manager', 'admin']);
   const { hashPassword } = await import('@/lib/password.mjs');

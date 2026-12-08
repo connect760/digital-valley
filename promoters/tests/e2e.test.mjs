@@ -269,3 +269,26 @@ test('15. an accepted applicant keeps her own login and becomes a promoter', asy
   await Promise.all([page.waitForURL(/dashboard/), page.click('button[type=submit]')]);
   await page.getByText(/mission/i).first().waitFor(); await ctx.close();
 });
+
+test('16. an applicant from before sign-in existed gets a login from a manager', async () => {
+  const pg = createRequire(import.meta.url)('pg');
+  const db = new pg.Client({ connectionString: process.env.DATABASE_URL || 'postgres://dv:dv@localhost:5432/dvpromoters' }); await db.connect();
+  const dob = new Date(Date.now() - 18.5 * 365.25 * 86400000).toISOString().slice(0, 10);
+  const r = await db.query(`INSERT INTO promoter_applications(full_name, date_of_birth, phone, phone_normalized, district, data_consent, accepted_terms, accepted_safeguarding) VALUES ('Early Applicant (Demo)', $1, '0788555111', '250788555111', 'Kicukiro', true, true, true) RETURNING ref`, [dob]);
+  await db.end();
+  const ref = r.rows[0].ref;
+  const anon = await browser.newContext(); const p0 = await anon.newPage();
+  await p0.goto(`${BASE}/login`); await p0.fill('#identifier', '0788 555 111'); await p0.fill('#password', 'whatever-123');
+  await p0.click('button[type=submit]'); await p0.getByText(new RegExp(`We have your application ${ref}`)).waitFor(); await anon.close();
+  const m = await as('manager@demo.digitalvalley.space');
+  await m.page.goto(`${BASE}/manager/recruitment?q=${ref}`);
+  await m.page.getByRole('button', { name: 'Give her a login' }).click();
+  const msg = await m.page.getByRole('status').filter({ hasText: 'temporary password' }).textContent();
+  const temp = msg.match(/temporary password ([A-Za-z0-9-]+),/)[1]; await m.ctx.close();
+  const ctx = await browser.newContext({ ...devices['iPhone 13'] }); const page = await ctx.newPage();
+  await page.goto(`${BASE}/login`); await page.fill('#identifier', '0788555111'); await page.fill('#password', temp);
+  await Promise.all([page.waitForURL(/account/), page.click('button[type=submit]')]);
+  await page.fill('#current', temp); await page.fill('#new', 'EarlyOwnPass26'); await page.fill('#confirm', 'EarlyOwnPass26');
+  await Promise.all([page.waitForURL(/application/), page.getByRole('button', { name: 'Save password' }).click()]);
+  await page.getByText(ref).first().waitFor(); await ctx.close();
+});
