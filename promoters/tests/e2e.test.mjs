@@ -172,7 +172,7 @@ test('11. public sign-up: validation, under-18 consent, reference number, duplic
   assert.equal(await page.locator('#j-cn').count(), 0, 'consent section hidden until the date of birth shows she is under 18');
   await page.fill('#j-name', 'E2E Applicant (Demo)'); await page.fill('#j-st', 'Lycée de Kigali (Demo)'); await page.fill('#j-dob', dob); await page.fill('#j-ph', '12345');
   await page.selectOption('#j-di', 'Gasabo'); await page.selectOption('#j-hd', { index: 2 });
-  for (const n of ['accept_terms', 'accept_safeguarding', 'data_consent', 'student_ok']) await page.check(`input[name=${n}]`);
+  for (const n of ['accept_terms', 'accept_safeguarding', 'data_consent']) await page.check(`input[name=${n}]`);
   await page.getByText(/Because you are 16 or 17/).waitFor();
   await page.selectOption('#j-ct', 'community_leader'); await page.fill('#j-cn', 'Leader (Demo)'); await page.fill('#j-cp', '0788000999'); await page.check('input[name=consent_ok]');
   await page.fill('#j-pw', 'ApplicantPass26'); await page.fill('#j-pw2', 'ApplicantPass26');
@@ -194,7 +194,7 @@ test('11. public sign-up: validation, under-18 consent, reference number, duplic
   await page.goto(`${BASE}/join`);
   const adultDob = new Date(Date.now() - 19 * 365.25 * 86400000).toISOString().slice(0, 10);
   await page.fill('#j-name', 'E2E Applicant (Demo)'); await page.fill('#j-st', 'Lycée de Kigali (Demo)'); await page.fill('#j-dob', adultDob); await page.fill('#j-ph', phone); await page.selectOption('#j-di', 'Gasabo');
-  for (const n of ['accept_terms', 'accept_safeguarding', 'data_consent', 'student_ok']) await page.check(`input[name=${n}]`);
+  for (const n of ['accept_terms', 'accept_safeguarding', 'data_consent']) await page.check(`input[name=${n}]`);
   await page.fill('#j-pw', 'SomethingElse26'); await page.fill('#j-pw2', 'SomethingElse26');
   await page.getByRole('button', { name: 'Send my application' }).click();
   await page.getByText(/already applied with this phone number/).waitFor();
@@ -317,7 +317,7 @@ test('17. a girl from Kenya signs up with her country; managers can filter by co
   await page.fill('#j-name', 'Kenya Applicant (Demo)'); await page.fill('#j-st', 'Nairobi Girls School (Demo)'); await page.fill('#j-dob', dob);
   await page.fill('#j-ph', '0712');
   await page.fill('#j-di', 'Nairobi'); await page.selectOption('#j-hd', { index: 2 });
-  for (const n of ['accept_terms', 'accept_safeguarding', 'data_consent', 'student_ok']) await page.check(`input[name=${n}]`);
+  for (const n of ['accept_terms', 'accept_safeguarding', 'data_consent']) await page.check(`input[name=${n}]`);
   await page.fill('#j-pw', 'KenyaPass2026'); await page.fill('#j-pw2', 'KenyaPass2026');
   await page.getByRole('button', { name: 'Send my application' }).click();
   await page.getByText(/valid mobile number for Kenya/).waitFor();
@@ -334,6 +334,6 @@ test('17. a girl from Kenya signs up with her country; managers can filter by co
 test('18. landing page speaks to every African country', async () => {
   const ctx = await browser.newContext({ ...devices['iPhone 13'] }); const page = await ctx.newPage();
   await page.goto(`${BASE}/`);
-  await page.getByText('For female students only · Aged 16 to 20').waitFor(); await page.getByText('$68').first().waitFor(); await page.getByText(/every African country/i).first().waitFor(); await shot(page, '18-landing');
+  await page.getByText('Backed by GIP USA · 50% scholarship for every promoter').waitFor(); await page.getByText('Why you can trust this programme').waitFor(); assert.equal(await page.getByText(/female/i).count(), 0); await page.getByText('$68').first().waitFor(); await page.getByText(/every African country/i).first().waitFor(); await shot(page, '18-landing');
   await ctx.close();
 });

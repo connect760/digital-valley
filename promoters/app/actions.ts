@@ -192,10 +192,9 @@ export async function submitApplication(_: unknown, f: FormData) {
   if (str(f, 'website')) return { ok: T.ok, ref: '' }; // honeypot: look successful, save nothing
   const name = str(f, 'full_name', 120), dob = str(f, 'dob', 10), phone = str(f, 'phone', 30), district = str(f, 'district', 60);
   const email = str(f, 'email', 120).toLowerCase();
-  if (!name || !dob || !phone || !district || !str(f, 'status', 120)) return { error: T.errFields };
-  if (f.get('student_ok') !== 'on') return { error: T.errStudent };
+  if (!name || !dob || !phone || !district) return { error: T.errFields };
   const { ageOn } = await import('@/lib/auth');
-  const age = ageOn(dob); if (!(age >= 16 && age <= 20)) return { error: T.errAge };
+  const age = ageOn(dob); if (!(age >= 16 && age <= 25)) return { error: T.errAge };
   const { COUNTRY, intlPhone, validPhone } = await import('@/lib/countries.mjs');
   const country = COUNTRY[str(f, 'country', 2)] ? str(f, 'country', 2) : 'RW';
   const pn = intlPhone(phone, country);
@@ -280,7 +279,7 @@ export async function createPromoterAccount(_: unknown, f: FormData) {
   if (!a) return { error: 'Application not found.' };
   if (a.promoter_id) return { error: 'An account already exists for this application.' };
   const age = ageOn(a.date_of_birth);
-  if (age < 16 || age > 20) return { error: 'Applicant is outside the 16–20 age range.' };
+  if (age < 16 || age > 25) return { error: 'Applicant is outside the 16–25 age range.' };
   const teamId = str(f, 'team_id', 64);
   const { PROMOTERS_PER_COUNTRY, countryName } = await import('@/lib/countries.mjs');
   const country = a.country || 'RW';
