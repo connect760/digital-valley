@@ -11,15 +11,12 @@ import { normPhone, findDuplicates } from '@/lib/leads';
 const str = (f: FormData, k: string, max = 500) => String(f.get(k) ?? '').trim().slice(0, max);
 
 export async function loginAction(_: unknown, f: FormData) {
-  const r = await login(str(f, 'identifier', 200), String(f.get('password') ?? ''));
+  const id = str(f, 'identifier', 200);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(id)) return { error: 'Sign in with the email address you used when you joined.' };
+  const r = await login(id, String(f.get('password') ?? ''));
   if (r === 'locked') return { error: 'Too many attempts. Please wait 15 minutes or ask your supervisor.' };
   if (!r) {
-    // Someone who applied before applicant logins existed: tell her where she stands instead of a bare failure.
-    const { normPhone } = await import('@/lib/leads');
-    const id = str(f, 'identifier', 200); const tail = /^[+\d\s()-]{9,}$/.test(id) ? id.replace(/\D/g, '').slice(-9) : '';
-    const old = tail.length === 9 ? await one(`SELECT ref FROM promoter_applications WHERE right(phone_normalized, 9)=$1 AND user_id IS NULL ORDER BY created_at DESC LIMIT 1`, [tail]) : null;
-    if (old) return { error: `We have your application ${old.ref}, but it was sent before sign-in was available, so it has no password yet. The programme team will call you and give you a temporary password. You can also apply again with this number to set your own password.` };
-    return { error: 'That sign-in did not work. New here? Sign up first at Join: you choose your password when you sign up. Already signed up? Use the same email or phone number you signed up with, and your password.', signup: true };
+    return { error: 'That sign-in did not work. New here? Sign up first at Join: you choose your password when you sign up. Already signed up? Use the email you signed up with and your password. No email on your application? Contact the programme team.', signup: true };
   }
   redirect(r === 'change_password' ? '/account' : r === 'promoter' ? '/dashboard' : r === 'applicant' ? '/application' : '/manager');
 }
@@ -192,6 +189,7 @@ export async function submitApplication(_: unknown, f: FormData) {
   if (str(f, 'website')) return { ok: T.ok, ref: '' }; // honeypot: look successful, save nothing
   const name = str(f, 'full_name', 120), dob = str(f, 'dob', 10), phone = str(f, 'phone', 30), district = str(f, 'district', 60);
   const email = str(f, 'email', 120).toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: T.errEmailReq };
   if (!name || !dob || !phone || !district) return { error: T.errFields };
   const { ageOn } = await import('@/lib/auth');
   const age = ageOn(dob); if (!(age >= 16 && age <= 25)) return { error: T.errAge };
@@ -219,7 +217,7 @@ export async function submitApplication(_: unknown, f: FormData) {
       age < 18 ? cName : null, age < 18 ? cPhone : null, age < 18 && cOk, age < 18 ? ctype : null, str(f, 'legal_version', 40) || null, country]);
   // Her own login, created now, so she can follow her application (it becomes her promoter account if accepted).
   const { hashPassword } = await import('@/lib/password.mjs');
-  const loginEmail = email || `${r!.ref.toLowerCase()}@applicants.digitalvalley.space`;
+  const loginEmail = email;
   let uid: string;
   try { uid = (await one(`INSERT INTO users(email, full_name, password_hash, role, locale) VALUES ($1,$2,$3,'applicant',$4) RETURNING id`, [loginEmail, name, hashPassword(password), await pageLocaleSafe()]))!.id; }
   catch { await q(`DELETE FROM promoter_applications WHERE id=$1`, [r!.id]); return { error: T.errEmailUsed }; }
@@ -232,7 +230,7 @@ export async function submitApplication(_: unknown, f: FormData) {
     emailed = m.sent; if (m.sent) await q(`UPDATE promoter_applications SET email_sent_at=now() WHERE id=$1`, [r!.id]);
   }
   const { login } = await import('@/lib/auth');
-  await login(pn, password); // signs her in straight away
+  await login(loginEmail, password); // signs the applicant in straight away
   // Tell the programme team: a notification for every active manager and administrator.
   await q(`INSERT INTO notifications(user_id, title, body) SELECT id, $1, $2 FROM users WHERE role IN ('manager','admin') AND is_active`,
     [`New sign-up ${r!.ref}`, `${name}, age ${age}, ${district}, ${COUNTRY[country].name}. Review it in Sign-ups.`]).catch(() => {});
@@ -254,21 +252,38 @@ export async function reviewApplication(f: FormData) {
 }
 
 // ---------- Onboarding: accounts ----------
+const realEmail = (e: unknown) => typeof e === 'string' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && !/@(applicants|promoters)\.digitalvalley\.space$/i.test(e);
+// Everyone signs in with email. For applicants who signed up without one, a manager adds it (the password they chose still works).
+export async function setApplicantEmail(_: unknown, f: FormData) {
+  const u = await requireRole(['manager', 'admin']);
+  const a = await one(`SELECT id, ref, user_id, full_name FROM promoter_applications WHERE id=$1`, [str(f, 'id', 64)]);
+  if (!a) return { error: 'Application not found.' };
+  const email = str(f, 'email', 120).toLowerCase();
+  if (!realEmail(email)) return { error: 'Enter a valid email address.' };
+  if (await one(`SELECT 1 FROM users WHERE lower(email)=$1 AND id IS DISTINCT FROM $2`, [email, a.user_id])) return { error: 'That email already belongs to another account.' };
+  await q(`UPDATE promoter_applications SET email=$1 WHERE id=$2`, [email, a.id]);
+  if (a.user_id) await q(`UPDATE users SET email=$1 WHERE id=$2`, [email, a.user_id]);
+  await audit(u.id, 'recruitment.set_email', 'promoter_application', a.id, { ref: a.ref });
+  // No revalidate: keep the confirmation visible; the card updates on the next visit.
+  return { ok: `Saved. ${a.full_name} now signs in with ${email}${a.user_id ? ' and the password chosen at sign-up.' : '.'}` };
+}
 // For applicants who signed up before they could choose a password: a temporary applicant login, shown once.
 export async function createApplicantLogin(_: unknown, f: FormData) {
   const u = await requireRole(['manager', 'admin']);
   const a = await one(`SELECT * FROM promoter_applications WHERE id=$1`, [str(f, 'id')]);
   if (!a) return { error: 'Application not found.' };
-  if (a.user_id) return { error: 'She already has a login.' };
+  if (a.user_id) return { error: 'This applicant already has a login.' };
+  if (!realEmail(a.email)) return { error: 'Add an email for this applicant first: everyone signs in with email.' };
   const { hashPassword } = await import('@/lib/password.mjs');
   const { tempPassword } = await import('@/lib/accounts');
-  const email = (a.email && !(await one(`SELECT 1 FROM users WHERE lower(email)=$1`, [a.email.toLowerCase()])) ? a.email.toLowerCase() : `${a.ref.toLowerCase()}@applicants.digitalvalley.space`);
+  const email = a.email.toLowerCase();
+  if (await one(`SELECT 1 FROM users WHERE lower(email)=$1`, [email])) return { error: `The email ${email} is already used by another account.` };
   const pw = tempPassword();
   const uid = (await one(`INSERT INTO users(email, full_name, password_hash, role, must_change_password) VALUES ($1,$2,$3,'applicant',true) RETURNING id`, [email, a.full_name, hashPassword(pw)]))!.id;
   await q(`UPDATE promoter_applications SET user_id=$1 WHERE id=$2`, [uid, a.id]);
   await audit(u.id, 'recruitment.applicant_login', 'promoter_application', a.id, { ref: a.ref });
   // No revalidate here: a re-render would remove this card's form and, with it, the one-time password message.
-  return { ok: `Login created for ${a.full_name}. She signs in with her phone number ${a.phone} and the temporary password ${pw}, then chooses her own. Tell her by phone; this password is not shown again.` };
+  return { ok: `Login created for ${a.full_name}. They sign in with ${email} and the temporary password ${pw}, then choose their own. Tell them by phone; this password is not shown again.` };
 }
 export async function createPromoterAccount(_: unknown, f: FormData) {
   const u = await requireRole(['manager', 'admin']);
@@ -285,19 +300,21 @@ export async function createPromoterAccount(_: unknown, f: FormData) {
   const country = a.country || 'RW';
   const team = await one(`SELECT pt.id, pt.name, pt.country, count(tm.promoter_id)::int n FROM promoter_teams pt LEFT JOIN team_members tm ON tm.team_id=pt.id WHERE pt.id=$1 GROUP BY pt.id`, [teamId]);
   if (!team) return { error: 'Choose a team.' };
-  if (team.country !== country) return { error: `${team.name} is a ${countryName(team.country)} team; she applied from ${countryName(country)}.` };
+  if (team.country !== country) return { error: `${team.name} is a ${countryName(team.country)} team; the applicant applied from ${countryName(country)}.` };
   if (team.n >= 5) return { error: `${team.name} already has five members.` };
   const active = await one(`SELECT count(*)::int n FROM promoters WHERE status='active' AND country=$1`, [country]);
-  if (active!.n >= PROMOTERS_PER_COUNTRY) return { error: `${countryName(country)} already has ${PROMOTERS_PER_COUNTRY} active promoters. She stays on the waiting list.` };
+  if (active!.n >= PROMOTERS_PER_COUNTRY) return { error: `${countryName(country)} already has ${PROMOTERS_PER_COUNTRY} active promoters. The applicant stays on the waiting list.` };
   const next = await one(`SELECT coalesce(max(substring(code from 5)::int), 0) + 1 n FROM promoters WHERE code ~ '^DVP-[0-9]+$'`);
   const code = `DVP-${String(next!.n).padStart(3, '0')}`;
   const consent = age < 18 ? !!a.guardian_consent : false;
   // She already has her own login from sign-up: upgrade it, keeping the password she chose.
   const own = a.user_id ? await one(`SELECT id FROM users WHERE id=$1 AND role='applicant'`, [a.user_id]) : null;
   let uid: string, pw: string | null = null;
+  const ownEmail = own ? (await one(`SELECT email FROM users WHERE id=$1`, [own.id]))!.email : a.email;
+  if (!realEmail(ownEmail)) return { error: 'Add an email for this applicant first: everyone signs in with email.' };
   if (own) { uid = own.id; await q(`UPDATE users SET role='promoter' WHERE id=$1`, [uid]); }
   else {
-    const email = (a.email || `${code.toLowerCase()}@promoters.digitalvalley.space`).toLowerCase();
+    const email = String(a.email).toLowerCase();
     if (await one(`SELECT 1 FROM users WHERE lower(email)=$1`, [email])) return { error: `The email ${email} is already used by another account.` };
     pw = tempPassword();
     uid = (await one(`INSERT INTO users(email, full_name, password_hash, role, must_change_password) VALUES ($1,$2,$3,'promoter',true) RETURNING id`, [email, a.full_name, hashPassword(pw)]))!.id;
@@ -314,9 +331,9 @@ export async function createPromoterAccount(_: unknown, f: FormData) {
   await q(`INSERT INTO notifications(user_id, title, body) VALUES ($1,'Welcome to Digital Valley!','Start with your first training module, then ask your AI coach for your plan.')`, [uid]);
   await audit(u.id, 'account.promoter_created', 'promoter', pid, { code, team: team.name, country });
   // No revalidatePath here: the one-time password must stay on screen (the list refreshes on the next visit).
-  if (a.email) { const { sendMail } = await import('@/lib/mail'); await sendMail(a.email, `Welcome to Digital Valley, ${code}`, `Hello ${a.full_name.split(' ')[0]},\n\nYou are now a Digital Valley promoter in ${team.name}. Your promoter code is ${code}.\n\nSign in at https://www.digitalvalley.space/promoters/login ${pw ? 'with the temporary password the programme team gives you' : 'with your phone number and the password you chose when you applied'}.\n\nDigital Valley Academy`); }
-  if (!pw) return { ok: `Done. ${a.full_name} is now promoter ${code} in ${team.name}. She signs in with her phone number and the password she chose when she applied, and will see her promoter dashboard.` };
-  return { ok: `Account created. Promoter code ${code}, temporary password ${pw}. Give these to ${a.full_name} in person or by phone; she must choose a new password at first sign-in. This password is not shown again.` };
+  if (a.email) { const { sendMail } = await import('@/lib/mail'); await sendMail(a.email, `Welcome to Digital Valley, ${code}`, `Hello ${a.full_name.split(' ')[0]},\n\nYou are now a Digital Valley promoter in ${team.name}. Your promoter code is ${code}.\n\nSign in at https://www.digitalvalley.space/promoters/login ${pw ? `with your email ${ownEmail} and the temporary password the programme team gives you` : `with your email ${ownEmail} and the password you chose when you applied`}.\n\nDigital Valley Academy`); }
+  if (!pw) return { ok: `Done. ${a.full_name} is now promoter ${code} in ${team.name}. They sign in with ${ownEmail} and the password they chose when they applied, and will see the promoter dashboard.` };
+  return { ok: `Account created. Promoter code ${code}; sign-in email ${ownEmail}; temporary password ${pw}. Give these to ${a.full_name} in person or by phone; a new password must be chosen at first sign-in. This password is not shown again.` };
 }
 export async function createStaffAccount(_: unknown, f: FormData) {
   const u = await requireRole(['manager', 'admin']);

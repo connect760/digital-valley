@@ -28,14 +28,11 @@ export const categoryFor = (age: number): AgeCategory => (age < 18 ? 'junior' : 
 const attempts = new Map<string, { n: number; until: number }>();
 export async function login(identifier: string, password: string): Promise<'locked' | 'promoter' | 'applicant' | 'staff' | 'change_password' | null> {
   const key = identifier.trim().toLowerCase();
-  // Applicants and promoters can also sign in with the phone number they applied with.
-  // Matched on the last nine digits, so a local number (078…) and the international form (+250 78…) both work in every country.
-  const phone = /^[+\d\s()-]{9,}$/.test(key) ? key.replace(/\D/g, '').slice(-9) : '';
+  // Everyone signs in with their email address.
   const a = attempts.get(key);
   if (a && a.until > Date.now() && a.n >= 5) return 'locked';
   const u = await one(`SELECT u.id, u.role, u.password_hash, u.is_active, u.must_change_password, p.id pid FROM users u LEFT JOIN promoters p ON p.user_id = u.id
-    WHERE lower(u.email) = $1 OR lower(p.code) = $1 OR (length($2) = 9 AND u.id IN (SELECT user_id FROM promoter_applications WHERE right(phone_normalized, 9) = $2 AND user_id IS NOT NULL))
-    ORDER BY (lower(u.email) = $1) DESC LIMIT 1`, [key, phone]);
+    WHERE lower(u.email) = $1 LIMIT 1`, [key]);
   if (!u || !u.is_active || !verifyPassword(password, u.password_hash)) {
     const n = (a && a.until > Date.now() ? a.n : 0) + 1;
     attempts.set(key, { n, until: Date.now() + 15 * 60_000 });

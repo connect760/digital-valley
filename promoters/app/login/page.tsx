@@ -24,7 +24,7 @@ export default async function Login() {
           </div>
           <div className="glass-strong p-5">
             <ActionForm action={loginAction}>
-              <div><label className="label" htmlFor="identifier">{L.id}</label><input id="identifier" name="identifier" className="input" autoComplete="username" placeholder="078… or DVP-001" required /></div>
+              <div><label className="label" htmlFor="identifier">{L.id}</label><input id="identifier" name="identifier" type="email" inputMode="email" className="input" autoComplete="email" placeholder="you@example.com" required /></div>
               <div><label className="label" htmlFor="password">{L.pw}</label><input id="password" name="password" type="password" className="input" autoComplete="current-password" required /></div>
               <Submit>{L.btn}</Submit>
             </ActionForm>

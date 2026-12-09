@@ -58,7 +58,7 @@ export function JoinForm({ T, districts, legal, legalVersion, countries }: { T: 
           {country === 'RW'
             ? <div><label className="label" htmlFor="j-di">{T.district}</label><select id="j-di" name="district" className="input" required defaultValue=""><option value="" disabled>—</option>{districts.map((d) => <option key={d}>{d}</option>)}</select></div>
             : <div><label className="label" htmlFor="j-di">{T.region}</label><input id="j-di" name="district" className="input" required maxLength={60} placeholder={c.name} /></div>}
-          <div><label className="label" htmlFor="j-em">{T.email}</label><input id="j-em" name="email" type="email" className="input" maxLength={120} autoComplete="email" /></div>
+          <div><label className="label" htmlFor="j-em">{T.email}</label><input id="j-em" name="email" type="email" className="input" required maxLength={120} autoComplete="email" /></div>
         </div>
         <div><label className="label" htmlFor="j-st">{T.status}</label><input id="j-st" name="status" className="input" maxLength={120} /></div>
         <div><label className="label" htmlFor="j-why">{T.why}</label><textarea id="j-why" name="why" rows={3} className="input" maxLength={1000} /></div>

@@ -23,7 +23,7 @@ const en = {
   missionBody: 'Digital Valley is a private project of Global Institute of People LLC, USA, building one connected digital universe of 1,000 community planets for professionals, scientists, educators and businesses. Its goal is to create businesses and jobs and add value to every country it serves. Digital Valley Academy, its online school from Grade 1 to Grade 11 on a US curriculum, is the programme you promote.',
   charter: 'Read the Digital Valley Charter',
   footer: 'Founded by the Global Institute of People (GIP), USA · In Rwanda the programme is run by GIP RWANDA LTD',
-  login: { noAccount: 'Not a member yet?', apply: 'Apply to join', sub: 'Sign in with your phone number, email or promoter code', id: 'Phone, email or promoter code', pw: 'Password', btn: 'Sign in', back: '← Back' },
+  login: { noAccount: 'Not a member yet?', apply: 'Apply to join', sub: 'Sign in with your email address', id: 'Email', pw: 'Password', btn: 'Sign in', back: '← Back' },
 };
 const rw: typeof en = {
   kicker: 'Gahunda yemewe ya Global Institute of People LLC, USA', who: 'Ishyigikiwe na GIP USA · Buruse ya 50% kuri buri mukangurambaga',
@@ -48,7 +48,7 @@ const rw: typeof en = {
   missionBody: 'Digital Valley ni umushinga wigenga wa Global Institute of People LLC, USA, wubaka isanzure rimwe ry’ikoranabuhanga rifite imibumbe 1,000 y’abaturage, ihuza abanyamwuga, abahanga, abarezi n’abacuruzi. Intego yayo ni uguhanga imirimo n’ubucuruzi no kongerera agaciro ubukungu bwa buri gihugu. Digital Valley Academy, ishuri ryayo ryo kuri murandasi kuva Grade 1 kugeza Grade 11 rikurikiza integanyanyigisho y’Abanyamerika, ni yo gahunda wamamaza.',
   charter: 'Soma Amahame ya Digital Valley',
   footer: 'Yashinzwe na Global Institute of People (GIP), USA · Mu Rwanda gahunda iyoborwa na GIP RWANDA LTD',
-  login: { noAccount: 'Nturaba umunyamuryango?', apply: 'Saba kwinjira', sub: 'Injira ukoresheje telefoni, imeri cyangwa kode yawe', id: 'Telefoni, imeri cyangwa kode', pw: 'Ijambo ry’ibanga', btn: 'Injira', back: '← Subira inyuma' },
+  login: { noAccount: 'Nturaba umunyamuryango?', apply: 'Saba kwinjira', sub: 'Injira ukoresheje imeri yawe', id: 'Imeri', pw: 'Ijambo ry’ibanga', btn: 'Injira', back: '← Subira inyuma' },
 };
 const fr: typeof en = {
   kicker: 'Un programme officiel de Global Institute of People LLC, USA', who: 'Soutenu par GIP USA · Bourse de 50 % pour chaque promoteur',
@@ -73,6 +73,6 @@ const fr: typeof en = {
   missionBody: 'Digital Valley est un projet privé de Global Institute of People LLC, États-Unis, qui construit un univers numérique connecté de 1 000 planètes communautaires pour les professionnels, scientifiques, éducateurs et entreprises. Son objectif est de créer des entreprises et des emplois et d’ajouter de la valeur à chaque pays servi. Digital Valley Academy, son école en ligne de Grade 1 à Grade 11 selon un programme américain, est le programme que vous promouvez.',
   charter: 'Lire la Charte de Digital Valley',
   footer: 'Fondé par le Global Institute of People (GIP), États-Unis · Au Rwanda, programme géré par GIP RWANDA LTD',
-  login: { noAccount: 'Pas encore membre ?', apply: 'Postuler', sub: 'Connectez-vous avec votre téléphone, e-mail ou code promotrice', id: 'Téléphone, e-mail ou code promotrice', pw: 'Mot de passe', btn: 'Se connecter', back: '← Retour' },
+  login: { noAccount: 'Pas encore membre ?', apply: 'Postuler', sub: 'Connectez-vous avec votre adresse e-mail', id: 'E-mail', pw: 'Mot de passe', btn: 'Se connecter', back: '← Retour' },
 };
 export const landing: Record<Locale, typeof en> = { en, rw, fr };

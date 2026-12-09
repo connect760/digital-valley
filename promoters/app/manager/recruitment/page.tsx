@@ -2,7 +2,7 @@ import { requireRole } from '@/lib/auth';
 import { q } from '@/lib/db';
 import { ageOn } from '@/lib/auth';
 import { Card, Stat, Empty } from '@/components/ui';
-import { reviewApplication, createPromoterAccount, createApplicantLogin } from '../../actions';
+import { reviewApplication, createPromoterAccount, createApplicantLogin, setApplicantEmail } from '../../actions';
 import { ActionForm, Submit } from '@/components/forms';
 import { COUNTRIES, COUNTRY, flag, PROMOTERS_PER_COUNTRY } from '@/lib/countries.mjs';
 import { ensureCountryTeams } from '@/lib/setup.mjs';
@@ -10,6 +10,7 @@ import { ensureCountryTeams } from '@/lib/setup.mjs';
 const TABS = ['new', 'shortlisted', 'accepted', 'declined', 'all'] as const;
 const when = (d: string | Date) => new Date(d).toLocaleString('en-GB', { timeZone: 'Africa/Kigali', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
+const hasEmail = (a: any) => !!a.email && !/@(applicants|promoters)\.digitalvalley\.space$/i.test(a.email);
 export default async function Recruitment({ searchParams }: { searchParams: Promise<{ status?: string; q?: string; c?: string }> }) {
   const me = await requireRole(['manager', 'admin', 'supervisor']);
   const canCreate = ['manager', 'admin'].includes(me.role);
@@ -58,17 +59,20 @@ export default async function Recruitment({ searchParams }: { searchParams: Prom
             {a.heard_from && <div>Heard about it: {a.heard_from}</div>}
             <div>Accepted terms, safeguarding code and data notice{a.legal_version ? ` (v${a.legal_version})` : ''}{a.accepted_at ? ` on ${when(a.accepted_at)}` : ''}: {a.accepted_terms && a.accepted_safeguarding && a.data_consent ? '✅' : '❌'}</div>
             {a.guardian_name && <div>Consent: {a.consent_type === 'community_leader' ? 'community leader' : 'guardian'} {a.guardian_name} ({a.guardian_phone}) {a.guardian_consent ? '✅' : '❌'}</div>}
-            <div>Sign-in: {a.user_id ? '✅ she has her own login (phone number + password)' : '❌ no login yet'}</div>
+            <div>Sign-in: {!hasEmail(a) ? '⚠️ no email yet: add one below so this person can sign in' : a.user_id ? `✅ own login (${a.email} + password)` : '❌ no login yet'}</div>
             {a.reviewer && <div>Last reviewed by {a.reviewer}{a.reviewed_at ? `, ${when(a.reviewed_at)}` : ''}</div>}
           </div>
           {age < 18 && !a.guardian_consent && <div className="text-xs text-amber-200 mt-1">Under 18: consent needed before acceptance.</div>}
           <form action={reviewApplication} className="flex flex-wrap gap-2 mt-3"><input type="hidden" name="id" value={a.id} /><input name="note" className="input !min-h-9 text-sm flex-1" placeholder="Note (e.g. called on 8 Dec)" defaultValue={a.reviewer_note ?? ''} aria-label="Note" />
             <button name="status" value="shortlisted" className="btn btn-ghost btn-sm">Shortlist</button><button name="status" value="accepted" className="btn btn-primary btn-sm">Accept</button><button name="status" value="declined" className="btn btn-ghost btn-sm">Decline</button></form>
-          {!a.user_id && canCreate && a.status !== 'declined' && (
-            <ActionForm action={createApplicantLogin} resetOnOk={false} className="mt-2"><input type="hidden" name="id" value={a.id} /><Submit className="btn btn-ghost btn-sm">Give her a login</Submit></ActionForm>)}
+          {canCreate && !hasEmail(a) && (
+            <ActionForm action={setApplicantEmail} resetOnOk={false} className="mt-2"><input type="hidden" name="id" value={a.id} />
+              <div className="flex gap-2"><input name="email" type="email" required className="input !min-h-9 text-sm flex-1" placeholder="Their email address" aria-label="Email" /><Submit className="btn btn-ghost btn-sm">Add email</Submit></div></ActionForm>)}
+          {!a.user_id && canCreate && hasEmail(a) && a.status !== 'declined' && (
+            <ActionForm action={createApplicantLogin} resetOnOk={false} className="mt-2"><input type="hidden" name="id" value={a.id} /><Submit className="btn btn-ghost btn-sm">Give a login</Submit></ActionForm>)}
           {a.status === 'accepted' && (a.promoter_id ? <div className="text-xs text-emerald-300 mt-2">Account created ✅ {a.promoter_code}</div> : canCreate && (age >= 18 || a.guardian_consent) ? (
             <ActionForm action={createPromoterAccount} resetOnOk={false} className="mt-3 space-y-2"><input type="hidden" name="id" value={a.id} />
-              <div className="flex gap-2"><select name="team_id" className="input !min-h-9 text-sm flex-1" aria-label="Team" required>{teams.filter((t: any) => t.country === a.country).map((t: any) => <option key={t.id} value={t.id}>{t.code} · {t.name} ({t.n}/5)</option>)}</select><Submit className="btn btn-primary btn-sm">Create her account</Submit></div>
+              <div className="flex gap-2"><select name="team_id" className="input !min-h-9 text-sm flex-1" aria-label="Team" required>{teams.filter((t: any) => t.country === a.country).map((t: any) => <option key={t.id} value={t.id}>{t.code} · {t.name} ({t.n}/5)</option>)}</select><Submit className="btn btn-primary btn-sm">Create promoter account</Submit></div>
             </ActionForm>) : null)}
         </Card>); })}</div>
       {!apps.length && <Empty>{term ? 'No sign-ups match this search.' : 'No sign-ups here yet.'}</Empty>}
