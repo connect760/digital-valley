@@ -25,7 +25,7 @@ export async function loginAction(_: unknown, f: FormData) {
 }
 export async function logoutAction() { await logout(); redirect('/login'); }
 export async function setLocale(f: FormData) {
-  const v = str(f, 'locale'); const l = v === 'rw' || v === 'fr' ? v : 'en';
+  const v = str(f, 'locale'); const l = v === 'fr' ? 'fr' : 'en';
   (await cookies()).set('dv_lang', l, { path: '/', maxAge: 365 * 86400, sameSite: 'lax' });
   const u = await currentUser();
   if (u) await q('UPDATE users SET locale=$1 WHERE id=$2', [l, u.id]);

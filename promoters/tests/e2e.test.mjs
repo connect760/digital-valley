@@ -236,8 +236,9 @@ test('13. landing page switches language', async () => {
   const ctx = await browser.newContext({ ...devices['iPhone 13'] }); const page = await ctx.newPage();
   await page.goto(`${BASE}/`); await shot(page, '00-landing-en');
   await page.getByRole('button', { name: 'FR' }).click(); await page.getByText('Rejoindre le programme').first().waitFor();
-  await page.getByRole('button', { name: 'RW' }).click(); await page.getByText('Injira muri gahunda').first().waitFor();
-  await shot(page, '00-landing-rw'); await ctx.close();
+  assert.equal(await page.getByRole('button', { name: 'RW' }).count(), 0, 'Kinyarwanda is not offered');
+  await page.getByRole('button', { name: 'EN' }).click(); await page.getByText('Join the programme').first().waitFor();
+  await ctx.close();
 });
 
 test('14. onboarding: manager creates an account from an accepted application; new promoter must set her own password', async () => {

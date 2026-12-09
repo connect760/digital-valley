@@ -64,7 +64,7 @@ export async function currentUser(): Promise<SessionUser | null> {
     LEFT JOIN supervisors s ON s.user_id = u.id
     WHERE se.token_hash = $1 AND se.expires_at > now() AND u.is_active`, [sha(t)]);
   if (!u) return null;
-  const su: SessionUser = { id: u.id, email: u.email, full_name: u.full_name, role: u.role, locale: u.locale, mustChangePassword: !!u.must_change_password };
+  const su: SessionUser = { id: u.id, email: u.email, full_name: u.full_name, role: u.role, locale: u.locale === 'fr' ? 'fr' : 'en', mustChangePassword: !!u.must_change_password };
   if (u.pid) { const age = ageOn(u.date_of_birth); const category = categoryFor(age); su.promoter = { id: u.pid, code: u.code, age, category, team_id: u.team_id, team_name: u.team_name, guardianConsent: !!u.guardian_consent, canSell: maySell(category, !!u.guardian_consent) }; }
   if (u.sup_id) su.supervisorId = u.sup_id;
   return su;
