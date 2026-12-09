@@ -2,6 +2,7 @@ import 'server-only';
 import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { cache } from 'react';
 import { one, q } from './db';
 import { verifyPassword } from './password.mjs';
 
@@ -53,7 +54,7 @@ export async function logout() {
   if (t) await q('DELETE FROM sessions WHERE token_hash = $1', [sha(t)]);
   c.delete(COOKIE);
 }
-export async function currentUser(): Promise<SessionUser | null> {
+export const currentUser = cache(async function currentUser(): Promise<SessionUser | null> {
   const t = (await cookies()).get(COOKIE)?.value; if (!t) return null;
   const u = await one(`SELECT u.id, u.email, u.full_name, u.role, u.locale, u.must_change_password, p.id pid, p.code, p.date_of_birth, pp.guardian_consent, tm.team_id, pt.name team_name, s.id sup_id
     FROM sessions se JOIN users u ON u.id = se.user_id
@@ -65,7 +66,7 @@ export async function currentUser(): Promise<SessionUser | null> {
   if (u.pid) { const age = ageOn(u.date_of_birth); const category = categoryFor(age); su.promoter = { id: u.pid, code: u.code, age, category, team_id: u.team_id, team_name: u.team_name, guardianConsent: !!u.guardian_consent, canSell: maySell(category, !!u.guardian_consent) }; }
   if (u.sup_id) su.supervisorId = u.sup_id;
   return su;
-}
+});
 export async function requireUser() { const u = await currentUser(); if (!u) redirect('/login'); if (u.mustChangePassword) redirect('/account'); return u; }
 export async function requirePromoter() {
   const u = await requireUser(); if (!u.promoter) redirect(u.role === 'applicant' ? '/application' : '/manager'); return u as SessionUser & { promoter: NonNullable<SessionUser['promoter']> };

@@ -4,6 +4,7 @@ import { ageOn } from '@/lib/auth';
 import { Card, Stat, Empty } from '@/components/ui';
 import { reviewApplication, createPromoterAccount, createApplicantLogin, setApplicantEmail } from '../../actions';
 import { ActionForm, Submit } from '@/components/forms';
+import { ReviewButtons } from '@/components/ReviewButtons';
 import { COUNTRIES, COUNTRY, flag, PROMOTERS_PER_COUNTRY } from '@/lib/countries.mjs';
 import { ensureCountryTeams } from '@/lib/setup.mjs';
 
@@ -19,18 +20,22 @@ export default async function Recruitment({ searchParams }: { searchParams: Prom
   const term = (sp.q || '').trim().slice(0, 80);
   const cf = COUNTRY[sp.c || ''] ? sp.c! : '';
   // Every country with an accepted applicant gets its ten teams of five.
-  for (const r of await q(`SELECT DISTINCT country FROM promoter_applications WHERE status='accepted' AND promoter_id IS NULL`)) await ensureCountryTeams((sql, p) => q(sql, p as any[]), r.country);
-  const teams = await q(`SELECT pt.id, pt.code, pt.name, pt.country, count(tm.promoter_id)::int n FROM promoter_teams pt LEFT JOIN team_members tm ON tm.team_id=pt.id GROUP BY pt.id HAVING count(tm.promoter_id) < 5 ORDER BY pt.code`);
-  const byCountry = await q(`SELECT c.country, (SELECT count(*)::int FROM promoters p WHERE p.status='active' AND p.country=c.country) active,
+  // Only countries that have no teams yet (normally none, so this is one quick query).
+  for (const r of await q(`SELECT DISTINCT a.country FROM promoter_applications a WHERE a.status='accepted' AND a.promoter_id IS NULL AND NOT EXISTS (SELECT 1 FROM promoter_teams t WHERE t.country=a.country)`)) await ensureCountryTeams((sql, p) => q(sql, p as any[]), r.country);
+  // The remaining queries are independent: run them at the same time.
+  const [teams, byCountry, counts, apps, activeRows] = await Promise.all([q(`SELECT pt.id, pt.code, pt.name, pt.country, count(tm.promoter_id)::int n FROM promoter_teams pt LEFT JOIN team_members tm ON tm.team_id=pt.id GROUP BY pt.id HAVING count(tm.promoter_id) < 5 ORDER BY pt.code`),
+    q(`SELECT c.country, (SELECT count(*)::int FROM promoters p WHERE p.status='active' AND p.country=c.country) active,
       count(*) FILTER (WHERE a.status='new')::int waiting, count(*)::int total FROM (SELECT DISTINCT country FROM promoter_applications UNION SELECT DISTINCT country FROM promoters) c
-      LEFT JOIN promoter_applications a ON a.country=c.country GROUP BY c.country ORDER BY count(*) DESC`);
-  const counts = await q(`SELECT status, count(*)::int n FROM promoter_applications WHERE ($1 = '' OR country = $1) GROUP BY status`, [cf]);
+      LEFT JOIN promoter_applications a ON a.country=c.country GROUP BY c.country ORDER BY count(*) DESC`),
+    q(`SELECT status, count(*)::int n FROM promoter_applications WHERE ($1 = '' OR country = $1) GROUP BY status`, [cf]),
+    q(`SELECT a.*, r.full_name reviewer, p.code promoter_code FROM promoter_applications a LEFT JOIN users r ON r.id=a.reviewed_by LEFT JOIN promoters p ON p.id=a.promoter_id
+    WHERE ($1 = 'all' OR a.status = $1) AND ($3 = '' OR a.country = $3) AND ($2 = '' OR a.full_name ILIKE '%' || $2 || '%' OR a.ref ILIKE '%' || $2 || '%' OR a.phone ILIKE '%' || $2 || '%' OR a.district ILIKE '%' || $2 || '%' OR coalesce(a.email,'') ILIKE '%' || $2 || '%')
+    ORDER BY a.created_at DESC LIMIT 200`, [st, term, cf]),
+    q(`SELECT count(*)::int n FROM promoters WHERE status='active' AND ($1 = '' OR country = $1)`, [cf]),
+  ]);
   const c: Record<string, number> = Object.fromEntries(counts.map((x: any) => [x.status, x.n]));
   c.all = counts.reduce((s: number, x: any) => s + x.n, 0);
-  const apps = await q(`SELECT a.*, r.full_name reviewer, p.code promoter_code FROM promoter_applications a LEFT JOIN users r ON r.id=a.reviewed_by LEFT JOIN promoters p ON p.id=a.promoter_id
-    WHERE ($1 = 'all' OR a.status = $1) AND ($3 = '' OR a.country = $3) AND ($2 = '' OR a.full_name ILIKE '%' || $2 || '%' OR a.ref ILIKE '%' || $2 || '%' OR a.phone ILIKE '%' || $2 || '%' OR a.district ILIKE '%' || $2 || '%' OR coalesce(a.email,'') ILIKE '%' || $2 || '%')
-    ORDER BY a.created_at DESC LIMIT 200`, [st, term, cf]);
-  const active = (await q(`SELECT count(*)::int n FROM promoters WHERE status='active' AND ($1 = '' OR country = $1)`, [cf]))[0].n;
+  const active = activeRows[0].n;
   const qs = (o: Record<string, string>) => '?' + new URLSearchParams(Object.entries({ status: st, q: term, c: cf, ...o }).filter(([, v]) => v)).toString();
   return (
     <>
@@ -64,7 +69,7 @@ export default async function Recruitment({ searchParams }: { searchParams: Prom
           </div>
           {age < 18 && !a.guardian_consent && <div className="text-xs text-amber-200 mt-1">Under 18: consent needed before acceptance.</div>}
           <form action={reviewApplication} className="flex flex-wrap gap-2 mt-3"><input type="hidden" name="id" value={a.id} /><input name="note" className="input !min-h-9 text-sm flex-1" placeholder="Note (e.g. called on 8 Dec)" defaultValue={a.reviewer_note ?? ''} aria-label="Note" />
-            <button name="status" value="shortlisted" className="btn btn-ghost btn-sm">Shortlist</button><button name="status" value="accepted" className="btn btn-primary btn-sm">Accept</button><button name="status" value="declined" className="btn btn-ghost btn-sm">Decline</button></form>
+            <ReviewButtons /></form>
           {canCreate && !hasEmail(a) && (
             <ActionForm action={setApplicantEmail} resetOnOk={false} className="mt-2"><input type="hidden" name="id" value={a.id} />
               <div className="flex gap-2"><input name="email" type="email" required className="input !min-h-9 text-sm flex-1" placeholder="Their email address" aria-label="Email" /><Submit className="btn btn-ghost btn-sm">Add email</Submit></div></ActionForm>)}

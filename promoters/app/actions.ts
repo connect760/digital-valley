@@ -1,4 +1,5 @@
 'use server';
+import { after } from 'next/server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { q, one, audit } from '@/lib/db';
@@ -240,15 +241,18 @@ export async function submitApplication(_: unknown, f: FormData) {
 export async function reviewApplication(f: FormData) {
   const u = await requireRole(['manager', 'admin', 'supervisor']); const id = str(f, 'id', 64); const status = str(f, 'status');
   if (!['shortlisted', 'accepted', 'declined', 'new'].includes(status)) return;
-  await q(`UPDATE promoter_applications SET status=$1, reviewer_note=coalesce(nullif($2,''), reviewer_note), reviewed_by=$4, reviewed_at=now() WHERE id=$3`, [status, str(f, 'note', 500), id, u.id]);
-  await audit(u.id, `recruitment.${status}`, 'promoter_application', id); revalidatePath('/manager/recruitment'); revalidatePath('/manager');
-  const a = await one(`SELECT full_name, email, ref FROM promoter_applications WHERE id=$1`, [id]);
+  const a = await one(`UPDATE promoter_applications SET status=$1, reviewer_note=coalesce(nullif($2,''), reviewer_note), reviewed_by=$4, reviewed_at=now() WHERE id=$3 RETURNING full_name, email, ref`, [status, str(f, 'note', 500), id, u.id]);
+  revalidatePath('/manager/recruitment'); revalidatePath('/manager');
   const msg: Record<string, string> = {
     shortlisted: 'Good news: your application to the Digital Valley promoter programme has been shortlisted. The programme team will call you on the number you gave.',
     accepted: 'Congratulations: your application to the Digital Valley promoter programme has been accepted. The team will add you to a team and you will see your promoter dashboard the next time you sign in.',
     declined: 'Thank you for applying to the Digital Valley promoter programme. We are not able to offer you a place this time.',
   };
-  if (a?.email && msg[status]) { const { sendMail } = await import('@/lib/mail'); await sendMail(a.email, `Your application ${a.ref}`, `Hello ${a.full_name.split(' ')[0]},\n\n${msg[status]}\n\nFollow your application: https://www.digitalvalley.space/promoters/login\n\nDigital Valley Academy · GIP RWANDA LTD`); }
+  // Audit log and email happen after the response, so the manager's screen updates straight away.
+  after(async () => {
+    await audit(u.id, `recruitment.${status}`, 'promoter_application', id);
+    if (a?.email && msg[status]) { const { sendMail } = await import('@/lib/mail'); await sendMail(a.email, `Your application ${a.ref}`, `Hello ${a.full_name.split(' ')[0]},\n\n${msg[status]}\n\nFollow your application: https://www.digitalvalley.space/promoters/login\n\nDigital Valley Academy · GIP RWANDA LTD`); }
+  });
 }
 
 // ---------- Onboarding: accounts ----------

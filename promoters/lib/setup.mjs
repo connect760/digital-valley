@@ -46,6 +46,7 @@ export const TEAM_NAMES = ['Nebula', 'Horizon', 'Pulse', 'Orbit', 'Spark', 'Vert
 /** Ten teams of five for a country (Rwanda keeps its original T01–T10). Idempotent. */
 export async function ensureCountryTeams(q, iso) {
   if (iso === 'RW' || !/^[A-Z]{2}$/.test(iso)) return;
-  for (const [i, n] of TEAM_NAMES.entries())
-    await q(`INSERT INTO promoter_teams(code, name, country) VALUES ($1,$2,$3) ON CONFLICT (code) DO NOTHING`, [`${iso}-T${String(i + 1).padStart(2, '0')}`, `${iso} Team ${n}`, iso]);
+  // One statement for all ten teams (one round trip).
+  const codes = TEAM_NAMES.map((_, i) => `${iso}-T${String(i + 1).padStart(2, '0')}`), names = TEAM_NAMES.map((n) => `${iso} Team ${n}`);
+  await q(`INSERT INTO promoter_teams(code, name, country) SELECT c, n, $3 FROM unnest($1::text[], $2::text[]) AS t(c, n) ON CONFLICT (code) DO NOTHING`, [codes, names, iso]);
 }

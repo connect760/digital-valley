@@ -5,16 +5,21 @@ const g = globalThis as unknown as { __dvPool?: Promise<Pool> };
 function getPool() { return (g.__dvPool ??= createPool().catch((e) => { g.__dvPool = undefined; throw e; })); }
 async function createPool() {
   const url = await databaseUrl();
-  const p = new Pool({ connectionString: url, max: Number(process.env.PG_POOL_MAX || 3), idleTimeoutMillis: 10_000, ssl: sslFor(url) });
+  const p = new Pool({ connectionString: url, max: Number(process.env.PG_POOL_MAX || 6), idleTimeoutMillis: 10_000, ssl: sslFor(url) });
   // When the app shares a database with other systems its tables live in their own schema (e.g. DB_SCHEMA=promoters).
   // Use a session-mode connection (Supabase session pooler, port 5432) so this setting holds.
   const schema = schemaName();
   if (schema) p.on('connect', (c) => { c.query(`SET search_path TO ${schema}, public, extensions`); });
   // On the live site, make sure the tables and basics exist (cheap when already done).
+  // The deploy build already does this; here it only runs if the build could not reach the database (one cheap check).
   if (process.env.VERCEL) {
     const { migrate, liveSetup } = await import('./setup.mjs');
+    const { MIGRATIONS } = await import('./migrations.generated.mjs');
     const c = await p.connect();
-    try { await migrate(c); await liveSetup(c); } finally { c.release(); }
+    try {
+      const n = await c.query(`SELECT count(*)::int n FROM schema_migrations`).then((r) => r.rows[0].n, () => -1);
+      if (n < MIGRATIONS.length) { await migrate(c); await liveSetup(c); }
+    } finally { c.release(); }
   }
   return p;
 }
