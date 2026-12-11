@@ -20,6 +20,7 @@ a{color:var(--glow)}
 .band{padding:clamp(28px,5vw,72px) max(5vw,16px)}
 .nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,16px);background:rgba(7,12,19,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:10px;font:800 18px Archivo,Inter,sans-serif;color:var(--ink);text-decoration:none}
+.beta{font:700 10.5px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffd27f;border:1px solid rgba(255,210,127,.55);border-radius:99px;padding:2px 8px;margin-left:2px}
 .logo i{width:28px;height:20px;border-radius:6px;border:2px solid var(--glow);box-shadow:0 0 14px rgba(127,214,255,.6);display:inline-block}
 .nav .links{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .nav .links a.txt{color:var(--muted);text-decoration:none;font-weight:500;padding:8px 10px;border-radius:10px}
@@ -36,7 +37,7 @@ a{color:var(--glow)}
 <body>
 <header>
 <nav class="nav" aria-label="Main">
-  <a class="logo" href="#home" data-go="home"><i></i>Digital Valley Blocks</a>
+  <a class="logo" href="#home" data-go="home"><i></i>Digital Valley Blocks<span class="beta" title="Technology in development">Beta</span></a>
   <div class="links">
     <a class="txt" href="#services" data-go="home" data-scroll="services">Services</a>
     <a class="txt" href="#how" data-go="home" data-scroll="how">How it works</a>
@@ -237,6 +238,7 @@ a{color:var(--glow)}
 </main>
 
 <footer class="band" style="color:var(--muted);font-size:14px;border-top:1px solid var(--line)">
+  <div class="wrap"><p id="betaNotice" style="margin-bottom:14px;padding:12px 14px;border:1px solid rgba(255,210,127,.35);border-radius:12px;color:var(--ink)"><strong style="color:#ffd27f">Beta:</strong> Digital Valley Blocks is technology in development, and features may change. The product name is provisional. Any resemblance to another name or trademark is unintentional, and we will change the name if required.</p></div>
   <div class="wrap"><p style="margin-bottom:10px"><strong>&copy; 2026 Global Institute of People. All rights reserved.</strong><br>Technology design date: 11 December 2026<br>Chief Scientist and Developer: Ahmer Hilal Shah</p>Source: <code style="color:var(--ink);overflow-wrap:anywhere">connect760/digital-bricks-studio</code>, branch <code style="color:var(--ink);overflow-wrap:anywhere">feature/digital-worker-platform</code>. Block text and art are original GIP work; see the asset provenance notes in the repository.</div>
 </footer>
 
