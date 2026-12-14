@@ -39,3 +39,10 @@ WHAT THE PUBLIC WEBSITE DOES
 
 Credits: 3D engine PlayCanvas (MIT). Avatars and motion: Microsoft Rocketbox (MIT).
 Fonts: Inter and Sora (SIL Open Font License).
+
+KEEPING THE WEBSITE IN STEP WITH THE CLAUDE SITE
+Design changes are made on the Claude site (artifact "Digital Valley — Milky Way") and then published here.
+.sync/claude-index.html is the Claude version last brought in; .sync/sync-from-claude.sh merges a newer one
+into index.html without losing the website's own features (sign-in, Supabase, Charter, Academy, brief).
+Each release goes through a branch and pull request; merging to main publishes digitalvalley.space on Vercel.
+New shared-data collections also need a row in the Supabase table dv_rules before they go live.
