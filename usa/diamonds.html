@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Ondrevie · Diamonds · Fifth Avenue</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/diamonds.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" id="back" href="street.html">← Back to the shop on Fifth Avenue</a>
+  <div class="brand"><b>Maison Ondrevie</b><small>Fifth Avenue · New York</small></div>
+  <span class="sample">Sample shop · invented jeweller</span>
+</header>
+<p class="notice">This is a demonstration shop. Maison Ondrevie is an invented business; the diamonds below are generated samples with placeholder prices, no laboratory reports and no checkout.</p>
+<ol class="steps" id="steps"><li data-s="1"><i>1</i>Select diamond</li><li data-s="2"><i>2</i>Select setting</li><li data-s="3"><i>3</i>Complete your piece</li></ol>
+<main id="app"></main>
+<div class="viewer-wrap" id="viewerWrap" hidden><canvas id="viewer" aria-label="3D view: drag to turn, scroll or pinch to zoom"></canvas></div>
+<div class="modal" id="modal" hidden><div class="modal-body" id="modalBody"></div></div>
+<script type="module" src="src/diamonds.js"></script>
+</body>
+</html>

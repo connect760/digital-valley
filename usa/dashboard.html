@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Valley dashboard · Fifth Avenue</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/dashboard.css">
+</head>
+<body>
+<header class="top">
+  <div><b>Digital Valley · Fifth Avenue</b><small>Property, leasing and merchant dashboard</small></div>
+  <label class="role">Signed in as (demo)<select id="role"><option value="tenant">Applicant / tenant</option><option value="owner">Property owner</option><option value="agency">Leasing agency</option><option value="merchant">Merchant</option><option value="admin">Digital Valley admin</option></select></label>
+  <a class="btn" href="street.html">Open Fifth Avenue in 3D</a>
+</header>
+<p class="banner">Demonstration dashboard. There is no sign-in or server yet: everything you enter is saved only in this browser, and the role menu above only simulates permissions. The three listed properties are invented demonstration listings, not real Fifth Avenue real estate.</p>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<script type="module" src="src/dashboard.js"></script>
+</body>
+</html>

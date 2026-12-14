@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111d">
+  <meta name="description" content="Digital Valley USA — a living cultural discovery experience by Global Institute of People.">
+  <title>Digital Valley USA | ACAI-X</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <script src="src/embed.js"></script>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Digital Valley home">
+      <span class="brand-mark">DV</span><span><b>DIGITAL VALLEY</b><small>UNITED STATES · GIP</small></span>
+    </a>
+    <nav><a class="active" href="#atlas">3D Atlas</a><a href="#explore">Explore</a><a href="#mission">Our mission</a><a href="#method">ACAI-X</a></nav>
+    <div class="top-right"><span class="live-dot"></span><span>FOUNDATION EDITION</span><button id="aboutBtn" class="icon-btn" aria-label="About this experience">i</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A NEW WAY TO EXPERIENCE AMERICA</div>
+        <h1>Explore the<br><em>American story.</em></h1>
+        <p class="hero-lede">A living digital atlas of culture, heritage, discovery and the people who shape the United States.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#atlas">Begin exploring <span aria-hidden="true">↗</span></a><a class="text-btn" href="#mission">Discover the vision <span>↓</span></a></div>
+        <div class="hero-meta"><div><b>50</b><span>STATES TO DISCOVER</span></div><i></i><div><b>01</b><span>SHARED DIGITAL ATLAS</span></div><i></i><div><b>∞</b><span>STORIES TO EXPLORE</span></div></div>
+      </div>
+      <div class="hero-visual" aria-label="Abstract glowing digital globe">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="globe"><div class="globe-grid"></div><div class="continent continent-one"></div><div class="continent continent-two"></div><div class="globe-glow"></div></div>
+        <div class="orbit-node node-one"><span>01</span><b>HERITAGE</b></div>
+        <div class="orbit-node node-two"><span>02</span><b>INNOVATION</b></div>
+        <div class="orbit-node node-three"><span>03</span><b>COMMUNITY</b></div>
+        <div class="visual-caption"><span class="live-dot"></span> DIGITAL VALLEY USA <small>AN OPEN CULTURAL FRONTIER</small></div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Platform principles"><span>HISTORY</span><b>✳</b><span>CULTURE</span><b>✳</b><span>SCIENCE</span><b>✳</b><span>ARCHITECTURE</span><b>✳</b><span>AVIATION</span><b>✳</b><span>COMMUNITY</span><b>✳</b><span>DISCOVERY</span></section>
+
+    <section id="atlas" class="atlas-section" aria-labelledby="atlasTitle">
+      <div class="section-heading atlas-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> PHASE 2 · INTERACTIVE 3D ATLAS</div><h2 id="atlasTitle">Fly across <em>the United States.</em></h2></div>
+        <p>Every state, the District of Columbia and the territories, on a live 3D globe. Turn it, zoom in, and choose a state to fly there and see its stories.</p>
+      </div>
+      <div class="atlas-embed-head"><div><span class="brand-mark">US</span><span><b>PLANET AMERICA</b><small>DIGITAL VALLEY · 3D ATLAS OF THE UNITED STATES</small></span></div><button class="atlas-return" id="atlasReturn">Return to Planet America</button></div>
+      <div id="atlasRoot" class="atlas-shell">
+        <div class="atlas-stage">
+          <canvas class="atlas-canvas" tabindex="0" aria-label="Interactive 3D globe of the United States. Drag to rotate, scroll to zoom, click a state to select it. You can also use the state list."></canvas>
+          <div class="atlas-status" role="status">Preparing the 3D atlas…</div>
+          <div class="atlas-tip" hidden></div><div class="atlas-tag" hidden></div>
+          <div class="atlas-fallback"><b>The 3D atlas needs WebGL.</b> Your browser or device has it switched off. You can still choose a state from the list and explore its stories below.</div>
+        </div>
+        <aside class="atlas-side">
+          <label class="atlas-pick-label" for="atlasPicker">Go to</label>
+          <select id="atlasPicker" class="atlas-picker"><option value="">Choose a state, district or territory…</option></select>
+          <div class="atlas-panel" aria-live="polite"></div>
+          <p class="atlas-credit">Boundaries: US Census Bureau (2017) · Land: Natural Earth · Public domain. Elevation and photoreal landmarks come in later phases.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="explore" class="explore-section">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> THE CULTURAL ATLAS</div><h2>Find your <em>next discovery.</em></h2></div>
+        <p>Explore a first collection of places, milestones and ideas. Every featured story is designed to connect place with meaning.</p>
+      </div>
+      <div class="explorer-shell">
+        <aside class="filter-panel">
+          <div class="panel-label">DISCOVERY CONTROLS</div>
+          <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search stories, places..." autocomplete="off"></label>
+          <div class="filter-group"><label for="stateFilter">STATE</label><select id="stateFilter"><option value="">All states</option></select></div>
+          <div class="filter-group"><label for="categoryFilter">DISCIPLINE</label><select id="categoryFilter"><option value="">All disciplines</option><option>Heritage</option><option>Science</option><option>Architecture</option><option>Aviation</option><option>Nature</option><option>Arts</option></select></div>
+          <div class="filter-note"><span class="shield">◇</span><div><b>Evidence-led discovery</b><small>ACAI-X ranks records using cultural relevance, learning value and source confidence. Demo scores are illustrative.</small></div></div>
+          <button id="resetBtn" class="reset-btn">Reset filters ↺</button>
+        </aside>
+        <div class="results-panel">
+          <div class="results-head"><div><span class="panel-label">CURATED COLLECTION</span><h3 id="resultsTitle">Stories across America</h3></div><span id="resultCount" class="result-count">0 DISCOVERIES</span></div>
+          <div id="cards" class="story-grid" aria-live="polite"></div>
+          <div id="emptyState" class="empty-state" hidden>No discoveries match these filters. Try another state or search term.</div>
+          <div class="results-foot"><span>ACAI-X · CULTURAL VALUE DISCOVERY ENGINE</span><span>FOUNDATION DATASET / v0.1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission" class="mission-section">
+      <div class="mission-orb"><div class="orb-core">GIP</div><div class="orb-ring"></div></div>
+      <div class="mission-copy"><div class="eyebrow"><span class="eyebrow-line"></span> THE GIP VISION</div><h2>Culture is not a collection.<br><em>It is a living connection.</em></h2><p>Digital Valley USA is being built as a shared digital space to explore the country's geography, heritage, scientific achievements, architecture and community stories — with respect for evidence, rights and the people represented.</p><a href="#method" class="text-btn">How the intelligence works <span>↓</span></a></div>
+    </section>
+
+    <section id="method" class="method-section">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE INTELLIGENCE LAYER</div>
+      <div class="method-title"><h2>Meet <em>ACAI-X.</em></h2><p>American Cultural &amp; Aviation Intelligence eXchange<br>Designed by Global Institute of People.</p></div>
+      <div class="engine-grid">
+        <article><span class="engine-number">01 / CORE</span><h3>Discover</h3><p>Identify cultural experiences with relevance, historical significance and educational value.</p></article>
+        <article><span class="engine-number">02 / EVIDENCE</span><h3>Verify</h3><p>Track source quality, corroboration and publication eligibility before stories go live.</p></article>
+        <article><span class="engine-number">03 / BALANCE</span><h3>Represent</h3><p>Improve geographic and thematic diversity so discovery goes beyond the most famous places.</p></article>
+        <article><span class="engine-number">04 / EVOLVE</span><h3>Connect</h3><p>Build pathways between culture, learning, tourism and aviation as the platform grows.</p></article>
+      </div>
+      <div class="integrity-note"><span>◇</span><p><b>Integrity by design.</b> A high discovery score never overrides rights, source verification, consent, cultural protocols or privacy checks.</p></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">DV</span><span><b>DIGITAL VALLEY</b><small>BY GLOBAL INSTITUTE OF PEOPLE</small></span></a><span>© 2026 GIP · FOUNDATION VISUAL RELEASE</span><span>BUILT FOR DISCOVERY. DESIGNED FOR INTEGRITY.</span></footer>
+
+  <dialog id="storyDialog" class="story-dialog"><button class="dialog-close" id="closeDialog" aria-label="Close">×</button><div id="dialogContent"></div></dialog>
+  <dialog id="aboutDialog" class="story-dialog"><button class="dialog-close" id="closeAbout" aria-label="Close">×</button><div class="dialog-kicker">DIGITAL VALLEY USA / FOUNDATION EDITION</div><h2>A cultural atlas in progress.</h2><p>This is an early visual product prototype from Global Institute of People. The included stories are sample records for demonstrating the interface and ACAI-X ranking logic. They are not a complete or independently audited national collection.</p><p>Before public launch, GIP must attach authoritative sources, verify asset rights, document community permissions where relevant and complete editorial review.</p><div class="dialog-foot">ACAI-X v0.3 · CLIENT-SIDE DEMONSTRATION · STORY PIN LOCATIONS ARE APPROXIMATE</div></dialog>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

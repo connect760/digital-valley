@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Valley · Fifth Avenue, New York</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE: a premium leasing walk-through: calm, factual, confident.
+   IDEA: the street itself is the brochure; panels behave like a leasing agent's clipboard.
+   PICTURE: the full-screen 3D avenue.
+   COLOUR and TYPE: night-glass panels over the city, one brass accent (#d9b46a), status colours on units.
+   LAYOUT: street fills the screen; bar on top, clipboard right (bottom sheet on phones), map bottom-left. */
+:root{--ink:#f3efe6;--mute:#b9b3a6;--glass:rgba(14,17,22,.86);--line:rgba(255,255,255,.14);--brass:#d9b46a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#0b0e13;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stCanvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.st-bar{position:fixed;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:linear-gradient(180deg,rgba(8,10,14,.85),rgba(8,10,14,0));pointer-events:none}
+.st-bar>*{pointer-events:auto}
+.st-title{margin-right:auto;line-height:1.15;flex:1 1 220px}
+.st-title b{display:block;font:600 18px/1.15 Georgia,"Times New Roman",serif;letter-spacing:.01em}
+.st-title small{color:var(--mute);font-size:12.5px}
+.st-btn,.st-bar select{font:600 13.5px system-ui,sans-serif;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:40px;cursor:pointer}
+.st-btn:hover{border-color:rgba(255,255,255,.35)}
+.st-btn:focus-visible,.st-bar select:focus-visible,.st-item:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.st-btn.pri{background:var(--brass);color:#1a1408;border-color:var(--brass)}
+.st-btn[disabled]{opacity:.5;cursor:default}
+.st-btn[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
+.st-seg{display:flex;gap:4px}
+#stStatus{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font:500 16px system-ui;color:var(--mute);pointer-events:none}
+#stStatus:empty{display:none}
+.st-label{position:fixed;left:0;top:0;padding:4px 9px;border-radius:999px;background:rgba(10,12,16,.72);border:1px solid var(--line);font-size:12.5px;white-space:nowrap;pointer-events:none;color:#fff}
+#stLabels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.st-panel{position:fixed;right:12px;top:72px;bottom:12px;width:min(390px,calc(100vw - 24px));background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;overflow:auto;backdrop-filter:blur(10px)}
+.st-panel h2{font:600 21px/1.2 Georgia,"Times New Roman",serif;margin:4px 0 12px;text-wrap:balance}
+.st-kicker{margin:0;color:var(--mute);font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.st-btn.gold{border-color:#c9a227;color:#f3dc9a}
+#stSplit{position:fixed;inset:0;pointer-events:none;z-index:3}#stSplit i{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#ffd36b;box-shadow:0 0 12px #ffd36b}
+#stSplit span{position:absolute;top:70px;padding:6px 12px;border-radius:999px;background:rgba(10,12,16,.8);color:#fff;font:600 13px system-ui}#stSplit span:first-child{right:calc(50% + 12px)}#stSplit span:last-child{left:calc(50% + 12px);color:#ffd36b}
+body.inside #stSplit{display:none}
+.of-addr{display:grid;gap:1px;padding:10px 12px;border-radius:10px;background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.35);margin:8px 0;font-size:13.5px}.of-addr b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c9a227}
+.of-link{display:flex;gap:6px;margin:6px 0 10px}.of-link input{flex:1;min-width:0;padding:7px 9px;border-radius:8px;border:1px solid #3a4049;background:#12151a;color:#dfe3e8;font:12px ui-monospace,monospace}
+.of-days,.of-slots{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.of-slots .st-btn[disabled]{opacity:.4}.of-pick{font-weight:600;margin:4px 0}.of-bk{padding:8px 0;border-bottom:1px solid #2a2f37;font-size:13px}.of-bk input{width:100%;margin:6px 0;padding:6px 8px;border-radius:8px;border:1px solid #3a4049;background:#12151a;color:#dfe3e8}
+.of-hours{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}.of-dw{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;margin:4px 0}
+.st-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px;margin:8px 0}.st-dl dt{color:#9aa3ad}.st-dl dd{margin:0}
+.st-floors{display:grid;gap:6px;max-height:60vh;overflow:auto}
+.st-badge{display:inline-block;padding:2px 8px;border-radius:999px;color:#fff;font-size:11.5px;font-weight:700}
+.st-star{color:var(--brass);font-size:12px;font-weight:700}
+.st-x{position:absolute;right:10px;top:8px;width:40px;height:40px;border:0;background:none;color:var(--ink);font-size:24px;cursor:pointer;border-radius:8px}
+.st-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.st-facts div{background:rgba(255,255,255,.05);border-radius:10px;padding:9px 10px}
+.st-facts dt{color:var(--mute);font-size:12px}.st-facts dd{margin:2px 0 0;font-weight:650}.st-facts .w{grid-column:1/-1}.st-facts dd small{font-weight:500;color:var(--mute)}
+#stPanel:not([hidden]) ~ #stHint,#stAsk:not([hidden]) ~ #stHint{display:none}
+.st-note{color:var(--mute);font-size:13px;margin:0 0 12px}
+.st-row{display:flex;gap:8px;flex-wrap:wrap}
+.st-form{display:grid;gap:10px;margin-top:14px}
+.st-form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.st-form input,.st-form select,.st-form textarea{font:16px system-ui;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+.st-done{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:rgba(31,138,91,.2);border:1px solid rgba(31,138,91,.5)}
+.st-list-head{display:grid;gap:8px;margin-bottom:10px}
+.st-list-head input[type=search]{font:16px system-ui;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+.st-list-head label{font-size:13.5px;display:flex;gap:6px;align-items:center}
+.st-item{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-bottom:8px;cursor:pointer}
+.st-item small{display:block;color:var(--mute);font-size:12.5px}
+.st-empty{color:var(--mute)}
+#stCount{color:var(--mute);font-size:12.5px}
+#stMini{position:fixed;left:12px;bottom:12px;width:150px;height:190px;border-radius:12px;border:1px solid var(--line)}
+#stNear{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);font:inherit;color:var(--ink);background:var(--glass);border:1px solid var(--brass);border-radius:12px;padding:10px 14px;cursor:pointer;max-width:calc(100vw - 340px)}
+#stNear span{color:var(--brass);margin-left:6px}
+#stHint{position:fixed;right:12px;bottom:12px;color:var(--mute);font-size:12.5px;background:rgba(10,12,16,.6);padding:6px 10px;border-radius:9px;max-width:420px}
+#stJoy{display:none;position:fixed;left:24px;bottom:28px;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--line);touch-action:none}
+#stJoy i{position:absolute;left:36px;top:36px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.35)}
+.st-credit{position:fixed;left:172px;bottom:12px;color:var(--mute);font-size:11.5px;max-width:300px;line-height:1.35;background:rgba(10,12,16,.6);padding:6px 9px;border-radius:9px}
+.st-in{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:grid;gap:8px;justify-items:center;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:min(720px,calc(100vw - 24px))}
+.st-in p{margin:0;font-size:14px}.st-in p b{color:var(--brass)}.st-cats{flex-wrap:wrap;justify-content:center}
+body.inside #stMini,body.inside .st-credit,body.inside #stListBtn,body.inside #stGo,body.inside #stMode,body.inside [data-time],body.inside #stLabels{display:none!important}
+body.inside #stHint{bottom:auto;top:64px}
+
+body.intro .st-bar,body.intro #stMini,body.intro #stHint,body.intro #stJoy{display:none!important}
+.st-intro{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(6,8,12,.2),rgba(6,8,12,.72));transition:opacity .9s;z-index:20;padding:20px}
+.st-intro.gone{opacity:0;pointer-events:none}
+.st-intro-in{text-align:center;max-width:760px}
+.st-intro-k{margin:0;letter-spacing:.32em;text-transform:uppercase;font-size:14px;color:var(--brass)}
+.st-intro h1{margin:6px 0 0;font:500 clamp(48px,9vw,104px)/1 Georgia,"Times New Roman",serif;letter-spacing:.02em}
+.st-intro-c{margin:6px 0 18px;letter-spacing:.42em;text-transform:uppercase;font-size:15px}
+.st-intro-s{margin:0 auto 22px;max-width:520px;color:#e6e0d4}
+.st-intro-b{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.st-btn.big{font-size:16px;padding:13px 22px}
+.st-intro-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px auto 0;max-width:900px}
+.st-card{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(12,14,18,.72);color:#fff;cursor:pointer;font:inherit;backdrop-filter:blur(8px)}
+.st-card b{font-size:15.5px}.st-card small{color:#c9c2b4}.st-card:hover{border-color:var(--brass)}.st-card.gold{border-color:#c9a227}
+@media (max-width:640px){.st-intro-cards{grid-template-columns:1fr 1fr}}
+.st-tour{position:fixed;left:16px;top:112px;z-index:6;width:min(470px,calc(100vw - 24px));background:rgba(10,12,16,.9);border:1px solid #c9a227;border-radius:16px;padding:14px 16px;color:#fff;backdrop-filter:blur(10px)}
+.st-tour h3{margin:2px 0 4px;font:600 19px Georgia,serif}.st-tour p{margin:0 0 10px;color:#ddd6c8;font-size:14px}.st-tour .k{color:var(--brass);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.st-tour .bar{height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin-bottom:10px}.st-tour .bar i{display:block;height:100%;background:var(--brass);border-radius:2px}
+.st-pk{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}.st-pk th,.st-pk td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left}.st-pk td:last-child,.st-pk th:last-child{text-align:right}
+.st-ben{display:grid;gap:8px;margin:10px 0}.st-ben div{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05)}.st-ben b{display:block}.st-ben small{color:#b8b1a4}
+.st-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}.st-tag.ok{background:#1f8a5b;color:#fff}.st-tag.pl{background:#5b6470;color:#fff}
+.st-form{display:grid;gap:8px}.st-form input,.st-form select,.st-form textarea{padding:9px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:inherit}
+.st-tbl{max-height:34vh;overflow:auto;border:1px solid rgba(255,255,255,.1);border-radius:10px;margin:8px 0}.st-tbl tr[data-row]{cursor:pointer}.st-tbl tr.on{background:rgba(201,162,39,.18)}.st-tbl tr[data-row]:hover{background:rgba(255,255,255,.06)}.st-tbl th{position:sticky;top:0;background:#14171c}
+.st-chat{margin:10px 0;padding:10px;border-radius:12px;background:rgba(255,255,255,.04)}.st-chat .st-log{max-height:180px;overflow:auto}
+.st-ok{background:rgba(31,138,91,.2);border:1px solid #1f8a5b;padding:10px;border-radius:10px}.st-err{background:rgba(180,40,40,.25);border:1px solid #c44;padding:8px;border-radius:8px}
+.st-floors h3{margin:12px 0 4px;color:var(--brass);font-size:14px}
+.st-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.st-tile{display:grid;gap:3px;text-align:left;padding:12px;border-radius:12px;border:1px solid rgba(159,240,255,.35);background:rgba(95,212,255,.08);color:#fff;font:inherit;cursor:pointer}.st-tile b{font-size:14.5px}.st-tile small{color:#bcd3dc}.st-tile:hover{border-color:#9ff0ff;background:rgba(95,212,255,.16)}
+.st-intro-f{margin-top:22px;font-size:12.5px;color:#c9c2b4}
+.st-search{position:relative;flex:1 1 220px;max-width:340px}
+.st-search input{width:100%;font:16px system-ui;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:40px}
+.st-results{position:absolute;top:46px;left:0;right:0;background:#121620;border:1px solid var(--line);border-radius:12px;max-height:60vh;overflow:auto;z-index:5}
+.st-results button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:14px system-ui;padding:10px 12px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.06)}
+.st-results button:hover,.st-results button:focus-visible{background:rgba(255,255,255,.07)}
+.st-results em{font-style:normal;color:var(--brass);font-size:12px;margin-right:6px}
+.st-panel.wide{width:min(520px,calc(100vw - 24px))}
+.st-sub{margin:-6px 0 10px;color:var(--mute);font-size:13.5px}
+.st-tag{font-style:normal;font-size:10.5px;font-weight:700;color:#1a1408;background:#e8c76a;border-radius:6px;padding:1px 5px;margin-left:4px;white-space:nowrap}
+.st-tag.ok{background:#6fd3a2}
+.st-list{margin:0 0 12px;padding-left:18px;color:#ddd6c8;font-size:14px}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:12px}
+.st-prod{display:grid;gap:3px;text-align:left;font:inherit;color:inherit;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer}
+.st-prod img{width:100%;aspect-ratio:1;border-radius:7px;background:#eee}
+.st-prod b{font-size:13px;line-height:1.25}.st-prod small{color:var(--mute);font-size:12px}
+.st-btn.sm{padding:6px 9px;min-height:34px;font-size:12.5px}
+.st-pill{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12.5px}
+.st-pill.gold{background:#e8c76a;color:#1a1408;font-weight:700}
+.st-in{max-height:46vh;overflow:auto}
+.st-design{display:flex;gap:6px;width:100%}
+.st-design select{font:15px system-ui;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:9px;padding:8px}
+.st-inrow{align-items:center;justify-content:center}
+.st-design input{flex:1;font:16px system-ui;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.st-design-note{margin:0;font-size:12.5px;color:#e6dcc6;text-align:left}
+.st-design-note:empty{display:none}
+.st-ask{position:fixed;right:12px;top:72px;bottom:12px;width:min(400px,calc(100vw - 24px));display:grid;grid-template-rows:auto 1fr auto auto;background:var(--glass);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(10px);overflow:hidden;z-index:6}
+.st-ask>header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 0 14px}
+.st-ask .st-x{position:static}
+.st-log{overflow:auto;padding:10px 14px;display:grid;gap:10px;align-content:start}
+.st-log .me{justify-self:end;margin:0;background:#d9b46a;color:#1a1408;border-radius:12px 12px 2px 12px;padding:7px 11px;max-width:85%}
+.st-log .ai p{margin:0 0 6px;background:rgba(255,255,255,.06);border-radius:12px 12px 12px 2px;padding:8px 11px;font-size:14px}
+.st-chips{padding:0 12px 8px}
+.st-askf{display:flex;gap:6px;padding:0 12px 12px}
+.st-askf input{flex:1;font:16px system-ui;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+.st-map{position:fixed;inset:64px 12px 12px;background:#f7f5f0;color:#111;border-radius:14px;display:grid;grid-template-rows:auto 1fr;overflow:hidden;z-index:7}
+.st-map header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #ddd}
+.st-map .st-x{position:static;color:#111;margin-left:auto}
+.st-key{font-size:12.5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.st-key i{display:inline-block;width:12px;height:12px;border-radius:3px}
+#stMapC{width:100%;height:100%;cursor:pointer}
+.st-modal{position:fixed;inset:0;background:rgba(4,6,10,.6);display:grid;place-items:center;z-index:30;padding:16px}
+.st-modal-body{background:#141820;border:1px solid var(--line);border-radius:16px;padding:18px;max-width:880px;width:100%;max-height:90vh;overflow:auto}
+.st-product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.st-product img{width:100%;border-radius:12px;background:#eee}
+.st-p3d{width:100%;aspect-ratio:1;border-radius:12px;background:#efece5;position:relative;overflow:hidden}.st-p3d::after{content:"Drag to turn · scroll to zoom";position:absolute;left:0;right:0;bottom:8px;text-align:center;font:500 11px Inter,system-ui,sans-serif;color:#8a8478;pointer-events:none}
+.st-prod img{image-rendering:auto}
+.st-product h2{font:600 24px/1.2 Georgia,serif;margin:4px 0 6px}
+.st-price{font-size:20px;font-weight:700;margin:0 0 8px}
+.st-plan{width:100%;border-radius:10px;background:#fff}
+.st-form h3{margin:0;font:600 17px Georgia,serif}
+#stMini{cursor:pointer}
+.st-photos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.st-photos img{width:110px;height:80px;object-fit:cover;border-radius:8px}
+body.inside .st-panel{bottom:150px}
+@media (max-width:700px){.st-design{flex-wrap:wrap}.st-design input{flex-basis:100%;order:3}body.inside #stJoy{display:none!important}.st-product{grid-template-columns:1fr}.st-search{order:5;max-width:none;flex-basis:100%}#stView{max-width:46%}.st-ask{top:auto;height:70vh}}
+.st-fallback{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+@media (pointer:coarse){#stJoy{display:block}#stMini{left:auto;right:12px;bottom:12px;width:110px;height:140px}#stHint,.st-credit{display:none}#stNear{bottom:150px;max-width:calc(100vw - 24px)}}
+@media (max-width:700px){
+  .st-title b{font-size:16px}.st-title small{display:none}
+  .st-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:62vh;border-radius:16px 16px 0 0}
+  .st-btn,.st-bar select{padding:8px 10px;font-size:13px}
+  .st-credit{display:none}
+  #stListBtn{flex:1 1 auto}.st-bar select{flex:1 1 120px;max-width:48%}
+}
+</style>
+<script src="src/embed.js"></script>
+</head>
+<body>
+<canvas id="stCanvas" aria-label="3D Fifth Avenue, New York, from 49th Street to Central Park"></canvas>
+<div id="stLabels"></div>
+<section id="stIntro" class="st-intro" aria-label="Welcome">
+  <div class="st-intro-in">
+    <p class="st-intro-k">Digital Valley · Fifth Avenue 2050 · New York</p>
+    <h1>Fifth Avenue 2050</h1>
+    <p class="st-intro-c">Planet America · New York · 49th Street to Central Park</p>
+    <p class="st-intro-s">The whole avenue, rebuilt for 2050: shops, showrooms, offices and landmark towers on every block. Walk the street, step into any shop, or take the presentation.</p>
+    <div class="st-intro-b"><button class="st-btn pri big" data-go="enter">▶ Walk Fifth Avenue</button><button class="st-btn big" data-go="tour">Presentation for realtors</button></div>
+    <div class="st-intro-cards">
+      <button class="st-card" data-go="aerial"><b>Aerial view</b><small>Fly over the avenue and downtown</small></button>
+      <button class="st-card" data-go="crossing"><b>Fifth Avenue at 53rd Street</b><small>Start walking mid-avenue</small></button>
+      <button class="st-card" data-go="rock"><b>Rockefeller Center</b><small>49th–50th Street · plaza and gardens</small></button>
+      <button class="st-card" data-go="park"><b>Grand Army Plaza</b><small>59th Street · Central Park</small></button>
+      <button class="st-card" data-go="shops"><b>Shops</b><small>Every shop on the avenue</small></button>
+      <button class="st-card" data-go="props"><b>Properties</b><small>Units to rent · $60 per 600 sq ft</small></button>
+      <button class="st-card" data-go="demooffice"><b>Demo office · Lumenvale Advisory</b><small>The Fifth Spire, floor 20 · book a meeting</small></button>
+      <button class="st-card" data-go="diamonds"><b>💎 Diamond shops</b><small>Five showrooms with 3D diamonds</small></button>
+      <button class="st-card" data-go="spire"><b>The Fifth Spire</b><small>350 Fifth Avenue · offices</small></button>
+      <button class="st-card" data-go="aurum"><b>Vaelorin Tower</b><small>580 Fifth Avenue · diamond exchange</small></button>
+      <button class="st-card" data-go="lumora"><b>Thessalune Spire</b><small>West 47th Street · fine jewellery</small></button>
+      <button class="st-card" data-go="realtors"><b>For realtors &amp; owners</b><small>Showcase your building · sign up</small></button>
+      <button class="st-card" data-go="merchants"><b>For merchants</b><small>Open a digital flagship · packages</small></button>
+    </div>
+    <p class="st-intro-f">A Global Institute of People platform. Towers, stores and products are demonstrations: invented businesses, sample products, estimated dimensions. No partnership with any building owner is implied.</p>
+  </div>
+</section>
+<header class="st-bar">
+  <a class="st-btn" id="stBack" href="index.html#atlas">← Atlas</a>
+  <div class="st-title"><b>Fifth Avenue</b><small>Digital Valley · New York</small></div>
+  <div class="st-search"><input id="stSearch" type="search" placeholder="Search properties, shops, products" aria-label="Search properties, shops and products" autocomplete="off"><div id="stResults" class="st-results" role="listbox" hidden></div></div>
+  <button class="st-btn pri" id="stDirBtn">Properties &amp; shops</button>
+  <button class="st-btn" id="stSpireBtn">The Fifth Spire</button>
+  <button class="st-btn gold" id="stShowBtn">2050 Showcase</button>
+  <button class="st-btn gold" id="stDiaBtn">💎 Diamond shops</button>
+  <button class="st-btn pri" id="stJoinBtn">Join · realtors &amp; merchants</button>
+  <button class="st-btn" id="stMapBtn">Map</button>
+  <button class="st-btn" id="stAskBtn">Assistant</button>
+  <select id="stView" class="st-btn" aria-label="Your visitor"><option value="0">Visitor: man in suit</option><option value="1">Visitor: man in suit (2)</option><option value="2">Visitor: woman in suit</option><option value="3">Visitor: woman in suit (2)</option><option value="none">No avatar</option></select>
+  <div class="st-seg" role="group" aria-label="Time of day"><button class="st-btn" data-time="day">Day</button><button class="st-btn" data-time="sunset">Sunset</button><button class="st-btn" data-time="night">Night</button></div>
+  <button class="st-btn" id="stMode">Fly over</button>
+  <a class="st-btn" href="dashboard.html">Dashboard</a>
+  <button class="st-btn" id="atlasReturn" hidden>Return to Planet America</button>
+</header>
+<p id="stStatus">Loading…</p>
+<aside class="st-panel" id="stPanel" hidden aria-live="polite"></aside>
+<aside class="st-ask" id="stAsk" hidden aria-label="Assistant">
+  <header><b>Fifth Avenue assistant</b><button class="st-x" id="stAskClose" aria-label="Close">×</button></header>
+  <div id="stAskLog" class="st-log"><div class="ai"><p>I can help you find shops and products, answer questions about the demonstration properties, compare units and match a business to a property. I only use the data on this street; I don't invent prices or availability.</p></div></div>
+  <div class="st-row st-chips"><button class="st-btn sm" data-ask="Find luxury watches">Find luxury watches</button><button class="st-btn sm" data-ask="Show me shoe stores">Shoe stores</button><button class="st-btn sm" data-ask="Which property has the largest frontage?">Largest frontage</button><button class="st-btn sm" data-ask="Compare the available units">Compare units</button><button class="st-btn sm" data-ask="I want to open a luxury cosmetics boutique, about 150 m2">Match my business</button></div>
+  <form id="stAskForm" class="st-askf"><input id="stAskIn" placeholder="Ask about shops or properties" aria-label="Ask the assistant"><button class="st-btn pri">Ask</button></form>
+</aside>
+<section id="stMap" class="st-map" hidden aria-label="District map"><header><b>Fifth Avenue · 49th Street to Central Park</b><span class="st-key"><i style="background:#c9a227"></i>Property to lease <i style="background:#1f8a5b"></i>Shop <i style="background:#6b7280"></i>Storefront</span><button class="st-x" id="stMapClose" aria-label="Close">×</button></header><canvas id="stMapC" aria-label="Click a property, a shop or the pavement to go there"></canvas></section>
+<div id="stModal" class="st-modal" hidden><div class="st-modal-body"></div></div>
+<button id="stNear" hidden></button>
+<div id="stIn" class="st-in" hidden></div>
+<div id="stTour" class="st-tour" hidden aria-live="polite"></div>
+<button id="stSkip" class="st-btn" hidden style="position:fixed;right:18px;bottom:90px;z-index:7">Skip to the lobby ›</button>
+<div id="stSplit" hidden aria-hidden="true"><span>Existing New York</span><i></i><span>Digital Valley 2050</span></div>
+<canvas id="stMini" width="150" height="190" aria-label="Open the map"></canvas>
+<p id="stHint"></p>
+<div id="stJoy" aria-hidden="true"><i></i></div>
+<div class="st-fallback" id="stFallback" hidden><p>This device could not start 3D graphics (WebGL). Try a recent browser on a computer or phone.</p></div>
+<script type="module" src="src/street/street.js"></script>
+</body>
+</html>
