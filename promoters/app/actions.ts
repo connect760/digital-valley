@@ -289,6 +289,20 @@ export async function createApplicantLogin(_: unknown, f: FormData) {
   // No revalidate here: a re-render would remove this card's form and, with it, the one-time password message.
   return { ok: `Login created for ${a.full_name}. They sign in with ${email} and the temporary password ${pw}, then choose their own. Tell them by phone; this password is not shown again.` };
 }
+// A manager resets someone's password: a one-time temporary password, which must be changed at the next sign-in.
+export async function resetApplicantPassword(_: unknown, f: FormData) {
+  const u = await requireRole(['manager', 'admin']);
+  const a = await one(`SELECT a.id, a.ref, a.full_name, a.user_id, us.email, us.role FROM promoter_applications a JOIN users us ON us.id=a.user_id WHERE a.id=$1`, [str(f, 'id', 64)]);
+  if (!a) return { error: 'This person has no login yet.' };
+  if (!['applicant', 'promoter'].includes(a.role)) return { error: 'Staff passwords are reset by an administrator.' };
+  const { hashPassword } = await import('@/lib/password.mjs');
+  const { tempPassword } = await import('@/lib/accounts');
+  const pw = tempPassword();
+  await q(`UPDATE users SET password_hash=$1, must_change_password=true WHERE id=$2`, [hashPassword(pw), a.user_id]);
+  await q(`DELETE FROM sessions WHERE user_id=$1`, [a.user_id]);
+  await audit(u.id, 'account.password_reset', 'user', a.user_id, { ref: a.ref });
+  return { ok: `New temporary password for ${a.full_name}: ${pw}. They sign in with ${a.email} and must choose their own password straight away. Tell them by phone; this is not shown again.` };
+}
 export async function createPromoterAccount(_: unknown, f: FormData) {
   const u = await requireRole(['manager', 'admin']);
   const { hashPassword } = await import('@/lib/password.mjs');

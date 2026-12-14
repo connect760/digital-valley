@@ -2,7 +2,7 @@ import { requireRole } from '@/lib/auth';
 import { q } from '@/lib/db';
 import { ageOn } from '@/lib/auth';
 import { Card, Stat, Empty } from '@/components/ui';
-import { reviewApplication, createPromoterAccount, createApplicantLogin, setApplicantEmail } from '../../actions';
+import { reviewApplication, createPromoterAccount, createApplicantLogin, setApplicantEmail, resetApplicantPassword } from '../../actions';
 import { ActionForm, Submit } from '@/components/forms';
 import { ReviewButtons } from '@/components/ReviewButtons';
 import { COUNTRIES, COUNTRY, flag, PROMOTERS_PER_COUNTRY } from '@/lib/countries.mjs';
@@ -70,6 +70,8 @@ export default async function Recruitment({ searchParams }: { searchParams: Prom
           {age < 18 && !a.guardian_consent && <div className="text-xs text-amber-200 mt-1">Under 18: consent needed before acceptance.</div>}
           <form action={reviewApplication} className="flex flex-wrap gap-2 mt-3"><input type="hidden" name="id" value={a.id} /><input name="note" className="input !min-h-9 text-sm flex-1" placeholder="Note (e.g. called on 8 Dec)" defaultValue={a.reviewer_note ?? ''} aria-label="Note" />
             <ReviewButtons /></form>
+          {canCreate && a.user_id && hasEmail(a) && (
+            <ActionForm action={resetApplicantPassword} resetOnOk={false} className="mt-2"><input type="hidden" name="id" value={a.id} /><Submit className="btn btn-ghost btn-sm">Reset password</Submit></ActionForm>)}
           {canCreate && !hasEmail(a) && (
             <ActionForm action={setApplicantEmail} resetOnOk={false} className="mt-2"><input type="hidden" name="id" value={a.id} />
               <div className="flex gap-2"><input name="email" type="email" required className="input !min-h-9 text-sm flex-1" placeholder="Their email address" aria-label="Email" /><Submit className="btn btn-ghost btn-sm">Add email</Submit></div></ActionForm>)}

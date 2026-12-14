@@ -344,3 +344,17 @@ test('18. landing page speaks to every African country', async () => {
   await page.getByText('Backed by GIP USA · 50% scholarship for every promoter').waitFor(); await page.getByText('Why you can trust this programme').waitFor(); assert.equal(await page.getByText(/female/i).count(), 0); await page.getByText('$68').first().waitFor(); await page.getByText(/every African country/i).first().waitFor(); await shot(page, '18-landing');
   await ctx.close();
 });
+
+test('19. a manager resets a promoter password; the promoter signs in and chooses a new one', async () => {
+  const m = await as('manager@demo.digitalvalley.space');
+  await m.page.goto(`${BASE}/manager/recruitment?status=all&q=${applicantRef}`);
+  await m.page.getByRole('button', { name: 'Reset password' }).first().click();
+  const msg = await m.page.getByRole('status').filter({ hasText: 'New temporary password' }).textContent();
+  const temp = msg.match(/: ([A-Za-z0-9]{4}-[A-Za-z0-9]{4}-[A-Za-z0-9]+)\./)[1]; await m.ctx.close();
+  const ctx = await browser.newContext({ ...devices['iPhone 13'] }); const page = await ctx.newPage();
+  await page.goto(`${BASE}/login`); await page.fill('#identifier', applicantEmail); await page.fill('#password', temp);
+  await Promise.all([page.waitForURL(/account/), page.click('button[type=submit]')]);
+  await page.fill('#current', temp); await page.fill('#new', 'ResetOwnPass26'); await page.fill('#confirm', 'ResetOwnPass26');
+  await Promise.all([page.waitForURL(/dashboard/), page.getByRole('button', { name: 'Save password' }).click()]);
+  await ctx.close();
+});
