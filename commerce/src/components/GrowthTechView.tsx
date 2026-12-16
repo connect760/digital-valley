@@ -74,7 +74,7 @@ export function GrowthTechView({
           interestedIn: s.interestedIn,
         }));
 
-      const res = await fetch('/api/sio/match-prompt', {
+      const res = await fetch(`${import.meta.env.BASE_URL}api/sio/match-prompt`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
