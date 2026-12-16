@@ -206,7 +206,7 @@ export function ParkOsView({
     if (!q) return;
     setGuideLoading(true);
     try {
-      const res = await fetch('/api/park-guide', {
+      const res = await fetch(`${import.meta.env.BASE_URL}api/park-guide`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
