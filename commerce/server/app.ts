@@ -38,6 +38,13 @@ function getAiClient(): GoogleGenAI | null {
 export function createApiApp(): express.Express {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
+  app.use((req, _res, next) => {
+    const mountPrefix = '/digitalcommercesquare';
+    if (req.url === mountPrefix || req.url.startsWith(mountPrefix + '/')) {
+      req.url = req.url.slice(mountPrefix.length) || '/';
+    }
+    next();
+  });
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
