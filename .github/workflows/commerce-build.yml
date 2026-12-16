@@ -1,0 +1,29 @@
+name: Commerce Square build
+
+on:
+  push:
+    branches:
+      - integrate-commerce-square
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "commerce/**"
+      - "vercel.json"
+      - ".github/workflows/commerce-build.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: commerce
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: commerce/package.json
+      - run: npm install
+      - run: npm run build
