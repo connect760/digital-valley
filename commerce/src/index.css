@@ -42,3 +42,72 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #D9B471;
 }
+
+
+/* Premium presentation layer */
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --dcs-ink: #060f22;
+  --dcs-panel: #0b1b3a;
+  --dcs-line: rgba(117, 151, 211, 0.2);
+  --dcs-gold: #d9b471;
+  --dcs-aqua: #3eece7;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 78% -12%, rgba(31, 91, 133, 0.22), transparent 42rem),
+    radial-gradient(ellipse at 4% 32%, rgba(25, 54, 105, 0.16), transparent 38rem),
+    var(--dcs-ink);
+}
+
+::selection {
+  color: #061126;
+  background: rgba(217, 180, 113, 0.82);
+}
+
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--dcs-aqua);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled):active {
+    transform: translateY(1px);
+  }
+}
+
+/* Refined panel depth without changing the existing information architecture */
+[class*="rounded-xl"][class*="border-[#1D3566]"],
+[class*="rounded-2xl"][class*="border-[#1D3566]"] {
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.13);
+}
+
+@media (max-width: 640px) {
+  h1 { text-wrap: balance; }
+  button { min-height: 38px; }
+}
