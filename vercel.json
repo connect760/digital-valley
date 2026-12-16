@@ -29,32 +29,6 @@
             }
           ]
         }
-      ],
-      "rewrites": [
-        {
-          "source": "/digitalcommercesquare",
-          "destination": "/commerce/index.html"
-        },
-        {
-          "source": "/digitalcommercesquare/",
-          "destination": "/commerce/index.html"
-        },
-        {
-          "source": "/academy",
-          "destination": "/knowledgeverse/index.html"
-        },
-        {
-          "source": "/academy/",
-          "destination": "/knowledgeverse/index.html"
-        },
-        {
-          "source": "/charter",
-          "destination": "/charter/index.html"
-        },
-        {
-          "source": "/charter/",
-          "destination": "/charter/index.html"
-        }
       ]
     },
     "promoters": {
@@ -66,9 +40,29 @@
       "root": "godi/",
       "framework": "nextjs",
       "buildCommand": "npm run vercel-build"
+    },
+    "commerce": {
+      "root": "commerce/",
+      "framework": "vite",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist"
     }
   },
   "rewrites": [
+    {
+      "source": "/digitalcommercesquare",
+      "destination": {
+        "service": "commerce",
+        "path": "/"
+      }
+    },
+    {
+      "source": "/digitalcommercesquare/(.*)",
+      "destination": {
+        "service": "commerce",
+        "path": "/$1"
+      }
+    },
     {
       "source": "/godi",
       "destination": {
