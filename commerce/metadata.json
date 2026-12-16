@@ -1,0 +1,6 @@
+{
+  "name": "Digital Valley Retail",
+  "description": "Planet America community dashboard for organizing and offering over 1,000,000 sq. ft. of New York 5th Avenue retail space for rental on digitalvalley.space.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
