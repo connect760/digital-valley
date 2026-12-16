@@ -32,14 +32,6 @@
       ],
       "rewrites": [
         {
-          "source": "/digitalcommercesquare",
-          "destination": "/commerce/index.html"
-        },
-        {
-          "source": "/digitalcommercesquare/",
-          "destination": "/commerce/index.html"
-        },
-        {
           "source": "/academy",
           "destination": "/knowledgeverse/index.html"
         },
