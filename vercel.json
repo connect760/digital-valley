@@ -54,27 +54,25 @@
   },
   "redirects": [
     {
-      "source": "/digitalbricksplatform",
-      "destination": "https://digital-bricks-studio.vercel.app/digitalbricksplatform/",
-      "permanent": false
-    },
-    {
       "source": "/digitalbricksplatform/index.html",
-      "destination": "https://digital-bricks-studio.vercel.app/digitalbricksplatform/",
+      "destination": "/digitalbricksplatform/",
       "permanent": false
     },
     {
       "source": "/digitalbricksplatform/studio.html",
-      "destination": "https://digital-bricks-studio.vercel.app/digitalbricksplatform/",
-      "permanent": false
-    },
-    {
-      "source": "/digitalbricksplatform/:path*",
-      "destination": "https://digital-bricks-studio.vercel.app/digitalbricksplatform/:path*",
+      "destination": "/digitalbricksplatform/",
       "permanent": false
     }
   ],
   "rewrites": [
+    {
+      "source": "/digitalbricksplatform",
+      "destination": "https://digital-bricks-studio.vercel.app/digitalbricksplatform/"
+    },
+    {
+      "source": "/digitalbricksplatform/(.*)",
+      "destination": "https://digital-bricks-studio.vercel.app/digitalbricksplatform/$1"
+    },
     {
       "source": "/digitalcommercesquare",
       "destination": {
