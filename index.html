@@ -3057,6 +3057,7 @@ async function initPlatform(){
       else MP.backend = 'signed-out';
     }catch(e){ console.warn('backend', e); MP.backend = 'offline'; }
     accountUI(); if(window.DVB) DVB.auth.onRecovery(()=>openAccount('newpw'));
+    loadScript('lib/dv-members.js').catch(e=>console.warn('members', e));
     if(!MP.db){ updateOnline(); return; }
   } else { updateOnline(); return; }
   if(MP.user){ try{ MP.myId = await MP.user.id(); MP.isAdmin = !!(await MP.user.canEdit()); }catch(e){} }
