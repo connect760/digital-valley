@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members · Digital Valley</title>
+<meta name="description" content="Your Digital Valley membership: your profession, Digital Bricks Studio, your office in The Fifth Spire, and the needs board.">
+<script src="lib/supabase.js"></script>
+<script src="lib/dv-members.js" defer></script>
+<style>
+:root{--bg:#070b24;--panel:rgba(16,22,58,.92);--line:rgba(217,180,90,.35);--gold:#ffd36b;--text:#e6ebff;--muted:#aab3d9;--ok:#7be0a6;--bad:#ff9a9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#1b2560,var(--bg));color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:64px}
+a{color:var(--gold)}header{display:flex;align-items:center;gap:12px;padding:16px clamp(12px,4vw,40px);border-bottom:1px solid var(--line)}
+header b{font-size:18px}header small{display:block;color:var(--muted);font-size:12px}header .sp{flex:1}
+main{max-width:980px;margin:0 auto;padding:20px clamp(12px,4vw,24px);display:grid;gap:18px}
+h1{font-size:clamp(22px,4vw,30px);margin:6px 0 2px}h2{font-size:18px;margin:0 0 6px;color:var(--gold)}h3{font-size:15px;margin:10px 0 4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.muted{color:var(--muted)}.small{font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);padding:8px 14px;border-radius:10px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--gold);color:#1a1400;border-color:var(--gold);font-weight:600}.btn:disabled{opacity:.55;cursor:default}.btn.sm{padding:5px 10px;font-size:13px}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted)}input,textarea,select{font:inherit;color:var(--text);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+textarea{min-height:84px;resize:vertical}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.steps li{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px}.steps li.done{border-color:var(--ok)}.steps li b{display:block}
+.pick{display:grid;gap:6px;margin-top:6px}.pick button{text-align:left}
+.item{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;margin-top:8px}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted)}.badge.ok{color:var(--ok);border-color:var(--ok)}
+.err{color:var(--bad)}.okmsg{color:var(--ok)}.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid rgba(255,255,255,.1);padding:6px;text-align:left}
+.beta{border-color:rgba(255,211,107,.6);background:rgba(255,211,107,.08)}
+</style>
+</head>
+<body>
+<header>
+  <div><b>Digital Valley</b><small>Members · Global Institute of People</small></div>
+  <span class="sp"></span>
+  <a class="btn sm" href="/">Enter Digital Valley</a>
+  <a class="btn sm" href="/digitalbricksplatform/">Digital Bricks Studio</a>
+  <button class="btn sm hidden" id="out">Sign out</button>
+</header>
+<main>
+  <section class="card beta small" role="note">
+    <b>Beta, version 1.0, in testing until 30 January 2027.</b> Digital Valley and Digital Bricks Studio are a science and research project of Global Institute of People LLC, Kentucky. Please try them and tell us what works, but don't depend on them for critical work yet.
+  </section>
+
+  <section class="card" id="signedOut">
+    <h1>Your Digital Valley membership</h1>
+    <p class="muted">One free Digital Valley account opens Digital Bricks Studio with a 7-day free trial, your own office in The Fifth Spire, and the needs board, where members post what they need and professionals offer help.</p>
+    <p id="invite" class="hidden"></p>
+    <div class="row"><a class="btn pri" href="/?account=signup&amp;next=%2Fmembers.html">Join Digital Valley free</a><a class="btn" href="/?account=signin&amp;next=%2Fmembers.html">Sign in</a></div>
+  </section>
+
+  <div id="signedIn" class="hidden" style="display:grid;gap:18px">
+    <section class="card">
+      <h1 id="hello">Welcome</h1>
+      <ul class="steps" id="steps"></ul>
+    </section>
+
+    <section class="card" id="profSec">
+      <h2>1 · Your profession</h2>
+      <p class="muted small">Pick the one of our 700 professions closest to your work. Genie, your office and the needs board all use it.</p>
+      <p id="profNow"></p>
+      <div class="row"><input id="profQ" placeholder="Type your work, for example accountant, dentist, web developer" autocomplete="off"><button class="btn" id="profFind">Find</button></div>
+      <div class="pick" id="profList"></div>
+      <p class="err small" id="profErr"></p>
+    </section>
+
+    <section class="card">
+      <h2>2 · Digital Bricks Studio</h2>
+      <p class="muted small">Your Digital Valley account signs you in to the studio. Your free 7-day trial starts the first time you open it.</p>
+      <a class="btn pri" href="/digitalbricksplatform/">Open Digital Bricks Studio</a>
+    </section>
+
+    <section class="card" id="offSec">
+      <h2>3 · Your office in The Fifth Spire</h2>
+      <div id="offNone">
+        <p class="muted small">Open your office at 350 Fifth Avenue, Planet America. Visitors find it by its address or link, read about your work and book a meeting. Offices are free while Digital Valley is in beta; the paid membership ($99 a month, office included) starts only once payments are switched on, and you will be told before anything is charged.</p>
+        <div class="row"><input id="offName" maxlength="80" placeholder="Your business or professional name"><button class="btn pri" id="offOpen">Open my office</button></div>
+      </div>
+      <div id="offMine" class="hidden">
+        <p><b id="offAddr"></b> <span class="badge ok">Open</span></p>
+        <p class="row"><a class="btn sm" id="offVisit" href="#">Visit my office</a><button class="btn sm" id="offCopy">Copy my office link</button></p>
+        <div class="grid2">
+          <label>Name<input id="oName" maxlength="80"></label>
+          <label>Tagline<input id="oTag" maxlength="160"></label>
+          <label>Places you serve<input id="oServes" maxlength="200" placeholder="for example New York and online"></label>
+          <label>Work remotely too<select id="oRemote"><option value="true">Yes</option><option value="false">In person only</option></select></label>
+          <label>Public email for clients<input id="oEmail" maxlength="120"></label>
+          <label>Website<input id="oWeb" maxlength="200" placeholder="https://"></label>
+        </div>
+        <label style="margin-top:8px">About your work<textarea id="oAbout" maxlength="1500"></textarea></label>
+        <div class="row" style="margin-top:8px"><button class="btn pri" id="oSave">Save my office page</button><span class="small" id="oMsg"></span></div>
+      </div>
+      <p class="err small" id="offErr"></p>
+    </section>
+
+    <section class="card" id="needSec">
+      <h2>4 · The needs board: what do you need this week?</h2>
+      <p class="muted small">Write it in plain words. Genie reads it into one of the 700 professions, and the office agents of professionals in that profession see it, without your name or contact. Health and legal needs show only the kind of professional you need. Offers come to you here; your name and email go to one professional only when you pick their offer. A need lasts 7 days, and you can delete it at any time.</p>
+      <label>What you need<textarea id="nBody" maxlength="1000" placeholder="For example: I need an accountant to file my small business taxes before March."></textarea></label>
+      <div class="row" style="margin-top:6px"><button class="btn" id="nRead">Find the profession</button><span class="small muted" id="nProf"></span></div>
+      <div class="pick" id="nAlt"></div>
+      <div class="grid2" style="margin-top:8px">
+        <label>How<select id="nMode"><option value="either">Remote or in person</option><option value="remote">Remote</option><option value="in_person">In person</option></select></label>
+        <label>Where (city or region)<input id="nPlace" maxlength="120"></label>
+        <label>By when<input id="nBy" type="date"></label>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="btn pri" id="nPost" disabled>Post my need</button><span class="small" id="nMsg"></span></div>
+      <h3>My needs</h3>
+      <div id="myNeeds" class="small muted">None yet.</div>
+    </section>
+
+    <section class="card hidden" id="leadSec">
+      <h2>5 · Leads from your office agent</h2>
+      <p class="muted small">Open needs for your profession, newest first. Offer help with a short message and the times you're free. The member sees your office and picks one offer or none.</p>
+      <div id="leads" class="small muted">No open needs for your profession right now.</div>
+      <h3>Introductions</h3>
+      <div id="intros" class="small muted">None yet.</div>
+    </section>
+
+    <section class="card hidden" id="adminSec">
+      <h2>GIP · Partners and measures</h2>
+      <p class="muted small">Partner codes give each professional body, firm or school its own invite link, and count who joins through it. Nothing is sent from here: invitations go out from GIP's own email.</p>
+      <div class="grid2">
+        <label>Code (letters, numbers, dashes)<input id="pCode" maxlength="24" placeholder="AICPA-PILOT"></label>
+        <label>Partner name<input id="pName" maxlength="120"></label>
+        <label>Kind<select id="pKind"><option value="body">Professional body</option><option value="practice">Practice-management association</option><option value="school">Education institute</option><option value="firm">Firm or network</option><option value="federation">Global federation</option><option value="other">Other</option></select></label>
+        <label>Profession<input id="pProf" maxlength="120" placeholder="Accountants"></label>
+        <label>Member offer (shown on the invite)<input id="pOffer" maxlength="300"></label>
+        <label>Status<select id="pStatus"><option value="draft">Draft (link not shown)</option><option value="invited">Invited</option><option value="pilot">Pilot (link shows the partner)</option><option value="live">Live</option><option value="paused">Paused</option></select></label>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="btn pri" id="pSave">Save partner</button><span class="small" id="pMsg"></span></div>
+      <div id="partners" style="margin-top:10px"></div>
+      <h3>Measures (counts only)</h3>
+      <div id="stats" class="small muted"></div>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  const DV_URL = 'https://gpvobpwqqyvnpunbokvd.supabase.co', DV_KEY = 'sb_publishable_vUbTYqatYuQfe_uWD3GfIA_jRJkWvYd';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const say = (el, m, ok) => { el.textContent = m || ''; el.className = (el.className.replace(/\b(err|okmsg)\b/g,'').trim() + ' ' + (ok ? 'okmsg' : 'err')).trim(); };
+  const fail = e => (e && (e.message || e.error_description)) || 'Something went wrong. Please try again.';
+  const addr = id => `Office ${String(id).slice(5)}, Floor ${+String(id).slice(3,5)}, The Fifth Spire, 350 Fifth Avenue`;
+  const officeUrl = id => `${location.origin}/usa/street.html?office=${encodeURIComponent(id)}`;
+  const partnerStored = () => { try { const v = JSON.parse(localStorage.getItem('dv_partner') || 'null'); return v && Date.now() - v.t < 30*864e5 ? v.c : null; } catch(e) { return null; } };
+  // Same origin as the studio, so Genie's guest routes answer here.
+  const genie = (path, init) => fetch('/digitalbricksplatform/api/genie/' + path, init).then(r => r.ok ? r.json() : Promise.reject(new Error('Genie is not reachable right now.')));
+
+  if(!window.supabase){ $('signedOut').insertAdjacentHTML('beforeend', '<p class="err">Member services could not load. Check your connection and reload.</p>'); return; }
+  const sb = window.supabase.createClient(DV_URL, DV_KEY, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true}});
+  let me = null, member = null, office = null, needProf = null;
+
+  async function showInvite(){
+    const c = partnerStored(); if(!c) return;
+    const {data} = await sb.from('dvm_partners').select('name,member_offer').eq('code', c).maybeSingle();
+    if(data){ const el = $('invite'); el.classList.remove('hidden'); el.innerHTML = `You were invited by <b>${esc(data.name)}</b>.${data.member_offer ? ' ' + esc(data.member_offer) : ''}`; }
+  }
+
+  async function load(){
+    const {data:{session}} = await sb.auth.getSession();
+    if(!session){ $('signedOut').classList.remove('hidden'); $('signedIn').classList.add('hidden'); showInvite(); return; }
+    me = session.user; $('signedOut').classList.add('hidden'); $('signedIn').classList.remove('hidden'); $('out').classList.remove('hidden');
+    const name = (me.user_metadata && me.user_metadata.name) || me.email.split('@')[0];
+    $('hello').textContent = `Welcome, ${name}`;
+    const [{data:m}, {data:o}, {data:adm}] = await Promise.all([
+      sb.from('dvm_members').select('*').eq('user_id', me.id).maybeSingle(),
+      sb.from('dvm_offices').select('*').eq('member', me.id).maybeSingle(),
+      sb.from('dv_admins').select('user_id').eq('user_id', me.id).maybeSingle(),
+    ]);
+    member = m; office = o;
+    // Partner invite: saved once, on the first profile save.
+    const pc = partnerStored();
+    if(pc && (!member || !member.partner_code)){
+      const row = {user_id: me.id, partner_code: pc, updated_at: new Date().toISOString()};
+      const {error} = member ? await sb.from('dvm_members').update({partner_code: pc}).eq('user_id', me.id) : await sb.from('dvm_members').insert(row);
+      if(!error){ member = {...(member || {}), ...row}; try { localStorage.removeItem('dv_partner'); } catch(e) {} }
+    }
+    renderSteps(); renderProfession(); renderOffice(); loadNeeds();
+    if(office){ $('leadSec').classList.remove('hidden'); loadLeads(); }
+    if(adm){ $('adminSec').classList.remove('hidden'); loadAdmin(); }
+  }
+  function renderSteps(){
+    const s = [['Profession', member && member.profession_code], ['Studio', true], ['Office', office], ['Needs board', true]];
+    $('steps').innerHTML = s.map(([t, d]) => `<li class="${d ? 'done' : ''}"><b>${esc(t)}</b>${d ? 'Ready' : 'To do'}</li>`).join('');
+  }
+
+  // ---- profession
+  function renderProfession(){
+    $('profNow').innerHTML = member && member.profession_code ? `Your profession: <b>${esc(member.profession_title)}</b> <span class="muted small">(NAICS ${esc(member.profession_code)})</span>` : '<span class="muted">Not chosen yet.</span>';
+  }
+  async function findProfession(){
+    const q = $('profQ').value.trim(); say($('profErr'), ''); if(q.length < 2) return;
+    try {
+      const r = await genie('industries?q=' + encodeURIComponent(q));
+      const list = r.industries || [];
+      $('profList').innerHTML = list.length ? list.map(i => `<button class="btn sm" data-code="${esc(i.code)}" data-title="${esc(i.title)}">${esc(i.title)} <span class="muted">· ${esc(i.code)}</span></button>`).join('') : '<p class="muted small">No profession matched. Try other words.</p>';
+      $('profList').querySelectorAll('button').forEach(b => b.onclick = () => saveProfession(b.dataset.code, b.dataset.title));
+    } catch(e) { say($('profErr'), fail(e)); }
+  }
+  async function saveProfession(code, title){
+    const row = {user_id: me.id, profession_code: code, profession_title: title, updated_at: new Date().toISOString()};
+    const {error} = await sb.from('dvm_members').upsert(row);
+    if(error) return say($('profErr'), fail(error));
+    member = {...(member || {}), ...row}; $('profList').innerHTML = ''; $('profQ').value = '';
+    if(office && office.profession_code !== code){ await sb.from('dvm_offices').update({profession_code: code, profession_title: title}).eq('id', office.id); office.profession_code = code; office.profession_title = title; loadLeads(); }
+    renderProfession(); renderSteps();
+  }
+
+  // ---- office
+  function renderOffice(){
+    $('offNone').classList.toggle('hidden', !!office); $('offMine').classList.toggle('hidden', !office);
+    if(!office) return;
+    $('offAddr').textContent = addr(office.id); $('offVisit').href = officeUrl(office.id);
+    $('oName').value = office.name || ''; $('oTag').value = office.tagline || ''; $('oServes').value = office.serves || '';
+    $('oRemote').value = String(office.remote); $('oAbout').value = office.about || '';
+    $('oEmail').value = (office.contact && office.contact.email) || ''; $('oWeb').value = (office.contact && office.contact.web) || '';
+  }
+  async function openOffice(){
+    say($('offErr'), '');
+    if(!member || !member.profession_code) return say($('offErr'), 'Choose your profession first, in step 1.');
+    $('offOpen').disabled = true;
+    const {data, error} = await sb.rpc('dvm_open_office', {p_name: $('offName').value.trim() || ((me.user_metadata && me.user_metadata.name) || ''), p_code: member.profession_code, p_title: member.profession_title});
+    $('offOpen').disabled = false;
+    if(error) return say($('offErr'), fail(error));
+    const {data:o} = await sb.from('dvm_offices').select('*').eq('id', data).maybeSingle();
+    office = o; renderOffice(); renderSteps(); $('leadSec').classList.remove('hidden'); loadLeads();
+  }
+  async function saveOffice(){
+    const web = $('oWeb').value.trim();
+    if(web && !/^https:\/\/[^\s]+$/.test(web)) return say($('oMsg'), 'The website must start with https://');
+    const em = $('oEmail').value.trim();
+    if(em && !/^\S+@\S+\.\S+$/.test(em)) return say($('oMsg'), 'Check the email address.');
+    const patch = {name: $('oName').value.trim() || office.name, tagline: $('oTag').value.trim(), serves: $('oServes').value.trim(), remote: $('oRemote').value === 'true', about: $('oAbout').value.trim(), contact: {...(office.contact || {}), email: em, web}};
+    const {error} = await sb.from('dvm_offices').update(patch).eq('id', office.id);
+    if(error) return say($('oMsg'), fail(error));
+    office = {...office, ...patch}; say($('oMsg'), 'Saved. Your office page shows it now.', true);
+  }
+
+  // ---- needs board
+  async function readNeed(){
+    const text = $('nBody').value.trim(); $('nAlt').innerHTML = ''; needProf = null; $('nPost').disabled = true;
+    if(text.length < 5) return say($('nMsg'), 'Write a few words about what you need.');
+    say($('nMsg'), '');
+    try {
+      const plan = await genie('work', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text})});
+      const opts = [plan.industry, ...(plan.alternatives || [])].filter(Boolean).slice(0, 5);
+      if(!opts.length){ $('nProf').textContent = 'Genie could not tell which professional you need. Add a word like "accountant" or "lawyer".'; return; }
+      const choose = i => { needProf = opts[i]; $('nProf').innerHTML = `For: <b>${esc(needProf.title)}</b>`; $('nPost').disabled = false; };
+      choose(0);
+      if(opts.length > 1){ $('nAlt').innerHTML = '<span class="small muted">Not right? Pick another:</span>' + opts.slice(1).map((o, k) => `<button class="btn sm" data-i="${k+1}">${esc(o.title)}</button>`).join(''); $('nAlt').querySelectorAll('button').forEach(b => b.onclick = () => choose(+b.dataset.i)); }
+    } catch(e) { say($('nMsg'), fail(e)); }
+  }
+  async function postNeed(){
+    if(!needProf) return;
+    $('nPost').disabled = true;
+    const row = {body: $('nBody').value.trim(), profession_code: needProf.code, profession_title: needProf.title, mode: $('nMode').value, place: $('nPlace').value.trim(), by_when: $('nBy').value || null};
+    const {error} = await sb.from('dvm_needs').insert(row);
+    if(error){ $('nPost').disabled = false; return say($('nMsg'), fail(error)); }
+    say($('nMsg'), 'Posted. Matching office agents can see it now, without your name or contact.', true);
+    $('nBody').value = ''; $('nProf').textContent = ''; $('nAlt').innerHTML = ''; needProf = null; loadNeeds();
+  }
+  async function loadNeeds(){
+    const {data:needs, error} = await sb.from('dvm_needs').select('*').order('created_at', {ascending:false}).limit(50);
+    if(error){ $('myNeeds').innerHTML = `<p class="err">${esc(fail(error))}</p>`; return; }
+    if(!needs.length){ $('myNeeds').textContent = 'None yet.'; return; }
+    const ids = needs.map(n => n.id);
+    const {data:offers} = await sb.from('dvm_offers').select('*').in('need_id', ids).neq('status', 'withdrawn');
+    const offIds = [...new Set((offers || []).map(o => o.office_id))];
+    const {data:offs} = offIds.length ? await sb.from('dvm_offices').select('id,name,tagline,profession_title').in('id', offIds) : {data: []};
+    const offMap = Object.fromEntries((offs || []).map(o => [o.id, o]));
+    const now = Date.now();
+    $('myNeeds').innerHTML = needs.map(n => {
+      const os = (offers || []).filter(o => o.need_id === n.id);
+      const live = n.status === 'open' && Date.parse(n.expires_at) > now;
+      const st = n.status === 'matched' ? '<span class="badge ok">Matched</span>' : n.status === 'closed' ? '<span class="badge">Closed</span>' : live ? `<span class="badge">Open until ${new Date(n.expires_at).toLocaleDateString()}</span>` : '<span class="badge">Expired</span>';
+      return `<div class="item"><p>${esc(n.body)}</p><p class="small muted">For ${esc(n.profession_title)} · ${st} · ${os.length} offer${os.length===1?'':'s'}</p>
+        ${os.map(o => { const f = offMap[o.office_id] || {}; return `<div class="item"><b>${esc(f.name || 'An office')}</b> <span class="muted small">${esc(addr(o.office_id))}</span> <a class="small" href="${esc(officeUrl(o.office_id))}">Visit office</a><p>${esc(o.message)}</p>${o.times ? `<p class="small muted">Free: ${esc(o.times)}</p>` : ''}
+          ${o.status === 'picked' ? '<span class="badge ok">You picked this offer. They have your name and email.</span>' : o.status === 'declined' ? '<span class="badge">Not picked</span>' : live ? `<button class="btn sm pri" data-pick="${o.id}">Pick this offer</button>` : ''}</div>`; }).join('')}
+        <div class="row" style="margin-top:6px">${live ? `<button class="btn sm" data-renew="${n.id}">Keep 7 more days</button><button class="btn sm" data-close="${n.id}">Close without picking</button>` : ''}<button class="btn sm" data-del="${n.id}">Delete</button></div></div>`;
+    }).join('');
+    $('myNeeds').querySelectorAll('[data-pick]').forEach(b => b.onclick = async () => {
+      if(!confirm('Pick this offer? Your name and email will be shared with this professional only, and the other offers will be closed.')) return;
+      const {error} = await sb.rpc('dvm_pick_offer', {p_offer: b.dataset.pick}); if(error) alert(fail(error)); loadNeeds(); });
+    $('myNeeds').querySelectorAll('[data-renew]').forEach(b => b.onclick = async () => { await sb.rpc('dvm_renew_need', {p_id: b.dataset.renew}); loadNeeds(); });
+    $('myNeeds').querySelectorAll('[data-close]').forEach(b => b.onclick = async () => { await sb.rpc('dvm_close_need', {p_id: b.dataset.close}); loadNeeds(); });
+    $('myNeeds').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if(!confirm('Delete this need and its offers?')) return; await sb.from('dvm_needs').delete().eq('id', b.dataset.del); loadNeeds(); });
+  }
+
+  // ---- leads (office agent)
+  async function loadLeads(){
+    const {data, error} = await sb.rpc('dvm_leads');
+    if(error){ $('leads').innerHTML = `<p class="err">${esc(fail(error))}</p>`; return; }
+    if(!data || !data.length) $('leads').textContent = `No open needs for ${office ? office.profession_title : 'your profession'} right now.`;
+    else $('leads').innerHTML = `<p class="muted">${data[0].asked_this_week} member${data[0].asked_this_week===1?'':'s'} asked for ${esc(data[0].profession_title)} this week.</p>` + data.map(l => `<div class="item">
+      <p>${l.category_only ? `<i>A member needs ${esc(l.profession_title)}.</i> <span class="muted small">Details stay private for health and legal needs.</span>` : esc(l.summary)}</p>
+      <p class="small muted">${esc({remote:'Remote', in_person:'In person', either:'Remote or in person'}[l.mode])}${l.place ? ' · ' + esc(l.place) : ''}${l.by_when ? ' · by ' + esc(l.by_when) : ''} · ${l.offers} of ${l.max_offers} offers</p>
+      ${l.my_offer ? `<span class="badge${l.my_offer==='picked'?' ok':''}">Your offer: ${esc(l.my_offer)}</span>` : l.offers < l.max_offers ? `<label>Your offer<textarea data-msg="${l.need_id}" maxlength="1000" placeholder="How you can help"></textarea></label><label>Times you're free<input data-times="${l.need_id}" maxlength="300" placeholder="for example Mon to Wed, 10:00 to 16:00 New York time"></label><button class="btn sm pri" data-offer="${l.need_id}">Send offer</button>` : ''}</div>`).join('');
+    $('leads').querySelectorAll('[data-offer]').forEach(b => b.onclick = async () => {
+      const id = b.dataset.offer, msg = document.querySelector(`[data-msg="${id}"]`).value.trim(), times = document.querySelector(`[data-times="${id}"]`).value.trim();
+      if(msg.length < 5) return alert('Write a short offer first.');
+      b.disabled = true; const {error} = await sb.rpc('dvm_make_offer', {p_need: id, p_message: msg, p_times: times}); if(error){ b.disabled = false; return alert(fail(error)); } loadLeads(); });
+    const {data:intros} = await sb.from('dvm_introductions').select('*').eq('pro', me.id).order('created_at', {ascending:false});
+    $('intros').innerHTML = intros && intros.length ? intros.map(i => `<div class="item"><b>${esc(i.member_name || 'A member')}</b> · <a href="mailto:${esc(i.member_email)}">${esc(i.member_email)}</a><p class="small muted">${esc(i.need_body)}</p></div>`).join('') : 'None yet.';
+  }
+
+  // ---- GIP admin
+  async function loadAdmin(){
+    const {data:ps} = await sb.rpc('dvm_partner_stats');
+    $('partners').innerHTML = ps && ps.length ? `<table><tr><th>Partner</th><th>Status</th><th>Joined</th><th>Offices</th><th>Invite link</th></tr>${ps.map(p => `<tr><td>${esc(p.name)} <span class="muted">${esc(p.code)}</span></td><td>${esc(p.status)}</td><td>${p.signups}</td><td>${p.offices}</td><td><button class="btn sm" data-copy="${esc(location.origin + '/members.html?partner=' + p.code)}">Copy link</button></td></tr>`).join('')}</table>` : '<p class="muted small">No partners yet.</p>';
+    $('partners').querySelectorAll('[data-copy]').forEach(b => b.onclick = () => navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied'; }));
+    const {data:st} = await sb.rpc('dvm_stats');
+    $('stats').innerHTML = st && st.length ? `<table><tr><th>Profession</th><th>Members</th><th>Offices</th><th>Needs (7 days)</th><th>Offers</th><th>Matches</th></tr>${st.map(s => `<tr><td>${esc(s.profession_title)}</td><td>${s.members}</td><td>${s.offices}</td><td>${s.needs_7d}</td><td>${s.offers_7d}</td><td>${s.matches_7d}</td></tr>`).join('')}</table>` : 'No activity yet.';
+  }
+  async function savePartner(){
+    const code = $('pCode').value.trim().toUpperCase();
+    if(!/^[A-Z0-9][A-Z0-9-]{2,23}$/.test(code)) return say($('pMsg'), 'Use 3 to 24 letters, numbers or dashes.');
+    const {error} = await sb.from('dvm_partners').upsert({code, name: $('pName').value.trim(), kind: $('pKind').value, profession: $('pProf').value.trim(), member_offer: $('pOffer').value.trim(), status: $('pStatus').value});
+    if(error) return say($('pMsg'), fail(error));
+    say($('pMsg'), 'Saved.', true); loadAdmin();
+  }
+
+  $('profFind').onclick = findProfession; $('profQ').onkeydown = e => { if(e.key === 'Enter') findProfession(); };
+  $('offOpen').onclick = openOffice; $('oSave').onclick = saveOffice;
+  $('offCopy').onclick = () => navigator.clipboard.writeText(officeUrl(office.id)).then(() => { $('offCopy').textContent = 'Copied'; });
+  $('nRead').onclick = readNeed; $('nPost').onclick = postNeed; $('nBody').oninput = () => { needProf = null; $('nPost').disabled = true; };
+  $('pSave').onclick = savePartner;
+  $('out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  load().catch(e => { document.querySelector('main').insertAdjacentHTML('beforeend', `<p class="err">${esc(fail(e))}</p>`); });
+})();
+</script>
+</body>
+</html>

@@ -33,9 +33,32 @@ function local() {
     canManage: o => true,
   };
 }
+// Member offices opened from digitalvalley.space/members.html live in Digital Valley's database (table dvm_offices,
+// public read). Merged into the list so their office pages and bookings work wherever the street is opened.
+const DVM = { url: "https://gpvobpwqqyvnpunbokvd.supabase.co", key: "sb_publishable_vUbTYqatYuQfe_uWD3GfIA_jRJkWvYd" };
+const COLORS = ["#c9a227", "#5aa9e6", "#7bd389", "#e07a5f", "#b388eb", "#4ecdc4"];
+export const dvmToOffice = r => ({ id: r.id, floor: +String(r.id).slice(3, 5), status: "active", dvm: true, member: r.member,
+  name: r.name, tagline: r.tagline || r.profession_title, about: r.about || `${r.name} is a member office in The Fifth Spire. Profession: ${r.profession_title}.`,
+  profession: r.profession_title, serves: r.serves, remote: r.remote, hours: r.hours, contact: { email: (r.contact || {}).email || "", phone: (r.contact || {}).phone || "", web: (r.contact || {}).web || "" },
+  decisions: r.decisions || {}, color: COLORS[parseInt(String(r.id).slice(3), 10) % COLORS.length] });
+let dvmCache = null;
+export async function dvmOffices() {
+  if (dvmCache && Date.now() - dvmCache.t < 60000) return dvmCache.list;
+  try {
+    const r = await fetch(`${DVM.url}/rest/v1/dvm_offices?select=id,member,name,tagline,about,serves,remote,hours,contact,decisions,profession_title&status=eq.active&limit=2000`, { headers: { apikey: DVM.key } });
+    const list = r.ok ? (await r.json()).map(dvmToOffice) : [];
+    dvmCache = { t: Date.now(), list }; return list;
+  } catch { return []; }
+}
+function withMembers(api) {
+  if (api.__dvm) return api;
+  const base = api.list.bind(api);
+  return { ...api, __dvm: true, async list() { const own = await base(); const out = { ...own }; for (const o of await dvmOffices()) if (!out[o.id]) out[o.id] = o; return out; },
+    canManage: o => (o && o.dvm ? !!api.shared && o.member === (api.me() || {}).id : api.canManage(o)) };
+}
 export function officesAPI() {
-  try { const p = window.parent !== window && window.parent.__dvOffices; if (p) return p; } catch {}
-  return local();
+  try { const p = window.parent !== window && window.parent.__dvOffices; if (p) return p.__dvm ? p : withMembers(p); } catch {}
+  return withMembers(local());
 }
 // Free meeting slots for the next `days` days (local time), minus booked ones.
 export function slotsFor(o, bookings, days = 10) {

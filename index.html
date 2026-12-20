@@ -514,6 +514,7 @@ body .ng-m button:hover,body .ng-m button.on{background:rgba(61,139,255,.18)}
 <div id="fade"></div>
 <div id="loader"><div class="in"><div class="mark"></div><h1>Digital Valley</h1><p style="color:#d9b45a;font:600 14px Inter,sans-serif;letter-spacing:.08em;margin:0 0 8px">ONE UNIVERSE · 1,000 PLANETS · ONE CONNECTED HUMANITY</p><p id="lstep">Preparing the Milky Way…</p><div id="bar"><i id="bari"></i></div></div></div>
 
+<script src="lib/dv-members.js" defer></script>
 <script src="lib/playcanvas.min.js"></script>
 <script src="lib/qrcode.min.js"></script>
 <script>
@@ -3057,7 +3058,6 @@ async function initPlatform(){
       else MP.backend = 'signed-out';
     }catch(e){ console.warn('backend', e); MP.backend = 'offline'; }
     accountUI(); if(window.DVB) DVB.auth.onRecovery(()=>openAccount('newpw'));
-    loadScript('lib/dv-members.js').catch(e=>console.warn('members', e));
     if(!MP.db){ updateOnline(); return; }
   } else { updateOnline(); return; }
   if(MP.user){ try{ MP.myId = await MP.user.id(); MP.isAdmin = !!(await MP.user.canEdit()); }catch(e){} }
