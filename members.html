@@ -47,7 +47,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
     <h1>Your Digital Valley membership</h1>
     <p class="muted">One free Digital Valley account opens Digital Bricks Studio with a 7-day free trial, your own office in The Fifth Spire, and the needs board, where members post what they need and professionals offer help.</p>
     <p id="invite" class="hidden"></p>
-    <div class="row"><a class="btn pri" href="/?account=signup&amp;next=%2Fmembers.html">Join Digital Valley free</a><a class="btn" href="/?account=signin&amp;next=%2Fmembers.html">Sign in</a></div>
+    <div class="row" role="tablist"><button class="btn pri" id="tabUp" role="tab">Join Digital Valley free</button><button class="btn" id="tabIn" role="tab">Sign in</button></div>
+    <form id="auth" class="grid2" style="margin-top:12px" novalidate>
+      <label id="aNameL">Your name<input id="aName" maxlength="60" autocomplete="name"></label>
+      <label>Email<input id="aEmail" type="email" autocomplete="email" inputmode="email"></label>
+      <label id="aPwL">Password<input id="aPw" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>
+      <div class="row" style="align-self:end"><button class="btn pri" id="aGo" type="submit">Create my account</button><a href="#" id="aReset" class="small hidden">Forgot your password?</a></div>
+    </form>
+    <p class="small" id="aMsg" role="status"></p>
+    <p class="small muted">By joining you accept the Digital Valley Constitution and conduct rules.</p>
   </section>
 
   <div id="signedIn" class="hidden" style="display:grid;gap:18px">
@@ -159,9 +167,40 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
     if(data){ const el = $('invite'); el.classList.remove('hidden'); el.innerHTML = `You were invited by <b>${esc(data.name)}</b>.${data.member_offer ? ' ' + esc(data.member_offer) : ''}`; }
   }
 
+  // Where to go after signing in (the studio sends people here with ?next=/digitalbricksplatform/).
+  const safeNext = p => typeof p === 'string' && /^\/digitalbricksplatform(\/[\w\-./?=&%#]*)?$/.test(p) ? p : null;
+  const qs = new URLSearchParams(location.search);
+  if(safeNext(qs.get('next'))) try { localStorage.setItem('dv_next', JSON.stringify({p: qs.get('next'), t: Date.now()})); } catch(e) {}
+  const storedNext = () => { try { const v = JSON.parse(localStorage.getItem('dv_next') || 'null'); return v && Date.now() - v.t < 3600e3 ? safeNext(v.p) : null; } catch(e) { return null; } };
+  let mode = qs.get('mode') === 'signin' ? 'in' : 'up';
+  function setMode(m){ mode = m; const up = m === 'up', rs = m === 'reset';
+    $('aNameL').classList.toggle('hidden', !up); $('aPwL').classList.toggle('hidden', rs); $('aReset').classList.toggle('hidden', m !== 'in');
+    $('aPw').autocomplete = up ? 'new-password' : 'current-password';
+    $('aGo').textContent = up ? 'Create my account' : rs ? 'Send reset link' : 'Sign in';
+    $('tabUp').className = 'btn' + (up ? ' pri' : ''); $('tabIn').className = 'btn' + (up ? '' : ' pri'); say($('aMsg'), ''); }
+  $('tabUp').onclick = () => setMode('up'); $('tabIn').onclick = () => setMode('in');
+  $('aReset').onclick = e => { e.preventDefault(); setMode('reset'); };
+  $('auth').onsubmit = async e => { e.preventDefault();
+    const em = $('aEmail').value.trim(), pw = $('aPw').value, nm = $('aName').value.trim();
+    if(!/^\S+@\S+\.\S+$/.test(em)) return say($('aMsg'), 'Please enter a valid email address.');
+    if(mode === 'up' && !nm) return say($('aMsg'), 'Please enter your name.');
+    if(mode === 'up' && pw.length < 8) return say($('aMsg'), 'Use at least 8 characters for your password.');
+    if(mode === 'in' && !pw) return say($('aMsg'), 'Please enter your password.');
+    $('aGo').disabled = true;
+    try {
+      if(mode === 'up'){ const {data, error} = await sb.auth.signUp({email: em, password: pw, options: {data: {name: nm}, emailRedirectTo: location.origin + '/members.html'}}); if(error) throw error;
+        if(data.session) return afterSignIn(); say($('aMsg'), 'Almost done: open the confirmation email we sent you. It brings you back here, signed in.', true); }
+      else if(mode === 'reset'){ const {error} = await sb.auth.resetPasswordForEmail(em, {redirectTo: location.origin + '/'}); if(error) throw error; say($('aMsg'), 'If that email has an account, a reset link is on its way.', true); }
+      else { const {error} = await sb.auth.signInWithPassword({email: em, password: pw}); if(error) throw error; return afterSignIn(); }
+    } catch(err) { const m = fail(err); say($('aMsg'), /invalid login/i.test(m) ? 'That email and password do not match.' : /already registered/i.test(m) ? 'An account with this email already exists. Sign in instead.' : /not confirmed/i.test(m) ? 'Please confirm your email first: open the link we sent you.' : m); }
+    $('aGo').disabled = false; };
+  function afterSignIn(){ const n = storedNext(); if(n){ try { localStorage.removeItem('dv_next'); } catch(e) {} location.replace(n); return; } location.reload(); }
+  setMode(mode);
+
   async function load(){
     const {data:{session}} = await sb.auth.getSession();
     if(!session){ $('signedOut').classList.remove('hidden'); $('signedIn').classList.add('hidden'); showInvite(); return; }
+    if(storedNext()) return afterSignIn();
     me = session.user; $('signedOut').classList.add('hidden'); $('signedIn').classList.remove('hidden'); $('out').classList.remove('hidden');
     const name = (me.user_metadata && me.user_metadata.name) || me.email.split('@')[0];
     $('hello').textContent = `Welcome, ${name}`;
