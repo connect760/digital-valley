@@ -29,6 +29,16 @@
             }
           ]
         }
+      ],
+      "rewrites": [
+        {
+          "source": "/academy",
+          "destination": "/knowledgeverse/index.html"
+        },
+        {
+          "source": "/academy/",
+          "destination": "/knowledgeverse/index.html"
+        }
       ]
     },
     "promoters": {
@@ -121,20 +131,6 @@
       "source": "/promoter/(.*)",
       "destination": {
         "service": "promoters"
-      }
-    },
-    {
-      "source": "/academy",
-      "destination": {
-        "service": "site",
-        "path": "/knowledgeverse/index.html"
-      }
-    },
-    {
-      "source": "/academy/",
-      "destination": {
-        "service": "site",
-        "path": "/knowledgeverse/index.html"
       }
     },
     {
