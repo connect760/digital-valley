@@ -124,6 +124,20 @@
       }
     },
     {
+      "source": "/academy",
+      "destination": {
+        "service": "site",
+        "path": "/knowledgeverse/index.html"
+      }
+    },
+    {
+      "source": "/academy/",
+      "destination": {
+        "service": "site",
+        "path": "/knowledgeverse/index.html"
+      }
+    },
+    {
       "source": "/(.*)",
       "destination": {
         "service": "site"
