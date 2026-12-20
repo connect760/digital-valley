@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Valley Milky Way — Media Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#070b18;--panel:#10182b;--line:#24304d;--text:#eef3ff;--muted:#a9b6d1;--accent:#9b8cff;--cyan:#67d8ef}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#25306a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:36px 20px 70px}.eyebrow{color:var(--cyan);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:700}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.02;margin:12px 0}h2{font-size:20px;margin:0 0 14px}.sub{color:var(--muted);max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:24px 0}.card{background:linear-gradient(145deg,#141e37,#0e1528);border:1px solid var(--line);border-radius:18px;padding:20px}
+.stat{font-size:26px;font-weight:750}.muted{color:var(--muted)}.pill{display:inline-block;border:1px solid #4b477e;border-radius:999px;padding:4px 10px;color:#d5ceff;font-size:12px}
+a{color:#bcb3ff}.btn{display:inline-block;background:#8b7cf6;color:#090d1d;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:750;margin:6px 8px 0 0}
+li{margin:8px 0}.script{white-space:pre-wrap;background:#090f20;border:1px solid var(--line);padding:16px;border-radius:12px;color:#dce6ff}
+footer{margin-top:26px;color:#8492ae;font-size:12px}
+</style></head>
+<body><main>
+<div class="eyebrow">Digital Valley · Media Operations</div>
+<h1>Milky Way<br>Media Studio</h1>
+<p class="sub">The production and publishing control room for the official Digital Valley Milky Way YouTube channel. This first release defines the launch package and integration checklist; automatic uploads activate after Google OAuth and media-rendering credentials are configured.</p>
+<p><span class="pill">Channel: @DigitalValleyMilkyWay</span> <span class="pill">Policy: automatic publishing</span></p>
+<div class="grid">
+<section class="card"><div class="eyebrow">Channel</div><div class="stat">Connected identity</div><p class="muted">Target channel is configured. Google account authorization is still required before this application can upload.</p><a class="btn" href="https://www.youtube.com/@DigitalValleyMilkyWay" target="_blank" rel="noopener">Open channel</a><a class="btn" href="https://studio.youtube.com/" target="_blank" rel="noopener">YouTube Studio</a></section>
+<section class="card"><div class="eyebrow">First production</div><div class="stat">Welcome to Digital Valley</div><p class="muted">90-second cinematic introduction · English AI narration · private test upload first.</p><span class="pill">Production 001</span></section>
+<section class="card"><div class="eyebrow">Publishing state</div><div class="stat">Setup required</div><p class="muted">No YouTube OAuth client or persistent channel authorization is configured in the Vercel project yet. No upload has been attempted.</p><span class="pill">Private test is the first target</span></section>
+</div>
+<section class="card"><h2>Automatic production pipeline</h2><ol>
+<li>Take the approved Digital Valley message and generate a shot-by-shot script.</li>
+<li>Generate licensed AI narration and original cinematic visuals.</li>
+<li>Render a 16:9 video with subtitles, music cleared for YouTube, and branded end card.</li>
+<li>Run automated checks: duration, audio, black frames, metadata, rights and duplicate detection.</li>
+<li>Upload as <b>private</b> for the first test; confirm the returned YouTube video ID and processing state.</li>
+<li>After the test passes, the configured policy can publish future approved-by-policy productions automatically.</li>
+</ol></section>
+<section class="card"><h2>Production 001 — narration</h2>
+<div class="script">Imagine a world without borders.
+
+A world where ideas travel freely, where knowledge connects people, and where opportunities are not limited by geography.
+
+Welcome to Digital Valley.
+
+A global digital ecosystem designed to connect people, businesses, researchers, educators, creators and institutions.
+
+Here, businesses can discover new opportunities. Researchers can exchange knowledge. Creators can build communities. And people from different parts of the world can collaborate, innovate and create together.
+
+We believe the future belongs to those who can connect intelligence, imagination and human potential.
+
+Artificial intelligence. Science. Education. Digital commerce. Research. Entrepreneurship.
+
+Different worlds. One connected ecosystem.
+
+Digital Valley is building a place where these worlds can meet, interact and grow.
+
+Not confined by physical borders, but connected through shared ideas and possibilities.
+
+This is more than a digital destination.
+
+It is an invitation to participate in the future.
+
+Explore. Connect. Create.
+
+Welcome to Digital Valley Milky Way.
+
+One Digital Universe. Unlimited Possibilities.</div></section>
+<section class="card"><h2>Integration checklist</h2><ul>
+<li>Google Cloud project with YouTube Data API v3 enabled.</li>
+<li>OAuth consent screen configured and authorized Google account added if the app is in testing.</li>
+<li>OAuth web client ID and client secret stored as Vercel encrypted environment variables.</li>
+<li>Persistent encrypted refresh-token storage and a restricted admin identity.</li>
+<li>Video rendering provider and AI narration credentials configured.</li>
+<li>Upload test with privacyStatus=private; verify video processing and channel ownership.</li>
+</ul><p class="muted">Required YouTube permission: https://www.googleapis.com/auth/youtube.upload. Never paste client secrets or refresh tokens into chat or browser source.</p><a class="btn" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Enable YouTube API</a><a class="btn" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">OAuth credentials</a></section>
+<footer>Digital Valley Milky Way · Media Studio V0.1 · No video has been uploaded by this preview.</footer>
+</main></body></html>
