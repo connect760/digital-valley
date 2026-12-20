@@ -55,7 +55,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
       <div class="row" style="align-self:end"><button class="btn pri" id="aGo" type="submit">Create my account</button><a href="#" id="aReset" class="small hidden">Forgot your password?</a></div>
     </form>
     <p class="small" id="aMsg" role="status"></p>
-    <p class="small muted">By joining you accept the Digital Valley Constitution and conduct rules.</p>
+    <p class="small muted" id="aTerms">By joining you accept the Digital Valley Constitution and conduct rules.</p>
   </section>
 
   <div id="signedIn" class="hidden" style="display:grid;gap:18px">
@@ -176,6 +176,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
   function setMode(m){ mode = m; const up = m === 'up', rs = m === 'reset';
     $('aNameL').classList.toggle('hidden', !up); $('aPwL').classList.toggle('hidden', rs); $('aReset').classList.toggle('hidden', m !== 'in');
     $('aPw').autocomplete = up ? 'new-password' : 'current-password';
+    $('aPw').placeholder = up ? 'At least 8 characters' : 'Your password'; $('aTerms').classList.toggle('hidden', !up);
     $('aGo').textContent = up ? 'Create my account' : rs ? 'Send reset link' : 'Sign in';
     $('tabUp').className = 'btn' + (up ? ' pri' : ''); $('tabIn').className = 'btn' + (up ? '' : ' pri'); say($('aMsg'), ''); }
   $('tabUp').onclick = () => setMode('up'); $('tabIn').onclick = () => setMode('in');
