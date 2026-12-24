@@ -24,8 +24,8 @@ async function startStandaloneServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
+    const distDir = path.resolve(__dirname, 'dist/digitalcommercesquare');
+    app.use('/digitalcommercesquare', express.static(distDir));
     app.get('*', (_req, res) => {
       const indexHtml = path.join(distDir, 'index.html');
       if (fs.existsSync(indexHtml)) {

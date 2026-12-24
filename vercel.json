@@ -54,16 +54,23 @@
     "commerce": {
       "root": "commerce/",
       "framework": "vite",
+      "outputDirectory": "dist",
       "rewrites": [
         {
-          "source": "/api/(.*)",
-          "destination": "/api/index"
+          "source": "/digitalcommercesquare/((?!assets/).*)",
+          "destination": "/digitalcommercesquare/index.html"
         },
         {
-          "source": "/((?!api/).*)",
-          "destination": "/index.html"
+          "source": "/digitalcommercesquare",
+          "destination": "/digitalcommercesquare/index.html"
         }
       ]
+    },
+    "commerce-api": {
+      "root": "commerce/",
+      "framework": "express",
+      "entrypoint": "api/index.ts",
+      "buildCommand": "npx tsc --noEmit"
     }
   },
   "redirects": [
@@ -110,17 +117,21 @@
       "destination": "https://digital-bricks-studio.vercel.app/digitalbricksplatform/$1"
     },
     {
+      "source": "/digitalcommercesquare/api/(.*)",
+      "destination": {
+        "service": "commerce-api"
+      }
+    },
+    {
       "source": "/digitalcommercesquare",
       "destination": {
-        "service": "commerce",
-        "path": "/"
+        "service": "commerce"
       }
     },
     {
       "source": "/digitalcommercesquare/(.*)",
       "destination": {
-        "service": "commerce",
-        "path": "/$1"
+        "service": "commerce"
       }
     },
     {
