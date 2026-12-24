@@ -272,7 +272,7 @@ h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1
   <div id="lobbyArt" aria-hidden="true"></div>
   <div class="lobbyUI">
     <div class="lbrand"><div class="orb" aria-hidden="true"></div><div><b>DIGITAL VALLEY ACADEMY</b><small>ONLINE SCHOOL · GRADES 1–11</small></div></div>
-    <a href="/" style="position:absolute;right:20px;top:16px;z-index:3;color:inherit;padding:8px 0">← Digital Valley home</a>
+    <a href="/" style="position:absolute;right:20px;top:16px;z-index:3;color:inherit;padding:8px 0">← <span class="dvh">Digital Valley</span> Home</a><style>@media(max-width:700px){.dvh{display:none}}</style>
     <div class="lcard">
       <span class="kicker">Digital Valley Academy · United States curriculum</span>
       <h2>Explore. Learn. Experience. Discover.</h2>
@@ -1139,7 +1139,7 @@ function memberUI(){ const box = $('#memberBox'); if(!box) return; box.hidden = 
   if(!SRV) return;
   if(MEMBER){ box.innerHTML = `<span>Signed in as <b>${esc(MEMBER.email)}</b>${SRV.ai || SRV.voice ? ` · ${[SRV.ai && 'live AI teachers', SRV.voice && 'natural voices'].filter(Boolean).join(' and ')} are on` : ''}.</span><button type="button" class="btn sm" id="signOut">Sign out</button>`;
     $('#signOut').onclick = async ()=>{ await DVB.auth.signOut(); location.reload(); }; return; }
-  box.innerHTML = `<b>Sign in with your Digital Valley account</b><span>Members get live AI teachers and natural teacher voices.</span>
+  box.innerHTML = `<b>Sign in with your Digital Valley account</b><span>${SRV.ai || SRV.voice ? 'Members get live AI teachers and natural teacher voices.' : 'All built-in lessons are open without an account. Members can also set up child profiles.'}</span>
     <div class="mrow"><input id="mEmail" type="email" autocomplete="email" placeholder="Email" aria-label="Email"><input id="mPass" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><button type="button" class="btn" id="mGo">Sign in</button></div>
     <span class="err" id="mErr" role="alert"></span><a href="${BASE || '/'}" class="hint" style="color:#8fe9ff">No account yet? Create one free on Digital Valley</a>`;
   $('#mGo').onclick = async ()=>{ const em = $('#mEmail').value.trim(), pw = $('#mPass').value; if(!em || !pw){ $('#mErr').textContent = 'Enter your email and password.'; return; }

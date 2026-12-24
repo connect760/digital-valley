@@ -17,7 +17,10 @@ Each lesson and each spoken line is created once and then shared by every studen
 1. In Supabase: **Project Settings → API Keys** and copy the **secret / service_role** key.
 2. In Vercel add `SUPABASE_SERVICE_ROLE_KEY` with that key. (It stays on the server; never share it.)
 
-## 4. Redeploy
+## 4. Allow paid services
+Both services above cost money. The site ignores their keys until you add `DV_PAID_AI` = `on` in Vercel.
+
+## 5. Redeploy
 Vercel → Deployments → latest → **Redeploy**. Open `/knowledgeverse/`, sign in with your Digital Valley account,
 and the badge should read "Live AI teachers (Claude)", with natural voices in every classroom.
 
