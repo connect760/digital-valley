@@ -746,7 +746,7 @@ export const INITIAL_NETWORK_INVITES: NetworkInviteCode[] = [
     code: 'GIP-FX04P-207QR',
     recipientCompany: 'Helvetia Global Currency & Bullion Desk',
     recipientContact: 'clearing@helvetiafx.example',
-    targetUse: 'District N Meridian Solar Gate Exchange Suite (184,616 sq. ft.)',
+    targetUse: 'District N Digital Commerce Square Exchange Suite (184,616 sq. ft.)',
     invitedBySioCode: 'GIP-SIO-US-PA-0004',
     status: 'Joined Network',
     createdAt: '2026-12-11',

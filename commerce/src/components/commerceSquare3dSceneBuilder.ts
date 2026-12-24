@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import {
   COMMERCE_TRANSECTS,
   GATE_LANDMARKS,
@@ -16,6 +17,15 @@ import type {
   SioBusinessSession,
   SpaceStatus,
 } from '../types';
+import {
+  generateBarkPbr,
+  generateBrushedMetalMaps,
+  generateFacadePbrSet,
+  generateGranitePbr,
+  generateLuxuryPromenadePbr,
+  generateTravertinePbr,
+  generateTurfMaps,
+} from './pbrTextureGenerator';
 
 export type SelectableMapItem =
   | {
@@ -63,7 +73,7 @@ export interface SceneLayerGroups {
     offset: number;
   }>;
   texturesToDispose: THREE.Texture[];
-  waterMat: THREE.MeshStandardMaterial;
+  waterMat: THREE.MeshPhysicalMaterial;
   skyDomeMat: THREE.ShaderMaterial;
   starsPoints: THREE.Points;
   conservatoryGoldMat: THREE.MeshPhysicalMaterial;
@@ -625,7 +635,7 @@ function createTowerLabelTexture(code: string, maxAnisotropy: number): THREE.Can
 
 function createGateBannerTexture(
   title: string,
-  subtitle: string,
+  subtitle: string | undefined,
   maxAnisotropy: number,
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
@@ -641,11 +651,16 @@ function createGateBannerTexture(
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#F3D89B';
-    ctx.font = '800 36px "Montserrat", sans-serif';
-    ctx.fillText(title, 340, 44);
-    ctx.fillStyle = '#38F2FF';
-    ctx.font = '600 18px "Montserrat", sans-serif';
-    ctx.fillText(subtitle, 340, 88);
+    if (subtitle && subtitle.trim().length > 0) {
+      ctx.font = '800 36px "Montserrat", sans-serif';
+      ctx.fillText(title, 340, 44);
+      ctx.fillStyle = '#38F2FF';
+      ctx.font = '600 18px "Montserrat", sans-serif';
+      ctx.fillText(subtitle, 340, 88);
+    } else {
+      ctx.font = '800 40px "Montserrat", sans-serif';
+      ctx.fillText(title, 340, 61);
+    }
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -974,6 +989,126 @@ function createDistrictLetterMedallionTexture(letter: string, maxAnisotropy: num
  * recessed bronze colonnade arcade, curved glass atrium with arched champagne ribs, green rooftop garden,
  * thematic sculptural crown, and crisp readable District Crest totem.
  */
+/**
+ * Generates merged 3D multi-branch tree wood geometry (root-flared trunk + primary & secondary limbs)
+ * and irregular multi-lobed volumetric 3D foliage clusters positioned at each branch tip.
+ * Zero flat planes, zero lollipop single spheres, renders hundreds of trees in 2 draw calls.
+ */
+function buildOrganicTreeGeometries(): {
+  woodGeo: THREE.BufferGeometry;
+  foliageGeo: THREE.BufferGeometry;
+} {
+  const woodParts: THREE.BufferGeometry[] = [];
+  const leafParts: THREE.BufferGeometry[] = [];
+
+  const pushNormGeo = (target: THREE.BufferGeometry[], raw: THREE.BufferGeometry) => {
+    const g = raw.index ? raw.toNonIndexed() : raw.clone();
+    if (!g.attributes.normal) g.computeVertexNormals();
+    if (!g.attributes.uv) {
+      const count = g.attributes.position.count;
+      g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(count * 2), 2));
+    }
+    target.push(g);
+    raw.dispose();
+  };
+
+  // Root-flared tapered main trunk (pivoted at bottom y = 0)
+  const trunk = new THREE.CylinderGeometry(0.16, 0.34, 2.25, 9, 3);
+  trunk.translate(0, 1.125, 0);
+  pushNormGeo(woodParts, trunk);
+
+  // Subtle surface buttress roots gripping travertine planter / turf
+  for (let r = 0; r < 4; r++) {
+    const ang = (r / 4) * Math.PI * 2 + 0.3;
+    const root = new THREE.CylinderGeometry(0.08, 0.14, 0.55, 6);
+    root.rotateZ(0.88);
+    root.rotateY(ang);
+    root.translate(Math.cos(ang) * 0.22, 0.16, Math.sin(ang) * 0.22);
+    pushNormGeo(woodParts, root);
+  }
+
+  // 5 asymmetric angled primary boughs + branch-tip organic multi-lobed foliage clusters
+  const branchTips: Array<{ pos: THREE.Vector3; rad: number }> = [
+    { pos: new THREE.Vector3(0, 3.85, 0), rad: 1.05 },
+  ];
+  const branchSpecs = [
+    { yaw: 0.2, tilt: 0.58, len: 1.65, yStart: 1.85, rad: 0.92 },
+    { yaw: 1.48, tilt: 0.68, len: 1.72, yStart: 1.72, rad: 0.88 },
+    { yaw: 2.74, tilt: 0.52, len: 1.55, yStart: 1.98, rad: 0.85 },
+    { yaw: 4.02, tilt: 0.64, len: 1.68, yStart: 1.78, rad: 0.94 },
+    { yaw: 5.26, tilt: 0.48, len: 1.45, yStart: 2.05, rad: 0.8 },
+  ];
+
+  const up = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i < branchSpecs.length; i++) {
+    const b = branchSpecs[i];
+    const dir = new THREE.Vector3(
+      Math.cos(b.yaw) * Math.sin(b.tilt),
+      Math.cos(b.tilt),
+      Math.sin(b.yaw) * Math.sin(b.tilt),
+    ).normalize();
+    const start = new THREE.Vector3(0, b.yStart, 0);
+    const end = start.clone().addScaledVector(dir, b.len);
+    const mid = start.clone().addScaledVector(dir, b.len * 0.5);
+
+    const limb = new THREE.CylinderGeometry(0.055, 0.13, b.len, 7);
+    const quat = new THREE.Quaternion().setFromUnitVectors(up, dir);
+    limb.applyQuaternion(quat);
+    limb.translate(mid.x, mid.y, mid.z);
+    pushNormGeo(woodParts, limb);
+
+    branchTips.push({ pos: end, rad: b.rad });
+
+    // Secondary twig forking upward for realistic crown silhouette
+    const subYaw = b.yaw + (i % 2 === 0 ? 0.55 : -0.55);
+    const subTilt = Math.max(0.25, b.tilt - 0.28);
+    const subDir = new THREE.Vector3(
+      Math.cos(subYaw) * Math.sin(subTilt),
+      Math.cos(subTilt),
+      Math.sin(subYaw) * Math.sin(subTilt),
+    ).normalize();
+    const subStart = start.clone().addScaledVector(dir, b.len * 0.52);
+    const subLen = b.len * 0.58;
+    const subMid = subStart.clone().addScaledVector(subDir, subLen * 0.5);
+    const subEnd = subStart.clone().addScaledVector(subDir, subLen);
+    const subLimb = new THREE.CylinderGeometry(0.032, 0.06, subLen, 6);
+    subLimb.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, subDir));
+    subLimb.translate(subMid.x, subMid.y, subMid.z);
+    pushNormGeo(woodParts, subLimb);
+    branchTips.push({ pos: subEnd, rad: b.rad * 0.72 });
+  }
+
+  // Organic perturbed 3D foliage sub-clusters at every branch tip (no flat cards, no perfect spheres)
+  branchTips.forEach((tip, tIdx) => {
+    const cluster = new THREE.DodecahedronGeometry(tip.rad, 1);
+    const pos = cluster.attributes.position;
+    for (let v = 0; v < pos.count; v++) {
+      const vx = pos.getX(v);
+      const vy = pos.getY(v);
+      const vz = pos.getZ(v);
+      const n =
+        1.0 +
+        0.16 * Math.sin(vx * 3.1 + tIdx * 1.7) +
+        0.14 * Math.cos(vz * 2.9 - tIdx * 1.1) +
+        0.08 * Math.sin(vy * 4.3);
+      pos.setXYZ(v, vx * n * 1.12, vy * n * 0.78, vz * n * 1.08);
+    }
+    cluster.translate(tip.pos.x, tip.pos.y + 0.14, tip.pos.z);
+    cluster.computeVertexNormals();
+    pushNormGeo(leafParts, cluster);
+  });
+
+  const woodGeo = mergeGeometries(woodParts, false);
+  const foliageGeo = mergeGeometries(leafParts, false);
+  woodParts.forEach((g) => g.dispose());
+  leafParts.forEach((g) => g.dispose());
+
+  if (!woodGeo || !foliageGeo) {
+    throw new Error('Failed to merge procedural 3D tree geometries');
+  }
+  return { woodGeo, foliageGeo };
+}
+
 function buildDistrictPavilionGroup(params: {
   lot: MappedDistrictLot3D;
   hasSio: boolean;
@@ -1034,17 +1169,106 @@ function buildDistrictPavilionGroup(params: {
     lotGroup.add(step);
   }
 
-  // 2. Ground-Floor Flagship Colonnade Arcade (y = 0.56 .. 2.35)
+  // 2. Ground-Floor Flagship Colonnade Arcade (recessed behind genuine 3D storefront glazing!)
+  const recessedInteriorMat = new THREE.MeshStandardMaterial({
+    color: 0x3b2c1d,
+    emissive: 0xdca85c,
+    emissiveIntensity: 0.42,
+    roughness: 0.65,
+    metalness: 0.08,
+  });
+  signageMats.push(recessedInteriorMat);
+
   const groundHall = new THREE.Mesh(
-    new THREE.BoxGeometry(lot.width * 0.92, 1.82, lot.depth * 0.86),
+    new THREE.BoxGeometry(lot.width * 0.72, 1.88, lot.depth * 0.86),
     podiumFacadeMat,
   );
-  groundHall.position.set(mirrorSign * 0.35, 1.47, 0);
+  groundHall.position.set(mirrorSign * 3.8, 1.5, 0);
   groundHall.castShadow = true;
   groundHall.receiveShadow = true;
   lotGroup.add(groundHall);
 
-  // Crisp Champagne-Gold Colonnade Piers flanking North/South Facades symmetrically
+  // Recessed warm-lit luxury boutique interior cavity behind real 3D transparent glass windows
+  const frontFaceX = innerEdgeX + mirrorSign * 0.45;
+  const interiorBackWall = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, 1.86, lot.depth * 0.84),
+    recessedInteriorMat,
+  );
+  interiorBackWall.position.set(frontFaceX + mirrorSign * 2.95, 1.49, 0);
+  lotGroup.add(interiorBackWall);
+
+  // Real 3D storefront display plinths & minimalist sculpture accents inside the recessed glass bay
+  const plinthMat = travertineDeckMat;
+  for (const dz of [-lot.depth * 0.27, lot.depth * 0.27]) {
+    const displayPlinth = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.56, 0.85), plinthMat);
+    displayPlinth.position.set(frontFaceX + mirrorSign * 0.82, 0.84, dz);
+    lotGroup.add(displayPlinth);
+    const displaySculpture = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 1), goldTrimMat);
+    displaySculpture.position.set(frontFaceX + mirrorSign * 0.82, 1.38, dz);
+    lotGroup.add(displaySculpture);
+  }
+
+  // Genuine 3D transparent low-iron reflective storefront glass panes (left & right of grand double doors)
+  const bayWidth = lot.depth * 0.3;
+  for (const dz of [-lot.depth * 0.26, lot.depth * 0.26]) {
+    const glassPane = new THREE.Mesh(
+      new THREE.BoxGeometry(0.08, 1.72, bayWidth),
+      conservatoryTealMat,
+    );
+    glassPane.position.set(frontFaceX + mirrorSign * 0.08, 1.42, dz);
+    lotGroup.add(glassPane);
+  }
+
+  // Vertical brushed-bronze structural mullions & horizontal transom rail framing every storefront bay
+  const mullionPositionsZ = [-lot.depth * 0.41, -lot.depth * 0.26, -lot.depth * 0.11, lot.depth * 0.11, lot.depth * 0.26, lot.depth * 0.41];
+  for (const mz of mullionPositionsZ) {
+    const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.88, 0.12), goldTrimMat);
+    mullion.position.set(frontFaceX, 1.5, mz);
+    mullion.castShadow = true;
+    lotGroup.add(mullion);
+  }
+  const transom = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.14, lot.depth * 0.84), goldTrimMat);
+  transom.position.set(frontFaceX, 2.38, 0);
+  lotGroup.add(transom);
+
+  // Grand double-door entrance portal with protruding travertine architrave & brushed-brass push-bars
+  for (const doorSide of [-1, 1]) {
+    const doorPane = new THREE.Mesh(
+      new THREE.BoxGeometry(0.1, 1.78, 0.88),
+      conservatoryGoldMat,
+    );
+    doorPane.position.set(frontFaceX + mirrorSign * 0.06, 1.45, doorSide * 0.48);
+    lotGroup.add(doorPane);
+
+    const handleBar = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.025, 0.025, 0.72, 8),
+      goldTrimMat,
+    );
+    handleBar.position.set(frontFaceX - mirrorSign * 0.04, 1.32, doorSide * 0.14);
+    lotGroup.add(handleBar);
+  }
+  for (const frameZ of [-1.05, 1.05]) {
+    const doorJamb = new THREE.Mesh(new THREE.BoxGeometry(0.38, 1.98, 0.22), travertineDeckMat);
+    doorJamb.position.set(frontFaceX - mirrorSign * 0.05, 1.54, frameZ);
+    doorJamb.castShadow = true;
+    lotGroup.add(doorJamb);
+  }
+
+  // Sculpted flanking travertine planter urns with genuine 3D sculpted olive/boxwood shrubs
+  for (const pz of [-lot.depth * 0.17, lot.depth * 0.17]) {
+    const urn = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.3, 0.56, 10), travertineDeckMat);
+    urn.position.set(innerEdgeX - mirrorSign * 0.42, 0.32, pz);
+    urn.castShadow = true;
+    lotGroup.add(urn);
+    const shrubMat = new THREE.MeshStandardMaterial({ color: 0x2f5e36, roughness: 0.86, metalness: 0.02 });
+    const shrub = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 1), shrubMat);
+    shrub.scale.set(1.0, 1.18, 1.0);
+    shrub.position.set(innerEdgeX - mirrorSign * 0.42, 0.86, pz);
+    shrub.castShadow = true;
+    lotGroup.add(shrub);
+  }
+
+  // Crisp Travertine Colonnade Piers flanking North/South Facades symmetrically
   const colCount = 6;
   for (let c = 0; c < colCount; c += 1) {
     const cx = -lot.width * 0.41 + (c / (colCount - 1)) * (lot.width * 0.82);
@@ -1056,21 +1280,28 @@ function buildDistrictPavilionGroup(params: {
     }
   }
 
-  // Grand Sovereign Canal Portico facing the Promenade
+  // Grand Sovereign Canal Portico Canopy + cantilevered glass awning with slender tension rods
   const porticoCanopy = new THREE.Mesh(
-    new THREE.BoxGeometry(2.6, 0.32, lot.depth * 0.52),
+    new THREE.BoxGeometry(2.6, 0.24, lot.depth * 0.54),
     goldTrimMat,
   );
-  porticoCanopy.position.set(innerEdgeX + mirrorSign * 0.4, 2.52, 0);
+  porticoCanopy.position.set(innerEdgeX - mirrorSign * 0.35, 2.48, 0);
   porticoCanopy.castShadow = true;
   lotGroup.add(porticoCanopy);
 
+  const awningGlass = new THREE.Mesh(
+    new THREE.BoxGeometry(2.35, 0.06, lot.depth * 0.5),
+    conservatoryTealMat,
+  );
+  awningGlass.position.set(innerEdgeX - mirrorSign * 0.35, 2.34, 0);
+  lotGroup.add(awningGlass);
+
   for (const pz of [-lot.depth * 0.22, lot.depth * 0.22]) {
     const porticoPillar = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.24, 0.32, 2.0, 10),
+      new THREE.CylinderGeometry(0.2, 0.28, 2.05, 10),
       goldTrimMat,
     );
-    porticoPillar.position.set(innerEdgeX - mirrorSign * 0.2, 1.5, pz);
+    porticoPillar.position.set(innerEdgeX - mirrorSign * 0.85, 1.48, pz);
     porticoPillar.castShadow = true;
     lotGroup.add(porticoPillar);
   }
@@ -1260,103 +1491,103 @@ export function applyParkTimeOfDayAtmosphere(params: {
   const { mode, scene, rig, groups, renderer } = params;
 
   if (mode === 'day') {
-    // Crisp Architectural Masterplan Daylight (grounded shadows, glass reflections, natural lush park)
-    scene.background = new THREE.Color(0xc2dcf2);
-    scene.fog = new THREE.FogExp2(0xcde2f2, 0.00142);
-    scene.environmentIntensity = 0.85;
-    if (renderer) renderer.toneMappingExposure = 0.94;
-    groups.skyDomeMat.uniforms.topColor.value.setHex(0x4a89c8);
-    groups.skyDomeMat.uniforms.midColor.value.setHex(0x94c1e8);
-    groups.skyDomeMat.uniforms.horizonColor.value.setHex(0xdeecf8);
-    groups.skyDomeMat.uniforms.bottomColor.value.setHex(0x3a6445);
+    // Rich Editorial Architectural Daylight (deep shadows, warm sunlit stone, saturated paint & foliage, zero milky washout)
+    scene.background = new THREE.Color(0x88b4dc);
+    scene.fog = new THREE.FogExp2(0xa5c3de, 0.00068);
+    scene.environmentIntensity = 0.46;
+    if (renderer) renderer.toneMappingExposure = 0.78;
+    groups.skyDomeMat.uniforms.topColor.value.setHex(0x2a66ad);
+    groups.skyDomeMat.uniforms.midColor.value.setHex(0x6da3d8);
+    groups.skyDomeMat.uniforms.horizonColor.value.setHex(0xc4dcf0);
+    groups.skyDomeMat.uniforms.bottomColor.value.setHex(0x254432);
     groups.starsPoints.visible = false;
-    rig.hemiLight.color.setHex(0xeaf5ff);
-    rig.hemiLight.groundColor.setHex(0x2d4f38);
-    rig.hemiLight.intensity = 0.78;
-    rig.keyLight.color.setHex(0xfff6e3);
-    rig.keyLight.intensity = 1.55;
-    rig.keyLight.position.set(110, 175, 118);
-    rig.rimLight.color.setHex(0x6bbbe8);
-    rig.rimLight.intensity = 0.32;
-    groups.waterMat.color.setHex(0x1f768c);
-    groups.waterMat.emissive.setHex(0x042632);
-    groups.waterMat.emissiveIntensity = 0.08;
-    groups.conservatoryGoldMat.emissiveIntensity = 0.06;
-    groups.conservatoryTealMat.emissiveIntensity = 0.08;
-    groups.podiumFacadeMat.emissiveIntensity = 0.05;
-    groups.heliosShaftMat.emissiveIntensity = 0.05;
-    groups.crystalShaftMat.emissiveIntensity = 0.06;
-    groups.neonCyanMat.emissiveIntensity = 0.24;
-    groups.goldTrimMat.emissiveIntensity = 0.02;
+    rig.hemiLight.color.setHex(0xd4e8ff);
+    rig.hemiLight.groundColor.setHex(0x1f3628);
+    rig.hemiLight.intensity = 0.36;
+    rig.keyLight.color.setHex(0xfff0d4);
+    rig.keyLight.intensity = 2.25;
+    rig.keyLight.position.set(112, 162, 114);
+    rig.rimLight.color.setHex(0x529fd2);
+    rig.rimLight.intensity = 0.22;
+    groups.waterMat.color.setHex(0x115f78);
+    groups.waterMat.emissive.setHex(0x021b26);
+    groups.waterMat.emissiveIntensity = 0.04;
+    groups.conservatoryGoldMat.emissiveIntensity = 0.03;
+    groups.conservatoryTealMat.emissiveIntensity = 0.04;
+    groups.podiumFacadeMat.emissiveIntensity = 0.03;
+    groups.heliosShaftMat.emissiveIntensity = 0.03;
+    groups.crystalShaftMat.emissiveIntensity = 0.04;
+    groups.neonCyanMat.emissiveIntensity = 0.14;
+    groups.goldTrimMat.emissiveIntensity = 0.01;
     groups.signageMats.forEach((m) => {
-      m.emissiveIntensity = 0.05;
+      m.emissiveIntensity = 0.02;
     });
-    groups.groundMat.color.setHex(0xb8c8d8);
+    groups.groundMat.color.setHex(0x7d8a96);
   } else if (mode === 'sunset') {
-    scene.background = new THREE.Color(0x28213e);
-    scene.fog = new THREE.FogExp2(0x362848, 0.00132);
-    scene.environmentIntensity = 0.68;
-    if (renderer) renderer.toneMappingExposure = 0.90;
-    groups.skyDomeMat.uniforms.topColor.value.setHex(0x16193b);
-    groups.skyDomeMat.uniforms.midColor.value.setHex(0x4b3361);
-    groups.skyDomeMat.uniforms.horizonColor.value.setHex(0xd9875f);
-    groups.skyDomeMat.uniforms.bottomColor.value.setHex(0x0f1a2d);
+    scene.background = new THREE.Color(0x201833);
+    scene.fog = new THREE.FogExp2(0x2c203c, 0.00088);
+    scene.environmentIntensity = 0.56;
+    if (renderer) renderer.toneMappingExposure = 0.86;
+    groups.skyDomeMat.uniforms.topColor.value.setHex(0x111330);
+    groups.skyDomeMat.uniforms.midColor.value.setHex(0x412954);
+    groups.skyDomeMat.uniforms.horizonColor.value.setHex(0xd47c50);
+    groups.skyDomeMat.uniforms.bottomColor.value.setHex(0x0b1424);
     groups.starsPoints.visible = true;
-    rig.hemiLight.color.setHex(0xefc090);
-    rig.hemiLight.groundColor.setHex(0x182538);
-    rig.hemiLight.intensity = 0.62;
-    rig.keyLight.color.setHex(0xff9c58);
-    rig.keyLight.intensity = 1.25;
+    rig.hemiLight.color.setHex(0xe8b584);
+    rig.hemiLight.groundColor.setHex(0x142030);
+    rig.hemiLight.intensity = 0.44;
+    rig.keyLight.color.setHex(0xff9650);
+    rig.keyLight.intensity = 1.65;
     rig.keyLight.position.set(-145, 58, 128);
-    rig.rimLight.color.setHex(0x329cc2);
-    rig.rimLight.intensity = 0.45;
-    groups.waterMat.color.setHex(0x0c5c74);
-    groups.waterMat.emissive.setHex(0x043c50);
-    groups.waterMat.emissiveIntensity = 0.22;
-    groups.conservatoryGoldMat.emissiveIntensity = 0.28;
-    groups.conservatoryTealMat.emissiveIntensity = 0.26;
-    groups.podiumFacadeMat.emissiveIntensity = 0.26;
-    groups.heliosShaftMat.emissiveIntensity = 0.24;
-    groups.crystalShaftMat.emissiveIntensity = 0.26;
-    groups.neonCyanMat.emissiveIntensity = 0.65;
-    groups.goldTrimMat.emissiveIntensity = 0.05;
+    rig.rimLight.color.setHex(0x2c8fb8);
+    rig.rimLight.intensity = 0.36;
+    groups.waterMat.color.setHex(0x0a4d64);
+    groups.waterMat.emissive.setHex(0x043244);
+    groups.waterMat.emissiveIntensity = 0.16;
+    groups.conservatoryGoldMat.emissiveIntensity = 0.22;
+    groups.conservatoryTealMat.emissiveIntensity = 0.2;
+    groups.podiumFacadeMat.emissiveIntensity = 0.22;
+    groups.heliosShaftMat.emissiveIntensity = 0.18;
+    groups.crystalShaftMat.emissiveIntensity = 0.2;
+    groups.neonCyanMat.emissiveIntensity = 0.52;
+    groups.goldTrimMat.emissiveIntensity = 0.04;
     groups.signageMats.forEach((m) => {
-      m.emissiveIntensity = 0.16;
+      m.emissiveIntensity = 0.14;
     });
-    groups.groundMat.color.setHex(0x6c7288);
+    groups.groundMat.color.setHex(0x555d72);
   } else {
     // Calibrated Architectural Twilight (deep moody contrast, zero glare, selective interior glow)
-    scene.background = new THREE.Color(0x081024);
-    scene.fog = new THREE.FogExp2(0x0a142c, 0.00128);
-    scene.environmentIntensity = 0.52;
+    scene.background = new THREE.Color(0x060d1f);
+    scene.fog = new THREE.FogExp2(0x081024, 0.00095);
+    scene.environmentIntensity = 0.48;
     if (renderer) renderer.toneMappingExposure = 0.84;
-    groups.skyDomeMat.uniforms.topColor.value.setHex(0x050a1c);
-    groups.skyDomeMat.uniforms.midColor.value.setHex(0x13224a);
-    groups.skyDomeMat.uniforms.horizonColor.value.setHex(0x523b56);
-    groups.skyDomeMat.uniforms.bottomColor.value.setHex(0x050c1d);
+    groups.skyDomeMat.uniforms.topColor.value.setHex(0x040817);
+    groups.skyDomeMat.uniforms.midColor.value.setHex(0x101d40);
+    groups.skyDomeMat.uniforms.horizonColor.value.setHex(0x47324b);
+    groups.skyDomeMat.uniforms.bottomColor.value.setHex(0x040a18);
     groups.starsPoints.visible = true;
-    rig.hemiLight.color.setHex(0x9fb5dc);
-    rig.hemiLight.groundColor.setHex(0x071122);
-    rig.hemiLight.intensity = 0.46;
-    rig.keyLight.color.setHex(0xf6dfb8);
-    rig.keyLight.intensity = 0.82;
+    rig.hemiLight.color.setHex(0x8fa6ce);
+    rig.hemiLight.groundColor.setHex(0x060e1e);
+    rig.hemiLight.intensity = 0.38;
+    rig.keyLight.color.setHex(0xf4dab0);
+    rig.keyLight.intensity = 0.92;
     rig.keyLight.position.set(92, 168, 118);
-    rig.rimLight.color.setHex(0x2890ba);
-    rig.rimLight.intensity = 0.38;
-    groups.waterMat.color.setHex(0x064f68);
-    groups.waterMat.emissive.setHex(0x04354c);
-    groups.waterMat.emissiveIntensity = 0.30;
-    groups.conservatoryGoldMat.emissiveIntensity = 0.34;
-    groups.conservatoryTealMat.emissiveIntensity = 0.36;
-    groups.podiumFacadeMat.emissiveIntensity = 0.38;
-    groups.heliosShaftMat.emissiveIntensity = 0.34;
-    groups.crystalShaftMat.emissiveIntensity = 0.36;
-    groups.neonCyanMat.emissiveIntensity = 0.88;
-    groups.goldTrimMat.emissiveIntensity = 0.05;
+    rig.rimLight.color.setHex(0x2482ab);
+    rig.rimLight.intensity = 0.32;
+    groups.waterMat.color.setHex(0x05435a);
+    groups.waterMat.emissive.setHex(0x032c40);
+    groups.waterMat.emissiveIntensity = 0.24;
+    groups.conservatoryGoldMat.emissiveIntensity = 0.3;
+    groups.conservatoryTealMat.emissiveIntensity = 0.32;
+    groups.podiumFacadeMat.emissiveIntensity = 0.34;
+    groups.heliosShaftMat.emissiveIntensity = 0.3;
+    groups.crystalShaftMat.emissiveIntensity = 0.32;
+    groups.neonCyanMat.emissiveIntensity = 0.72;
+    groups.goldTrimMat.emissiveIntensity = 0.04;
     groups.signageMats.forEach((m) => {
-      m.emissiveIntensity = 0.22;
+      m.emissiveIntensity = 0.18;
     });
-    groups.groundMat.color.setHex(0x4c5e78);
+    groups.groundMat.color.setHex(0x3f4e66);
   }
 }
 
@@ -1384,29 +1615,53 @@ export function buildCommerceSquareScene(params: {
   const waterNormalTex = createWaterNormalMap(maxAnisotropy);
   const groundTex = createHorizonGroundTexture(maxAnisotropy);
   const parkTurfTex = createParkTurfTexture(maxAnisotropy);
-  const promenadeTex = createPromenadeStripTexture(maxAnisotropy);
+  const turfMaps = generateTurfMaps(maxAnisotropy, 10, 12);
+  const promenadePbr = generateLuxuryPromenadePbr(maxAnisotropy);
+  const travertinePbr = generateTravertinePbr(maxAnisotropy, 3, 2);
+  if (travertinePbr.aoMap) travertinePbr.aoMap.channel = 0;
+  const granitePbr = generateGranitePbr(maxAnisotropy, 3, 2);
+  const brushedBronzeMaps = generateBrushedMetalMaps(maxAnisotropy);
+  const podiumPbr = generateFacadePbrSet('podium', maxAnisotropy);
+  const heliosPbr = generateFacadePbrSet('helios', maxAnisotropy);
+  const crystalPbr = generateFacadePbrSet('crystal', maxAnisotropy);
   const wordmarkTex = createCommerceSquareWordmarkTexture(maxAnisotropy);
-  const {
-    podiumTex,
-    podiumEmissiveTex,
-    heliosTex,
-    heliosEmissiveTex,
-    crystalTex,
-    crystalEmissiveTex,
-  } = createFacadeTextures(maxAnisotropy);
+
   texturesToDispose.push(
     waterNormalTex,
     groundTex,
     parkTurfTex,
-    promenadeTex,
+    turfMaps.normalMap,
+    turfMaps.roughnessMap,
+    promenadePbr.map,
+    promenadePbr.normalMap,
+    promenadePbr.roughnessMap,
+    travertinePbr.map,
+    travertinePbr.normalMap,
+    travertinePbr.roughnessMap,
+    granitePbr.map,
+    granitePbr.normalMap,
+    granitePbr.roughnessMap,
+    brushedBronzeMaps.normalMap,
+    brushedBronzeMaps.roughnessMap,
+    podiumPbr.map,
+    podiumPbr.normalMap,
+    podiumPbr.roughnessMap,
+    heliosPbr.map,
+    heliosPbr.normalMap,
+    heliosPbr.roughnessMap,
+    crystalPbr.map,
+    crystalPbr.normalMap,
+    crystalPbr.roughnessMap,
     wordmarkTex,
-    podiumTex,
-    podiumEmissiveTex,
-    heliosTex,
-    heliosEmissiveTex,
-    crystalTex,
-    crystalEmissiveTex,
   );
+  if (promenadePbr.metalnessMap) texturesToDispose.push(promenadePbr.metalnessMap);
+  if (travertinePbr.aoMap) texturesToDispose.push(travertinePbr.aoMap);
+  if (podiumPbr.emissiveMap) texturesToDispose.push(podiumPbr.emissiveMap);
+  if (podiumPbr.metalnessMap) texturesToDispose.push(podiumPbr.metalnessMap);
+  if (heliosPbr.emissiveMap) texturesToDispose.push(heliosPbr.emissiveMap);
+  if (heliosPbr.metalnessMap) texturesToDispose.push(heliosPbr.metalnessMap);
+  if (crystalPbr.emissiveMap) texturesToDispose.push(crystalPbr.emissiveMap);
+  if (crystalPbr.metalnessMap) texturesToDispose.push(crystalPbr.metalnessMap);
 
   // Sky Dome & Starfield
   const skyDomeMat = createSkyDomeShaderMaterial();
@@ -1415,52 +1670,76 @@ export function buildCommerceSquareScene(params: {
   const starsPoints = createStarfield(280);
   scene.add(starsPoints);
 
-  // Calibrated Physically-Based Architectural Materials
+  // Full Physically-Based Architectural Materials (Albedo + Normal + Roughness + Metalness + AO)
   const groundMat = new THREE.MeshStandardMaterial({
     map: groundTex,
-    roughness: 0.9,
-    metalness: 0.08,
+    roughness: 0.92,
+    metalness: 0.06,
   });
   const parkTurfMat = new THREE.MeshStandardMaterial({
     map: parkTurfTex,
-    roughness: 0.88,
+    normalMap: turfMaps.normalMap,
+    normalScale: new THREE.Vector2(0.85, 0.85),
+    roughnessMap: turfMaps.roughnessMap,
+    roughness: 1.0,
     metalness: 0.02,
   });
-  const podiumFacadeMat = new THREE.MeshStandardMaterial({
-    map: podiumTex,
+  const podiumFacadeMat = new THREE.MeshPhysicalMaterial({
+    map: podiumPbr.map,
+    normalMap: podiumPbr.normalMap,
+    normalScale: new THREE.Vector2(1.15, 1.15),
+    roughnessMap: podiumPbr.roughnessMap,
+    metalnessMap: podiumPbr.metalnessMap,
     emissive: 0xffe0a0,
-    emissiveMap: podiumEmissiveTex,
-    emissiveIntensity: 0.05,
-    roughness: 0.24,
-    metalness: 0.55,
+    emissiveMap: podiumPbr.emissiveMap,
+    emissiveIntensity: 0.06,
+    roughness: 1.0,
+    metalness: 1.0,
+    clearcoat: 0.55,
+    clearcoatRoughness: 0.14,
+    envMapIntensity: 1.35,
   });
   const heliosShaftMat = new THREE.MeshPhysicalMaterial({
-    map: heliosTex,
+    map: heliosPbr.map,
+    normalMap: heliosPbr.normalMap,
+    normalScale: new THREE.Vector2(1.1, 1.1),
+    roughnessMap: heliosPbr.roughnessMap,
+    metalnessMap: heliosPbr.metalnessMap,
     emissive: 0xffe4ad,
-    emissiveMap: heliosEmissiveTex,
+    emissiveMap: heliosPbr.emissiveMap,
     emissiveIntensity: 0.05,
-    roughness: 0.18,
-    metalness: 0.68,
-    clearcoat: 0.85,
-    clearcoatRoughness: 0.14,
+    roughness: 1.0,
+    metalness: 1.0,
+    clearcoat: 0.88,
+    clearcoatRoughness: 0.1,
+    envMapIntensity: 1.45,
   });
   const crystalShaftMat = new THREE.MeshPhysicalMaterial({
-    map: crystalTex,
+    map: crystalPbr.map,
+    normalMap: crystalPbr.normalMap,
+    normalScale: new THREE.Vector2(1.2, 1.2),
+    roughnessMap: crystalPbr.roughnessMap,
+    metalnessMap: crystalPbr.metalnessMap,
     emissive: 0x74d8f8,
-    emissiveMap: crystalEmissiveTex,
+    emissiveMap: crystalPbr.emissiveMap,
     emissiveIntensity: 0.06,
-    roughness: 0.12,
-    metalness: 0.78,
-    clearcoat: 0.95,
-    clearcoatRoughness: 0.08,
+    roughness: 1.0,
+    metalness: 1.0,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.06,
+    envMapIntensity: 1.6,
   });
   const goldTrimMat = new THREE.MeshPhysicalMaterial({
     color: 0xd9b471,
+    normalMap: brushedBronzeMaps.normalMap,
+    normalScale: new THREE.Vector2(0.45, 0.45),
+    roughnessMap: brushedBronzeMaps.roughnessMap,
     emissive: 0x3b2a10,
     emissiveIntensity: 0.02,
-    roughness: 0.22,
-    metalness: 0.92,
-    anisotropy: 0.75,
+    roughness: 1.0,
+    metalness: 0.94,
+    anisotropy: 0.85,
+    envMapIntensity: 1.45,
   });
   const neonCyanMat = new THREE.MeshStandardMaterial({
     color: 0x38d8ea,
@@ -1470,23 +1749,38 @@ export function buildCommerceSquareScene(params: {
     metalness: 0.35,
   });
   const travertineDeckMat = new THREE.MeshStandardMaterial({
-    color: 0xd8d0c0,
-    roughness: 0.68,
-    metalness: 0.05,
+    map: travertinePbr.map,
+    normalMap: travertinePbr.normalMap,
+    normalScale: new THREE.Vector2(0.9, 0.9),
+    roughnessMap: travertinePbr.roughnessMap,
+    aoMap: travertinePbr.aoMap,
+    aoMapIntensity: 0.65,
+    roughness: 1.0,
+    metalness: 0.04,
+    envMapIntensity: 0.95,
   });
   const granitePlinthMat = new THREE.MeshStandardMaterial({
-    color: 0x263244,
-    roughness: 0.72,
-    metalness: 0.16,
+    map: granitePbr.map,
+    normalMap: granitePbr.normalMap,
+    normalScale: new THREE.Vector2(0.75, 0.75),
+    roughnessMap: granitePbr.roughnessMap,
+    roughness: 1.0,
+    metalness: 0.18,
+    envMapIntensity: 1.25,
   });
-  const waterMat = new THREE.MeshStandardMaterial({
-    color: 0x1f768c,
+  const waterMat = new THREE.MeshPhysicalMaterial({
+    color: 0x1c7890,
     emissive: 0x042632,
     emissiveIntensity: 0.08,
     normalMap: waterNormalTex,
-    normalScale: new THREE.Vector2(0.45, 0.45),
-    roughness: 0.1,
-    metalness: 0.66,
+    normalScale: new THREE.Vector2(0.58, 0.58),
+    roughness: 0.06,
+    metalness: 0.24,
+    ior: 1.333,
+    reflectivity: 0.96,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.05,
+    envMapIntensity: 1.65,
   });
   const conservatoryGoldMat = new THREE.MeshPhysicalMaterial({
     color: 0xf4dcac,
@@ -1520,15 +1814,46 @@ export function buildCommerceSquareScene(params: {
 
   // 2. Central Sovereign Commerce Promenade + Twin Rippled Waterways + Northern Water Rotunda
   const promenadeMat = new THREE.MeshStandardMaterial({
-    map: promenadeTex,
-    roughness: 0.62,
-    metalness: 0.12,
+    map: promenadePbr.map,
+    normalMap: promenadePbr.normalMap,
+    normalScale: new THREE.Vector2(0.85, 0.85),
+    roughnessMap: promenadePbr.roughnessMap,
+    metalnessMap: promenadePbr.metalnessMap,
+    roughness: 1.0,
+    metalness: 1.0,
+    envMapIntensity: 1.3,
   });
-  const promenade = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 232), promenadeMat);
+  const promenade = new THREE.Mesh(new THREE.PlaneGeometry(9.4, 232), promenadeMat);
   promenade.rotation.x = -Math.PI / 2;
   promenade.position.set(0, 0.04, 2);
   promenade.receiveShadow = true;
   scene.add(promenade);
+
+  // Continuous solid travertine storefront esplanade sidewalks running flush beside every District A–Z
+  for (const sx of [-8.9, 8.9]) {
+    const esplanadeWalk = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.4, 224),
+      travertineDeckMat,
+    );
+    esplanadeWalk.rotation.x = -Math.PI / 2;
+    esplanadeWalk.position.set(sx, 0.04, 0);
+    esplanadeWalk.receiveShadow = true;
+    scene.add(esplanadeWalk);
+  }
+
+  // Travertine stone canal footbridges connecting central promenade directly to flagship doors
+  for (const bz of [96, 68, 32, 0, -32, -56, -88]) {
+    for (const cx of [-6.05, 6.05]) {
+      const bridge = new THREE.Mesh(
+        new THREE.BoxGeometry(2.7, 0.14, 4.4),
+        travertineDeckMat,
+      );
+      bridge.position.set(cx, 0.08, bz);
+      bridge.castShadow = true;
+      bridge.receiveShadow = true;
+      scene.add(bridge);
+    }
+  }
 
   const wordmarkMat = new THREE.MeshStandardMaterial({
     map: wordmarkTex,
@@ -1546,29 +1871,29 @@ export function buildCommerceSquareScene(params: {
   wordmarkMesh.receiveShadow = true;
   scene.add(wordmarkMesh);
 
-  // Twin Luminous Cyan Canals + Glowing Neon Curb Edges + Waterfall Weirs
-  for (const cx of [-6.9, 6.9]) {
-    const canal = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 224), waterMat);
+  // Twin Luminous Cyan Canals + Crisp Curb Edges + Waterfall Weirs (flush between promenade ±4.7 and sidewalks ±7.2)
+  for (const cx of [-6.05, 6.05]) {
+    const canal = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 224), waterMat);
     canal.rotation.x = -Math.PI / 2;
     canal.position.set(cx, 0.03, 0);
     scene.add(canal);
 
-    for (const edgeOffset of [-2.25, 2.25]) {
+    for (const edgeOffset of [-1.2, 1.2]) {
       const curbGlow = new THREE.Mesh(
-        new THREE.BoxGeometry(0.24, 0.16, 224),
+        new THREE.BoxGeometry(0.18, 0.14, 224),
         neonCyanMat,
       );
-      curbGlow.position.set(cx + edgeOffset, 0.09, 0);
+      curbGlow.position.set(cx + edgeOffset, 0.08, 0);
       scene.add(curbGlow);
     }
 
     for (let wz = 86; wz >= -86; wz -= 44) {
-      const weirBar = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.28, 0.55), travertineDeckMat);
-      weirBar.position.set(cx, 0.16, wz);
+      const weirBar = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.24, 0.5), travertineDeckMat);
+      weirBar.position.set(cx, 0.14, wz);
       scene.add(weirBar);
 
-      const foam = new THREE.Mesh(new THREE.BoxGeometry(4.3, 0.12, 0.35), neonCyanMat);
-      foam.position.set(cx, 0.3, wz - 0.24);
+      const foam = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.1, 0.3), neonCyanMat);
+      foam.position.set(cx, 0.26, wz - 0.22);
       scene.add(foam);
     }
   }
@@ -1828,7 +2153,7 @@ export function buildCommerceSquareScene(params: {
   // Monumental Entrance Gate Nameplate: DIGITAL COMMERCE SQUARE
   const gateBannerTex = createGateBannerTexture(
     'DIGITAL COMMERCE SQUARE',
-    'MERIDIAN SOLAR GATE · GRAND WATER GARDENS',
+    '',
     maxAnisotropy,
   );
   texturesToDispose.push(gateBannerTex);
@@ -1918,7 +2243,7 @@ export function buildCommerceSquareScene(params: {
 
   const biosphereTex = createGateBannerTexture(
     'DIGITAL COMMERCE SQUARE',
-    'LIVING PLANET CONSERVATORIES · STARLIGHT LAGOON',
+    '',
     maxAnisotropy,
   );
   texturesToDispose.push(biosphereTex);
@@ -2028,88 +2353,226 @@ export function buildCommerceSquareScene(params: {
     parkGroup.add(bGroup);
   });
 
-  // 4G. Multi-Part Instanced Botanical Arboretum Trees (~380 Specimen Trees across Promenade & 360° 2M sq ft Park)
+  // 4G. GPU-Instanced Genuine 3D Multi-Branch Arboretum Trees (zero flat cards, zero lollipop spheres)
   const treeCoords: Array<[number, number, number]> = [];
-  // Promenade & Canal trees
-  for (let row = 0; row < 13; row += 1) {
-    const tz = 96 - row * 16;
-    treeCoords.push([-9.7, 0.05, tz], [9.7, 0.05, tz]);
+
+  // Outer storefront esplanade avenue trees placed cleanly in gaps between flagship districts
+  for (let row = 0; row <= 12; row += 1) {
+    const tz = -88 + row * 16;
+    if (Math.abs(tz - 68) < 12 || Math.abs(tz) < 10) continue;
+    treeCoords.push([-10.1, 0.05, tz], [10.1, 0.05, tz]);
   }
-  // South Entrance Gardens
-  for (let tx = -132; tx <= 132; tx += 11) {
-    if (Math.abs(tx) < 16 || Math.abs(Math.abs(tx) - 27.5) < 12) continue;
-    treeCoords.push([tx, 0.34, 114], [tx, 0.34, 130], [tx, 0.34, 152]);
+
+  // South entrance landscaped gardens
+  for (const tz of [114, 130, 152]) {
+    for (let tx = -132; tx <= 132; tx += 11) {
+      if (Math.abs(tx) < 16 || Math.abs(Math.abs(tx) - 27.5) < 12) continue;
+      treeCoords.push([tx + ((tz * 7 + tx) % 5) - 2, 0.05, tz + ((tx * 3) % 5) - 2]);
+    }
   }
-  // Dense West & East 2M Sq. Ft. Park Arboretum Groves (skipping village clearings & stream channels)
+
+  // West & East 2M sq. ft. Great Park arboretum groves (avoiding outer lagoon water basins)
+  const parkOffsetsX = [76, 86, 112, 126, 142];
   for (const side of [-1, 1]) {
     for (let tz = 104; tz >= -114; tz -= 11) {
-      for (const offsetX of [76, 86, 112, 126, 142]) {
-        if (Math.abs(tz - 22) < 11 && offsetX > 85 && offsetX < 110) continue;
-        if (Math.abs(tz + 72) < 11 && offsetX > 85 && offsetX < 110) continue;
-        const jitterX = ((Math.abs(tz * 7 + offsetX) % 7) - 3) * 0.9;
-        const jitterZ = ((Math.abs(tz + offsetX * 3) % 7) - 3) * 0.8;
-        treeCoords.push([side * offsetX + jitterX, 0.34, tz + jitterZ]);
+      for (const ox of parkOffsetsX) {
+        const jx = ((tz * 13 + ox * 7) % 7) - 3;
+        const jz = ((tz * 5 + ox * 11) % 7) - 3;
+        const tx = side * (ox + jx * 0.45);
+        const z = tz + jz * 0.45;
+        const dxL = (Math.abs(tx) - 128) / 28.5;
+        const dzL = (z + 18) / 77;
+        if (dxL * dxL + dzL * dzL < 1.0) continue;
+        if (Math.abs(z) < 11) continue;
+        treeCoords.push([tx, 0.05, z]);
+      }
+    }
+
+    for (const [iz, irx, irz] of [
+      [-42, 10.5, 16],
+      [12, 9.2, 14],
+    ] as Array<[number, number, number]>) {
+      for (let i = 0; i < 6; i += 1) {
+        const ang = (i / 6) * Math.PI * 2 + 0.35;
+        treeCoords.push([
+          side * 128 + Math.cos(ang) * irx * 0.46,
+          0.74,
+          iz + Math.sin(ang) * irz * 0.5,
+        ]);
       }
     }
   }
-  // North Conservatory Botanical Canopy surrounding the Starlight Lagoon
+
+  // North Conservatory botanical canopy surrounding Starlight Lagoon & Biosphere domes
   for (let i = 0; i < 120; i += 1) {
-    const px = ((i * 53) % 276) - 138;
-    const pz = -114 - ((i * 29) % 68);
-    const distLagoon = Math.hypot(px / 2.05, pz + 142);
-    if (distLagoon < 37 || (Math.abs(px) < 46 && pz < -144)) continue;
-    treeCoords.push([px, 0.34, pz]);
+    const ang = (i / 120) * Math.PI * 2;
+    const rad = 52 + ((i * 23) % 44);
+    const tx = Math.cos(ang) * rad * 1.48;
+    const tz = -148 + Math.sin(ang) * rad * 0.72;
+    const dxLag = tx / 73;
+    const dzLag = (tz + 142) / 30;
+    if (dxLag * dxLag + dzLag * dzLag < 1.0) continue;
+    if (Math.abs(tz + 163) < 25 && Math.abs(tx) < 42) continue;
+    if (Math.abs(tx) < 10 && tz > -135) continue;
+    treeCoords.push([tx, 0.05, tz]);
   }
 
-  const trunkGeo = new THREE.CylinderGeometry(0.24, 0.36, 1.9, 6);
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5d4430, roughness: 0.9 });
-  const trunkInst = new THREE.InstancedMesh(trunkGeo, trunkMat, treeCoords.length);
+  const barkPbr = generateBarkPbr(maxAnisotropy);
+  texturesToDispose.push(barkPbr.map, barkPbr.normalMap, barkPbr.roughnessMap);
+  const { woodGeo, foliageGeo } = buildOrganicTreeGeometries();
 
-  const crownGeo = new THREE.IcosahedronGeometry(1.85, 1);
-  const crownMat = new THREE.MeshStandardMaterial({ color: 0x2aa86b, roughness: 0.76, metalness: 0.04 });
-  const crownInst = new THREE.InstancedMesh(crownGeo, crownMat, treeCoords.length);
+  const trunkMat = new THREE.MeshStandardMaterial({
+    map: barkPbr.map,
+    normalMap: barkPbr.normalMap,
+    normalScale: new THREE.Vector2(1.15, 1.15),
+    roughnessMap: barkPbr.roughnessMap,
+    roughness: 1.0,
+    metalness: 0.02,
+  });
+  const foliageMat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 0.84,
+    metalness: 0.02,
+  });
+
+  const trunkInst = new THREE.InstancedMesh(woodGeo, trunkMat, treeCoords.length);
+  const canopyInst = new THREE.InstancedMesh(foliageGeo, foliageMat, treeCoords.length);
 
   const dummy = new THREE.Object3D();
   const tint = new THREE.Color();
   treeCoords.forEach(([x, y, z], idx) => {
-    const s = 0.82 + ((idx * 17) % 38) / 100;
-    dummy.position.set(x, y + 0.95 * s, z);
-    dummy.scale.set(s, s, s);
-    dummy.rotation.y = (idx * 0.7) % Math.PI;
+    const s = 0.82 + ((idx * 17) % 42) / 100;
+    const baseYaw = (idx * 1.13) % (Math.PI * 2);
+    const heightStretch = 0.94 + (idx % 4) * 0.07;
+
+    dummy.position.set(x, y, z);
+    dummy.rotation.set(((idx % 3) - 1) * 0.035, baseYaw, (((idx * 2) % 3) - 1) * 0.035);
+    dummy.scale.set(s, s * heightStretch, s);
     dummy.updateMatrix();
     trunkInst.setMatrixAt(idx, dummy.matrix);
+    canopyInst.setMatrixAt(idx, dummy.matrix);
 
-    dummy.position.set(x, y + 2.75 * s, z);
-    dummy.scale.set(s * 1.15, s * 1.05, s * 1.15);
-    dummy.updateMatrix();
-    crownInst.setMatrixAt(idx, dummy.matrix);
-
-    tint.setHSL(0.39 + ((idx % 5) - 2) * 0.015, 0.56, 0.33 + (idx % 4) * 0.04);
-    crownInst.setColorAt(idx, tint);
+    const baseHue = 0.27 + ((idx % 7) - 3) * 0.015; // organic olive/emerald/sage range
+    const baseSat = 0.36 + (idx % 4) * 0.06;
+    const baseLight = 0.28 + (idx % 5) * 0.045;
+    tint.setHSL(baseHue, baseSat, baseLight);
+    canopyInst.setColorAt(idx, tint);
   });
   trunkInst.instanceMatrix.needsUpdate = true;
-  crownInst.instanceMatrix.needsUpdate = true;
-  if (crownInst.instanceColor) crownInst.instanceColor.needsUpdate = true;
+  canopyInst.instanceMatrix.needsUpdate = true;
+  if (canopyInst.instanceColor) canopyInst.instanceColor.needsUpdate = true;
   trunkInst.castShadow = true;
-  crownInst.castShadow = true;
-  crownInst.receiveShadow = true;
+  trunkInst.receiveShadow = true;
+  canopyInst.castShadow = true;
+  canopyInst.receiveShadow = true;
   trunkInst.computeBoundingSphere();
-  crownInst.computeBoundingSphere();
-  parkGroup.add(trunkInst, crownInst);
+  canopyInst.computeBoundingSphere();
+  parkGroup.add(trunkInst, canopyInst);
 
-  // Futuristic Lifestyle Autonomous Pods gliding serenely along Promenade & Outer Park Trails
-  const promenadeLoopCurve = new THREE.CatmullRomCurve3(
-    [
-      new THREE.Vector3(-2.3, 0.32, 108),
-      new THREE.Vector3(-2.3, 0.32, 0),
-      new THREE.Vector3(-2.3, 0.32, -92),
-      new THREE.Vector3(2.3, 0.32, -92),
-      new THREE.Vector3(2.3, 0.32, 0),
-      new THREE.Vector3(2.3, 0.32, 108),
-    ],
-    true,
-  );
-  const podGeo = new THREE.CapsuleGeometry(0.45, 1.35, 4, 8);
+  // 4H. GPU-Instanced Promenade Street Furniture (Brushed-Bronze Lamps, Valet Bollards & Teak Benches)
+  const lampZs: number[] = [];
+  for (let lz = 90; lz >= -90; lz -= 16) lampZs.push(lz);
+  const lampCount = lampZs.length * 2;
+  const lampPoleGeo = new THREE.CylinderGeometry(0.08, 0.14, 4.4, 8);
+  const lampPoleInst = new THREE.InstancedMesh(lampPoleGeo, goldTrimMat, lampCount);
+  const lampHeadGeo = new THREE.CylinderGeometry(0.28, 0.2, 0.4, 10);
+  const lampGlowMat = new THREE.MeshStandardMaterial({
+    color: 0xfff3d4,
+    emissive: 0xffc870,
+    emissiveIntensity: 1.35,
+    roughness: 0.22,
+    metalness: 0.1,
+  });
+  signageMats.push(lampGlowMat);
+  const lampHeadInst = new THREE.InstancedMesh(lampHeadGeo, lampGlowMat, lampCount);
+
+  let lIdx = 0;
+  for (const lz of lampZs) {
+    for (const side of [-1, 1]) {
+      const lx = side * 4.62;
+      dummy.position.set(lx, 2.2, lz);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.set(1, 1, 1);
+      dummy.updateMatrix();
+      lampPoleInst.setMatrixAt(lIdx, dummy.matrix);
+
+      dummy.position.set(lx, 4.56, lz);
+      dummy.updateMatrix();
+      lampHeadInst.setMatrixAt(lIdx, dummy.matrix);
+      lIdx++;
+    }
+  }
+  lampPoleInst.instanceMatrix.needsUpdate = true;
+  lampHeadInst.instanceMatrix.needsUpdate = true;
+  lampPoleInst.castShadow = true;
+  lampPoleInst.computeBoundingSphere();
+  lampHeadInst.computeBoundingSphere();
+  parkGroup.add(lampPoleInst, lampHeadInst);
+
+  // Valet Arrival Esplanade Bronze Security Bollards aligned flush along solid canal curbs
+  const bollardGeo = new THREE.CylinderGeometry(0.1, 0.12, 0.9, 10);
+  const bollardCapGeo = new THREE.CylinderGeometry(0.105, 0.105, 0.08, 10);
+  const bollardPositions: Array<[number, number]> = [];
+  for (let bz = 80; bz >= 20; bz -= 8) {
+    if (Math.abs(bz - 68) < 3) continue; // keep District C footbridge open
+    bollardPositions.push([-7.36, bz], [7.36, bz]);
+    bollardPositions.push([-4.62, bz], [4.62, bz]);
+  }
+  const bollardInst = new THREE.InstancedMesh(bollardGeo, goldTrimMat, bollardPositions.length);
+  const bollardCapInst = new THREE.InstancedMesh(bollardCapGeo, lampGlowMat, bollardPositions.length);
+  bollardPositions.forEach(([bx, bz], i) => {
+    dummy.position.set(bx, 0.48, bz);
+    dummy.rotation.set(0, 0, 0);
+    dummy.scale.set(1, 1, 1);
+    dummy.updateMatrix();
+    bollardInst.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(bx, 0.96, bz);
+    dummy.updateMatrix();
+    bollardCapInst.setMatrixAt(i, dummy.matrix);
+  });
+  bollardInst.instanceMatrix.needsUpdate = true;
+  bollardCapInst.instanceMatrix.needsUpdate = true;
+  bollardInst.castShadow = true;
+  bollardInst.computeBoundingSphere();
+  bollardCapInst.computeBoundingSphere();
+  parkGroup.add(bollardInst, bollardCapInst);
+
+  // Travertine & Teak Promenade Benches placed cleanly on solid travertine outside VIP handshake court
+  const benchTopGeo = new THREE.BoxGeometry(0.64, 0.11, 2.0);
+  const benchLegGeo = new THREE.BoxGeometry(0.54, 0.4, 0.16);
+  const teakMat = new THREE.MeshStandardMaterial({ color: 0x7c5333, roughness: 0.72, metalness: 0.05 });
+  const benchCoords: Array<[number, number]> = [];
+  for (let row = 0; row < 8; row++) {
+    const bz = 44 - row * 18;
+    benchCoords.push([-1.65, bz], [1.65, bz]);
+  }
+  const benchTopInst = new THREE.InstancedMesh(benchTopGeo, teakMat, benchCoords.length);
+  const benchLegInst = new THREE.InstancedMesh(benchLegGeo, travertineDeckMat, benchCoords.length * 2);
+  benchCoords.forEach(([bx, bz], i) => {
+    dummy.position.set(bx, 0.48, bz);
+    dummy.rotation.set(0, 0, 0);
+    dummy.scale.set(1, 1, 1);
+    dummy.updateMatrix();
+    benchTopInst.setMatrixAt(i, dummy.matrix);
+
+    dummy.position.set(bx, 0.22, bz - 0.72);
+    dummy.updateMatrix();
+    benchLegInst.setMatrixAt(i * 2, dummy.matrix);
+    dummy.position.set(bx, 0.22, bz + 0.72);
+    dummy.updateMatrix();
+    benchLegInst.setMatrixAt(i * 2 + 1, dummy.matrix);
+  });
+  benchTopInst.instanceMatrix.needsUpdate = true;
+  benchLegInst.instanceMatrix.needsUpdate = true;
+  benchTopInst.castShadow = true;
+  benchTopInst.receiveShadow = true;
+  benchTopInst.computeBoundingSphere();
+  benchLegInst.computeBoundingSphere();
+  parkGroup.add(benchTopInst, benchLegInst);
+
+  // Futuristic Lifestyle Autonomous Pods gliding serenely along Outer Park Trails (never clipping promenade humans/cars)
+  const promenadeLoopCurve = outerParkTrailCurve;
+  const podGeo = new THREE.CapsuleGeometry(0.42, 1.3, 4, 8);
   podGeo.rotateX(Math.PI / 2);
   for (let i = 0; i < 8; i += 1) {
     const isOuter = i % 2 === 1;
@@ -2250,9 +2713,17 @@ export function buildCommerceSquareScene(params: {
   }
   const ctxBlockGeo = new THREE.BoxGeometry(1, 1, 1);
   const ctxBlockMat = new THREE.MeshStandardMaterial({
-    color: 0x72849a,
-    roughness: 0.62,
-    metalness: 0.24,
+    map: crystalPbr.map,
+    normalMap: crystalPbr.normalMap,
+    normalScale: new THREE.Vector2(0.7, 0.7),
+    roughnessMap: crystalPbr.roughnessMap,
+    metalnessMap: crystalPbr.metalnessMap,
+    emissive: 0x3b6c94,
+    emissiveMap: crystalPbr.emissiveMap,
+    emissiveIntensity: 0.08,
+    roughness: 1.0,
+    metalness: 1.0,
+    color: 0xaec4dc,
   });
   const ctxInst = new THREE.InstancedMesh(ctxBlockGeo, ctxBlockMat, ctxCoords.length);
   ctxInst.receiveShadow = true;

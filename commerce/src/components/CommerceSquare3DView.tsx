@@ -1,23 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {
   ArrowRight,
+  Bike,
   Building2,
   ChevronDown,
   ChevronUp,
   Compass,
   Crosshair,
+  Footprints,
   Landmark,
   Layers,
   MapPin,
   Moon,
   Network,
+  Pause,
+  Play,
   Search,
   Sparkles,
   Store,
@@ -42,6 +45,7 @@ import type {
   RetailSpaceUnit,
   RetailZone,
   SioBusinessSession,
+  TransitMode,
 } from '../types';
 import { formatCurrency, formatSqFt, getMonthlyRent } from '../utils/format';
 import {
@@ -52,14 +56,37 @@ import {
   type SelectableMapItem,
   type TimeOfDayLightingRig,
 } from './commerceSquare3dSceneBuilder';
+import { MasterplanSchematic, NonAdditiveTooltip } from './ArchitecturalVisuals';
 import { DcsEmblem } from './DcsEmblem';
+import { PhotorealisticCinemaTour } from './PhotorealisticCinemaTour';
+import { buildSkyMatchedEnvironmentMap } from './pbrTextureGenerator';
 import { SpaceStatusLabel } from './StatusLabel';
+import {
+  animateHumanBikePose,
+  animateHumanIdle,
+  animateHumanWalk,
+} from './humanCharacters3D';
+import {
+  buildDemonstrationBoulevardAssets,
+  loadHdriEnvironmentMap,
+  type BoulevardAssetsHandles,
+} from './externalAssetsLoader';
+import { loadStorefrontConfigs, saveStorefrontConfig } from '../data/assetCatalog';
+import {
+  buildPromenadeLife,
+  buildTransitRigs,
+  type PromenadeLifeHandles,
+  type TransitRigHandles,
+} from './transitModels3D';
 
 interface CommerceSquare3DViewProps {
   spaces: RetailSpaceUnit[];
   sios: RetailClientSio[];
   sessions: SioBusinessSession[];
   leads: AutonomousLeadInvite[];
+  initialTransitMode?: TransitMode;
+  onTransitModeChange?: (mode: TransitMode) => void;
+  onEnterDistrict?: (letter: string) => void;
   onNavigate: (view: DashboardView) => void;
   onInspectZone: (zone: RetailZone) => void;
   onSelectSio: (sioId: string) => void;
@@ -105,6 +132,9 @@ export function CommerceSquare3DView({
   sios,
   sessions,
   leads,
+  initialTransitMode = 'orbit',
+  onTransitModeChange,
+  onEnterDistrict,
   onNavigate,
   onInspectZone,
   onSelectSio,
@@ -114,6 +144,26 @@ export function CommerceSquare3DView({
   const sceneRef = useRef<THREE.Scene | null>(null);
   const rigRef = useRef<TimeOfDayLightingRig | null>(null);
   const sceneGroupsRef = useRef<SceneLayerGroups | null>(null);
+  const envTexRef = useRef<THREE.Texture | null>(null);
+  const transitRigRef = useRef<TransitRigHandles | null>(null);
+  const promenadeLifeRef = useRef<PromenadeLifeHandles | null>(null);
+  const boulevardAssetsRef = useRef<BoulevardAssetsHandles | null>(null);
+  const bloomPassRef = useRef<UnrealBloomPass | null>(null);
+  const envIsCachedHdriRef = useRef<boolean>(false);
+  const transitModeRef = useRef<TransitMode>(initialTransitMode);
+  const autoCruiseRef = useRef<boolean>(true);
+  const riderStateRef = useRef({
+    x: 0,
+    y: 0,
+    z: 86,
+    heading: 0, // 0 faces -Z toward Aurelia Sanctuary Park
+    speed: 0,
+    cruiseT: 0.08,
+    bank: 0,
+    wheelAngle: 0,
+    stridePhase: 0,
+    carpetAlt: 18,
+  });
   const flyTargetRef = useRef<{
     pos: [number, number, number];
     target: [number, number, number];
@@ -124,9 +174,20 @@ export function CommerceSquare3DView({
     active: false,
   });
 
-  const [activePresetId, setActivePresetId] = useState<string>('corridor-perspective');
+  const [viewEngine, setViewEngine] = useState<'cinema' | 'spatial3d'>('spatial3d');
+  const [transitMode, setTransitMode] = useState<TransitMode>(initialTransitMode);
+  const [autoCruise, setAutoCruise] = useState<boolean>(true);
+  const [rideTelemetry, setRideTelemetry] = useState<{ speedKmh: number; altitudeM: number }>({
+    speedKmh: 0,
+    altitudeM: 0,
+  });
+  const [activePresetId, setActivePresetId] = useState<string>('vip-street-level');
   const [timeOfDay, setTimeOfDay] = useState<ParkTimeOfDay>('day');
   const [sideFilter, setSideFilter] = useState<'all' | 'west' | 'east'>('all');
+  const [qualityProfile, setQualityProfile] = useState<'high' | 'medium' | 'low'>('high');
+  const [insideShowroom, setInsideShowroom] = useState<boolean>(false);
+  const [selectedFurnitureId, setSelectedFurnitureId] = useState<string>('sofa_02');
+  const [studioSaveNote, setStudioSaveNote] = useState<string | null>(null);
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(false);
   const [show2DPlanRef, setShow2DPlanRef] = useState<boolean>(false);
   const [layers, setLayers] = useState({
@@ -175,13 +236,136 @@ export function CommerceSquare3DView({
     target: [number, number, number],
     presetId?: string,
   ) => {
+    setViewEngine('spatial3d');
+    if (transitModeRef.current !== 'orbit') {
+      setTransitMode('orbit');
+      transitModeRef.current = 'orbit';
+      onTransitModeChange?.('orbit');
+    }
     flyTargetRef.current = { pos, target, active: true };
     if (presetId) setActivePresetId(presetId);
   };
 
+  const handleSelectTransitMode = (mode: TransitMode) => {
+    setTransitMode(mode);
+    transitModeRef.current = mode;
+    onTransitModeChange?.(mode);
+    if (mode !== 'orbit') {
+      flyTargetRef.current.active = false;
+      setAutoCruise(true);
+      autoCruiseRef.current = true;
+      const rs = riderStateRef.current;
+      rs.bank = 0;
+      if (mode === 'carpet') {
+        rs.carpetAlt = Math.max(14, Math.min(44, rs.carpetAlt || 18));
+        rs.y = rs.carpetAlt;
+      } else {
+        rs.y = 0;
+      }
+    } else {
+      flyTargetRef.current = {
+        pos: CAMERA_PRESETS[0].position,
+        target: CAMERA_PRESETS[0].target,
+        active: true,
+      };
+    }
+  };
+
+  const handleResetRide = () => {
+    const rs = riderStateRef.current;
+    rs.x = 0;
+    rs.z = 86;
+    rs.heading = 0;
+    rs.cruiseT = 0.04;
+    rs.bank = 0;
+    rs.carpetAlt = 18;
+    rs.y = transitModeRef.current === 'carpet' ? 18 : 0;
+    setAutoCruise(true);
+    autoCruiseRef.current = true;
+  };
+
   const handleSelectPreset = (preset: CameraPreset) => {
+    setInsideShowroom(false);
     flyToCoordinates(preset.position, preset.target, preset.id);
   };
+
+  const handleToggleShowroom = () => {
+    if (!insideShowroom) {
+      setInsideShowroom(true);
+      flyToCoordinates([-10.2, 2.05, 64.2], [-12.75, 1.15, 63.4], 'vip-street-level');
+    } else {
+      setInsideShowroom(false);
+      flyToCoordinates(CAMERA_PRESETS[0].position, CAMERA_PRESETS[0].target, CAMERA_PRESETS[0].id);
+    }
+  };
+
+  const persistFurnitureOverride = (id: string, patch: { rotY?: number; tint?: string }) => {
+    const all = loadStorefrontConfigs();
+    const existing = all['DIST-C'] || {
+      unitCode: 'DIST-C',
+      archStyle: 'Travertine Colonnade' as const,
+      accentColor: '#D9B471',
+      headline: 'DIST-C Flagship Atelier',
+      externalUrl: '',
+      enabledAssets: ['sofa_02', 'modern_arm_chair_01', 'modern_coffee_table_01', 'wooden_display_shelves_01'],
+      updatedAt: new Date().toISOString(),
+    };
+    const prevOv = existing.furnitureOverrides?.[id] || { rotY: Math.PI / 2 };
+    existing.furnitureOverrides = {
+      ...(existing.furnitureOverrides || {}),
+      [id]: {
+        rotY: patch.rotY ?? prevOv.rotY,
+        tint: patch.tint ?? prevOv.tint,
+      },
+    };
+    existing.updatedAt = new Date().toISOString();
+    saveStorefrontConfig(existing);
+    setStudioSaveNote('Saved to DIST-C');
+    window.setTimeout(() => setStudioSaveNote(null), 1800);
+  };
+
+  const handleRotateFurniture = (deltaRad: number) => {
+    const nextRot = boulevardAssetsRef.current?.rotateEditableItem(selectedFurnitureId, deltaRad);
+    if (nextRot !== undefined) persistFurnitureOverride(selectedFurnitureId, { rotY: nextRot });
+  };
+
+  const handleTintFurniture = (hex: string) => {
+    boulevardAssetsRef.current?.tintEditableItem(selectedFurnitureId, hex);
+    persistFurnitureOverride(selectedFurnitureId, { tint: hex });
+  };
+
+  // Dynamic High / Medium / Low Quality Profile switching
+  useEffect(() => {
+    const r = rendererRef.current;
+    if (!r) return;
+    const isSw = detectSoftwareWebGl();
+    if (qualityProfile === 'high') {
+      r.setPixelRatio(isSw ? 1 : Math.min(window.devicePixelRatio, 2));
+      r.shadowMap.enabled = !isSw;
+      if (bloomPassRef.current) bloomPassRef.current.enabled = true;
+    } else if (qualityProfile === 'medium') {
+      r.setPixelRatio(1);
+      r.shadowMap.enabled = !isSw;
+      if (bloomPassRef.current) bloomPassRef.current.enabled = false;
+    } else {
+      r.setPixelRatio(0.75);
+      r.shadowMap.enabled = false;
+      if (bloomPassRef.current) bloomPassRef.current.enabled = false;
+    }
+  }, [qualityProfile]);
+
+  useEffect(() => {
+    setTransitMode(initialTransitMode);
+    transitModeRef.current = initialTransitMode;
+    if (initialTransitMode !== 'orbit') {
+      setAutoCruise(true);
+      autoCruiseRef.current = true;
+    }
+  }, [initialTransitMode]);
+
+  useEffect(() => {
+    autoCruiseRef.current = autoCruise;
+  }, [autoCruise]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -220,9 +404,44 @@ export function CommerceSquare3DView({
       groups: sceneGroupsRef.current,
       renderer: rendererRef.current ?? undefined,
     });
+    if (bloomPassRef.current) {
+      bloomPassRef.current.strength = timeOfDay === 'day' ? 0.03 : timeOfDay === 'sunset' ? 0.1 : 0.16;
+      bloomPassRef.current.threshold = timeOfDay === 'day' ? 1.28 : 1.02;
+    }
+    if (rendererRef.current) {
+      const r = rendererRef.current;
+      const sc = sceneRef.current;
+      const nextEnv = buildSkyMatchedEnvironmentMap(r, timeOfDay);
+      if (envTexRef.current && !envIsCachedHdriRef.current) envTexRef.current.dispose();
+      envTexRef.current = nextEnv;
+      envIsCachedHdriRef.current = false;
+      sc.environment = nextEnv;
+
+      // Progressively upgrade scene.environment to the genuine CC0 Poly Haven HDRI
+      let cancelled = false;
+      loadHdriEnvironmentMap(r, timeOfDay)
+        .then((hdrEnv) => {
+          if (cancelled || sceneRef.current !== sc) return;
+          if (envTexRef.current && !envIsCachedHdriRef.current) envTexRef.current.dispose();
+          envTexRef.current = hdrEnv;
+          envIsCachedHdriRef.current = true;
+          sc.environment = hdrEnv;
+        })
+        .catch(() => {
+          // Retain procedural sky-matched PMREM env map
+        });
+      transitRigRef.current?.setTimeOfDay(timeOfDay);
+      promenadeLifeRef.current?.setTimeOfDay(timeOfDay);
+      return () => {
+        cancelled = true;
+      };
+    }
+    transitRigRef.current?.setTimeOfDay(timeOfDay);
+    promenadeLifeRef.current?.setTimeOfDay(timeOfDay);
   }, [timeOfDay]);
 
   useEffect(() => {
+    if (viewEngine !== 'spatial3d') return;
     const container = mountRef.current;
     if (!container) return;
 
@@ -242,7 +461,7 @@ export function CommerceSquare3DView({
     rendererRef.current = renderer;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.94;
+    renderer.toneMappingExposure = 0.78;
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
@@ -258,35 +477,36 @@ export function CommerceSquare3DView({
     renderer.setSize(width, height, false);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x060f22);
-    scene.fog = new THREE.FogExp2(0x060f22, 0.00142);
+    scene.background = new THREE.Color(0x88b4dc);
+    scene.fog = new THREE.FogExp2(0xa5c3de, 0.00068);
     sceneRef.current = scene;
 
-    const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    const envTex = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+    const envTex = buildSkyMatchedEnvironmentMap(renderer, timeOfDay);
+    envTexRef.current = envTex;
     scene.environment = envTex;
-    pmremGenerator.dispose();
 
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.5, 1150);
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.25, 1150);
     camera.position.set(...CAMERA_PRESETS[0].position);
     camera.layers.enable(0);
     camera.layers.enable(1);
 
-    const hemiLight = new THREE.HemisphereLight(0xf0d6a0, 0x071226, 0.88);
+    const hemiLight = new THREE.HemisphereLight(0xd4e8ff, 0x1f3628, 0.36);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff6e3, 1.55);
+    const keyLight = new THREE.DirectionalLight(0xfff0d4, 2.25);
     keyLight.position.set(110, 175, 118);
     keyLight.castShadow = !isSoftwareGl;
-    keyLight.shadow.mapSize.set(2048, 2048);
+    const shadowSize = isSoftwareGl ? 1024 : 4096;
+    keyLight.shadow.mapSize.set(shadowSize, shadowSize);
+    keyLight.shadow.radius = 2.6;
     keyLight.shadow.camera.left = -145;
     keyLight.shadow.camera.right = 145;
     keyLight.shadow.camera.top = 165;
     keyLight.shadow.camera.bottom = -165;
     keyLight.shadow.camera.near = 20;
     keyLight.shadow.camera.far = 420;
-    keyLight.shadow.bias = -0.0005;
-    keyLight.shadow.normalBias = 0.03;
+    keyLight.shadow.bias = -0.00035;
+    keyLight.shadow.normalBias = 0.025;
     keyLight.target.position.set(0, 0, -6);
     scene.add(keyLight);
     scene.add(keyLight.target);
@@ -302,8 +522,8 @@ export function CommerceSquare3DView({
     controls.target.set(...CAMERA_PRESETS[0].target);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.07;
-    controls.maxPolarAngle = Math.PI / 2 - 0.04;
-    controls.minDistance = 20;
+    controls.maxPolarAngle = Math.PI / 2 - 0.025;
+    controls.minDistance = 2.6;
     controls.maxDistance = 360;
     controls.screenSpacePanning = false;
     controls.update();
@@ -318,6 +538,53 @@ export function CommerceSquare3DView({
       leads,
     });
     sceneGroupsRef.current = builtGroups;
+
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+    const transitRig = buildTransitRigs(maxAniso, timeOfDay);
+    scene.add(transitRig.root);
+    transitRigRef.current = transitRig;
+
+    const promenadeLife = buildPromenadeLife(maxAniso, timeOfDay);
+    scene.add(promenadeLife.group);
+    promenadeLifeRef.current = promenadeLife;
+
+    const boulevardAssets = buildDemonstrationBoulevardAssets((report) => {
+      if (report.failed.length > 0) {
+        console.warn('[DCS 3D Assets] Failed imports:', report.failed);
+      } else {
+        console.info('[DCS 3D Assets] Loaded:', report.loaded.length, 'files', report.counts);
+      }
+    });
+    scene.add(boulevardAssets.group);
+    boulevardAssetsRef.current = boulevardAssets;
+
+    // Upgrade initial environment map to genuine downloaded CC0 Poly Haven HDRI
+    loadHdriEnvironmentMap(renderer, timeOfDay)
+      .then((hdrEnv) => {
+        if (sceneRef.current !== scene) return;
+        if (envTexRef.current && !envIsCachedHdriRef.current) envTexRef.current.dispose();
+        envTexRef.current = hdrEnv;
+        envIsCachedHdriRef.current = true;
+        scene.environment = hdrEnv;
+      })
+      .catch(() => {
+        // Fallback procedural PMREM stays active
+      });
+
+    // Smooth closed scenic tour loop running down the Promenade, around Aurelia Park, and flanking wings
+    const cruiseLoop = new THREE.CatmullRomCurve3(
+      [
+        new THREE.Vector3(0, 0, 92),
+        new THREE.Vector3(0, 0, 12),
+        new THREE.Vector3(0, 0, -68),
+        new THREE.Vector3(-22, 0, -108),
+        new THREE.Vector3(0, 0, -124),
+        new THREE.Vector3(24, 0, -106),
+        new THREE.Vector3(18, 0, -32),
+        new THREE.Vector3(18, 0, 56),
+      ],
+      true,
+    );
 
     applyParkTimeOfDayAtmosphere({
       mode: timeOfDay,
@@ -345,10 +612,11 @@ export function CommerceSquare3DView({
       composer.addPass(new RenderPass(scene, camera));
       bloomPass = new UnrealBloomPass(
         new THREE.Vector2(width, height),
-        0.18,
-        0.25,
-        0.94,
+        timeOfDay === 'day' ? 0.03 : timeOfDay === 'sunset' ? 0.1 : 0.16,
+        0.22,
+        timeOfDay === 'day' ? 1.28 : 1.02,
       );
+      bloomPassRef.current = bloomPass;
       composer.addPass(bloomPass);
       composer.addPass(new OutputPass());
     }
@@ -487,44 +755,204 @@ export function CommerceSquare3DView({
       const delta = Math.min(clock.getDelta(), 0.1);
       const elapsed = clock.elapsedTime;
 
-      if (flyTargetRef.current.active) {
-        _targetCamPos.set(...flyTargetRef.current.pos);
-        _targetLookPos.set(...flyTargetRef.current.target);
-        const lambda = 4.6;
-        camera.position.x = THREE.MathUtils.damp(camera.position.x, _targetCamPos.x, lambda, delta);
-        camera.position.y = THREE.MathUtils.damp(camera.position.y, _targetCamPos.y, lambda, delta);
-        camera.position.z = THREE.MathUtils.damp(camera.position.z, _targetCamPos.z, lambda, delta);
-        controls.target.x = THREE.MathUtils.damp(controls.target.x, _targetLookPos.x, lambda, delta);
-        controls.target.y = THREE.MathUtils.damp(controls.target.y, _targetLookPos.y, lambda, delta);
-        controls.target.z = THREE.MathUtils.damp(controls.target.z, _targetLookPos.z, lambda, delta);
+      const mode = transitModeRef.current;
+      const activeRig = transitRigRef.current;
+      if (activeRig) {
+        activeRig.walker.visible = mode === 'walk';
+        activeRig.carpet.visible = mode === 'carpet';
+        activeRig.ebike.visible = mode === 'ebike';
+      }
 
-        if (
-          camera.position.distanceTo(_targetCamPos) < 0.5 &&
-          controls.target.distanceTo(_targetLookPos) < 0.5
-        ) {
-          flyTargetRef.current.active = false;
+      if (mode === 'orbit') {
+        if (flyTargetRef.current.active) {
+          _targetCamPos.set(...flyTargetRef.current.pos);
+          _targetLookPos.set(...flyTargetRef.current.target);
+          const lambda = 4.6;
+          camera.position.x = THREE.MathUtils.damp(camera.position.x, _targetCamPos.x, lambda, delta);
+          camera.position.y = THREE.MathUtils.damp(camera.position.y, _targetCamPos.y, lambda, delta);
+          camera.position.z = THREE.MathUtils.damp(camera.position.z, _targetCamPos.z, lambda, delta);
+          controls.target.x = THREE.MathUtils.damp(controls.target.x, _targetLookPos.x, lambda, delta);
+          controls.target.y = THREE.MathUtils.damp(controls.target.y, _targetLookPos.y, lambda, delta);
+          controls.target.z = THREE.MathUtils.damp(controls.target.z, _targetLookPos.z, lambda, delta);
+
+          if (
+            camera.position.distanceTo(_targetCamPos) < 0.5 &&
+            controls.target.distanceTo(_targetLookPos) < 0.5
+          ) {
+            flyTargetRef.current.active = false;
+          }
         }
+
+        if (pressedKeys.size > 0) {
+          camera.getWorldDirection(_tempForward);
+          _tempForward.y = 0;
+          if (_tempForward.lengthSq() > 0.0001) _tempForward.normalize();
+          _tempRight.crossVectors(_tempForward, camera.up).normalize();
+          _tempMove.set(0, 0, 0);
+
+          const speed = 52 * delta;
+          if (pressedKeys.has('KeyW') || pressedKeys.has('ArrowUp')) _tempMove.addScaledVector(_tempForward, speed);
+          if (pressedKeys.has('KeyS') || pressedKeys.has('ArrowDown')) _tempMove.addScaledVector(_tempForward, -speed);
+          if (pressedKeys.has('KeyD') || pressedKeys.has('ArrowRight')) _tempMove.addScaledVector(_tempRight, speed);
+          if (pressedKeys.has('KeyA') || pressedKeys.has('ArrowLeft')) _tempMove.addScaledVector(_tempRight, -speed);
+          if (pressedKeys.has('KeyE')) _tempMove.y += speed * 0.65;
+          if (pressedKeys.has('KeyQ')) _tempMove.y -= speed * 0.65;
+
+          camera.position.add(_tempMove);
+          controls.target.add(_tempMove);
+          camera.position.y = Math.max(1.3, Math.min(280, camera.position.y));
+        }
+      } else {
+        // Active Walk / Magic Carpet / E-Bike Mode
+        const rs = riderStateRef.current;
+        const maxSpeed = mode === 'walk' ? 11 : mode === 'ebike' ? 24 : 28;
+        const manualSteer =
+          pressedKeys.has('KeyW') ||
+          pressedKeys.has('KeyS') ||
+          pressedKeys.has('KeyA') ||
+          pressedKeys.has('KeyD') ||
+          pressedKeys.has('ArrowUp') ||
+          pressedKeys.has('ArrowDown') ||
+          pressedKeys.has('ArrowLeft') ||
+          pressedKeys.has('ArrowRight');
+
+        if (manualSteer && autoCruiseRef.current) {
+          autoCruiseRef.current = false;
+          setAutoCruise(false);
+        }
+
+        let targetBank = 0;
+        if (autoCruiseRef.current) {
+          const loopSpeed = mode === 'walk' ? 0.022 : mode === 'ebike' ? 0.048 : 0.058;
+          rs.cruiseT = (rs.cruiseT + loopSpeed * delta) % 1;
+          const pt = cruiseLoop.getPointAt(rs.cruiseT);
+          const ahead = cruiseLoop.getPointAt((rs.cruiseT + 0.018) % 1);
+          const prevHeading = rs.heading;
+          rs.x = THREE.MathUtils.damp(rs.x, pt.x, 4.5, delta);
+          rs.z = THREE.MathUtils.damp(rs.z, pt.z, 4.5, delta);
+          const desiredHeading = Math.atan2(-(ahead.x - pt.x), -(ahead.z - pt.z));
+          const diff = Math.atan2(Math.sin(desiredHeading - prevHeading), Math.cos(desiredHeading - prevHeading));
+          rs.heading += diff * Math.min(1, delta * 4.5);
+          targetBank = THREE.MathUtils.clamp(-diff * 1.8, -0.28, 0.28);
+          rs.speed = maxSpeed;
+        } else {
+          const turnRate = mode === 'walk' ? 2.1 : 1.7;
+          if (pressedKeys.has('KeyA') || pressedKeys.has('ArrowLeft')) {
+            rs.heading += turnRate * delta;
+            targetBank = 0.22;
+          }
+          if (pressedKeys.has('KeyD') || pressedKeys.has('ArrowRight')) {
+            rs.heading -= turnRate * delta;
+            targetBank = -0.22;
+          }
+          let throttle = 0;
+          if (pressedKeys.has('KeyW') || pressedKeys.has('ArrowUp')) throttle = 1;
+          else if (pressedKeys.has('KeyS') || pressedKeys.has('ArrowDown')) throttle = -0.55;
+
+          const desiredSpeed = throttle * maxSpeed;
+          rs.speed = THREE.MathUtils.damp(rs.speed, desiredSpeed, 4.5, delta);
+          const nextX = THREE.MathUtils.clamp(rs.x - Math.sin(rs.heading) * rs.speed * delta, -128, 128);
+          const nextZ = THREE.MathUtils.clamp(rs.z - Math.cos(rs.heading) * rs.speed * delta, -155, 138);
+
+          // Ground-level collision detection for Walk / E-Bike (canals & District facades)
+          if (mode !== 'carpet') {
+            const bridgeCenters = [96, 68, 32, 0, -32, -56, -88];
+            const onBridge = bridgeCenters.some((bz) => Math.abs(nextZ - bz) < 3.4);
+            const inCanalX = Math.abs(nextX) > 4.65 && Math.abs(nextX) < 7.45;
+            const inDistrictZ = nextZ > -92 && nextZ < 104;
+            const hitsFacade = inDistrictZ && Math.abs(nextX) > 10.25 && Math.abs(nextX) < 16.5;
+
+            if (!hitsFacade && !(inDistrictZ && inCanalX && !onBridge)) {
+              rs.x = nextX;
+              rs.z = nextZ;
+            } else {
+              rs.speed = 0;
+            }
+          } else {
+            rs.x = nextX;
+            rs.z = nextZ;
+          }
+        }
+
+        if (mode === 'carpet') {
+          if (pressedKeys.has('KeyE')) rs.carpetAlt = Math.min(54, rs.carpetAlt + 18 * delta);
+          if (pressedKeys.has('KeyQ')) rs.carpetAlt = Math.max(8, rs.carpetAlt - 18 * delta);
+          const hover = Math.sin(elapsed * 2.2) * 0.45;
+          rs.y = THREE.MathUtils.damp(rs.y, rs.carpetAlt + hover, 5, delta);
+        } else {
+          rs.y = THREE.MathUtils.damp(rs.y, 0, 8, delta);
+        }
+
+        rs.bank = THREE.MathUtils.damp(rs.bank, targetBank, 5.5, delta);
+
+        // Animate composite 3D rig
+        if (activeRig) {
+          activeRig.root.position.set(rs.x, rs.y, rs.z);
+          activeRig.root.rotation.set(0, rs.heading, 0);
+
+          if (mode === 'walk') {
+            rs.stridePhase += Math.abs(rs.speed) * delta * 2.1;
+            if (Math.abs(rs.speed) > 0.2) {
+              animateHumanWalk(activeRig.walkerRig, rs.stridePhase, 1.0);
+            } else {
+              animateHumanIdle(activeRig.walkerRig, elapsed, 0);
+            }
+          } else if (mode === 'ebike') {
+            rs.wheelAngle -= rs.speed * delta * 1.85;
+            activeRig.ebikeFrontWheel.rotation.z = rs.wheelAngle;
+            activeRig.ebikeRearWheel.rotation.z = rs.wheelAngle;
+            activeRig.ebike.rotation.z = rs.bank * 0.85;
+            animateHumanBikePose(activeRig.ebikeRiderRig, -rs.wheelAngle * 0.65);
+          } else if (mode === 'carpet') {
+            activeRig.carpet.rotation.z = rs.bank;
+            activeRig.carpet.rotation.x = Math.sin(elapsed * 1.7) * 0.04;
+            animateHumanIdle(activeRig.carpetRiderRig, elapsed, 0.5);
+            activeRig.carpetTassels.forEach((t, idx) => {
+              t.rotation.x = Math.PI + Math.min(0.45, Math.abs(rs.speed) * 0.015) + Math.sin(elapsed * 4.5 + idx) * 0.1;
+            });
+            const pulse = 0.94 + Math.sin(elapsed * 3.2) * 0.09;
+            activeRig.carpetAura.scale.set(pulse, pulse, 1);
+          }
+        }
+
+        // Smooth third-person chase camera behind rider
+        const chaseDist = mode === 'walk' ? 4.8 : mode === 'ebike' ? 6.8 : 9.6;
+        const chaseHeight = mode === 'walk' ? 2.4 : mode === 'ebike' ? 3.2 : 4.4;
+        const lookAhead = mode === 'walk' ? 10 : 16;
+        const strideBob = mode === 'walk' && Math.abs(rs.speed) > 0.2 ? Math.sin(rs.stridePhase * 2) * 0.04 : 0;
+
+        _targetCamPos.set(
+          rs.x + Math.sin(rs.heading) * chaseDist,
+          rs.y + chaseHeight + strideBob,
+          rs.z + Math.cos(rs.heading) * chaseDist,
+        );
+        _targetLookPos.set(
+          rs.x - Math.sin(rs.heading) * lookAhead,
+          rs.y + (mode === 'carpet' ? 0.6 : 1.45),
+          rs.z - Math.cos(rs.heading) * lookAhead,
+        );
+
+        camera.position.x = THREE.MathUtils.damp(camera.position.x, _targetCamPos.x, 6.2, delta);
+        camera.position.y = THREE.MathUtils.damp(camera.position.y, _targetCamPos.y, 6.2, delta);
+        camera.position.z = THREE.MathUtils.damp(camera.position.z, _targetCamPos.z, 6.2, delta);
+        controls.target.x = THREE.MathUtils.damp(controls.target.x, _targetLookPos.x, 7.5, delta);
+        controls.target.y = THREE.MathUtils.damp(controls.target.y, _targetLookPos.y, 7.5, delta);
+        controls.target.z = THREE.MathUtils.damp(controls.target.z, _targetLookPos.z, 7.5, delta);
       }
 
-      if (pressedKeys.size > 0) {
-        camera.getWorldDirection(_tempForward);
-        _tempForward.y = 0;
-        if (_tempForward.lengthSq() > 0.0001) _tempForward.normalize();
-        _tempRight.crossVectors(_tempForward, camera.up).normalize();
-        _tempMove.set(0, 0, 0);
-
-        const speed = 52 * delta;
-        if (pressedKeys.has('KeyW') || pressedKeys.has('ArrowUp')) _tempMove.addScaledVector(_tempForward, speed);
-        if (pressedKeys.has('KeyS') || pressedKeys.has('ArrowDown')) _tempMove.addScaledVector(_tempForward, -speed);
-        if (pressedKeys.has('KeyD') || pressedKeys.has('ArrowRight')) _tempMove.addScaledVector(_tempRight, speed);
-        if (pressedKeys.has('KeyA') || pressedKeys.has('ArrowLeft')) _tempMove.addScaledVector(_tempRight, -speed);
-        if (pressedKeys.has('KeyE')) _tempMove.y += speed * 0.65;
-        if (pressedKeys.has('KeyQ')) _tempMove.y -= speed * 0.65;
-
-        camera.position.add(_tempMove);
-        controls.target.add(_tempMove);
-        camera.position.y = Math.max(8, Math.min(280, camera.position.y));
+      if (promenadeLifeRef.current) {
+        promenadeLifeRef.current.update(elapsed, delta, camera);
       }
+
+      if (boulevardAssetsRef.current) {
+        boulevardAssetsRef.current.update(delta);
+      }
+
+      // Smoothly scroll water normal map for live canal & lagoon surface ripples
+      builtGroups.waterNormalTex.offset.set(
+        Math.sin(elapsed * 0.28) * 0.025,
+        -elapsed * 0.042,
+      );
 
       if (builtGroups.parkGroup.visible) {
         builtGroups.animatedFountains.forEach((ring, idx) => {
@@ -547,9 +975,6 @@ export function CommerceSquare3DView({
         }
       }
 
-      builtGroups.waterNormalTex.offset.y = (elapsed * 0.018) % 1;
-      builtGroups.waterNormalTex.offset.x = (elapsed * 0.006) % 1;
-
       if (builtGroups.sioArcsGroup.visible) {
         for (const item of builtGroups.animatedArcOrbs) {
           const t = (elapsed * item.speed + item.offset) % 1;
@@ -569,6 +994,16 @@ export function CommerceSquare3DView({
         transectTimer = 0;
         const label = getTransectLabelFromZ(controls.target.z);
         setFocusTransect((prev) => (prev === label ? prev : label));
+        if (transitModeRef.current !== 'orbit') {
+          const rs = riderStateRef.current;
+          const speedKmh = Math.round(Math.abs(rs.speed) * (transitModeRef.current === 'walk' ? 0.55 : transitModeRef.current === 'ebike' ? 1.35 : 2.1));
+          const altitudeM = Math.round(Math.max(0, rs.y));
+          setRideTelemetry((prev) =>
+            prev.speedKmh === speedKmh && prev.altitudeM === altitudeM
+              ? prev
+              : { speedKmh, altitudeM },
+          );
+        }
       }
 
       if (isSoftwareGl) {
@@ -601,8 +1036,27 @@ export function CommerceSquare3DView({
       if (composer) {
         composer.dispose();
       }
+      if (transitRigRef.current) {
+        scene.remove(transitRigRef.current.root);
+        transitRigRef.current.dispose();
+        transitRigRef.current = null;
+      }
+      if (promenadeLifeRef.current) {
+        scene.remove(promenadeLifeRef.current.group);
+        promenadeLifeRef.current.dispose();
+        promenadeLifeRef.current = null;
+      }
+      if (boulevardAssetsRef.current) {
+        scene.remove(boulevardAssetsRef.current.group);
+        boulevardAssetsRef.current.dispose();
+        boulevardAssetsRef.current = null;
+      }
       disposeSceneResources(scene, builtGroups.texturesToDispose);
-      envTex.dispose();
+      if (envTexRef.current && !envIsCachedHdriRef.current) {
+        envTexRef.current.dispose();
+      }
+      envTexRef.current = null;
+      envIsCachedHdriRef.current = false;
       renderer.dispose();
       sceneGroupsRef.current = null;
       sceneRef.current = null;
@@ -610,7 +1064,7 @@ export function CommerceSquare3DView({
       rendererRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [spaces, sios, sessions, leads]);
+  }, [viewEngine, spaces, sios, sessions, leads]);
 
   // Unified Searchable Directory (26 Districts, 70 Towers, Gates & Biosphere)
   const directoryItems = useMemo(() => {
@@ -664,8 +1118,23 @@ export function CommerceSquare3DView({
 
   return (
     <div className="space-y-6">
-      {/* Interactive 3D Digital Commerce Square & Aurelia Sanctuary Park Viewport */}
+      {/* Interactive Photorealistic Cinema Tour (Default) or 3D Spatial Massing Map */}
       <section className="relative h-[620px] lg:h-[680px] w-full overflow-hidden rounded-2xl border border-[#1B325E] bg-[#060F22]">
+        {viewEngine === 'cinema' ? (
+          <PhotorealisticCinemaTour
+            transitMode={transitMode}
+            timeOfDay={timeOfDay}
+            onTransitModeChange={(m) => {
+              setTransitMode(m);
+              transitModeRef.current = m;
+              onTransitModeChange?.(m);
+            }}
+            onTimeOfDayChange={setTimeOfDay}
+            onEnterDistrict={onEnterDistrict}
+            onSwitchTo3DMap={() => setViewEngine('spatial3d')}
+          />
+        ) : (
+        <>
         <div
           ref={mountRef}
           className="h-full w-full"
@@ -696,13 +1165,34 @@ export function CommerceSquare3DView({
                 </div>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setShow2DPlanRef((v) => !v)}
-              className="rounded border border-[#D9B471]/45 bg-[#060F22] px-2 py-0.5 font-mono text-[10px] text-[#D9B471] hover:bg-[#D9B471] hover:text-[#060F22]"
-            >
-              {show2DPlanRef ? 'Hide Ref' : 'Masterplan'}
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleToggleShowroom}
+                className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                  insideShowroom
+                    ? 'border-[#D9B471] bg-[#D9B471] text-[#060F22]'
+                    : 'border-[#3EECE7]/55 bg-[#072133] text-[#3EECE7] hover:bg-[#3EECE7] hover:text-[#050C1B]'
+                }`}
+              >
+                {insideShowroom ? 'Exit Salon' : 'Enter Salon'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewEngine('cinema')}
+                className="inline-flex items-center gap-1 rounded border border-[#D9B471]/45 bg-[#060F22] px-2 py-0.5 font-mono text-[10px] text-[#D9B471] hover:bg-[#D9B471] hover:text-[#060F22]"
+              >
+                <Sparkles className="h-2.5 w-2.5" />
+                <span>Concept Stills</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShow2DPlanRef((v) => !v)}
+                className="rounded border border-[#D9B471]/45 bg-[#060F22] px-2 py-0.5 font-mono text-[10px] text-[#D9B471] hover:bg-[#D9B471] hover:text-[#060F22]"
+              >
+                {show2DPlanRef ? 'Hide Ref' : 'Masterplan'}
+              </button>
+            </div>
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#FFFFFF]">
             <span className="font-mono text-[#D9B471]">{focusTransect}</span>
@@ -711,10 +1201,139 @@ export function CommerceSquare3DView({
               26 Districts · 70 Towers · 8 Park Experiences
             </span>
           </div>
-          <div className="mt-1 text-[11px] text-[#7D94BD]">
-            Drag orbit · Scroll zoom · WASD move · Click Districts (A–Z), Towers, or Park Gates
+          <div className="mt-2.5 flex flex-wrap items-center gap-1 rounded-lg border border-[#1B325E] bg-[#060F22] p-1">
+            {(
+              [
+                { id: 'orbit', label: 'Orbit', icon: Compass },
+                { id: 'walk', label: 'Walk', icon: Footprints },
+                { id: 'carpet', label: 'Magic Carpet', icon: Sparkles },
+                { id: 'ebike', label: 'E-Bike', icon: Bike },
+              ] as const
+            ).map((m) => {
+              const Icon = m.icon;
+              const active = transitMode === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => handleSelectTransitMode(m.id)}
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    active
+                      ? m.id === 'carpet'
+                        ? 'bg-[#3EECE7] text-[#050C1B]'
+                        : 'bg-[#D9B471] text-[#050C1B]'
+                      : 'text-[#A7B9DC] hover:text-white'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{m.label}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-1.5 text-[10.5px] text-[#8FA4CD]">
+            {transitMode === 'orbit' && 'Drag orbit · Scroll zoom · WASD move · Pick a ride above to visit inside'}
+            {transitMode === 'walk' && 'Walking Mode · Auto-cruise ON or steer with WASD / Arrow keys'}
+            {transitMode === 'carpet' && 'Magic Carpet · Q/E to adjust altitude · WASD / Arrows to fly freely'}
+            {transitMode === 'ebike' && 'E-Bike Cruiser · Smooth promenade ride · WASD / Arrows to steer'}
           </div>
         </div>
+
+        {/* Live Transit HUD Badge when Visiting Inside (Walk / Magic Carpet / E-Bike) */}
+        {transitMode !== 'orbit' && (
+          <div className="absolute right-4 top-4 z-10 flex items-center gap-2.5 rounded-xl border border-[#D9B471]/45 bg-[#050C1B]/92 px-3.5 py-2.5 shadow-2xl">
+            <div className="text-right">
+              <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#3EECE7]">
+                {transitMode === 'walk' ? 'Walking Pace' : transitMode === 'carpet' ? 'Carpet Altitude' : 'E-Bike Speed'}
+              </div>
+              <div className="font-mono text-sm font-semibold tabular-nums whitespace-nowrap text-white">
+                {transitMode === 'carpet'
+                  ? `${rideTelemetry.speedKmh} km/h · ${rideTelemetry.altitudeM} m`
+                  : `${rideTelemetry.speedKmh} km/h`}
+              </div>
+            </div>
+            <div className="h-7 w-px bg-[#1B325E]" />
+            <button
+              type="button"
+              onClick={() => setAutoCruise((v) => !v)}
+              className="inline-flex items-center gap-1 rounded-lg border border-[#29447A] bg-[#0B1B3A] px-2.5 py-1.5 text-[11px] font-medium text-[#F0D6A0] hover:border-[#D9B471]"
+              title={autoCruise ? 'Pause guided tour' : 'Resume guided tour'}
+            >
+              {autoCruise ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+              <span>{autoCruise ? 'Cruising' : 'Manual'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleResetRide}
+              className="rounded-lg border border-[#29447A] bg-[#0B1B3A] px-2.5 py-1.5 text-[11px] text-[#A7B9DC] hover:text-white"
+            >
+              Reset
+            </button>
+          </div>
+        )}
+
+        {/* In-Scene Showroom Furniture Customizer (visible when inside District C Salon) */}
+        {insideShowroom && (
+          <div className="pointer-events-auto absolute right-4 top-4 z-10 w-64 rounded-xl border border-[#D9B471]/50 bg-[#0B1B3A]/95 p-3 shadow-2xl space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#D9B471]">
+                District C · Studio
+              </span>
+              {studioSaveNote && (
+                <span className="font-mono text-[9.5px] text-[#3EECE7]">{studioSaveNote}</span>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-1">
+              {[
+                { id: 'sofa_02', label: 'Lounge Sofa' },
+                { id: 'modern_arm_chair_01', label: 'Arm Chair' },
+                { id: 'modern_coffee_table_01', label: 'Coffee Table' },
+                { id: 'wooden_display_shelves_01', label: 'Display Shelf' },
+              ].map((it) => (
+                <button
+                  key={it.id}
+                  type="button"
+                  onClick={() => setSelectedFurnitureId(it.id)}
+                  className={`rounded px-2 py-1 text-[10.5px] font-medium ${
+                    selectedFurnitureId === it.id
+                      ? 'bg-[#D9B471] text-[#050C1B]'
+                      : 'border border-[#1B325E] bg-[#060F22] text-[#9BB0D4] hover:text-white'
+                  }`}
+                >
+                  {it.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => handleRotateFurniture(-Math.PI / 4)}
+                className="flex-1 rounded border border-[#1B325E] bg-[#060F22] py-1 text-[10.5px] text-[#F0D6A0] hover:border-[#D9B471]"
+              >
+                Rotate -45°
+              </button>
+              <button
+                type="button"
+                onClick={() => handleRotateFurniture(Math.PI / 4)}
+                className="flex-1 rounded border border-[#1B325E] bg-[#060F22] py-1 text-[10.5px] text-[#F0D6A0] hover:border-[#D9B471]"
+              >
+                Rotate +45°
+              </button>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {['#D9B471', '#0F6B53', '#10409C', '#6B1D2B', '#E8E0D2', '#3A3F4A'].map((hex) => (
+                <button
+                  key={hex}
+                  type="button"
+                  onClick={() => handleTintFurniture(hex)}
+                  aria-label={`Apply color ${hex}`}
+                  style={{ backgroundColor: hex }}
+                  className="h-5 w-5 rounded-full border border-white/40 hover:scale-110 transition-transform"
+                />
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Masterplan Visual Reference Card (Top-Right) */}
         {show2DPlanRef && (
@@ -731,12 +1350,9 @@ export function CommerceSquare3DView({
                 Close
               </button>
             </div>
-            <img
-              src="/src/assets/images/commerce_square_masterplan_1797321124034.jpg"
-              alt="Digital Commerce Square of Planet America — Aerial Masterplan"
-              referrerPolicy="no-referrer"
-              className="h-44 w-full rounded-lg border border-[#1B325E] object-cover"
-            />
+            <div className="overflow-hidden rounded-lg border border-[#1B325E]">
+              <MasterplanSchematic compact />
+            </div>
             <div className="mt-2 flex items-center justify-between font-mono text-[10px] tabular-nums text-[#9BB0D4]">
               <span>10M sf Commercial · 4M sf Park</span>
               <span>1,000 Brands · 100 Shops</span>
@@ -886,9 +1502,28 @@ export function CommerceSquare3DView({
                   </button>
                 ))}
               </div>
+              {/* Quality Profile (High / Medium / Low) */}
+              <div className="flex items-center gap-1 rounded-lg border border-[#1B325E] bg-[#060F22] p-0.5 shrink-0">
+                {(['high', 'medium', 'low'] as const).map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => setQualityProfile(q)}
+                    className={`whitespace-nowrap rounded-md px-2 py-1 text-[10px] font-mono uppercase transition-colors ${
+                      qualityProfile === q
+                        ? 'bg-[#3EECE7] text-[#060F22] font-semibold'
+                        : 'text-[#9BB0D4] hover:text-white'
+                    }`}
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
+        </>
+        )}
       </section>
 
       {/* Quick-Fly Bar for Aurelia Sanctuary Park Experiences */}
@@ -1083,6 +1718,16 @@ export function CommerceSquare3DView({
                 )}
 
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  {onEnterDistrict && (
+                    <button
+                      type="button"
+                      onClick={() => onEnterDistrict(selectedItem.data.slot.letter)}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#3EECE7] px-3.5 py-2 text-xs font-semibold text-[#050C1B] hover:bg-[#7CF5F1]"
+                    >
+                      <Sparkles className="h-3.5 w-3.5" />
+                      <span>Step Inside District {selectedItem.data.slot.letter}</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => {
@@ -1162,9 +1807,12 @@ export function CommerceSquare3DView({
                   </div>
                 </div>
 
-                <p className="text-xs leading-relaxed text-[#9BB0D4]">
-                  Part of the 70 futuristic architectural towers (35 West <span className="font-mono text-[#FFFFFF]">T-L01–T-L35</span> &amp; 35 East <span className="font-mono text-[#FFFFFF]">T-R01–T-R35</span>) framing Digital Commerce Square and Aurelia Sanctuary Park. Tower allocation (~142,857 sq. ft. avg) expresses the vertical lens of the 10,000,000 sq. ft. district inventory and is never double-counted.
-                </p>
+                <div className="space-y-2">
+                  <p className="text-xs leading-relaxed text-[#9BB0D4]">
+                    Part of the 70 futuristic architectural towers (35 West <span className="font-mono text-[#FFFFFF]">T-L01–T-L35</span> &amp; 35 East <span className="font-mono text-[#FFFFFF]">T-R01–T-R35</span>) framing Digital Commerce Square and Aurelia Sanctuary Park. Tower allocation (~142,857 sq. ft. avg) expresses the vertical lens of the 10,000,000 sq. ft. district inventory and is never double-counted.
+                  </p>
+                  <NonAdditiveTooltip label="Single 10M sf baseline" />
+                </div>
 
                 <div className="flex flex-wrap items-center gap-2.5">
                   <button
@@ -1290,7 +1938,7 @@ export function CommerceSquare3DView({
                 { id: 'all', label: 'All (98)' },
                 { id: 'districts', label: '26 Districts' },
                 { id: 'towers', label: '70 Towers' },
-                { id: 'gates', label: 'Solar Gate & Biosphere' },
+                { id: 'gates', label: 'Main Gate & Biosphere' },
               ] as const
             ).map((tab) => (
               <button

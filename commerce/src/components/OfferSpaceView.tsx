@@ -3,6 +3,7 @@ import { CheckCircle2, ShieldCheck } from 'lucide-react';
 import { RETAIL_ZONES, ZONE_IMAGE_MAP } from '../data/retailSpaces';
 import type { RetailCategory, RetailSpaceUnit, RetailZone, SpaceStatus } from '../types';
 import { formatCurrency, formatSqFt, getAnnualRent, getMonthlyRent } from '../utils/format';
+import { DistrictVisualCard, inferVisualVariant } from './ArchitecturalVisuals';
 
 interface OfferSpaceViewProps {
   existingCount: number;
@@ -33,7 +34,7 @@ export function OfferSpaceView({
   const [unitCode, setUnitCode] = useState(`DIST-${districtLetter}-${String(existingCount + 1).slice(-2)}`);
   const [title, setTitle] = useState('');
   const [zone, setZone] = useState<RetailZone>(RETAIL_ZONES[0]);
-  const [blockCorridor, setBlockCorridor] = useState('Sector 01 · Meridian Solar Gate West Promenade');
+  const [blockCorridor, setBlockCorridor] = useState('Sector 01 · Digital Commerce Square West Promenade');
   const [floorLabel, setFloorLabel] = useState('Multi-Level Podium (Levels 1–4)');
   const [retailCategory, setRetailCategory] = useState<RetailCategory>('Private Wealth & Investment Banking');
   const [sqFt, setSqFt] = useState(192000);
@@ -385,10 +386,11 @@ export function OfferSpaceView({
             </div>
 
             <div className="overflow-hidden rounded-lg border border-[#1E2B4D]">
-              <img
-                src={ZONE_IMAGE_MAP[zone]}
-                alt={zone}
-                className="h-36 w-full object-cover"
+              <DistrictVisualCard
+                variant={inferVisualVariant(ZONE_IMAGE_MAP[zone], retailCategory)}
+                code={`DIST-${districtLetter}`}
+                subtitle={zone}
+                className="h-36 w-full"
               />
             </div>
 

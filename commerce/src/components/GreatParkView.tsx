@@ -48,6 +48,7 @@ import {
 } from '../data/greatParkData';
 import type { DashboardView, ParkTimeOfDay } from '../types';
 import { formatCurrency, formatSqFt } from '../utils/format';
+import { DistrictVisualCard, ParkAtmosphereVisual } from './ArchitecturalVisuals';
 
 export interface SkyIncidentItem {
   id: string;
@@ -269,11 +270,26 @@ export function GreatParkView({
             <div className="text-[10px] text-[#8FA4CD]">$694,800/yr @ 100%</div>
           </div>
           <div className="rounded-xl border border-[#1D3566] bg-[#060F22] p-3">
-            <div className="font-mono text-[10px] uppercase text-[#8FA4CD]">Reserved Now</div>
+            <div className="flex items-center justify-between font-mono text-[10px] uppercase text-[#8FA4CD]">
+              <span>Reserved Now</span>
+              <span className="text-[#3EECE7]">{reservedSet.size}%</span>
+            </div>
             <div className="mt-1 font-mono text-base font-bold tabular-nums text-[#3EECE7]">
               {reservedSet.size} / 100
             </div>
-            <div className="text-[10px] text-[#8FA4CD]">Interactive Register</div>
+            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#122650]">
+              <div
+                className="h-full bg-[#3EECE7] transition-all"
+                style={{ width: `${Math.min(100, reservedSet.size)}%` }}
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveTab('leasing')}
+              className="mt-2 w-full rounded bg-[#D9B471] px-2 py-1 text-[10px] font-semibold text-[#050C1B] hover:bg-[#F0D6A0]"
+            >
+              Reserve Village Shop
+            </button>
           </div>
         </div>
       </section>
@@ -310,21 +326,12 @@ export function GreatParkView({
           <section className="overflow-hidden rounded-2xl border border-[#1D3566] bg-[#0B1B3A]">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               <div className="relative min-h-[280px] bg-[#060F22] lg:col-span-7">
-                <img
-                  src={activeTimeExp.imageUrl}
-                  referrerPolicy="no-referrer"
-                  alt={activeTimeExp.headline}
-                  className="h-full w-full object-cover"
+                <ParkAtmosphereVisual
+                  timeOfDay={timeOfDay}
+                  title={activeTimeExp.headline}
+                  subtitle={`${activeTimeExp.windowLabel} · ${GREAT_PARK_IDENTITY.waterCircuitLength}`}
+                  onSelectTime={setTimeOfDay}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#060F22] via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded bg-[#060F22]/90 px-2.5 py-1 font-mono text-[11px] text-[#D9B471]">
-                    {activeTimeExp.windowLabel}
-                  </span>
-                  <span className="rounded bg-[#060F22]/90 px-2.5 py-1 font-mono text-[11px] text-[#3EECE7]">
-                    {GREAT_PARK_IDENTITY.waterCircuitLength}
-                  </span>
-                </div>
               </div>
 
               <div className="flex flex-col justify-between p-6 lg:col-span-5">
@@ -378,19 +385,19 @@ export function GreatParkView({
 
                 <div className="mt-5 grid grid-cols-2 gap-2 border-t border-[#1D3566] pt-4">
                   <div className="overflow-hidden rounded-lg border border-[#1D3566]">
-                    <img
-                      src="/src/assets/images/great_park_conservatory_floral_1797321425141.jpg"
-                      referrerPolicy="no-referrer"
-                      alt="Living Planet Conservatories interior sky-walkways"
-                      className="h-20 w-full object-cover"
+                    <DistrictVisualCard
+                      variant="conservatory"
+                      code="BIO-01"
+                      subtitle="Living Conservatories"
+                      className="h-20 w-full"
                     />
                   </div>
                   <div className="overflow-hidden rounded-lg border border-[#1D3566]">
-                    <img
-                      src="/src/assets/images/great_park_sculpture_sky_garden_1797321427155.jpg"
-                      referrerPolicy="no-referrer"
-                      alt="Sculpture and Art Gardens kinetic helix"
-                      className="h-20 w-full object-cover"
+                    <DistrictVisualCard
+                      variant="sculpture-garden"
+                      code="ART-02"
+                      subtitle="Sculpture Sky Gardens"
+                      className="h-20 w-full"
                     />
                   </div>
                 </div>
@@ -1159,10 +1166,10 @@ export function GreatParkView({
                     *Tandem Paragliding Off-Site Partner Only (Not Over Crowds)
                   </text>
 
-                  {/* Southern Threshold: Meridian Gate & District A-Z Interface */}
+                  {/* Southern Threshold: Digital Commerce Square & District A-Z Interface */}
                   <rect x="180" y="438" width="640" height="54" rx="8" fill="#0B1B3A" stroke="#D9B471" strokeWidth="2" />
                   <text x="500" y="462" textAnchor="middle" fill="#F0D6A0" fontSize="11" fontWeight="bold" fontFamily="monospace">
-                    MERIDIAN SOLAR GATE &amp; SURROUNDING PROMENADES (600,000 SF) → TO DISTRICTS A–Z
+                    DIGITAL COMMERCE SQUARE &amp; SURROUNDING PROMENADES (600,000 SF) → TO DISTRICTS A–Z
                   </text>
                   <text x="500" y="480" textAnchor="middle" fill="#8FA4CD" fontSize="9.5" fontFamily="monospace">
                     Step-Free (≤5% Grade) Arrival Plazas · Commercial Envelope 400k SF · Visitor Facilities 400k SF
@@ -1379,7 +1386,7 @@ export function GreatParkView({
                   <p className="text-xs text-[#A7B9DC]">
                     {blueprintMode === 'waterfront'
                       ? 'Cantilevered travertine decks along Lumaqua keep a minimum 18 ft unobstructed pedestrian boardwalk clear of café tables.'
-                      : 'Every trail from Meridian Solar Gate across Aerivane Sky-Bridges to Conservatory aerial canopies operates step-free with zero mandatory stairs.'}
+                      : 'Every trail from Digital Commerce Square across Aerivane Sky-Bridges to Conservatory aerial canopies operates step-free with zero mandatory stairs.'}
                   </p>
                 </div>
                 <div className="rounded-xl border border-[#1D3566] bg-[#060F22] p-4 space-y-2">
@@ -1605,6 +1612,32 @@ export function GreatParkView({
                   <option value="Destination">Destination (2,000 sf · $1,299/mo)</option>
                 </select>
               </div>
+            </div>
+
+            {/* Quick Village Filter Pills */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(['All', 'GP', 'WQ', 'AC', 'EQ', 'WN'] as const).map((code) => {
+                  const active = shopVillageFilter === code;
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setShopVillageFilter(code)}
+                      className={`rounded-md border px-2.5 py-1 font-mono text-[10.5px] font-medium transition-colors ${
+                        active
+                          ? 'border-[#D9B471] bg-[#D9B471] text-[#050C1B]'
+                          : 'border-[#1D3566] bg-[#060F22] text-[#A7B9DC] hover:text-white'
+                      }`}
+                    >
+                      {code === 'All' ? 'All Villages (100)' : code}
+                    </button>
+                  );
+                })}
+              </div>
+              <span className="font-mono text-[10px] tabular-nums text-[#3EECE7]">
+                {reservedSet.size} / 100 reserved
+              </span>
             </div>
 
             <div className="max-h-[460px] overflow-auto rounded-xl border border-[#1D3566]">

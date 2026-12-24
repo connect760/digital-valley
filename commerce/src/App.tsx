@@ -1,12 +1,18 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, X } from 'lucide-react';
+import { CheckCircle2, Lock, X } from 'lucide-react';
+import { AdminControlPlaneView } from './components/AdminControlPlaneView';
 import { ApplicationsView } from './components/ApplicationsView';
+import { AuthModal, DEMO_ACCOUNTS } from './components/AuthModal';
 import { CommerceSquare3DView } from './components/CommerceSquare3DView';
 import { DashboardShell } from './components/DashboardShell';
+import { DistrictExperienceModal } from './components/DistrictExperienceModal';
 import { GreatParkView, type SkyBookingItem, type SkyIncidentItem } from './components/GreatParkView';
 import { GrowthTechView } from './components/GrowthTechView';
+import { LandingView } from './components/LandingView';
 import { LegalNoticeView } from './components/LegalNoticeView';
 import { MarketplaceView } from './components/MarketplaceView';
+import { MemberWorkspaceView } from './components/MemberWorkspaceView';
+import { OfferSpaceDrawer } from './components/OfferSpaceDrawer';
 import { OfferSpaceView } from './components/OfferSpaceView';
 import { OverviewView } from './components/OverviewView';
 import {
@@ -33,6 +39,7 @@ import {
   verifyAuditChain,
 } from './data/sioNetwork';
 import type {
+  AuthSession,
   AutonomousLeadInvite,
   DashboardView,
   GenomeField,
@@ -45,9 +52,14 @@ import type {
   SioAuditEvent,
   SioBusinessSession,
   SpaceStatus,
+  SpaceTypeOption,
+  TransitMode,
+  UserRole,
+  VerificationEvidenceStatus,
 } from './types';
 import { computePortfolioMetrics } from './utils/format';
 
+const AUTH_SESSION_STORAGE_KEY = 'dcs_pa_auth_session_v1';
 const SPACES_STORAGE_KEY = 'dcs_pa_retail_spaces_v5';
 const APPS_STORAGE_KEY = 'dcs_pa_retail_apps_v5';
 const SIOS_STORAGE_KEY = 'dcs_pa_retail_sios_v5';
@@ -62,6 +74,8 @@ const SAVED_SERVICES_STORAGE_KEY = 'dcs_pa_saved_services_v5';
 const PARK_JOBS_STORAGE_KEY = 'dcs_pa_job_apps_v5';
 const PARK_EVENTS_STORAGE_KEY = 'dcs_pa_events_v5';
 const PARK_CREATORS_STORAGE_KEY = 'dcs_pa_creators_v5';
+
+const PUBLIC_VIEWS: DashboardView[] = ['landing', 'white-paper', 'legal-notice', 'corridor-3d'];
 
 const INITIAL_RESERVED_SHOP_CODES = PARK_SHOP_UNITS.filter((s) => s.defaultStatus === 'Reserved').map(
   (s) => s.code,
@@ -155,7 +169,17 @@ function extractStateAbbrev(district: string): string {
 }
 
 export default function App() {
-  const [activeView, setActiveView] = useState<DashboardView>('overview');
+  const [activeView, setActiveView] = useState<DashboardView>('landing');
+  const [session, setSession] = useState<AuthSession | null>(() =>
+    loadSaved<AuthSession | null>(AUTH_SESSION_STORAGE_KEY, null),
+  );
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [offerDrawerOpen, setOfferDrawerOpen] = useState(false);
+  const [offerDrawerPreset, setOfferDrawerPreset] = useState<SpaceTypeOption | undefined>(undefined);
+  const [insideDistrictLetter, setInsideDistrictLetter] = useState<string | null>(null);
+  const [insideOfficeNumber, setInsideOfficeNumber] = useState<string | null>(null);
+  const [worldTransitMode, setWorldTransitMode] = useState<TransitMode>('orbit');
+  const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
   const [spaces, setSpaces] = useState<RetailSpaceUnit[]>(() =>
     loadSaved(SPACES_STORAGE_KEY, INITIAL_RETAIL_SPACES),
   );
@@ -209,6 +233,12 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
+  useEffect(() => {
+    try {
+      if (session) localStorage.setItem(AUTH_SESSION_STORAGE_KEY, JSON.stringify(session));
+      else localStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
+    } catch {}
+  }, [session]);
   useEffect(() => {
     try { localStorage.setItem(SPACES_STORAGE_KEY, JSON.stringify(spaces)); } catch {}
   }, [spaces]);
@@ -375,10 +405,27 @@ export default function App() {
     notify(`Updated allocation terms for ${updated.unitCode}.`);
   };
 
-  const handlePublishSpace = (newSpace: RetailSpaceUnit) => {
+  const handlePublishSpace = (newSpace: RetailSpaceUnit, reservationApp?: RentalApplication) => {
     const nextSpaces = [newSpace, ...spaces];
     setSpaces(nextSpaces);
-    setActiveView(newSpace.status === 'Offered' ? 'marketplace' : 'organizer');
+    if (reservationApp) {
+      setApplications((prev) => [reservationApp, ...prev]);
+    }
+    appendAudit({
+      actor: session?.email || 'guest-concierge',
+      subAgent: 'Orchestrator',
+      layer: 'L6 Opportunity',
+      action: 'OFFER_SPACE_CONFIGURED',
+      decision: 'REQUIRE_APPROVAL',
+      detail: `${newSpace.unitCode} (${newSpace.sqFt.toLocaleString('en-US')} sf) configured via 4-step drawer`,
+    });
+    setActiveView(
+      session
+        ? newSpace.status === 'Offered'
+          ? 'marketplace'
+          : 'organizer'
+        : 'landing',
+    );
 
     if (autoSweepEnabled && newSpace.status === 'Offered') {
       const currentActive = sios.find((s) => s.id === activeSioId) || sios[0];
@@ -397,15 +444,90 @@ export default function App() {
           setAuditEvents((prev) => [...sweep.newAuditEvents, ...prev]);
         }
         notify(
-          `${newSpace.unitCode} published & SIO background sweep queued ${sweep.newLeads.length} lead(s).`,
+          reservationApp
+            ? `${newSpace.unitCode} reserved & D-2 dossier queued for human review.`
+            : `${newSpace.unitCode} published & SIO sweep queued ${sweep.newLeads.length} lead(s).`,
         );
         return;
       }
     }
 
     notify(
-      `${newSpace.unitCode} (${newSpace.sqFt.toLocaleString('en-US')} sq. ft.) added to Digital Commerce Square.`,
+      reservationApp
+        ? `${newSpace.unitCode} allocation dossier submitted for D-2 human review.`
+        : `${newSpace.unitCode} (${newSpace.sqFt.toLocaleString('en-US')} sq. ft.) added to Digital Commerce Square.`,
     );
+  };
+
+  const handleOpenOfferDrawer = (preset?: SpaceTypeOption) => {
+    setOfferDrawerPreset(preset);
+    setOfferDrawerOpen(true);
+  };
+
+  const handleAuthenticated = (nextSession: AuthSession) => {
+    setSession(nextSession);
+    notify(`Signed in as ${nextSession.name} (${DEMO_ACCOUNTS[nextSession.role].label}).`);
+    if (activeView === 'landing') {
+      setActiveView(
+        nextSession.role === 'super_admin' || nextSession.role === 'd2_reviewer'
+          ? 'admin-control'
+          : 'member-workspace',
+      );
+    }
+  };
+
+  const handleSwitchRole = (role: UserRole) => {
+    const acct = DEMO_ACCOUNTS[role];
+    setSession({
+      userId: `usr-${role}`,
+      name: acct.name,
+      email: acct.email,
+      role,
+      organization: acct.organization,
+      seatCode: acct.seatCode,
+      mfaVerified: true,
+      signedInAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+    });
+    notify(`Switched preview role to ${acct.label}.`);
+  };
+
+  const handleSignOut = () => {
+    setSession(null);
+    setActiveView('landing');
+    notify('Signed out of the client portal.');
+  };
+
+  const handleUpdateEvidenceStatus = (
+    applicationId: string,
+    nextStatus: VerificationEvidenceStatus,
+  ) => {
+    setApplications((prev) =>
+      prev.map((a) =>
+        a.id === applicationId
+          ? {
+              ...a,
+              evidenceStatus: nextStatus,
+              d2Stage:
+                nextStatus === 'Evidence Needed'
+                  ? 'Evidence Needed'
+                  : nextStatus === 'Verified'
+                    ? a.status === 'Hold Placed'
+                      ? 'Hold Placed'
+                      : 'Ready'
+                    : 'Pending D-2',
+            }
+          : a,
+      ),
+    );
+    appendAudit({
+      actor: session?.email || 'd2-reviewer',
+      subAgent: 'Guardian',
+      layer: 'L5 Trust & Guardian',
+      action: 'EVIDENCE_STATUS_UPDATED',
+      decision: nextStatus === 'Verified' ? 'ALLOW' : 'REQUIRE_APPROVAL',
+      detail: `Application ${applicationId} evidence marked ${nextStatus}`,
+    });
+    notify(`Evidence status updated to ${nextStatus}.`);
   };
 
   const handleSubmitApplication = (app: RentalApplication) => {
@@ -1021,6 +1143,130 @@ export default function App() {
     notify(`Original work "${item.projectTitle}" submitted to Creator OS.`);
   };
 
+  const isPublicView = PUBLIC_VIEWS.includes(activeView);
+  const seatsAllocatedCount = spaces.reduce((sum, u) => sum + (u.brandTarget || 1), 0);
+
+  const authGateFallback = (
+    <div className="mx-auto max-w-xl rounded-2xl border border-[#D9B471]/40 bg-[#0B1B3A] p-8 text-center">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D9B471]/45 bg-[#060F22] text-[#D9B471]">
+        <Lock className="h-5 w-5" />
+      </div>
+      <h1 className="mt-4 font-editorial text-3xl font-semibold text-white">
+        Client Portal Sign-In Required
+      </h1>
+      <p className="mt-2 text-xs leading-relaxed text-[#A7B9DC]">
+        Public visitors may explore the Showcase Landing page, 3D District, White Paper, and IP &amp;
+        Legal Charter openly. Sign in with a preview role to access leasing, Dual-Ledger, Member, or
+        Admin workspaces.
+      </p>
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={() => setAuthModalOpen(true)}
+          className="rounded-lg bg-[#D9B471] px-5 py-2.5 text-xs font-semibold text-[#050C1B] hover:bg-[#F0D6A0]"
+        >
+          Sign In / Preview Roles
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveView('landing')}
+          className="rounded-lg border border-[#29447A] bg-[#060F22] px-4 py-2.5 text-xs font-medium text-[#D5E1F5] hover:border-[#D9B471]/60"
+        >
+          Back to Showcase
+        </button>
+      </div>
+    </div>
+  );
+
+  const districtExperienceModal = (
+    <DistrictExperienceModal
+      open={Boolean(insideDistrictLetter)}
+      districtLetter={insideDistrictLetter || 'A'}
+      initialOfficeNumber={insideOfficeNumber}
+      spaces={spaces}
+      onSelectDistrict={(letter, office) => {
+        setInsideDistrictLetter(letter);
+        setInsideOfficeNumber(office ?? null);
+      }}
+      onClose={() => {
+        setInsideDistrictLetter(null);
+        setInsideOfficeNumber(null);
+      }}
+      onReserveDistrict={() => {
+        setInsideDistrictLetter(null);
+        setInsideOfficeNumber(null);
+        handleOpenOfferDrawer('Flagship Showroom');
+      }}
+      onOpen3D={(mode) => {
+        setInsideDistrictLetter(null);
+        setInsideOfficeNumber(null);
+        setWorldTransitMode(mode || 'walk');
+        setActiveView('corridor-3d');
+      }}
+      onOpenMarketplace={() => {
+        setInsideDistrictLetter(null);
+        setInsideOfficeNumber(null);
+        setActiveView('marketplace');
+      }}
+    />
+  );
+
+  if (activeView === 'landing') {
+    return (
+      <>
+        <LandingView
+          reservedShopsCount={reservedShopCodes.length}
+          seatsAllocatedCount={Math.min(1000, seatsAllocatedCount)}
+          onReserveSpace={(preset) => handleOpenOfferDrawer(preset)}
+          onEnterDistrict={(letter, office) => {
+            setInsideDistrictLetter(letter);
+            setInsideOfficeNumber(office ?? null);
+          }}
+          onLaunch3DMode={(mode) => {
+            setWorldTransitMode(mode);
+            setActiveView('corridor-3d');
+          }}
+          onOpenAuth={() => setAuthModalOpen(true)}
+          onNavigate={setActiveView}
+          isAuthenticated={Boolean(session)}
+        />
+        <AuthModal
+          open={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+          onAuthenticated={handleAuthenticated}
+          onSubmitAccessRequest={(req) =>
+            notify(`Access request logged for ${req.organization} (${req.name}).`)
+          }
+        />
+        <OfferSpaceDrawer
+          open={offerDrawerOpen}
+          initialPreset={offerDrawerPreset}
+          existingCount={spaces.length}
+          onClose={() => setOfferDrawerOpen(false)}
+          onPublishSpace={handlePublishSpace}
+        />
+        {districtExperienceModal}
+        {toastMessage && (
+          <div
+            role="status"
+            className="fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-2.5 rounded-xl border border-[#D9B471]/50 bg-[#0B1B3A] px-4 py-3 text-xs text-white shadow-2xl"
+          >
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#5CE0A8]" />
+            <span className="flex-1">{toastMessage}</span>
+            <button
+              type="button"
+              onClick={() => setToastMessage(null)}
+              className="text-[#A7B9DC] hover:text-white"
+              aria-label="Dismiss notification"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
+      </>
+    );
+  }
+
   return (
     <DashboardShell
       activeView={activeView}
@@ -1030,18 +1276,64 @@ export default function App() {
       activeSioCount={activeSioCount}
       pendingApplicationsCount={pendingApplicationsCount}
       onResetDemo={handleResetDemo}
+      onOpenOfferDrawer={() => handleOpenOfferDrawer()}
+      onOpenDistrictTour={(letter) => {
+        setInsideDistrictLetter(letter || 'C');
+        setInsideOfficeNumber(null);
+      }}
+      session={session}
+      onOpenAuth={() => setAuthModalOpen(true)}
+      onSignOut={handleSignOut}
+      onSwitchRole={handleSwitchRole}
     >
-      {activeView === 'overview' && (
+      {!session && !isPublicView && authGateFallback}
+
+      {session && activeView === 'member-workspace' && (
+        <MemberWorkspaceView
+          session={session}
+          activeSio={activeSio}
+          spaces={spaces}
+          applications={applications}
+          leads={leads}
+          onLeadDecision={handleLeadDecision}
+          onOpenReserveDrawer={() => handleOpenOfferDrawer()}
+          onNavigate={setActiveView}
+        />
+      )}
+
+      {session && activeView === 'admin-control' && (
+        <AdminControlPlaneView
+          session={session}
+          spaces={spaces}
+          applications={applications}
+          auditEvents={auditEvents}
+          chainVerified={chainVerified}
+          onVerifyAudit={handleVerifyAudit}
+          onHoldApplication={handleHoldApplication}
+          onApproveApplication={handleApproveApplication}
+          onUpdateEvidenceStatus={handleUpdateEvidenceStatus}
+          onResetDemo={handleResetDemo}
+          onOpenAuth={() => setAuthModalOpen(true)}
+        />
+      )}
+
+      {session && activeView === 'overview' && (
         <OverviewView
           spaces={spaces}
           applications={applications}
           isLoading={isLoading}
           onNavigate={setActiveView}
           onInspectZone={handleInspectZone}
+          onOpenOfferDrawer={() => handleOpenOfferDrawer()}
+          onEnterDistrict={(letter) => setInsideDistrictLetter(letter)}
+          onSelectApplication={(appId) => {
+            setSelectedAppId(appId);
+            setActiveView('applications');
+          }}
         />
       )}
 
-      {activeView === 'great-park' && (
+      {session && activeView === 'great-park' && (
         <GreatParkView
           reservedShopCodes={reservedShopCodes}
           onToggleReserveShop={handleToggleReserveShop}
@@ -1056,7 +1348,7 @@ export default function App() {
         />
       )}
 
-      {activeView === 'park-os' && (
+      {session && activeView === 'park-os' && (
         <ParkOsView
           memberIdentityLabel={`${activeSio?.sioCode || 'GIP-SIO-US-IL-0001'} (${activeSio?.companyName || 'GIP Member'})`}
           skyBookings={skyBookings}
@@ -1070,10 +1362,11 @@ export default function App() {
           creatorSubmissions={creatorSubmissions}
           onSubmitCreatorWork={handleSubmitCreatorWork}
           onNavigate={setActiveView}
+          onOpenOfferDrawer={() => handleOpenOfferDrawer()}
         />
       )}
 
-      {activeView === 'organizer' && (
+      {session && activeView === 'organizer' && (
         <SpaceOrganizerView
           spaces={spaces}
           initialZoneFilter={zoneShortcutFilter}
@@ -1081,11 +1374,11 @@ export default function App() {
           onToggleOfferStatus={handleToggleOfferStatus}
           onSubdivideSpace={handleSubdivideSpace}
           onUpdateSpace={handleUpdateSpace}
-          onOpenOfferForm={() => setActiveView('offer')}
+          onOpenOfferForm={() => handleOpenOfferDrawer()}
         />
       )}
 
-      {activeView === 'offer' && (
+      {session && activeView === 'offer' && (
         <OfferSpaceView
           existingCount={spaces.length}
           currentTotalSqFt={metrics.totalSqFt}
@@ -1094,23 +1387,27 @@ export default function App() {
         />
       )}
 
-      {activeView === 'marketplace' && (
+      {session && activeView === 'marketplace' && (
         <MarketplaceView
           spaces={spaces}
           onSubmitApplication={handleSubmitApplication}
+          onEnterDistrict={(letter) => setInsideDistrictLetter(letter)}
         />
       )}
 
-      {activeView === 'applications' && (
+      {session && activeView === 'applications' && (
         <ApplicationsView
           applications={applications}
+          initialSelectedId={selectedAppId}
+          onClearSelectedId={() => setSelectedAppId(null)}
           onApproveApplication={handleApproveApplication}
           onHoldApplication={handleHoldApplication}
           onDeclineApplication={handleDeclineApplication}
+          onUpdateEvidenceStatus={handleUpdateEvidenceStatus}
         />
       )}
 
-      {activeView === 'sio-network' && (
+      {session && activeView === 'sio-network' && (
         <SioNetworkView
           sios={sios}
           activeSioId={activeSioId}
@@ -1138,7 +1435,7 @@ export default function App() {
         />
       )}
 
-      {activeView === 'growth-tech' && (
+      {session && activeView === 'growth-tech' && (
         <GrowthTechView
           sios={sios}
           activeSioId={activeSioId}
@@ -1153,6 +1450,12 @@ export default function App() {
           sios={sios}
           sessions={sioSessions}
           leads={leads}
+          initialTransitMode={worldTransitMode}
+          onTransitModeChange={setWorldTransitMode}
+          onEnterDistrict={(letter) => {
+            setInsideDistrictLetter(letter);
+            setInsideOfficeNumber(null);
+          }}
           onNavigate={setActiveView}
           onInspectZone={handleInspectZone}
           onSelectSio={setActiveSioId}
@@ -1166,6 +1469,24 @@ export default function App() {
       {activeView === 'white-paper' && (
         <WhitePaperView onNavigate={setActiveView} />
       )}
+
+      <AuthModal
+        open={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        onAuthenticated={handleAuthenticated}
+        onSubmitAccessRequest={(req) =>
+          notify(`Access request logged for ${req.organization} (${req.name}).`)
+        }
+      />
+
+      <OfferSpaceDrawer
+        open={offerDrawerOpen}
+        initialPreset={offerDrawerPreset}
+        existingCount={spaces.length}
+        onClose={() => setOfferDrawerOpen(false)}
+        onPublishSpace={handlePublishSpace}
+      />
+      {districtExperienceModal}
 
       {/* Confirmation Toast */}
       {toastMessage && (

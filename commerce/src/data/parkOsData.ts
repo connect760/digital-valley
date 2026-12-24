@@ -291,7 +291,7 @@ export const DIGITAL_SERVICE_LISTINGS: DigitalServiceListing[] = [
     durationOrFormat: '25 min · Multi-Visitor Virtual Gondola',
     isVirtualAirspace: true,
     isFreeCore: false,
-    summary: 'Golden-hour scenic virtual balloon cruise linking Meridian Gate to Starlight Lagoon.',
+    summary: 'Golden-hour scenic virtual balloon cruise linking Digital Commerce Square to Starlight Lagoon.',
   },
   {
     id: 'srv-04',
