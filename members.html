@@ -49,8 +49,11 @@ input,textarea,select{font-size:16px;min-width:0}
 <header>
   <div><b>Digital Valley</b><small>Members · Global Institute of People</small></div>
   <span class="sp"></span>
-  <a class="btn sm" href="/">Enter Digital Valley</a>
+  <a class="btn sm" href="/">Home</a>
+  <a class="btn sm" href="/academy">Academy</a>
+  <a class="btn sm" href="/sciencelab">Science Lab</a>
   <a class="btn sm" href="/digitalbricksplatform/">Digital Bricks Studio</a>
+  <button class="btn sm" type="button" data-dv-menu>All places</button>
   <button class="btn sm hidden" id="out">Sign out</button>
 </header>
 <main>
@@ -385,5 +388,6 @@ input,textarea,select{font-size:16px;min-width:0}
   load().catch(e => { document.querySelector('main').insertAdjacentHTML('beforeend', `<p class="err">${esc(fail(e))}</p>`); });
 })();
 </script>
+<script src="/lib/site.js" defer></script>
 </body>
 </html>
