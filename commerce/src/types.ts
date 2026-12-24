@@ -1,5 +1,8 @@
 export type DashboardView =
+  | 'landing'
   | 'overview'
+  | 'member-workspace'
+  | 'admin-control'
   | 'business-directory'
   | 'opportunity-exchange'
   | 'commerce-exchange'
@@ -17,14 +20,31 @@ export type DashboardView =
   | 'legal-notice'
   | 'white-paper';
 
+export type UserRole = 'brand_principal' | 'd2_reviewer' | 'super_admin';
+
+export type CheckoutIntegrationMode = 'Native DCS' | 'External Cart Sync' | 'RFQ Deal Room';
+
+export interface AuthSession {
+  userId: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  organization: string;
+  seatCode: string;
+  mfaVerified: boolean;
+  signedInAt: string;
+}
+
 export type ParkTimeOfDay = 'day' | 'sunset' | 'night';
 
+export type TransitMode = 'orbit' | 'walk' | 'carpet' | 'ebike';
+
 export type RetailZone =
-  | 'Meridian Gate Sector · Districts A–C & N–P (Sectors 01–03)'
+  | 'South Entrance Sector · Districts A–C & N–P (Sectors 01–03)'
   | 'Exchange & Innovation Row · Districts D–F & Q–S (Sectors 04–06)'
   | 'Sovereign Central Concourse · Districts G–I & T–V (Sectors 07–09)'
   | 'Couture & Exhibition Row · Districts J–K & W–X (Sectors 10–11)'
-  | 'Starlight Biosphere Gate · Districts L–M & Y–Z (Sectors 12–13)';
+  | 'North Lagoon Sector · Districts L–M & Y–Z (Sectors 12–13)';
 
 export type RetailCategory =
   | 'Luxury Flagship & Haute Couture'
@@ -41,6 +61,25 @@ export type ApplicationStatus =
   | 'Hold Placed'
   | 'Approved'
   | 'Declined';
+
+export type SpaceTypeOption =
+  | 'Virtual Office / Mail & Compliance'
+  | 'Coworking Seat'
+  | 'Flagship Showroom'
+  | 'Park Village Shop';
+
+export type PremiseTypeCode = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+
+export type VerificationEvidenceStatus =
+  | 'Verified'
+  | 'Evidence Submitted'
+  | 'Evidence Needed';
+
+export type ApplicationD2Stage =
+  | 'Pending D-2'
+  | 'Evidence Needed'
+  | 'Hold Placed'
+  | 'Ready';
 
 export interface RetailSpaceUnit {
   id: string;
@@ -65,6 +104,14 @@ export interface RetailSpaceUnit {
   sioMandateNote: string;
   imageUrl: string;
   updatedAt: string;
+  spaceType?: SpaceTypeOption;
+  towerLensCode?: string;
+  premiseTypeCode?: PremiseTypeCode;
+  operatorLedgerEnabled?: boolean;
+  merchantLedgerEnabled?: boolean;
+  verificationEvidence?: VerificationEvidenceStatus;
+  sioDisclosurePreset?: DisclosureLevel;
+  humanApprovalThresholdUsd?: number;
 }
 
 export interface RentalApplication {
@@ -83,6 +130,10 @@ export interface RentalApplication {
   submittedAt: string;
   status: ApplicationStatus;
   sioCheckSummary: string;
+  d2Stage?: ApplicationD2Stage;
+  evidenceStatus?: VerificationEvidenceStatus;
+  operatorFeeSummary?: string;
+  merchantPayoutRail?: string;
 }
 
 /* ---------------- GIP SIO™ Network & Retail Client Growth Types ---------------- */

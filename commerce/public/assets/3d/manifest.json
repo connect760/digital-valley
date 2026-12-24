@@ -1,0 +1,60 @@
+{
+  "version": "1.1.0",
+  "generatedAt": "2026-12-21T08:21:00Z",
+  "totalDiskMB": 52.28,
+  "sources": {
+    "polyhaven": {
+      "name": "Poly Haven Public API",
+      "url": "https://api.polyhaven.com/",
+      "status": "connected",
+      "auth": "none (public CC0)",
+      "license": "CC0 1.0 Universal (Public Domain)"
+    },
+    "khronos_gltf_samples": {
+      "name": "Khronos Group glTF-Sample-Assets",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+      "status": "connected",
+      "auth": "none",
+      "license": "CC-BY-4.0 (CarConcept.glb by Unity Fan / Khronos Group; excludes trademarks)"
+    },
+    "threejs_examples": {
+      "name": "Three.js Official Examples Repository (MIT / Mixamo Sample)",
+      "url": "https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf",
+      "status": "connected",
+      "auth": "none",
+      "license": "MIT (repository) / Adobe Mixamo sample character usage"
+    },
+    "3dvalley_mcp": {
+      "name": "3D Valley Remote MCP Server",
+      "url": "https://3dvalley.com/mcp",
+      "status": "requires_oauth",
+      "auth": "OAuth 2.0 required for tools/call (initialize & tools/list return HTTP 200; search_assets returns HTTP 401)",
+      "license": "CC0 for free library assets (no paid generation invoked)"
+    }
+  },
+  "assets": [
+    { "id": "CarConcept", "category": "vehicles", "source": "Khronos glTF-Sample-Assets", "license": "CC-BY-4.0", "format": "glb", "path": "/assets/3d/vehicles/CarConcept.glb", "sizeBytes": 11778688, "importStatus": "active_in_scene (6 instances)" },
+    { "id": "Michelle", "category": "characters", "source": "Three.js / Mixamo", "license": "MIT / Mixamo Sample", "format": "glb", "path": "/assets/3d/characters/Michelle.glb", "sizeBytes": 3276888, "importStatus": "active_in_scene (6 animated women executives)" },
+    { "id": "readyplayer_me", "category": "characters", "source": "Three.js Official Examples", "license": "MIT", "format": "glb", "path": "/assets/3d/characters/readyplayer.me.glb", "sizeBytes": 1838884, "importStatus": "active_in_scene (4 animated male executives/valets)" },
+    { "id": "Xbot", "category": "characters", "source": "Three.js / Mixamo", "license": "MIT / Mixamo Sample", "format": "glb", "path": "/assets/3d/characters/Xbot.glb", "sizeBytes": 2930032, "importStatus": "disabled_removed_from_scene (untextured mannequin)" },
+    { "id": "kira", "category": "characters", "source": "Three.js Official Examples", "license": "MIT", "format": "glb", "path": "/assets/3d/characters/kira.glb", "sizeBytes": 983004, "importStatus": "catalogued_unused (23-joint upper-body Draco rig)" },
+    { "id": "quiver_tree_01", "category": "vegetation", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/vegetation/quiver_tree_01/quiver_tree_01_1k.gltf", "sizeBytes": 8881000, "importStatus": "active_in_scene (10 trees)" },
+    { "id": "shrub_02", "category": "vegetation", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/vegetation/shrub_02/shrub_02_1k.gltf", "sizeBytes": 1971000, "importStatus": "active_in_scene" },
+    { "id": "shrub_03", "category": "vegetation", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/vegetation/shrub_03/shrub_03_1k.gltf", "sizeBytes": 1625000, "importStatus": "active_in_scene" },
+    { "id": "shrub_04", "category": "vegetation", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/vegetation/shrub_04/shrub_04_1k.gltf", "sizeBytes": 1908000, "importStatus": "active_in_scene" },
+    { "id": "fern_02", "category": "vegetation", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/vegetation/fern_02/fern_02_1k.gltf", "sizeBytes": 1143000, "importStatus": "active_in_scene" },
+    { "id": "sofa_02", "category": "furniture", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/furniture/sofa_02/sofa_02_1k.gltf", "sizeBytes": 427171, "importStatus": "active_in_scene (editable)" },
+    { "id": "modern_arm_chair_01", "category": "furniture", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/furniture/modern_arm_chair_01/modern_arm_chair_01_1k.gltf", "sizeBytes": 2698032, "importStatus": "active_in_scene (editable)" },
+    { "id": "modern_coffee_table_01", "category": "furniture", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/furniture/modern_coffee_table_01/modern_coffee_table_01_1k.gltf", "sizeBytes": 1331297, "importStatus": "active_in_scene (editable)" },
+    { "id": "wooden_display_shelves_01", "category": "retail", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/retail/wooden_display_shelves_01/wooden_display_shelves_01_1k.gltf", "sizeBytes": 471129, "importStatus": "active_in_scene (editable)" },
+    { "id": "modern_wooden_cabinet", "category": "retail", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/retail/modern_wooden_cabinet/modern_wooden_cabinet_1k.gltf", "sizeBytes": 2855522, "importStatus": "active_in_scene" },
+    { "id": "brass_vase_01", "category": "retail", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/retail/brass_vase_01/brass_vase_01_1k.gltf", "sizeBytes": 842226, "importStatus": "active_in_scene" },
+    { "id": "marble_bust_01", "category": "retail", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/retail/marble_bust_01/marble_bust_01_1k.gltf", "sizeBytes": 898283, "importStatus": "active_in_scene" },
+    { "id": "modern_ceiling_lamp_01", "category": "lighting", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/lighting/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf", "sizeBytes": 436065, "importStatus": "active_in_scene" },
+    { "id": "potted_plant_04", "category": "vegetation", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/vegetation/potted_plant_04/potted_plant_04_1k.gltf", "sizeBytes": 2122625, "importStatus": "active_in_scene" },
+    { "id": "planter_box_01", "category": "vegetation", "source": "Poly Haven", "license": "CC0 1.0", "format": "gltf", "path": "/assets/3d/vegetation/planter_box_01/planter_box_01_1k.gltf", "sizeBytes": 2339417, "importStatus": "active_in_scene" },
+    { "id": "kloofendal_48d_partly_cloudy_puresky", "category": "lighting", "source": "Poly Haven", "license": "CC0 1.0", "format": "hdr", "path": "/assets/3d/lighting/kloofendal_48d_partly_cloudy_puresky.hdr", "sizeBytes": 1435119, "importStatus": "active_in_scene (day)" },
+    { "id": "venice_sunset", "category": "lighting", "source": "Poly Haven", "license": "CC0 1.0", "format": "hdr", "path": "/assets/3d/lighting/venice_sunset.hdr", "sizeBytes": 1440400, "importStatus": "active_in_scene (sunset)" },
+    { "id": "kloppenheim_06_puresky", "category": "lighting", "source": "Poly Haven", "license": "CC0 1.0", "format": "hdr", "path": "/assets/3d/lighting/kloppenheim_06_puresky.hdr", "sizeBytes": 1173154, "importStatus": "active_in_scene (night)" }
+  ]
+}

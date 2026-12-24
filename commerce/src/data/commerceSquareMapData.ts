@@ -104,10 +104,10 @@ export interface GateLandmark {
 /**
  * 14 East–West Commerce Transects & Sky-Bridges bounding the 13 district rows along the
  * Sovereign Commerce Promenade of Digital Commerce Square (Planet America).
- * South gateway Meridian Solar Gate at Z = +104; North apex Starlight Biosphere at Z = -104.
+ * South gateway Digital Commerce Square at Z = +104; North apex Sanctuary at Z = -104.
  */
 export const COMMERCE_TRANSECTS: ConcourseTransectMarker[] = [
-  { westLabel: 'Meridian Solar Gate (W)', eastLabel: 'Meridian Solar Gate (E)', z: 104, isMajor: true },
+  { westLabel: 'Digital Commerce Square (W)', eastLabel: 'Digital Commerce Square (E)', z: 104, isMajor: true },
   { westLabel: 'West Transect 01', eastLabel: 'East Transect 01', z: 88 },
   { westLabel: 'West Transect 02', eastLabel: 'East Transect 02', z: 72 },
   { westLabel: 'West Transect 03', eastLabel: 'East Transect 03', z: 56 },
@@ -120,14 +120,14 @@ export const COMMERCE_TRANSECTS: ConcourseTransectMarker[] = [
   { westLabel: 'Couture Promenade (W)', eastLabel: 'Couture Promenade (E)', z: -56, isMajor: true },
   { westLabel: 'West Transect 11', eastLabel: 'East Transect 11', z: -72 },
   { westLabel: 'Horizon Terrace (W)', eastLabel: 'Horizon Terrace (E)', z: -88, isMajor: true },
-  { westLabel: 'Starlight Biosphere (W)', eastLabel: 'Starlight Biosphere (E)', z: -104, isMajor: true },
+  { westLabel: 'North Lagoon Terrace (W)', eastLabel: 'North Lagoon Terrace (E)', z: -104, isMajor: true },
 ];
 
 const WEST_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'] as const;
 const EAST_LETTERS = ['N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'] as const;
 
 const ROW_SECTOR_SPANS = [
-  'Sector 01 · Meridian Gate',
+  'Sector 01 · Main Entrance',
   'Sector 02 · Horology Row',
   'Sector 03 · Athletic Plaza',
   'Sector 04 · Innovation Bay',
@@ -145,7 +145,7 @@ const ROW_SECTOR_SPANS = [
 export const DISTRICT_LOT_SLOTS: Record<string, DistrictLotSlot> = (() => {
   const slots: Record<string, DistrictLotSlot> = {};
   for (let row = 0; row < 13; row += 1) {
-    const zCenter = 96 - row * 16; // +96 (South Meridian Gate) north to -96 (North Starlight Biosphere)
+    const zCenter = 96 - row * 16; // +96 (South Gate) north to -96 (North Sanctuary)
     const wLetter = WEST_LETTERS[row];
     const eLetter = EAST_LETTERS[row];
     const wSpec = OFFICIAL_DISTRICT_DIRECTORY[wLetter];
@@ -194,8 +194,8 @@ const TOWER_FOCUSES = [
 
 /**
  * Exactly 70 Symmetrical Futuristic Architectural Towers flanking the 26 Commercial Districts:
- * - West Wing: 35 towers labelled T-L01 through T-L35 (South Meridian Gate -> North Biosphere)
- * - East Wing: 35 towers labelled T-R01 through T-R35 (South Meridian Gate -> North Biosphere)
+ * - West Wing: 35 towers labelled T-L01 through T-L35 (South Gate -> North Sanctuary)
+ * - East Wing: 35 towers labelled T-R01 through T-R35 (South Gate -> North Sanctuary)
  *
  * Economic dimension note: Average tower inventory (~142,857 sq. ft. × 70 towers ≈ 10,000,000 sq. ft.)
  * expresses the 70-tower vertical commercial allocation lens and is NOT added on top of the 26-district sum.
@@ -272,8 +272,8 @@ export const ICONIC_TOWERS: IconicTower[] = (() => {
 export const GATE_LANDMARKS: GateLandmark[] = [
   {
     id: 'gate-meridian-solar',
-    code: 'DIGITAL COMMERCE SQUARE GATE',
-    name: 'Digital Commerce Square · Meridian Solar Gate & Fountains',
+    code: 'DIGITAL COMMERCE SQUARE',
+    name: 'Digital Commerce Square',
     location: 'Southern Concourse Gateway · Promenade Threshold',
     position: [0, 4, 122],
     summary:
@@ -301,6 +301,15 @@ export const GATE_LANDMARKS: GateLandmark[] = [
 ];
 
 export const CAMERA_PRESETS: CameraPreset[] = [
+  {
+    id: 'vip-street-level',
+    label: 'VIP Esplanade (Street-Level 3D Inspection)',
+    shortLabel: 'VIP Street 3D',
+    description:
+      'Close-up street-level orbit view right beside the articulated 3D handshaking executives, white-gloved valets, clearcoat luxury motorcade, canal footbridge, and recessed District C glass storefront.',
+    position: [3.2, 2.55, 74.6],
+    target: [-1.4, 1.32, 67.4],
+  },
   {
     id: 'corridor-perspective',
     label: 'Hero Twilight Aerial (Gate → Skyline)',

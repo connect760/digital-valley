@@ -134,7 +134,7 @@ export const MASTERPLAN_AREA_ALLOCATION: MasterplanAreaItem[] = [
     label: 'Surrounding Promenades & Public Plazas',
     sqFt: 600000,
     pct: 15,
-    subAllocationNote: 'Meridian Solar Plaza, Lumaqua Waterfront Decks & District A–Z transition terraces',
+    subAllocationNote: 'Digital Commerce Square Plaza, Lumaqua Waterfront Decks & District A–Z transition terraces',
     colorHex: '#00B7B3',
   },
   {
@@ -723,7 +723,7 @@ export const COMMERCIAL_VILLAGES: CommercialVillageSpec[] = [
     totalRentableSqFt: 20500,
     grossMonthlyAsk: 14775,
     architecturalStyle: 'Timber-and-Champagne-Gold colonnaded botanical pavilions along Floral Kingdom terraces',
-    parkInterface: 'Direct pedestrian promenade interface overlooking Floral Kingdom & Meridian Gate plaza',
+    parkInterface: 'Direct pedestrian promenade interface overlooking Floral Kingdom & Digital Commerce Square plaza',
     leasingWave: 'Wave 1 · Priority Anchor',
     accentHex: '#2E9E6B',
   },
@@ -902,7 +902,7 @@ export const PHASED_LEASING_WAVES = [
     wave: 'Wave 1 · Anchor & Waterfront Hospitality (Months 1–4)',
     villages: 'Garden Promenade (25 units) + Waterfront Quarter (20 units)',
     targetUnits: 45,
-    rationale: 'Establishes immediate arrival vitality, F&B hospitality, and waterfront café density beside Meridian Gate & Auralith Falls.',
+    rationale: 'Establishes immediate arrival vitality, F&B hospitality, and waterfront café density beside Digital Commerce Square & Auralith Falls.',
   },
   {
     wave: 'Wave 2 · Arts, Culture & Entertainment (Months 5–8)',
