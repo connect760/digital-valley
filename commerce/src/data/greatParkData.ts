@@ -85,7 +85,7 @@ export const GLOBAL_INSPIRATION_BENCHMARKS: ParkInspirationBenchmark[] = [
     strengthsStudied:
       'Stepped acoustic waterfalls that mask urban noise, shallow mirror pools reflecting sky light, and waterfront pedestrian decks.',
     originalTranslation:
-      'Twin cascading sapphire-teal channels along Sovereign Commerce Promenade with undulating weirs linking Meridian Gate to Starlight Lagoon.',
+      'Twin cascading sapphire-teal channels along Sovereign Commerce Promenade with undulating weirs linking Digital Commerce Square to Starlight Lagoon.',
   },
   {
     archetype: 'Elevated Linear Sky-Parks & Viaduct Gardens',
@@ -141,9 +141,9 @@ export const SEVEN_PARK_EXPERIENCES: ParkExperienceZone[] = [
     footprintPct: '18% of Park Reserve',
     linkedDistricts: 'Central Promenade Spine · Districts A–M ↔ N–Z',
     summary:
-      'The hydrological spine of Digital Commerce Square: twin orbital fountains at Meridian Solar Gate feeding parallel teal-sapphire canals, curved stepped waterfalls, and calm pedestrian reflection edges.',
+      'The hydrological spine of Digital Commerce Square: twin orbital fountains at the Digital Commerce Square entrance feeding parallel teal-sapphire canals, curved stepped waterfalls, and calm pedestrian reflection edges.',
     signatureFeatures: [
-      'Twin Orbital Reflection Fountains at the southern Meridian Solar Gate',
+      'Twin Orbital Reflection Fountains at the southern Digital Commerce Square entrance',
       'Curved travertine cascading weirs oxygenating the central water ribbon',
       '100% closed-loop bio-filtration wetland polishing chambers',
     ],
@@ -349,7 +349,7 @@ export const SUSTAINABILITY_STRATEGY: SustainabilityTarget[] = [
 export const DISTRICT_INTEGRATION_MODEL = [
   {
     corridorSegment: 'South Threshold (Districts A–C & N–P)',
-    parkInterface: 'Meridian Solar Gate, Twin Orbital Fountains & Floral Kingdom Forecourt',
+    parkInterface: 'Digital Commerce Square Entrance, Twin Orbital Fountains & Floral Kingdom Forecourt',
     circulationRule:
       'Visitors arrive first into open gardens and cascading water basins before stepping onto shaded District galleries—ensuring nature sets the arrival tone.',
   },
@@ -372,13 +372,13 @@ export const QUALITY_RUBRIC_MATRIX: QualityRubricCriterion[] = [
     dimension: 'Beauty & Landscape Composition',
     targetStandard: 'Cohesive South–North axial spine balanced by organic lakeside & canopy geometry',
     achievementStrategy:
-      'Pair formal Meridian Gate arrival symmetry with meandering Sanctuary lagoon coves and varied canopy silhouettes.',
+      'Pair formal Digital Commerce Square arrival symmetry with meandering Sanctuary lagoon coves and varied canopy silhouettes.',
   },
   {
     dimension: 'Originality & Identity',
     targetStandard: '100% original Aurelia Sanctuary Park identity with zero borrowed landmarks',
     achievementStrategy:
-      'Original Champagne Gold Meridian Solar Arch, Hexagonal Geodesic Conservatory Trio, and Meridian Helix kinetic sculptures.',
+      'Original Champagne Gold Digital Commerce Square Arch, Hexagonal Geodesic Conservatory Trio, and Meridian Helix kinetic sculptures.',
   },
   {
     dimension: 'Biodiversity & Ecology',
@@ -422,10 +422,10 @@ export const PARK_LONG_TERM_ROADMAP: ParkRoadmapPhase[] = [
   {
     phase: 'Phase I · Ecological Spine & Hydrology',
     horizon: 'Months 1–6',
-    title: 'Grand Water Gardens, Meridian Gate & Southern Floral Parterres',
+    title: 'Grand Water Gardens, Entrance Plaza & Southern Floral Parterres',
     deliverables: [
       'Excavate twin sapphire canals, cascading weirs, and orbital reflection basins',
-      'Establish Meridian Solar Gate arrival plaza and District A–F / N–S waterfront decks',
+      'Establish Digital Commerce Square arrival plaza and District A–F / N–S waterfront decks',
       'Plant 1,800 foundational canopy specimens along the Outer Emerald Ring',
     ],
   },

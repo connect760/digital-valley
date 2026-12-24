@@ -86,6 +86,7 @@ interface ParkOsViewProps {
   creatorSubmissions: ParkCreatorSubmission[];
   onSubmitCreatorWork: (item: Omit<ParkCreatorSubmission, 'id' | 'submittedAt'>) => void;
   onNavigate: (view: DashboardView) => void;
+  onOpenOfferDrawer?: () => void;
 }
 
 const PILLARS: ('All' | DigitalServiceCategory['pillar'])[] = [
@@ -115,7 +116,7 @@ function buildDeterministicParkGuideReply(
   if (q.includes('shop') || q.includes('eat') || q.includes('cafe') || q.includes('dining')) {
     return `You can explore 100 curated shops across 5 Villages (Garden Promenade, Waterfront Quarter, Arts & Culture Quarter, Entertainment Quarter, and Wellness Quarter), featuring 1,450+ shaded waterfront and terrace seats along Lumaqua River.${accessNote}`;
   }
-  return `Welcome to Aurelia Sanctuary Park! Start at Meridian Solar Gate (free core entry), follow the Lumaqua River boardwalk toward Auralith Falls, cross the Aerivane Sky-Bridges, and visit Living Planet Conservatories or Kestrelith Aviation Centre.${accessNote}`;
+  return `Welcome to Aurelia Sanctuary Park! Start at Digital Commerce Square (free core entry), follow the Lumaqua River boardwalk toward Auralith Falls, cross the Aerivane Sky-Bridges, and visit Living Planet Conservatories or Kestrelith Aviation Centre.${accessNote}`;
 }
 
 export function ParkOsView({
@@ -131,6 +132,7 @@ export function ParkOsView({
   creatorSubmissions,
   onSubmitCreatorWork,
   onNavigate,
+  onOpenOfferDrawer,
 }: ParkOsViewProps) {
   const [activeModule, setActiveModule] = useState<ParkOsModuleSpec['id']>('marketplace-os');
   const [pillarFilter, setPillarFilter] = useState<'All' | DigitalServiceCategory['pillar']>('All');
@@ -334,6 +336,40 @@ export function ParkOsView({
             );
           })}
         </div>
+
+        {/* Quick-Access Strip for Payments & Revenue OS (M7) and Analytics OS (M8) */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1D3566] bg-[#060F22] px-4 py-3 text-xs">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8FA4CD]">
+              Active Identity: <strong className="text-[#D9B471]">{memberIdentityLabel}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={() => setActiveModule('payments-os')}
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[10.5px] transition-colors ${
+                activeModule === 'payments-os'
+                  ? 'border-[#D9B471] bg-[#122650] text-[#F0D6A0]'
+                  : 'border-[#1D3566] text-[#D5E1F5] hover:border-[#D9B471]/60'
+              }`}
+            >
+              <CreditCard className="h-3 w-3 text-[#D9B471]" />
+              <span>M7 · Payments &amp; Revenue OS</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveModule('analytics-os')}
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[10.5px] transition-colors ${
+                activeModule === 'analytics-os'
+                  ? 'border-[#3EECE7] bg-[#0B2340] text-[#3EECE7]'
+                  : 'border-[#1D3566] text-[#D5E1F5] hover:border-[#3EECE7]/60'
+              }`}
+            >
+              <BarChart3 className="h-3 w-3 text-[#3EECE7]" />
+              <span>M8 · Analytics OS</span>
+            </button>
+          </div>
+          <span className="font-mono text-[10px] text-[#5CE0A8]">Dual-Ledger Ready</span>
+        </div>
       </section>
 
       {/* ============================================================
@@ -393,13 +429,36 @@ export function ParkOsView({
                       <span className="text-[#00B7B3]">#{String(cat.id).padStart(2, '0')}</span>
                       <span className="text-[#D9B471]">{cat.accessTier}</span>
                     </div>
+                    <div className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.06em] text-[#6C82AE] truncate">
+                      {cat.pillar}
+                    </div>
                     <h3 className="mt-1 text-xs font-semibold text-white">{cat.name}</h3>
                     <p className="mt-1 text-[11px] leading-relaxed text-[#8FA4CD]">
                       {cat.description}
                     </p>
                   </div>
-                  <div className="border-t border-[#1D3566] pt-2 text-[10px] text-[#A7B9DC]">
-                    {cat.providerType}
+                  <div className="border-t border-[#1D3566] pt-2 space-y-2">
+                    <div className="text-[10px] text-[#A7B9DC] truncate">{cat.providerType}</div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (cat.id % 3 === 1) {
+                          setServiceSearch(cat.name.split(' ')[0]);
+                        } else if (cat.id % 3 === 2) {
+                          if (onOpenOfferDrawer) onOpenOfferDrawer();
+                          else onNavigate('offer');
+                        } else {
+                          setActiveModule('creator-os');
+                        }
+                      }}
+                      className="w-full rounded border border-[#1D3566] bg-[#0B1B3A] px-2 py-1 font-mono text-[10px] font-medium text-[#F0D6A0] transition-colors hover:border-[#D9B471]"
+                    >
+                      {cat.id % 3 === 1
+                        ? 'View Pricing'
+                        : cat.id % 3 === 2
+                          ? 'Lease Seat'
+                          : 'Apply as Operator'}
+                    </button>
                   </div>
                 </div>
               ))}

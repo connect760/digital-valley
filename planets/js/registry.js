@@ -14,7 +14,8 @@ export const ENTITY = {
 export const PLANETS = [
   { id: 'america', name: 'Planet America', community: 'United States communities', status: 'preview', theme: 'commercial',
     colour: '#4f8dff', accent: '#e8c77a', tagline: 'First commercial demonstration: the Fifth Avenue district.',
-    districts: [{ id: 'fifth-avenue', name: 'Fifth Avenue district', note: 'A design inspired by a great shopping avenue. Not affiliated with any real street association, landlord or brand.' }],
+    districts: [{ id: 'fifth-avenue', name: 'Fifth Avenue district', note: 'A design inspired by a great shopping avenue. Not affiliated with any real street association, landlord or brand.' },
+      { id: 'commerce-square', name: 'Digital Commerce Square', href: '/digitalcommercesquare', note: 'The global commerce district of Planet America: 26 districts, exhibitions and the Great Park. A preview with sample listings; nothing is rented or charged.' }],
     review: 'Representation reviewed by the Digital Valley team only. Community review pending.' },
   { id: 'hausa', name: 'Planet Hausa', community: 'Hausa communities (West Africa and diaspora)', status: 'preview', theme: 'community',
     colour: '#d98b3a', accent: '#2f8f6a', tagline: 'First community economic demonstration: Economic Council headquarters.',

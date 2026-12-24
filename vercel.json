@@ -56,13 +56,22 @@
       "framework": "vite",
       "rewrites": [
         {
-          "source": "/(.*)",
+          "source": "/api/(.*)",
+          "destination": "/api/index"
+        },
+        {
+          "source": "/((?!api/).*)",
           "destination": "/index.html"
         }
       ]
     }
   },
   "redirects": [
+    {
+      "source": "/planets/america/commerce-square",
+      "destination": "/digitalcommercesquare",
+      "permanent": false
+    },
     {
       "source": "/digitalbricksplatform/index.html",
       "destination": "/digitalbricksplatform/",

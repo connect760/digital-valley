@@ -24,6 +24,7 @@ const step = (msg, fn) => new Promise(r => { loadMsg.textContent = msg + '…'; 
 
 async function boot() {
   document.querySelectorAll('#nav [data-p]').forEach(a => a.classList.toggle('on', a.dataset.p === PLANET));
+  document.querySelectorAll('#nav [data-only]').forEach(a => { if (a.dataset.only !== PLANET) a.remove(); });
   if (PLANET === 'america') { const h = document.querySelector('#nav [data-p=hausa]'); if (h) h.remove(); }
   $('#legalBtn').onclick = openLegal; $('#listBtn').onclick = () => setFlat(!document.body.classList.contains('flat'));
   wireAI(); wireSheet();
@@ -115,12 +116,16 @@ function presenceTick(dt) {
   for (const [k, e] of peerEnts) if (!S.peers.has(k)) { e.destroy(); peerEnts.delete(k); }
 }
 
+/* ================= districts with their own page (registry entries with an href) ================= */
+const linkedDistricts = P => P.districts.filter(d => d.href);
+const districtLinks = P => linkedDistricts(P).length ? `<div class="row">${linkedDistricts(P).map(d => `<a class="btn sm gold" href="${esc(d.href)}">Enter ${esc(d.name)}</a>`).join('')}</div>` : '';
+
 /* ================= where-am-I card ================= */
 function renderWhere() {
   const P = PLANETS.find(p => p.id === PLANET);
   const online = S.peers.size ? `${S.peers.size + 1} people here now` : (store.sb ? 'Live presence on' : '');
   $('#where').innerHTML = P ? `<h1>${esc(P.name)}</h1><p>${esc(P.districts[0].name)} · ${esc(P.tagline)}</p>
-    <div class="row"><span class="chip warn">Preview</span><span class="chip">${esc(online || 'Single-player preview')}</span></div>
+    <div class="row"><span class="chip warn">Preview</span><span class="chip">${esc(online || 'Single-player preview')}</span></div>${districtLinks(P)}
     <p style="margin-top:8px">${matchMedia('(pointer:coarse)').matches ? 'Drag to look, use the joystick to walk, tap a building or label.' : 'Drag to look · WASD or arrows to walk · Shift to run · click a building or label.'}</p>`
     : `<h1>The Milky Way</h1><p>Choose a planet. ${PLANETS.length} demonstration planets are open; ${(PLANET_CAPACITY - PLANETS.length).toLocaleString()} more are reserved for community consultation under the charter.</p>
     <div class="row">${PLANETS.map(p => `<a class="btn sm" href="./?planet=${p.id}">${esc(p.name)}</a>`).join('')}</div>`;
@@ -161,7 +166,7 @@ function planetInfo(id) {
     <p>${esc(P.tagline)}</p>
     <dl class="kv"><dt>Community</dt><dd>${esc(P.community)}</dd><dt>Status</dt><dd><span class="chip warn">Preview</span></dd><dt>District</dt><dd>${esc(P.districts[0].name)}</dd>
     <dt>Membership goal</dt><dd>${MEMBER_TARGET_PER_PLANET.toLocaleString()} invited professionals, business people, scientists and educators (goal, not a current count)</dd></dl>
-    <div class="note">${esc(P.districts[0].note)}</div><div class="note warn">${esc(P.review)}</div>
+    <div class="note">${esc(P.districts[0].note)}</div>${linkedDistricts(P).map(d => `<div class="card"><h3>${esc(d.name)}</h3><p>${esc(d.note)}</p><a class="btn sm gold" href="${esc(d.href)}">Enter ${esc(d.name)}</a></div>`).join('')}<div class="note warn">${esc(P.review)}</div>
     <p style="margin-top:12px">${PLANET === id ? '' : `<a class="btn pri" href="./?planet=${P.id}">Travel to ${esc(P.name)}</a>`}</p></div>`));
 }
 
@@ -514,6 +519,7 @@ function setFlat(on, reason = '') {
   const places = S.places.length ? S.places : fallbackPlaces();
   L.innerHTML = `${reason ? `<div class="note warn">${esc(reason)}</div>` : ''}<h1>${esc(P ? P.name : 'The Milky Way')}</h1><p style="color:var(--mute)">${esc(P ? P.tagline : 'Choose a planet.')} Every place below opens the same services as the 3D view.</p><div class="grid"></div>`;
   const G = L.querySelector('.grid');
+  if (P) for (const d of linkedDistricts(P)) html(G, `<div class="card"><h3>${esc(d.name)}</h3><p>${esc(d.note)}</p><a class="btn sm gold" href="${esc(d.href)}">Enter</a></div>`);
   for (const p of places) { const c = html(G, `<div class="card"><h3>${esc(shortName(p))}</h3><p>${esc(describe(p))}</p><button class="btn sm pri">Open</button></div>`); c.querySelector('button').onclick = () => (PLANET === 'galaxy' && p.kind === 'planet') ? (location.href = './?planet=' + p.id + (S.controls ? '' : '&mode=2d')) : visit(p); }
 }
 function describe(p) { return ({ showroom: 'Demo showroom: browse, inspect, enquire, request to buy', 'merchant-centre': 'Register as a merchant', 'merchant-dashboard': 'Your applications, enquiries and purchase requests', 'ai-concierge': 'AI shopping assistant', professional: 'Professional directory and matching', available: 'Storefront available: apply', entry: 'About Planet Hausa', 'community-centre': 'Community, culture and consultation', 'council-hq': 'Research, projects, investment, impact', enterprise: 'Support for local enterprises', partnerships: 'International and government partnerships', research: 'Economic research dashboard', planet: 'Planet', hub: 'Main Digital Valley world' })[p.kind] || ''; }

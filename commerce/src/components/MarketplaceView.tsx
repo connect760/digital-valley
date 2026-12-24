@@ -3,16 +3,22 @@ import { ArrowUpRight, Search, ShieldCheck, X } from 'lucide-react';
 import { RETAIL_ZONES, ZONE_SHORT_LABELS } from '../data/retailSpaces';
 import type { RentalApplication, RetailSpaceUnit, RetailZone } from '../types';
 import { formatCurrency, formatSqFt, getMonthlyRent } from '../utils/format';
+import { DistrictVisualCard, inferVisualVariant } from './ArchitecturalVisuals';
 import { SpaceStatusLabel } from './StatusLabel';
 
 interface MarketplaceViewProps {
   spaces: RetailSpaceUnit[];
   onSubmitApplication: (application: RentalApplication) => void;
+  onEnterDistrict?: (letter: string) => void;
 }
 
 type SizeBracket = 'all' | 'under200' | '200to385' | 'over385';
 
-export function MarketplaceView({ spaces, onSubmitApplication }: MarketplaceViewProps) {
+export function MarketplaceView({
+  spaces,
+  onSubmitApplication,
+  onEnterDistrict,
+}: MarketplaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [zoneFilter, setZoneFilter] = useState<'All' | RetailZone>('All');
   const [sizeBracket, setSizeBracket] = useState<SizeBracket>('all');
@@ -201,21 +207,24 @@ export function MarketplaceView({ spaces, onSubmitApplication }: MarketplaceView
               >
                 <div>
                   <div className="relative h-44 overflow-hidden border-b border-[#1E2B4D]">
-                    <img
-                      src={unit.imageUrl}
-                      alt={unit.title}
-                      className="h-full w-full object-cover"
+                    <DistrictVisualCard
+                      variant={inferVisualVariant(unit.imageUrl, unit.retailCategory)}
+                      code={unit.unitCode}
+                      subtitle={unit.retailCategory}
+                      className="h-full w-full"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#050914]/25 to-transparent" />
-                    <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
-                      <span className="inline-flex items-center gap-2">
-                        <span className="flex h-6 w-6 items-center justify-center rounded border border-[#F5C451]/60 bg-[#0A1124] font-mono text-xs font-bold text-[#F5C451]">
-                          {unit.districtLetter}
-                        </span>
-                        <span className="font-mono text-xs font-semibold text-[#F5C451]">
-                          {unit.unitCode}
-                        </span>
-                      </span>
+                    <div className="absolute left-3 top-3">
+                      {onEnterDistrict && (
+                        <button
+                          type="button"
+                          onClick={() => onEnterDistrict(unit.districtLetter)}
+                          className="rounded-md border border-[#D9B471]/60 bg-[#050C1B]/88 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#F0D6A0] backdrop-blur-xs transition-colors hover:bg-[#D9B471] hover:text-[#050C1B]"
+                        >
+                          Step Inside →
+                        </button>
+                      )}
+                    </div>
+                    <div className="absolute right-3 top-3 rounded-md bg-[#060F22]/85 px-2 py-1 backdrop-blur-xs">
                       <SpaceStatusLabel status={unit.status} />
                     </div>
                   </div>

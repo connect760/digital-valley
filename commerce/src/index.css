@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
@@ -13,13 +13,9 @@
     color-scheme: dark;
   }
 
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
-  }
-
   .font-editorial {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: 0.005em;
   }
 }
 
@@ -27,13 +23,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Digital Commerce Square — Midnight Navy & Champagne Gold Scrollbar */
+/* Digital Commerce Square — Obsidian Navy & Champagne Gold Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #060F22;
+  background: #050C1B;
 }
 ::-webkit-scrollbar-thumb {
   background: #1B325E;
@@ -43,7 +39,6 @@
   background: #D9B471;
 }
 
-
 /* Premium presentation layer */
 :root {
   color-scheme: dark;
@@ -51,7 +46,7 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --dcs-ink: #060f22;
+  --dcs-ink: #050c1b;
   --dcs-panel: #0b1b3a;
   --dcs-line: rgba(117, 151, 211, 0.2);
   --dcs-gold: #d9b471;

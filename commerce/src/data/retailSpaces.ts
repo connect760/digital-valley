@@ -1,23 +1,23 @@
 import type { RetailSpaceUnit, RentalApplication, RetailZone } from '../types';
 
 export const RETAIL_ZONES: RetailZone[] = [
-  'Meridian Gate Sector · Districts A–C & N–P (Sectors 01–03)',
+  'South Entrance Sector · Districts A–C & N–P (Sectors 01–03)',
   'Exchange & Innovation Row · Districts D–F & Q–S (Sectors 04–06)',
   'Sovereign Central Concourse · Districts G–I & T–V (Sectors 07–09)',
   'Couture & Exhibition Row · Districts J–K & W–X (Sectors 10–11)',
-  'Starlight Biosphere Gate · Districts L–M & Y–Z (Sectors 12–13)',
+  'North Lagoon Sector · Districts L–M & Y–Z (Sectors 12–13)',
 ];
 
 export const ZONE_SHORT_LABELS: Record<RetailZone, string> = {
-  'Meridian Gate Sector · Districts A–C & N–P (Sectors 01–03)': 'A–C / N–P · Sectors 01–03',
+  'South Entrance Sector · Districts A–C & N–P (Sectors 01–03)': 'A–C / N–P · Sectors 01–03',
   'Exchange & Innovation Row · Districts D–F & Q–S (Sectors 04–06)': 'D–F / Q–S · Sectors 04–06',
   'Sovereign Central Concourse · Districts G–I & T–V (Sectors 07–09)': 'G–I / T–V · Sectors 07–09',
   'Couture & Exhibition Row · Districts J–K & W–X (Sectors 10–11)': 'J–K / W–X · Sectors 10–11',
-  'Starlight Biosphere Gate · Districts L–M & Y–Z (Sectors 12–13)': 'L–M / Y–Z · Sectors 12–13',
+  'North Lagoon Sector · Districts L–M & Y–Z (Sectors 12–13)': 'L–M / Y–Z · Sectors 12–13',
 };
 
 export const ZONE_IMAGE_MAP: Record<RetailZone, string> = {
-  'Meridian Gate Sector · Districts A–C & N–P (Sectors 01–03)':
+  'South Entrance Sector · Districts A–C & N–P (Sectors 01–03)':
     '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
   'Exchange & Innovation Row · Districts D–F & Q–S (Sectors 04–06)':
     '/src/assets/images/commerce_square_exchange_hall_1797321124515.jpg',
@@ -25,7 +25,7 @@ export const ZONE_IMAGE_MAP: Record<RetailZone, string> = {
     '/src/assets/images/commerce_square_dining_dome_1797321125393.jpg',
   'Couture & Exhibition Row · Districts J–K & W–X (Sectors 10–11)':
     '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
-  'Starlight Biosphere Gate · Districts L–M & Y–Z (Sectors 12–13)':
+  'North Lagoon Sector · Districts L–M & Y–Z (Sectors 12–13)':
     '/src/assets/images/commerce_square_dining_dome_1797321125393.jpg',
 };
 
@@ -40,15 +40,15 @@ export const ZONE_IMAGE_MAP: Record<RetailZone, string> = {
  * - Note: The 70 Futuristic Architectural Towers (avg. ~142,857 sq. ft.) express a distinct vertical allocation lens and are NOT double-counted.
  */
 export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
-  // Sector 01 · Meridian Solar Gate: District A (West) & District N (East)
+  // Sector 01 · Digital Commerce Square Entrance: District A (West) & District N (East)
   {
     id: 'dist-a',
     unitCode: 'DIST-A',
     districtLetter: 'A',
     corridorSide: 'West',
     title: 'District A · Global Luxury Fashion & Couture District',
-    zone: 'Meridian Gate Sector · Districts A–C & N–P (Sectors 01–03)',
-    blockCorridor: 'Sector 01 · Meridian Solar Gate West Promenade',
+    zone: 'South Entrance Sector · Districts A–C & N–P (Sectors 01–03)',
+    blockCorridor: 'Sector 01 · Digital Commerce Square West Promenade',
     floorLabel: 'Terraced Pavilion A (Levels 1–4)',
     retailCategory: 'Luxury Flagship & Haute Couture',
     sqFt: 384616,
@@ -59,9 +59,9 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     memberHost: 'L. Morales',
     hostDistrict: 'Texas, TX',
     status: 'Offered',
-    amenities: ['Meridian Solar Gate Promenade', '88 Brand Space Capacity', 'Private Couture & Runway Concourse'],
+    amenities: ['Digital Commerce Square Promenade', '88 Brand Space Capacity', 'Private Couture & Runway Concourse'],
     brandTarget: 88,
-    sioMandateNote: 'District A (384,616 sq. ft. · 88 brand spaces) · Global Luxury Fashion & Couture District anchoring the Meridian Gate West wing.',
+    sioMandateNote: 'District A (384,616 sq. ft. · 88 brand spaces) · Global Luxury Fashion & Couture District anchoring the Digital Commerce Square West wing.',
     imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
     updatedAt: '2026-12-14',
   },
@@ -71,8 +71,8 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     districtLetter: 'N',
     corridorSide: 'East',
     title: 'District N · Health, Wellness & Personal Care District',
-    zone: 'Meridian Gate Sector · Districts A–C & N–P (Sectors 01–03)',
-    blockCorridor: 'Sector 01 · Meridian Solar Gate East Promenade',
+    zone: 'South Entrance Sector · Districts A–C & N–P (Sectors 01–03)',
+    blockCorridor: 'Sector 01 · Digital Commerce Square East Promenade',
     floorLabel: 'Terraced Pavilion N (Levels 1–4)',
     retailCategory: 'Luxury Flagship & Haute Couture',
     sqFt: 384616,
@@ -85,7 +85,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     status: 'Offered',
     amenities: ['40 Brand Space Capacity', 'Longevity & Wellness Pavilions', 'Orbital Fountain Lagoon View'],
     brandTarget: 40,
-    sioMandateNote: 'District N (384,616 sq. ft. · 40 brand spaces) · Health, Wellness & Personal Care District anchoring the Meridian Gate East wing.',
+    sioMandateNote: 'District N (384,616 sq. ft. · 40 brand spaces) · Health, Wellness & Personal Care District anchoring the Digital Commerce Square East wing.',
     imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
     updatedAt: '2026-12-14',
   },
@@ -97,7 +97,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     districtLetter: 'B',
     corridorSide: 'West',
     title: 'District B · International Jewellery, Diamonds & Watches District',
-    zone: 'Meridian Gate Sector · Districts A–C & N–P (Sectors 01–03)',
+    zone: 'South Entrance Sector · Districts A–C & N–P (Sectors 01–03)',
     blockCorridor: 'Sector 02 · Sovereign Promenade West',
     floorLabel: 'Terraced Pavilion B (Levels 1–4)',
     retailCategory: 'High-Jewelry & Horology Salon',
@@ -121,7 +121,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     districtLetter: 'O',
     corridorSide: 'East',
     title: 'District O · Outdoor, Adventure & Camping District',
-    zone: 'Meridian Gate Sector · Districts A–C & N–P (Sectors 01–03)',
+    zone: 'South Entrance Sector · Districts A–C & N–P (Sectors 01–03)',
     blockCorridor: 'Sector 02 · Sovereign Promenade East',
     floorLabel: 'Terraced Pavilion O (Levels 1–4)',
     retailCategory: 'Luxury Flagship & Haute Couture',
@@ -147,7 +147,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     districtLetter: 'C',
     corridorSide: 'West',
     title: 'District C · Global Sports & Fitness District',
-    zone: 'Meridian Gate Sector · Districts A–C & N–P (Sectors 01–03)',
+    zone: 'South Entrance Sector · Districts A–C & N–P (Sectors 01–03)',
     blockCorridor: 'Sector 03 · Canal Sky-Bridge West',
     floorLabel: 'Terraced Pavilion C (Levels 1–4)',
     retailCategory: 'Luxury Flagship & Haute Couture',
@@ -171,7 +171,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     districtLetter: 'P',
     corridorSide: 'East',
     title: 'District P · Global Footwear & Sneakers District',
-    zone: 'Meridian Gate Sector · Districts A–C & N–P (Sectors 01–03)',
+    zone: 'South Entrance Sector · Districts A–C & N–P (Sectors 01–03)',
     blockCorridor: 'Sector 03 · Canal Sky-Bridge East',
     floorLabel: 'Terraced Pavilion P (Levels 1–4)',
     retailCategory: 'Luxury Flagship & Haute Couture',
@@ -597,7 +597,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     districtLetter: 'L',
     corridorSide: 'West',
     title: 'District L · Art, Culture & Collectibles District',
-    zone: 'Starlight Biosphere Gate · Districts L–M & Y–Z (Sectors 12–13)',
+    zone: 'North Lagoon Sector · Districts L–M & Y–Z (Sectors 12–13)',
     blockCorridor: 'Sector 12 · Horizon Terrace West',
     floorLabel: 'Terraced Pavilion L (Levels 1–4)',
     retailCategory: 'High-Jewelry & Horology Salon',
@@ -621,7 +621,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     districtLetter: 'Y',
     corridorSide: 'East',
     title: 'District Y · Education, Books & Stationery District',
-    zone: 'Starlight Biosphere Gate · Districts L–M & Y–Z (Sectors 12–13)',
+    zone: 'North Lagoon Sector · Districts L–M & Y–Z (Sectors 12–13)',
     blockCorridor: 'Sector 12 · Horizon Terrace East',
     floorLabel: 'Terraced Pavilion Y (Levels 1–4)',
     retailCategory: 'Luxury Flagship & Haute Couture',
@@ -647,7 +647,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     districtLetter: 'M',
     corridorSide: 'West',
     title: 'District M · Kids, Toys & Family District',
-    zone: 'Starlight Biosphere Gate · Districts L–M & Y–Z (Sectors 12–13)',
+    zone: 'North Lagoon Sector · Districts L–M & Y–Z (Sectors 12–13)',
     blockCorridor: 'Sector 13 · Starlight Biosphere West',
     floorLabel: 'Terraced Pavilion M (Levels 1–4 + Lagoon Deck)',
     retailCategory: 'Fine Dining & Sky Observation Lounge',
@@ -671,7 +671,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     districtLetter: 'Z',
     corridorSide: 'East',
     title: 'District Z · Global Lifestyle & Specialty Retail District',
-    zone: 'Starlight Biosphere Gate · Districts L–M & Y–Z (Sectors 12–13)',
+    zone: 'North Lagoon Sector · Districts L–M & Y–Z (Sectors 12–13)',
     blockCorridor: 'Sector 13 · Starlight Biosphere East',
     floorLabel: 'Terraced Pavilion Z (Levels 1–4 + Lagoon Deck)',
     retailCategory: 'Private Wealth & Investment Banking',
@@ -708,6 +708,10 @@ export const INITIAL_APPLICATIONS: RentalApplication[] = [
     submittedAt: '2026-12-14 09:42',
     status: 'Hold Placed',
     sioCheckSummary: 'Member standing verified · Armored vault spec cleared for District L (384,615 sq. ft.)',
+    d2Stage: 'Hold Placed',
+    evidenceStatus: 'Verified',
+    operatorFeeSummary: 'Operator Ledger: Lease + vault compliance fee billed monthly',
+    merchantPayoutRail: 'Participant Ledger: Direct institutional gallery settlement (non-custodial)',
   },
   {
     id: 'app-902',
@@ -725,6 +729,10 @@ export const INITIAL_APPLICATIONS: RentalApplication[] = [
     submittedAt: '2026-12-14 11:15',
     status: 'Pending Review',
     sioCheckSummary: 'Requires member host co-sign (District T luxury flagship floor > 150,000 sq. ft.)',
+    d2Stage: 'Pending D-2',
+    evidenceStatus: 'Evidence Submitted',
+    operatorFeeSummary: 'Operator Ledger: Flagship suite lease + exhibition pass',
+    merchantPayoutRail: 'Participant Ledger: Retail POS payouts routed to tenant entity',
   },
   {
     id: 'app-903',
@@ -742,6 +750,10 @@ export const INITIAL_APPLICATIONS: RentalApplication[] = [
     submittedAt: '2026-12-13 16:08',
     status: 'Pending Review',
     sioCheckSummary: 'Partial-district request (184,616 of 384,616 sq. ft.) · Subdivide District N on approval',
+    d2Stage: 'Evidence Needed',
+    evidenceStatus: 'Evidence Needed',
+    operatorFeeSummary: 'Operator Ledger: Clinical suite lease + utilities allocation',
+    merchantPayoutRail: 'Participant Ledger: Wellness service payouts pending license upload',
   },
   {
     id: 'app-904',
@@ -759,6 +771,10 @@ export const INITIAL_APPLICATIONS: RentalApplication[] = [
     submittedAt: '2026-12-13 14:20',
     status: 'Pending Review',
     sioCheckSummary: 'Partial-district request (150,000 of 384,615 sq. ft.) · Subdivide District Y recommended',
+    d2Stage: 'Ready',
+    evidenceStatus: 'Verified',
+    operatorFeeSummary: 'Operator Ledger: Partial-district lease + archival climate tier',
+    merchantPayoutRail: 'Participant Ledger: Direct edition & gallery sales settlement',
   },
   {
     id: 'app-905',
@@ -776,5 +792,9 @@ export const INITIAL_APPLICATIONS: RentalApplication[] = [
     submittedAt: '2026-12-10 10:05',
     status: 'Approved',
     sioCheckSummary: 'Lease executed · District V (384,616 sq. ft.) active in Sovereign Central Concourse',
+    d2Stage: 'Ready',
+    evidenceStatus: 'Verified',
+    operatorFeeSummary: 'Operator Ledger: Active monthly flagship lease',
+    merchantPayoutRail: 'Participant Ledger: Verified tenant settlement active',
   },
 ];

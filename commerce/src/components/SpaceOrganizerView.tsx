@@ -5,6 +5,7 @@ import {
   Plus,
   Scissors,
   Search,
+  Sparkles,
   Table2,
   ToggleLeft,
   ToggleRight,
@@ -12,6 +13,7 @@ import {
 import { RETAIL_ZONES, ZONE_SHORT_LABELS } from '../data/retailSpaces';
 import type { RetailSpaceUnit, RetailZone, SpaceStatus } from '../types';
 import { formatCurrency, formatSqFt, getMonthlyRent } from '../utils/format';
+import { AssetCatalogPanel } from './AssetCatalogPanel';
 import { EditSpaceModal, SubdivideSpaceModal } from './SpaceModals';
 import { SpaceStatusLabel } from './StatusLabel';
 
@@ -51,7 +53,7 @@ export function SpaceOrganizerView({
   const [zoneFilter, setZoneFilter] = useState<'All' | RetailZone>(initialZoneFilter);
   const [sideFilter, setSideFilter] = useState<'All' | 'West' | 'East'>('All');
   const [statusFilter, setStatusFilter] = useState<'All' | SpaceStatus>('All');
-  const [layoutMode, setLayoutMode] = useState<'table' | 'blocks'>('table');
+  const [layoutMode, setLayoutMode] = useState<'table' | 'blocks' | 'studio'>('table');
   const [subdividingUnit, setSubdividingUnit] = useState<RetailSpaceUnit | null>(null);
   const [editingUnit, setEditingUnit] = useState<RetailSpaceUnit | null>(null);
 
@@ -128,10 +130,26 @@ export function SpaceOrganizerView({
               <LayoutGrid className="h-3.5 w-3.5" />
               <span>Segment Plan</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setLayoutMode('studio')}
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                layoutMode === 'studio'
+                  ? 'bg-[#3EECE7] text-[#050914]'
+                  : 'text-[#94A3C4] hover:text-white'
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>3D Studio &amp; Assets</span>
+            </button>
           </div>
         </div>
       </div>
 
+      {layoutMode === 'studio' ? (
+        <AssetCatalogPanel spaces={spaces} />
+      ) : (
+        <>
       {/* Filter Toolbar */}
       <div className="rounded-xl border border-[#1E2B4D] bg-[#0A1124] p-4 space-y-3">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -483,6 +501,8 @@ export function SpaceOrganizerView({
             );
           })}
         </div>
+      )}
+        </>
       )}
 
       {/* Modals */}

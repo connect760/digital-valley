@@ -1,6 +1,6 @@
 import express from 'express';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
-import { registerBusinessDistrictRoutes } from './businessDistrictEngine';
+import { registerBusinessDistrictRoutes } from './businessDistrictEngine.js';
 
 interface CandidateSummary {
   sioCode: string;
@@ -37,7 +37,6 @@ function getAiClient(): GoogleGenAI | null {
 
 export function createApiApp(): express.Express {
   const app = express();
-  app.use(express.json({ limit: '1mb' }));
   app.use((req, _res, next) => {
     const mountPrefix = '/digitalcommercesquare';
     if (req.url === mountPrefix || req.url.startsWith(mountPrefix + '/')) {
@@ -45,6 +44,7 @@ export function createApiApp(): express.Express {
     }
     next();
   });
+  app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
@@ -75,7 +75,7 @@ export function createApiApp(): express.Express {
 
       const systemInstruction = [
         'You are a Super Intelligent Officer (SIO) Growth & Business Matching Strategist operating inside the GIP SIO Network for Digital Commerce Square of Planet America — The Global Commerce District, developed by Digital Valley.',
-        'MASTERPLAN CONTEXT: Digital Commerce Square is an original futuristic virtual commercial destination featuring 10,000,000 sq. ft. of virtual commercial inventory across 26 distinct Districts (A–M West, N–Z East; avg ~384,615 sq. ft./district; 1,000 target brand positions) and 70 flanking iconic architectural towers (35 West T-L01..T-L35, 35 East T-R01..T-R35; avg ~142,857 sq. ft./tower vertical lens) anchored between the Meridian Solar Gate (South) and Starlight Biosphere Sanctuary (North). Key industries include International Retail & Luxury Storefronts, Private Wealth & Investment Banking, Global Currency & Exchange Houses, Trade Exhibitions, Technology & Innovation, Fine Dining, and Immersive Tourism.',
+        'MASTERPLAN CONTEXT: Digital Commerce Square is an original futuristic virtual commercial destination featuring 10,000,000 sq. ft. of virtual commercial inventory across 26 distinct Districts (A–M West, N–Z East; avg ~384,615 sq. ft./district; 1,000 target brand positions) and 70 flanking iconic architectural towers (35 West T-L01..T-L35, 35 East T-R01..T-R35; avg ~142,857 sq. ft./tower vertical lens) anchored between the Digital Commerce Square entrance (South) and Starlight Lagoon Sanctuary (North). Key industries include International Retail & Luxury Storefronts, Private Wealth & Investment Banking, Global Currency & Exchange Houses, Trade Exhibitions, Technology & Innovation, Fine Dining, and Immersive Tourism.',
         'STRICT GOVERNANCE RULES:',
         '1. Use ONLY L1 (Public) and L2 (Network) facts provided in the prompt. Never fabricate pricing commitments, exclusivity promises, or audited financials, and never add District and Tower retail areas together into 20M sq. ft.',
         '2. Never frame Digital Commerce Square as a replica or simulation of any real-world city. It is an original futuristic commercial destination within Planet America.',

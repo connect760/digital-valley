@@ -3,8 +3,10 @@ import {
   ArrowRight,
   BookOpen,
   Building2,
+  Check,
   CheckCircle2,
   Compass,
+  Copy,
   Cpu,
   Globe2,
   Landmark,
@@ -15,6 +17,7 @@ import {
   Trees,
 } from 'lucide-react';
 import type { DashboardView } from '../types';
+import { NonAdditiveTooltip } from './ArchitecturalVisuals';
 import { DcsEmblem } from './DcsEmblem';
 
 interface WhitePaperViewProps {
@@ -127,6 +130,8 @@ const SIO_SEVEN_LAYERS = [
 
 export function WhitePaperView({ onNavigate }: WhitePaperViewProps) {
   const [activeSectionId, setActiveSectionId] = useState<string>('wp-abstract');
+  const [topicFilter, setTopicFilter] = useState<'all' | 'dual-ledger' | 'premises' | 'd2'>('all');
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const scrollToSection = (id: string) => {
     setActiveSectionId(id);
@@ -134,6 +139,17 @@ export function WhitePaperView({ onNavigate }: WhitePaperViewProps) {
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  };
+
+  const handleCopyCitation = (secNum: string, title: string) => {
+    const text = `Global Institute of People LLC, USA (2026). Digital Commerce Square & Aurelia Sanctuary Great Park White Paper v1.0, Section ${secNum}: ${title}. digitalvalley.space`;
+    try {
+      navigator.clipboard.writeText(text);
+    } catch {
+      // ignore clipboard restrictions in headless preview
+    }
+    setCopiedId(secNum);
+    window.setTimeout(() => setCopiedId((prev) => (prev === secNum ? null : prev)), 2000);
   };
 
   return (
@@ -191,15 +207,51 @@ export function WhitePaperView({ onNavigate }: WhitePaperViewProps) {
               key={item.label}
               className="rounded-xl border border-[#1D3566] bg-[#060F22] p-4"
             >
-              <div className="font-mono text-[10px] uppercase tracking-[0.09em] text-[#8FA4CD]">
-                {item.label}
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] uppercase tracking-[0.09em] text-[#8FA4CD]">
+                  {item.label}
+                </span>
+                {item.value.includes('70 Iconic') && <NonAdditiveTooltip label="Not 20M" />}
               </div>
-              <div className={`mt-1 font-mono text-lg font-bold tabular-nums ${item.accent}`}>
+              <div className={`mt-1 font-mono text-lg font-bold tabular-nums whitespace-nowrap ${item.accent}`}>
                 {item.value}
               </div>
               <div className="mt-1 text-[11px] leading-snug text-[#9BB0D4]">{item.detail}</div>
             </div>
           ))}
+        </div>
+
+        {/* Top Jump / Topic Filter Bar */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#1D3566] pt-4 print:hidden">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                { id: 'all', label: 'All Sections', target: 'wp-abstract' },
+                { id: 'dual-ledger', label: 'Dual-Ledger', target: 'wp-sectors' },
+                { id: 'premises', label: 'Premises A–F', target: 'wp-sectors' },
+                { id: 'd2', label: 'D-2 Rules', target: 'wp-sio' },
+              ] as const
+            ).map((pill) => (
+              <button
+                key={pill.id}
+                type="button"
+                onClick={() => {
+                  setTopicFilter(pill.id);
+                  scrollToSection(pill.target);
+                }}
+                className={`whitespace-nowrap rounded-md border px-3 py-1 font-mono text-[10.5px] font-medium transition-colors ${
+                  topicFilter === pill.id
+                    ? 'border-[#D9B471] bg-[#D9B471] text-[#050C1B]'
+                    : 'border-[#1D3566] bg-[#060F22] text-[#A7B9DC] hover:text-white'
+                }`}
+              >
+                {pill.label}
+              </button>
+            ))}
+          </div>
+          <span className="font-mono text-[10px] text-[#8FA4CD]">
+            Click any section to copy academic / investor citation
+          </span>
         </div>
       </section>
 
@@ -296,9 +348,19 @@ export function WhitePaperView({ onNavigate }: WhitePaperViewProps) {
             id="wp-abstract"
             className="scroll-mt-20 rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-6"
           >
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#00B7B3]">
-              <Landmark className="h-4 w-4 text-[#D9B471]" />
-              <span>Section 01 · Executive Abstract &amp; Constitutional Thesis</span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#00B7B3]">
+                <Landmark className="h-4 w-4 text-[#D9B471]" />
+                <span>Section 01 · Executive Abstract &amp; Constitutional Thesis</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleCopyCitation('01', 'Executive Abstract & Constitutional Thesis')}
+                className="inline-flex items-center gap-1 rounded border border-[#1D3566] bg-[#060F22] px-2 py-1 font-mono text-[10px] text-[#A7B9DC] hover:border-[#D9B471] hover:text-white print:hidden"
+              >
+                {copiedId === '01' ? <Check className="h-3 w-3 text-[#5CE0A8]" /> : <Copy className="h-3 w-3" />}
+                <span>{copiedId === '01' ? 'Copied' : 'Copy Citation'}</span>
+              </button>
             </div>
             <h2 className="mt-2 font-editorial text-xl font-bold text-white">
               Co-Locating Global Trade, Luxury Flagships, and Regenerative Public Parkland
@@ -321,9 +383,19 @@ export function WhitePaperView({ onNavigate }: WhitePaperViewProps) {
             id="wp-spatial"
             className="scroll-mt-20 rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-6"
           >
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#00B7B3]">
-              <Building2 className="h-4 w-4 text-[#D9B471]" />
-              <span>Section 02 · Masterplan Spatial &amp; Economic Architecture</span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#00B7B3]">
+                <Building2 className="h-4 w-4 text-[#D9B471]" />
+                <span>Section 02 · Masterplan Spatial &amp; Economic Architecture</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleCopyCitation('02', 'Masterplan Spatial & Economic Architecture')}
+                className="inline-flex items-center gap-1 rounded border border-[#1D3566] bg-[#060F22] px-2 py-1 font-mono text-[10px] text-[#A7B9DC] hover:border-[#D9B471] hover:text-white print:hidden"
+              >
+                {copiedId === '02' ? <Check className="h-3 w-3 text-[#5CE0A8]" /> : <Copy className="h-3 w-3" />}
+                <span>{copiedId === '02' ? 'Copied' : 'Copy Citation'}</span>
+              </button>
             </div>
             <h2 className="mt-2 font-editorial text-xl font-bold text-white">
               10,000,000 Sq. Ft. Inventory Across 26 Districts and 70 Flanking Towers
@@ -370,16 +442,26 @@ export function WhitePaperView({ onNavigate }: WhitePaperViewProps) {
             id="wp-park"
             className="scroll-mt-20 rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-6"
           >
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#00B7B3]">
-              <Trees className="h-4 w-4 text-[#00B7B3]" />
-              <span>Section 03 · Aurelia Sanctuary Great Park &amp; 100 Village Shops</span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#00B7B3]">
+                <Trees className="h-4 w-4 text-[#00B7B3]" />
+                <span>Section 03 · Aurelia Sanctuary Great Park &amp; 100 Village Shops</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleCopyCitation('03', 'Aurelia Sanctuary Great Park & 100 Village Shops')}
+                className="inline-flex items-center gap-1 rounded border border-[#1D3566] bg-[#060F22] px-2 py-1 font-mono text-[10px] text-[#A7B9DC] hover:border-[#D9B471] hover:text-white print:hidden"
+              >
+                {copiedId === '03' ? <Check className="h-3 w-3 text-[#5CE0A8]" /> : <Copy className="h-3 w-3" />}
+                <span>{copiedId === '03' ? 'Copied' : 'Copy Citation'}</span>
+              </button>
             </div>
             <h2 className="mt-2 font-editorial text-xl font-bold text-white">
               4,000,000 Sq. Ft. Integrated Ecological Perimeter
             </h2>
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#D5E1F5]">
               <p>
-                Surrounding the urban corridor on all four sides — from the Meridian Solar Arch in the south to the Starlight Lagoon and Living Planet Conservatories in the north — sits the 4,000,000 sq. ft. Aurelia Sanctuary Park envelope:
+                Surrounding the urban corridor on all four sides — from the Digital Commerce Square entrance in the south to the Starlight Lagoon and Living Planet Conservatories in the north — sits the 4,000,000 sq. ft. Aurelia Sanctuary Park envelope:
               </p>
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 text-xs">
@@ -409,9 +491,19 @@ export function WhitePaperView({ onNavigate }: WhitePaperViewProps) {
             id="wp-sio"
             className="scroll-mt-20 rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-6"
           >
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#00B7B3]">
-              <Layers className="h-4 w-4 text-[#D9B471]" />
-              <span>Section 04 · GIP SIO™ 7-Layer A2A Protocol &amp; D-2 Governance</span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#00B7B3]">
+                <Layers className="h-4 w-4 text-[#D9B471]" />
+                <span>Section 04 · GIP SIO™ 7-Layer A2A Protocol &amp; D-2 Governance</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleCopyCitation('04', 'GIP SIO 7-Layer A2A Protocol & D-2 Governance')}
+                className="inline-flex items-center gap-1 rounded border border-[#1D3566] bg-[#060F22] px-2 py-1 font-mono text-[10px] text-[#A7B9DC] hover:border-[#D9B471] hover:text-white print:hidden"
+              >
+                {copiedId === '04' ? <Check className="h-3 w-3 text-[#5CE0A8]" /> : <Copy className="h-3 w-3" />}
+                <span>{copiedId === '04' ? 'Copied' : 'Copy Citation'}</span>
+              </button>
             </div>
             <h2 className="mt-2 font-editorial text-xl font-bold text-white">
               Structured Enterprise Discovery Without Surrendering Human Authority
@@ -440,9 +532,19 @@ export function WhitePaperView({ onNavigate }: WhitePaperViewProps) {
             id="wp-sectors"
             className="scroll-mt-20 rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-6"
           >
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#00B7B3]">
-              <Globe2 className="h-4 w-4 text-[#62C8FF]" />
-              <span>Section 05 · 30 Business Sectors, Exhibitions OS &amp; Dual-Ledger Model</span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#00B7B3]">
+                <Globe2 className="h-4 w-4 text-[#62C8FF]" />
+                <span>Section 05 · 30 Business Sectors, Exhibitions OS &amp; Dual-Ledger Model</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleCopyCitation('05', '30 Business Sectors, Exhibitions OS & Dual-Ledger Model')}
+                className="inline-flex items-center gap-1 rounded border border-[#1D3566] bg-[#060F22] px-2 py-1 font-mono text-[10px] text-[#A7B9DC] hover:border-[#D9B471] hover:text-white print:hidden"
+              >
+                {copiedId === '05' ? <Check className="h-3 w-3 text-[#5CE0A8]" /> : <Copy className="h-3 w-3" />}
+                <span>{copiedId === '05' ? 'Copied' : 'Copy Citation'}</span>
+              </button>
             </div>
             <h2 className="mt-2 font-editorial text-xl font-bold text-white">
               Sector-Wide Operating System &amp; Financial Separation Architecture
@@ -453,21 +555,21 @@ export function WhitePaperView({ onNavigate }: WhitePaperViewProps) {
               </p>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
-                <div className="rounded-lg border border-[#1D3566] bg-[#060F22] p-4">
-                  <div className="flex items-center gap-2 font-semibold text-white">
-                    <CheckCircle2 className="h-4 w-4 text-[#5CE0A8]" />
+                <div className="rounded-lg border border-[#D9B471]/40 bg-[#0A1730] p-4">
+                  <div className="flex items-center gap-2 font-semibold text-[#F0D6A0]">
+                    <CheckCircle2 className="h-4 w-4 text-[#D9B471]" />
                     <span>Dual-Ledger Settlement Separation</span>
                   </div>
-                  <p className="mt-1.5 leading-relaxed text-[#9BB0D4]">
+                  <p className="mt-1.5 leading-relaxed text-[#A7B9DC]">
                     Platform premise, booth, and exhibition fees settle exclusively on the Operator Ledger, kept cryptographically and contractually separate from participant-to-participant gross trade, advisory, or retail proceeds.
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#1D3566] bg-[#060F22] p-4">
-                  <div className="flex items-center gap-2 font-semibold text-white">
-                    <ShieldCheck className="h-4 w-4 text-[#00B7B3]" />
+                <div className="rounded-lg border border-[#00B7B3]/40 bg-[#061826] p-4">
+                  <div className="flex items-center gap-2 font-semibold text-[#3EECE7]">
+                    <ShieldCheck className="h-4 w-4 text-[#5CE0A8]" />
                     <span>Evidence-Reviewed Verification</span>
                   </div>
-                  <p className="mt-1.5 leading-relaxed text-[#9BB0D4]">
+                  <p className="mt-1.5 leading-relaxed text-[#A7B9DC]">
                     Participants progress transparently from Unverified → Evidence Submitted → Verified (Evidence Reviewed), gating regulated financial, legal, and medical offerings to compliant entities.
                   </p>
                 </div>
@@ -480,9 +582,19 @@ export function WhitePaperView({ onNavigate }: WhitePaperViewProps) {
             id="wp-legal"
             className="scroll-mt-20 rounded-xl border border-[#D9B471]/40 bg-[#0B1B3A] p-6"
           >
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#00B7B3]">
-              <Scale className="h-4 w-4 text-[#D9B471]" />
-              <span>Section 06 · Intellectual Property, Safety &amp; Governance Charter</span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#00B7B3]">
+                <Scale className="h-4 w-4 text-[#D9B471]" />
+                <span>Section 06 · Intellectual Property, Safety &amp; Governance Charter</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleCopyCitation('06', 'Intellectual Property, Safety & Governance Charter')}
+                className="inline-flex items-center gap-1 rounded border border-[#1D3566] bg-[#060F22] px-2 py-1 font-mono text-[10px] text-[#A7B9DC] hover:border-[#D9B471] hover:text-white print:hidden"
+              >
+                {copiedId === '06' ? <Check className="h-3 w-3 text-[#5CE0A8]" /> : <Copy className="h-3 w-3" />}
+                <span>{copiedId === '06' ? 'Copied' : 'Copy Citation'}</span>
+              </button>
             </div>
             <h2 className="mt-2 font-editorial text-xl font-bold text-white">
               Originality Mandate, Toponym Notice &amp; Physical Aviation Boundary

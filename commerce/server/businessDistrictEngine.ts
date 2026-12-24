@@ -13,7 +13,7 @@ import {
   type PlatformSelfTestResult,
   type PremiseTypeId,
   type WorkEngagementRole,
-} from '../src/data/businessDistrictData';
+} from '../src/data/businessDistrictData.js';
 import {
   INITIAL_EXHIBITOR_BOOTHS,
   INITIAL_FINANCIAL_LEDGER,
@@ -37,7 +37,7 @@ import {
   type ProfessionalProfileRecord,
   type SupplierQuotationRecord,
   type YearRoundActivityItem,
-} from '../src/data/exchangesAndExhibitionsData';
+} from '../src/data/exchangesAndExhibitionsData.js';
 
 export interface BuyerEnquiryRecord {
   id: string;

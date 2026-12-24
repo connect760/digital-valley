@@ -1,22 +1,27 @@
 import { useState, type ReactNode } from 'react';
 import {
   BookOpen,
+  Briefcase,
   Building2,
   ClipboardCheck,
   Compass,
   Cpu,
+  Globe,
+  KeyRound,
   LayoutGrid,
+  LogOut,
   Menu,
   Network,
   Plus,
   RotateCcw,
   Scale,
+  ShieldCheck,
   Sparkles,
   Store,
   Trees,
   X,
 } from 'lucide-react';
-import type { DashboardView } from '../types';
+import type { AuthSession, DashboardView, UserRole } from '../types';
 import { formatSqFt } from '../utils/format';
 import { DcsEmblem } from './DcsEmblem';
 
@@ -28,47 +33,85 @@ interface DashboardShellProps {
   activeSioCount: number;
   pendingApplicationsCount: number;
   onResetDemo: () => void;
+  onOpenOfferDrawer: () => void;
+  onOpenDistrictTour?: (letter?: string) => void;
+  session: AuthSession | null;
+  onOpenAuth: () => void;
+  onSignOut: () => void;
+  onSwitchRole: (role: UserRole) => void;
   children: ReactNode;
 }
 
-const NAV_ITEMS: {
-  id: DashboardView;
-  num: string;
-  label: string;
-  icon: typeof LayoutGrid;
-}[] = [
-  { id: 'overview', num: '01', label: 'Square Overview', icon: LayoutGrid },
-  { id: 'great-park', num: '02', label: 'Great Park & Villages', icon: Trees },
-  { id: 'park-os', num: '03', label: 'Great Park Digital OS', icon: Sparkles },
-  { id: 'organizer', num: '04', label: 'District Organizer', icon: Building2 },
-  { id: 'offer', num: '05', label: 'Offer District Space', icon: Plus },
-  { id: 'marketplace', num: '06', label: 'Luxury & Exchange Market', icon: Store },
-  { id: 'applications', num: '07', label: 'Applications & Leases', icon: ClipboardCheck },
-  { id: 'sio-network', num: '08', label: 'SIO Network & Matching', icon: Network },
-  { id: 'growth-tech', num: '09', label: 'Growth Tech & FX Grid', icon: Cpu },
-  { id: 'corridor-3d', num: '10', label: '3D Square & Park', icon: Compass },
-  { id: 'legal-notice', num: '11', label: 'IP & Legal Charter', icon: Scale },
-  { id: 'white-paper', num: '12', label: 'White Paper', icon: BookOpen },
+type NavGroup = {
+  heading: string;
+  items: {
+    id: DashboardView;
+    num: string;
+    label: string;
+    icon: typeof LayoutGrid;
+    adminOnly?: boolean;
+  }[];
+};
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    heading: 'Executive Portals',
+    items: [
+      { id: 'landing', num: '00', label: 'Showcase Landing', icon: Globe },
+      { id: 'member-workspace', num: 'M', label: 'Member Workspace', icon: Briefcase },
+      { id: 'admin-control', num: 'A', label: 'Admin Control Plane', icon: ShieldCheck, adminOnly: true },
+    ],
+  },
+  {
+    heading: 'Spaces & Leasing',
+    items: [
+      { id: 'overview', num: '01', label: 'Square Overview', icon: LayoutGrid },
+      { id: 'great-park', num: '02', label: 'Great Park & Villages', icon: Trees },
+      { id: 'organizer', num: '04', label: 'District Organizer', icon: Building2 },
+      { id: 'offer', num: '05', label: 'Offer District Space', icon: Plus },
+      { id: 'marketplace', num: '06', label: 'Luxury & Exchange Market', icon: Store },
+      { id: 'applications', num: '07', label: 'Applications & Leases', icon: ClipboardCheck },
+    ],
+  },
+  {
+    heading: 'Commerce & AI',
+    items: [
+      { id: 'park-os', num: '03', label: 'Great Park Digital OS', icon: Sparkles },
+      { id: 'sio-network', num: '08', label: 'SIO Network & Matching', icon: Network },
+      { id: 'growth-tech', num: '09', label: 'Growth Tech & FX Grid', icon: Cpu },
+      { id: 'corridor-3d', num: '10', label: '3D Square & Park', icon: Compass },
+    ],
+  },
+  {
+    heading: 'Governance & Docs',
+    items: [
+      { id: 'legal-notice', num: '11', label: 'IP & Legal Charter', icon: Scale },
+      { id: 'white-paper', num: '12', label: 'White Paper', icon: BookOpen },
+    ],
+  },
 ];
 
 const VIEW_TITLES: Record<DashboardView, string> = {
+  landing: 'Digital Commerce Square · Public Showcase',
+  'member-workspace': 'Member & Brand Workspace · Portfolio & D-2 Queue',
+  'admin-control': 'Admin Control Plane · 1,000-Seat Cap & Compliance',
   overview: 'Digital Commerce Square · 10M Sq. Ft. Global District',
   'business-directory': 'Global Business Directory · 30 Industry Sectors',
   'opportunity-exchange': 'Global Opportunity & Procurement Exchange',
   'commerce-exchange': 'B2B Commerce Products & Institutional Trade Desk',
   'exhibitions-os': '12 Flagship Annual Exhibitions & Pavilions',
   'district-governance': 'District Governance, Audit & Verification Charter',
-  'great-park': 'Digital Commerce Square · Great Park, 100 Villages & Sky Adventure',
-  'park-os': 'Great Park Digital OS · 8 Modules & 25 Service Categories',
+  'great-park': 'Great Park, 100 Villages & Sky Adventure',
+  'park-os': 'Great Park Digital OS · 8 Modules & 25 Categories',
   organizer: 'District A–Z Organizer & Floorplate Subdivision',
   offer: 'Offer Luxury, Banking or Exchange Space',
   marketplace: 'Luxury, Investment Banking & Exchange Marketplace',
   applications: 'Institutional & Luxury Lease Review',
   'sio-network': 'GIP SIO™ Network & Business Matching',
   'growth-tech': 'SIO Growth Prompting & Exchange Tech',
-  'corridor-3d': 'Interactive 3D World · Digital Commerce Square & Great Park',
+  'corridor-3d': 'Interactive 3D World · Square & Great Park',
   'legal-notice': 'Intellectual Property, Brand Independence & Safety Charter',
-  'white-paper': 'Digital Commerce Square & Great Park · Official White Paper v1.0',
+  'white-paper': 'Digital Commerce Square & Great Park · White Paper v1.0',
 };
 
 export function DashboardShell({
@@ -79,6 +122,12 @@ export function DashboardShell({
   activeSioCount,
   pendingApplicationsCount,
   onResetDemo,
+  onOpenOfferDrawer,
+  onOpenDistrictTour,
+  session,
+  onOpenAuth,
+  onSignOut,
+  onSwitchRole,
   children,
 }: DashboardShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -90,20 +139,24 @@ export function DashboardShell({
 
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between p-4">
-      <div className="space-y-5">
+      <div className="space-y-4">
         {/* Official Brand Lockup */}
         <div className="flex items-center justify-between px-1 pt-1">
-          <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => handleNavClick('landing')}
+            className="flex items-center gap-2.5 text-left"
+          >
             <DcsEmblem className="h-9 w-9 shrink-0" />
             <div>
-              <div className="font-editorial text-[12px] font-bold leading-tight tracking-wide text-white">
-                DIGITAL COMMERCE <span className="text-[#D9B471]">SQUARE</span>
+              <div className="font-editorial text-[14px] font-semibold leading-none tracking-[0.06em] text-white">
+                DIGITAL <span className="text-[#D9B471]">SQUARE</span>
               </div>
-              <div className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-[#00B7B3]">
+              <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#00B7B3]">
                 Of Planet America · DCS
               </div>
             </div>
-          </div>
+          </button>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
@@ -114,82 +167,96 @@ export function DashboardShell({
           </button>
         </div>
 
-        {/* Numbered Rail Navigation */}
+        <a
+          href="/planets/?planet=america"
+          className="block rounded-lg border border-[#1D3566] px-3 py-2 text-xs font-medium text-[#A7B9DC] transition-colors hover:border-[#D9B471]/60 hover:text-white"
+        >
+          ← Back to Planet America
+        </a>
+
+        {/* Grouped Rail Navigation */}
         <nav
           aria-label="Primary dashboard navigation"
-          className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-1.5"
+          className="space-y-3 rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-2"
         >
-          <ul className="space-y-0.5">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeView === item.id;
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick(item.id)}
-                    className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors ${
-                      isActive
-                        ? 'border border-[#D9B471]/45 bg-[#122650] text-white'
-                        : 'border border-transparent text-[#A7B9DC] hover:bg-[#08152F] hover:text-white'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5 min-w-0">
-                      <Icon
-                        className={`h-3.5 w-3.5 shrink-0 ${
-                          isActive ? 'text-[#D9B471]' : 'text-[#6C82AE]'
-                        }`}
-                      />
-                      <span className="truncate">{item.label}</span>
-                    </span>
-                    <span className="ml-2 flex items-center gap-1.5 shrink-0">
-                      {item.id === 'applications' && pendingApplicationsCount > 0 && (
-                        <span className="font-mono text-[10px] font-medium tabular-nums text-[#D9B471]">
-                          {pendingApplicationsCount}
-                        </span>
-                      )}
-                      <span
-                        className={`font-mono text-[10px] tabular-nums ${
-                          isActive ? 'text-[#00B7B3]' : 'text-[#5A709E]'
+          {NAV_GROUPS.map((group) => (
+            <div key={group.heading}>
+              <div className="px-2 pb-1 pt-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#6C82AE]">
+                {group.heading}
+              </div>
+              <ul className="space-y-0.5">
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = activeView === item.id;
+                  return (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        onClick={() => handleNavClick(item.id)}
+                        className={`flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[11.5px] font-medium transition-colors ${
+                          isActive
+                            ? 'border border-[#D9B471]/45 bg-[#122650] text-white'
+                            : 'border border-transparent text-[#A7B9DC] hover:bg-[#08152F] hover:text-white'
                         }`}
                       >
-                        {item.num}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+                        <span className="flex min-w-0 items-center gap-2">
+                          <Icon
+                            className={`h-3.5 w-3.5 shrink-0 ${
+                              isActive ? 'text-[#D9B471]' : 'text-[#6C82AE]'
+                            }`}
+                          />
+                          <span className="truncate">{item.label}</span>
+                        </span>
+                        <span className="ml-1.5 flex shrink-0 items-center gap-1.5">
+                          {item.id === 'applications' && pendingApplicationsCount > 0 && (
+                            <span className="font-mono text-[10px] font-semibold tabular-nums text-[#D9B471]">
+                              {pendingApplicationsCount}
+                            </span>
+                          )}
+                          <span
+                            className={`font-mono text-[9.5px] tabular-nums ${
+                              isActive ? 'text-[#3EECE7]' : 'text-[#5A709E]'
+                            }`}
+                          >
+                            {item.num}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
         </nav>
 
-        {/* Quick Portfolio Summary Block */}
+        {/* Compact Portfolio Summary Block (no wrapping) */}
         <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-3.5">
-          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#D9B471]">
+          <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#D9B471]">
             Commerce Square &amp; Park
           </div>
-          <div className="mt-2 space-y-2">
+          <div className="mt-2.5 space-y-2">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-xs text-[#A7B9DC]">Commercial Districts</span>
-              <span className="font-mono text-xs font-semibold tabular-nums text-white">
+              <span className="text-[11px] text-[#A7B9DC]">Inventory</span>
+              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-white">
                 {formatSqFt(totalSqFt)}
               </span>
             </div>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-xs text-[#A7B9DC]">Open District Pool</span>
-              <span className="font-mono text-xs font-semibold tabular-nums text-[#D9B471]">
+              <span className="text-[11px] text-[#A7B9DC]">Open Pool</span>
+              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#D9B471]">
                 {formatSqFt(offeredSqFt)}
               </span>
             </div>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-xs text-[#A7B9DC]">Great Park Envelope</span>
-              <span className="font-mono text-xs font-semibold tabular-nums text-[#3EECE7]">
+              <span className="text-[11px] text-[#A7B9DC]">Park</span>
+              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#3EECE7]">
                 4,000,000 sf
               </span>
             </div>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-xs text-[#A7B9DC]">Assigned SIOs</span>
-              <span className="font-mono text-xs font-semibold tabular-nums text-[#5CE0A8]">
+              <span className="text-[11px] text-[#A7B9DC]">Active SIOs</span>
+              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#5CE0A8]">
                 {activeSioCount} active
               </span>
             </div>
@@ -197,22 +264,22 @@ export function DashboardShell({
         </div>
       </div>
 
-      {/* Bottom Ownership & Governance Notice */}
-      <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-3.5 text-[11px] leading-relaxed text-[#8FA4CD]">
+      {/* Bottom Ownership Notice */}
+      <div className="mt-4 rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-3 text-[10.5px] leading-relaxed text-[#8FA4CD]">
         <p className="text-[#D5E1F5]">
-          <strong className="text-[#D9B471]">Global Institute of People LLC, USA</strong> · Digital Valley Ecosystem · 26 Districts, 70 Towers &amp; Aurelia Sanctuary Park.
+          <strong className="text-[#D9B471]">Global Institute of People LLC</strong> · USA
         </p>
-        <p className="mt-2 border-t border-[#1D3566] pt-2 text-[10px] text-[#8FA4CD]">
-          100% original virtual destination. All commercial commitments require human member approval.
+        <p className="mt-1 text-[10px]">
+          100% original virtual destination · Human-approved contracts only.
         </p>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-[#060F22] text-white flex">
+    <div className="flex min-h-screen bg-[#050C1B] text-white">
       {/* Desktop Fixed Sidebar */}
-      <aside className="hidden lg:block w-68 shrink-0 border-r border-[#1D3566] bg-[#060F22]">
+      <aside className="hidden w-68 shrink-0 border-r border-[#1D3566] bg-[#050C1B] lg:block">
         <div className="sticky top-0 h-screen overflow-y-auto">{sidebarContent}</div>
       </aside>
 
@@ -223,7 +290,7 @@ export function DashboardShell({
             className="fixed inset-0 bg-black/70 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative z-10 w-68 max-w-[85vw] border-r border-[#1D3566] bg-[#060F22]">
+          <aside className="relative z-10 w-68 max-w-[85vw] border-r border-[#1D3566] bg-[#050C1B] overflow-y-auto">
             {sidebarContent}
           </aside>
         </div>
@@ -232,8 +299,8 @@ export function DashboardShell({
       {/* Main Workspace */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Context Header */}
-        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-[#1D3566] bg-[#060F22]/95 px-4 sm:px-6 backdrop-blur-sm">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#1D3566] bg-[#050C1B]/95 px-4 backdrop-blur-sm sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -244,40 +311,90 @@ export function DashboardShell({
             </button>
             <div className="min-w-0">
               <div className="flex items-center gap-2 text-xs text-[#8FA4CD]">
-                <span className="hidden sm:inline text-[#D9B471]">Digital Valley</span>
-                <span className="hidden sm:inline text-[#29447A]">/</span>
-                <span className="hidden md:inline text-[#00B7B3]">Planet America</span>
-                <span className="hidden md:inline text-[#29447A]">/</span>
+                <span className="hidden text-[#D9B471] sm:inline">Digital Valley</span>
+                <span className="hidden text-[#29447A] sm:inline">/</span>
                 <span className="truncate font-medium text-white">
                   {VIEW_TITLES[activeView]}
                 </span>
               </div>
               <div className="mt-0.5 flex items-center gap-2 text-[11px] text-[#8FA4CD]">
-                <span className="font-mono tabular-nums text-[#D9B471]">
+                <span className="font-mono tabular-nums whitespace-nowrap text-[#D9B471]">
                   {formatSqFt(totalSqFt)} Square
                 </span>
-                <span className="text-[#29447A]">·</span>
-                <span className="truncate">
-                  26 Districts · 70 Towers · 4M Sq Ft Great Park (100 Shops &amp; Sky Adventure)
+                <span className="hidden text-[#29447A] sm:inline">·</span>
+                <span className="hidden truncate sm:inline">
+                  26 Districts · 70 Towers (non-additive) · 4M sf Park
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex shrink-0 items-center gap-2">
+            {onOpenDistrictTour && (
+              <button
+                type="button"
+                onClick={() => onOpenDistrictTour('C')}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#3EECE7]/55 bg-[#072133] px-3 py-2 text-xs font-semibold text-[#3EECE7] transition-colors hover:bg-[#3EECE7] hover:text-[#050C1B]"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Step Inside A&ndash;Z</span>
+              </button>
+            )}
+
+            {/* Organization / Role Switcher when signed in */}
+            {session ? (
+              <div className="hidden items-center gap-1.5 rounded-lg border border-[#1D3566] bg-[#0B1B3A] px-2 py-1 xl:flex">
+                <select
+                  aria-label="Switch preview role"
+                  value={session.role}
+                  onChange={(e) => onSwitchRole(e.target.value as UserRole)}
+                  className="bg-transparent font-mono text-[10px] text-[#D5E1F5] focus:outline-none"
+                >
+                  <option className="bg-[#08152F]" value="brand_principal">
+                    Brand Principal · {session.seatCode}
+                  </option>
+                  <option className="bg-[#08152F]" value="d2_reviewer">
+                    D-2 Reviewer · Desk 07
+                  </option>
+                  <option className="bg-[#08152F]" value="super_admin">
+                    Super Admin · Root-01
+                  </option>
+                </select>
+                <button
+                  type="button"
+                  onClick={onSignOut}
+                  className="rounded p-1 text-[#8FA4CD] hover:text-white"
+                  title="Sign out"
+                  aria-label="Sign out"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={onOpenAuth}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#D9B471]/45 bg-[#0B1B3A] px-3 py-2 text-xs font-medium text-[#F0D6A0] hover:bg-[#D9B471]/10"
+              >
+                <KeyRound className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Sign In</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={onResetDemo}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#1D3566] bg-[#0B1B3A] px-3 py-2 text-xs font-medium text-[#A7B9DC] transition-colors hover:border-[#00B7B3]/60 hover:text-white"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1D3566] bg-[#0B1B3A] px-2.5 py-2 text-xs font-medium text-[#A7B9DC] transition-colors hover:border-[#00B7B3]/60 hover:text-white"
               title="Restore initial Digital Commerce Square & Great Park masterplan state"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Reset Demo</span>
+              <span className="hidden md:inline">Reset Demo</span>
             </button>
+
             <button
               type="button"
-              onClick={() => onChangeView('offer')}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg bg-[#D9B471] px-3.5 py-2 text-xs font-semibold text-[#060F22] transition-colors hover:bg-[#F0D6A0]"
+              onClick={onOpenOfferDrawer}
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#D9B471] px-3.5 py-2 text-xs font-semibold text-[#050C1B] transition-colors hover:bg-[#F0D6A0]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Offer Space</span>
@@ -286,35 +403,19 @@ export function DashboardShell({
         </header>
 
         {/* Scrollable Viewport */}
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 max-w-[1440px] w-full mx-auto">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
           {children}
         </main>
 
-        {/* Grounded Footer */}
-        <footer className="border-t border-[#1D3566] px-4 py-4 sm:px-6 lg:px-8 text-[11px] text-[#8FA4CD]">
+        {/* Grounded Footer (deduplicated — White Paper & Legal live in left rail) */}
+        <footer className="border-t border-[#1D3566] px-4 py-4 text-[11px] text-[#8FA4CD] sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-2 sm:flex-row sm:items-center">
             <span>
-              Global Institute of People LLC, USA · Digital Valley Ecosystem — Digital Commerce Square of Planet America (The Global Commerce District)
+              Global Institute of People LLC, USA · Digital Valley Ecosystem — Digital Commerce Square of Planet America
             </span>
-            <div className="flex flex-wrap items-center gap-3">
-              <span>
-                100% Original Architecture · Zero Real-World City Imitation · Human-Approved Deals
-              </span>
-              <button
-                type="button"
-                onClick={() => onChangeView('white-paper')}
-                className="font-medium text-[#00B7B3] underline-offset-2 hover:underline"
-              >
-                White Paper
-              </button>
-              <button
-                type="button"
-                onClick={() => onChangeView('legal-notice')}
-                className="font-medium text-[#D9B471] underline-offset-2 hover:underline"
-              >
-                IP &amp; Independence Charter
-              </button>
-            </div>
+            <span>
+              100% Original Architecture · Dual-Ledger Separated · Human-Approved Deals
+            </span>
           </div>
         </footer>
       </div>
