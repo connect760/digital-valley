@@ -24,7 +24,7 @@ body.dv{margin:0;background:var(--night);color:var(--star);font:400 17px/1.55 In
 dialog.dvm{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--night);color:var(--star);font:400 16px/1.45 Inter,system-ui,sans-serif;overflow:auto}
 .dvm-top{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);position:sticky;top:0;background:var(--night)}
 .dvm-top b{font:400 21px/1 var(--disp)}.dvm-top button{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:4px;background:none;color:inherit;border:1px solid rgba(255,255,255,.4);cursor:pointer}
-.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:40px 36px;padding:26px var(--pad) 70px}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:40px 30px;padding:26px var(--pad) 70px}
 .places h3{font:400 24px/1.2 var(--disp);margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid var(--rule);color:var(--gold)}
 .places a{display:block;text-decoration:none;color:inherit;padding:9px 0}.places a b{display:block;font-weight:600}.places a span{color:var(--dim);font-size:14.5px}.places a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
 /* buttons */
