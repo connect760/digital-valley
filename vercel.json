@@ -21,7 +21,16 @@
       },
       "headers": [
         {
-          "source": "/(lib|fonts|avatars)/(.*)",
+          "source": "/(lib/three|fonts|avatars|img)/(.*)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=604800"
+            }
+          ]
+        },
+        {
+          "source": "/lib/playcanvas.min.js",
           "headers": [
             {
               "key": "Cache-Control",
@@ -38,6 +47,18 @@
         {
           "source": "/academy/",
           "destination": "/knowledgeverse/index.html"
+        },
+        {
+          "source": "/world",
+          "destination": "/world.html"
+        },
+        {
+          "source": "/atlas",
+          "destination": "/atlas.html"
+        },
+        {
+          "source": "/planet/:slug",
+          "destination": "/planet.html"
         }
       ]
     },
