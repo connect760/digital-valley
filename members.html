@@ -182,7 +182,7 @@ input,textarea,select{font-size:16px;min-width:0}
   }
 
   // Where to go after signing in (the studio sends people here with ?next=/digitalbricksplatform/).
-  const safeNext = p => typeof p === 'string' && /^\/digitalbricksplatform(\/[\w\-./?=&%#]*)?$/.test(p) ? p : null;
+  const safeNext = p => p === '/sciencelab' ? p : typeof p === 'string' && /^\/digitalbricksplatform(\/[\w\-./?=&%#]*)?$/.test(p) ? p : null;
   const qs = new URLSearchParams(location.search);
   if(safeNext(qs.get('next'))) try { localStorage.setItem('dv_next', JSON.stringify({p: qs.get('next'), t: Date.now()})); } catch(e) {}
   const storedNext = () => { try { const v = JSON.parse(localStorage.getItem('dv_next') || 'null'); return v && Date.now() - v.t < 3600e3 ? safeNext(v.p) : null; } catch(e) { return null; } };
