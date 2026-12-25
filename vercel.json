@@ -47,6 +47,10 @@
           "destination": "/map.html"
         },
         {
+          "source": "/references",
+          "destination": "/references.html"
+        },
+        {
           "source": "/planet/:slug",
           "destination": "/planet.html"
         },
