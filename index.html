@@ -54,7 +54,7 @@ if(/^#(planet-america|fifth-spire|fifth-avenue|office-|shop-|go-)/.test(h)||/[#&
 .sky .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:30px 60px;align-items:end}.sky .top p{color:var(--ink2);font-size:18px}
 .find{display:flex;margin-top:18px;background:#fff;border:1px solid var(--dv-line2);border-radius:50px;overflow:hidden}.find input{flex:1;min-width:0;background:none;border:0;color:inherit;font:400 16.5px var(--dv-body);padding:14px 8px 14px 22px}.find button{background:none;border:0;color:var(--gold);font:600 15.5px var(--dv-body);padding:0 22px 0 14px;cursor:pointer}
 .orbit{display:flex;gap:clamp(18px,3vw,54px);align-items:center;margin:clamp(30px,6vh,60px) calc(var(--pad)*-1) 0;padding:10px var(--pad) 22px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--dv-line2) transparent}
-.orbit a{flex:none;scroll-snap-align:center;text-decoration:none;text-align:center;width:var(--w)}.orbit canvas{width:100%;aspect-ratio:1;height:auto;transition:transform .5s;filter:drop-shadow(0 16px 18px rgba(90,60,20,.28))}.orbit a:hover canvas{transform:scale(1.06)}
+.orbit a{flex:none;scroll-snap-align:center;text-decoration:none;text-align:center;width:var(--w)}.orbit img{width:100%;aspect-ratio:1;height:auto;transition:transform .5s;filter:drop-shadow(0 16px 18px rgba(90,60,20,.28))}.orbit a:hover img{transform:scale(1.06)}
 .orbit b{display:block;font:400 19px/1.2 var(--disp);margin-top:12px}
 .list{list-style:none;margin:26px 0 0;padding:0}.list a{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid var(--dv-line2);text-decoration:none}.list b{font:400 21px/1.25 var(--disp);letter-spacing:-.02em}.list span{color:var(--ink2);font-size:15px;text-align:right}.list a:hover b{color:var(--gold)}
 .aims{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:20px 40px;margin-top:clamp(36px,6vh,64px);padding-top:28px;border-top:1px solid var(--dv-line2)}.aims h3{font-size:clamp(25px,2.2vw,34px);line-height:1.1}.aims p{color:var(--ink2);font-size:16.5px}.aims b{display:block;color:var(--gold);font-weight:600;margin-bottom:4px}
@@ -139,17 +139,9 @@ if(/^#(planet-america|fifth-spire|fifth-avenue|office-|shop-|go-)/.test(h)||/[#&
 { const go = t => { t = t.trim(); if(t) try { sessionStorage.setItem('dbs.landing.ask', t.slice(0,600)); } catch(e) {} location.href = '/digitalbricksplatform/pad'; };
   const f = document.getElementById('ask'); f.onsubmit = e => { e.preventDefault(); go(f.querySelector('input').value); };
   f.querySelectorAll('.try button').forEach(b => b.onclick = () => go(b.textContent)); }
-{ /* a passing parade of planets, painted only when the section comes near */
+{ /* a passing parade of planets, ready-made pictures that load when the section comes near */
   const el = document.getElementById('orbit');
   const show = [['TOI-700 d','ocean',250],['TOI-2109 b','gas',330],['LHS 475 b','rock',170],['pi Men c','lava',210],['AU Mic b','gas',400],['TOI-700 e','ocean',190],['L 98-59 b','desert',150],['TOI-1338 b','gas',240],['LTT 9779 b','gas',300],['TOI-715 b','ocean',220]];
-  el.innerHTML = show.map(([n,,w]) => `<a href="/planet/${n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}" style="--w:${Math.round(w*(innerWidth<820?.62:1))}px"><canvas width="10" height="10" aria-hidden="true"></canvas><b>${n}</b></a>`).join('') + '<a href="/atlas" style="--w:200px"><b>See all 1,000</b></a>';
-  /* a light 2D drawing: the detailed shader froze the page for seconds on some computers */
-  const TONE = {ocean:['#7fb4d6','#235a86','#08182c'],gas:['#f3dcb0','#b9834f','#3a1d10'],desert:['#eab27c','#a85a2c','#35140a'],rock:['#cfc6ba','#7b7168','#231e1a'],lava:['#f0a060','#7a2a14','#1a0806']};
-  const globe = (c, n, k, w) => { const S = c.width = c.height = w > 260 ? 480 : 320, x = c.getContext('2d'), t = TONE[k], R = S*.48, m = S/2; let h = 7; for(const q of n) h = (h*31 + q.charCodeAt(0)) >>> 0; const rnd = () => (h = Math.imul(h, 1664525) + 1013904223 >>> 0) / 4294967296;
-    x.beginPath(); x.arc(m, m, R, 0, 7); x.clip(); x.fillStyle = t[1]; x.fillRect(0, 0, S, S); x.translate(m, m); x.rotate((rnd() - .5) * .8); x.translate(-m, -m);
-    for(let j = 0; j < 46; j++){ x.globalAlpha = .06 + rnd() * .16; x.fillStyle = t[rnd() < .55 ? 0 : 2]; x.beginPath(); if(k === 'gas') x.ellipse(m, rnd()*S, S*.8, S*(.008 + rnd()*.05), 0, 0, 7); else x.ellipse(rnd()*S, rnd()*S, S*(.03 + rnd()*.16), S*(.02 + rnd()*.08), rnd()*3, 0, 7); x.fill(); }
-    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; const g = x.createRadialGradient(S*.34, S*.3, S*.04, S*.4, S*.38, S*.66); g.addColorStop(0, 'rgba(255,248,230,.42)'); g.addColorStop(.35, 'rgba(255,240,215,.04)'); g.addColorStop(.72, 'rgba(8,4,2,.5)'); g.addColorStop(1, 'rgba(4,2,1,.93)'); x.fillStyle = g; x.fillRect(0, 0, S, S); };
-  const io = new IntersectionObserver(es => { if(!es.some(e => e.isIntersecting)) return; io.disconnect(); const c = [...el.querySelectorAll('canvas')]; let i = 0;
-    const next = () => { if(i >= c.length) return; const [n, k, w] = show[i]; globe(c[i], n, k, w); i++; requestAnimationFrame(next); }; next(); }, {rootMargin:'300px'}); io.observe(el); }
+  el.innerHTML = show.map(([n,,w]) => [n, w, n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')]).map(([n,w,slug]) => `<a href="/planet/${slug}" style="--w:${Math.round(w*(innerWidth<820?.62:1))}px"><img src="/img/planets/${slug}.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><b>${n}</b></a>`).join('') + '<a href="/atlas" style="--w:200px"><b>See all 1,000</b></a>'; }
 </script>
 </body></html>
