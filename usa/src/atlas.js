@@ -148,16 +148,16 @@ export async function mountAtlas({ root, experiences, onSelectState = () => {}, 
     if (!f) {
       panel.innerHTML = `<p class="atlas-kick">PLANET AMERICA · 3D ATLAS</p><h3>The United States</h3>
         <p>${features.filter(x => x.kind === "State").length} states, the District of Columbia and ${features.filter(x => x.kind === "Territory").length} territories, drawn from US Census Bureau boundaries.</p>
-        <p class="atlas-hint">Drag to turn the globe · scroll or pinch to zoom · click a state to fly there · glowing pins are ACAI-X stories.</p>
+        <p class="atlas-hint">Drag to turn the globe · scroll or pinch to zoom · click a state to fly there · glowing pins are stories.</p>
         <div class="atlas-legend">${Object.entries(REGION_COLOURS).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join("")}</div>
         <div class="atlas-row"><a class="atlas-btn street" href="/digitalcommercesquare" target="_top">Visit the Digital Commerce Square</a><button class="atlas-btn" data-act="tour">Start the grand tour</button></div>`;
     } else {
       const stories = experiences.filter(e => e.state === f.name);
       panel.innerHTML = `<p class="atlas-kick">${escapeHtml(f.kind.toUpperCase())} · ${escapeHtml(f.code)}${f.region && f.kind !== "Territory" ? " · " + escapeHtml(f.region.toUpperCase()) : ""}</p><h3>${escapeHtml(f.name)}</h3>
         <dl class="atlas-facts"><dt>Area (approx.)</dt><dd>${formatArea(f.area)}</dd><dt>Centre (approx.)</dt><dd>${f.label[1].toFixed(2)}°, ${f.label[0].toFixed(2)}°</dd></dl>
-        <h4>ACAI-X stories here</h4>
+        <h4>Stories here</h4>
         ${stories.length ? `<ul class="atlas-stories">${stories.map(s => `<li><button data-story="${escapeHtml(s.id)}"><i style="background:${CAT_COLOURS[s.category] || "#fff"}"></i><span>${escapeHtml(s.title)}<small>${escapeHtml(s.category)} · ${escapeHtml(s.place)}</small></span></button></li>`).join("")}</ul>`
-          : `<p class="atlas-empty">No stories have been published for ${escapeHtml(f.name)} yet. The foundation dataset holds ${experiences.length} seed stories.</p>`}
+          : `<p class="atlas-empty">No stories have been published for ${escapeHtml(f.name)} yet.</p>`}
         <div class="atlas-row">${onShowStories && stories.length ? `<button class="atlas-btn" data-act="list">Show in story explorer</button>` : ""}<button class="atlas-btn ghost" data-act="home">Whole country</button></div>`;
     }
     panel.querySelectorAll("[data-story]").forEach(b => b.onclick = () => onOpenStory(b.dataset.story));

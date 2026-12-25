@@ -99,6 +99,23 @@
   },
   "redirects": [
     {
+      "source": "/planet/hausa",
+      "destination": "/planet/hd-108236-b",
+      "permanent": false
+    },
+    {
+      "source": "/planets/",
+      "has": [
+        {
+          "type": "query",
+          "key": "planet",
+          "value": "hausa"
+        }
+      ],
+      "destination": "/planet/hd-108236-b",
+      "permanent": false
+    },
+    {
       "source": "/usa/street.html",
       "has": [
         {
