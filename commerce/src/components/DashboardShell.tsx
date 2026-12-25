@@ -168,7 +168,7 @@ export function DashboardShell({
         </div>
 
         <a
-          href="/planets/?planet=america"
+          href="/planet/america"
           className="block rounded-lg border border-[#DDCDAA] px-3 py-2 text-xs font-medium text-[#5C4D3A] transition-colors hover:border-[#C19644]/60 hover:text-[#352B20]"
         >
           ← Back to Planet America

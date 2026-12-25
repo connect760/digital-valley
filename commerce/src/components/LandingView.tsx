@@ -205,7 +205,7 @@ export function LandingView({
           </button>
 
           <nav className="hidden items-center gap-4 text-[11px] font-medium uppercase tracking-[0.08em] text-[#5C4D3A] min-[1360px]:flex">
-            <a href="/planets/?planet=america" className="whitespace-nowrap hover:text-[#765211] transition-colors">
+            <a href="/planet/america" className="whitespace-nowrap hover:text-[#765211] transition-colors">
               ← Planet America
             </a>
             <a href="#tiers" className="hover:text-[#765211] transition-colors">
@@ -1115,7 +1115,7 @@ export function LandingView({
             Digital Commerce Square of Planet America (`digitalvalley.space`)
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <a href="/planets/?planet=america" className="hover:text-[#352B20]">
+            <a href="/planet/america" className="hover:text-[#352B20]">
               Back to Planet America
             </a>
             <button
