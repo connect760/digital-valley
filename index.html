@@ -66,6 +66,7 @@ if(/^#(planet-america|fifth-spire|fifth-avenue|office-|shop-|go-)/.test(h)||/[#&
  .doors{grid-template-columns:1fr;gap:10px;padding:0 var(--pad)}.door{grid-template:auto/36% 1fr;min-height:96px}.door .ph{position:relative}.door img{position:absolute;inset:0}.door div{padding:12px 16px;align-self:center}
  .hall{padding:0 0 50px;min-height:0;display:block}.hall>.pic{position:relative;inset:auto;width:100%;-webkit-mask:none;mask:none;aspect-ratio:4/3}.hall>.pic img,.hall>.pic video{object-position:78% 50%}.flip>.pic img{object-position:22% 50%}.hall .txt{max-width:none;padding:30px var(--pad) 0}
  .sky .top,.aims{grid-template-columns:1fr}.list a{flex-direction:column;gap:2px}.list span{text-align:left}}
+.sky .tomap{margin-top:16px}
 </style>
 </head>
 <body class="dv">
@@ -76,7 +77,7 @@ if(/^#(planet-america|fifth-spire|fifth-avenue|office-|shop-|go-)/.test(h)||/[#&
 <main id="main">
 <section class="hero">
   <div class="galaxy"><picture><source media="(max-width:820px)" srcset="/img/galaxy-s.webp"><img class="plate" src="/img/galaxy.webp" width="2016" height="1134" alt="The golden spiral of the Milky Way, seen from above" fetchpriority="high"></picture><div class="mono"><img src="/img/dv.webp" width="808" height="480" alt="DV, the Digital Valley monogram, at the bright center of the galaxy"><i></i></div></div>
-  <div class="say"><h1>Digital Valley <em>Universe</em></h1><p>A galaxy of its own, like the Milky Way, with room for billions of stars. We begin with 1,000 planets, and each one will honor a community from Earth.</p><p class="hint">Every gem on the arms is a planet. Choose one to visit it.</p></div>
+  <div class="say"><h1>Digital Valley <em>Universe</em></h1><p>A galaxy of its own, like the Milky Way, with room for billions of stars. We begin with 1,000 planets, and each one will honor a community from Earth.</p><p class="hint">Every gem on the arms is a planet. Choose one to visit it, or <a href="/map">open the 3D map</a>.</p></div>
   <div class="doors">
     <a class="door" href="/academy"><span class="ph"><img src="/img/academy-s.webp" alt=""></span><div><b>Academy</b><small>Free lessons, grades 1&nbsp;to&nbsp;3 open</small></div></a>
     <a class="door" href="/sciencelab"><span class="ph"><img src="/img/lab-s.webp" alt=""></span><div><b>Digital Science Lab</b><small>Run live experiments, no sign-in</small></div></a>
@@ -86,7 +87,7 @@ if(/^#(planet-america|fifth-spire|fifth-avenue|office-|shop-|go-)/.test(h)||/[#&
 
 <section class="sky" id="planets">
   <div class="top rise"><h2>One planet for <em>one community</em></h2><div><p>Human civilization is made of communities. Each planet will be matched with one of them and carry the research about it, so the world can learn from every one. Planet America is open today, and the others will follow.</p>
-    <form class="find" action="/atlas" role="search"><input name="q" type="search" aria-label="Search planets by name or star" placeholder="Try Kepler-186"><button>Search the atlas</button></form></div></div>
+    <form class="find" action="/atlas" role="search"><input name="q" type="search" aria-label="Search planets by name or star" placeholder="Try TOI-700"><button>Search the atlas</button></form><p class="tomap"><a class="go full" href="/map">Open the 3D map</a></p></div></div>
   <div class="orbit" id="orbit" tabindex="0" aria-label="A few of the planets"></div>
   <div class="aims rise"><h3>What the universe is for</h3><p><b>Prosperity</b>Help every community trade, hire and build across borders.</p><p><b>Science and technology</b>Put lessons, experiments and working tools in everyone’s hands.</p><p><b>A closer world</b>Let people from distant places meet, and learn from each other.</p></div>
 </section>
@@ -132,7 +133,7 @@ if(/^#(planet-america|fifth-spire|fifth-avenue|office-|shop-|go-)/.test(h)||/[#&
 
 <section class="all" id="places"><h2>Everything <em>in the valley</em></h2><nav class="places" aria-label="All places" data-dv-places></nav></section>
 </main>
-<footer class="foot"><p><b>Beta, version 1.0.</b> Digital Valley and Digital Bricks Studio are in testing until 30 January 2027. Please don’t depend on them for critical work yet.</p><p>A science and research project of Global Institute of People LLC, Kentucky. Digital Valley is a virtual world: its planets are not property, celestial ownership or astronomical claims, and its pictures are computer renderings.</p><p>Planet America’s maps are based on NASA Earth imagery.</p></footer>
+<footer class="foot"><p><b>Beta, version 1.0.</b> Digital Valley and Digital Bricks Studio are in testing until 30 January 2027. Please don’t depend on them for critical work yet.</p><p>A science and research project of Global Institute of People LLC, Kentucky. Digital Valley is a virtual world: its planets are not property, celestial ownership or astronomical claims, and its pictures are computer renderings.</p><p>Planet America’s maps are based on NASA Earth imagery.</p><p data-planet-credit>Planet names and facts are from NASA’s TESS mission and the <a href="https://exoplanetarchive.ipac.caltech.edu/">NASA Exoplanet Archive</a>.</p></footer>
 <script src="/lib/site.js" defer></script><script src="/lib/galaxy.js" defer></script>
 <script src="/lib/planet-art.js"></script>
 <script>
@@ -141,7 +142,7 @@ if(/^#(planet-america|fifth-spire|fifth-avenue|office-|shop-|go-)/.test(h)||/[#&
   f.querySelectorAll('.try button').forEach(b => b.onclick = () => go(b.textContent)); }
 { /* a passing parade of planets, painted only when the section comes near */
   const el = document.getElementById('orbit');
-  const show = [['Kepler-186 f','ocean',250],['51 Pegasi b','gas',330],['Kepler-11 c','',170],['Kepler-10 b','lava',210],['Kepler-100 b','',400],['TRAPPIST-1 e','ocean',190],['Kepler-93 b','',150],['TRAPPIST-1 h','ice',240],['TOI-1518 b','gas',300],['Kepler-452 b','ocean',220]];
+  const show = [['TOI-700 d','ocean',250],['TOI-2109 b','gas',330],['LHS 475 b','rock',170],['pi Men c','lava',210],['AU Mic b','gas',400],['TOI-700 e','ocean',190],['L 98-59 b','desert',150],['TOI-1338 b','gas',240],['LTT 9779 b','gas',300],['TOI-715 b','ocean',220]];
   el.innerHTML = show.map(([n,,w]) => `<a href="/planet/${PlanetArt.slug(n)}" style="--w:${Math.round(w*(innerWidth<820?.62:1))}px"><canvas width="10" height="10" aria-hidden="true"></canvas><b>${n}</b></a>`).join('') + '<a href="/atlas" style="--w:200px"><b>See all 1,000</b></a>';
   const io = new IntersectionObserver(es => { if(!es.some(e => e.isIntersecting)) return; io.disconnect(); const c = [...el.querySelectorAll('canvas')]; let i = 0;
     const next = () => { if(i >= c.length) return; const [n, k, w] = show[i]; if(!PlanetArt.paint(c[i], n, {px: w > 260 ? 640 : 400, look: k})) c[i].hidden = true; i++; setTimeout(next, 30); }; next(); }, {rootMargin:'600px'}); io.observe(el); }

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3D map of the galaxy · Digital Valley</title>
+<meta name="description" content="Fly through a 3D map of the galaxy and visit 1,000 real planets, named as in the NASA Exoplanet Archive, with Digital Valley at the center.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://digitalvalley.space/map">
+<link rel="stylesheet" href="/lib/theme.css">
+<link rel="stylesheet" href="/lib/site.css">
+<link rel="stylesheet" href="/lib/galaxy-map.css">
+</head><body class="dv mapbody">
+<a class="skip" href="#q">Skip to planet search</a>
+<header class="dvbar"><a class="logo" href="/"><img src="/img/dv-s.webp" alt="" width="62" height="37"><span><b>Digital Valley</b><small>by Global Institute of People</small></span></a>
+<nav aria-label="Main"><a href="/academy">Academy</a><a href="/sciencelab">Science Lab</a><a href="/digitalbricksplatform/">Digital Bricks Studio</a><a href="/atlas">Planets</a><a href="/planet/america">Planet America</a></nav>
+<a class="join" href="/members.html">Join free</a><button class="menu" type="button" data-dv-menu>Menu</button></header>
+<main id="map" class="gm">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="names" tabindex="0" role="img" aria-label="3D map of the galaxy. Use the arrow keys to turn it and plus or minus to zoom. Every planet is also in the search and the arm lists."></canvas>
+  <section class="gm-find" id="find" aria-label="Find a planet">
+    <div class="gm-head"><h1>The galaxy map</h1><p>The first 1,000 planets confirmed from NASA’s TESS mission, found by teams all over the world working together.</p></div>
+    <div class="gm-search"><input id="q" type="search" placeholder="Search" aria-label="Search by planet, star or community" autocomplete="off" spellcheck="false"><button type="button" id="go" class="rt" aria-expanded="false" aria-controls="route">Route</button><button type="button" id="browse" aria-expanded="false" aria-controls="lists">Browse</button></div>
+    <form id="route" class="gm-route" hidden><label>From <input name="a" list="all" autocomplete="off"></label><label>To <input name="b" list="all" autocomplete="off" placeholder="For example TOI-700 d"></label><datalist id="all"></datalist><div><button class="go full" type="submit">Fly the route</button><button class="go" type="button" id="noroute">Close</button></div><div id="stops" role="status"></div></form>
+    <p id="said" class="gm-said" role="status"></p>
+    <ul id="hits" class="gm-list" hidden></ul>
+    <div id="lists" class="gm-lists">
+      <h2>Start with</h2><div id="best" class="gm-chips"></div>
+      <h2>Arms of the galaxy</h2><div id="arms"></div>
+      <h2>Color shows temperature</h2><div class="gm-heat"><i></i><span>Cool</span><span>Hot</span></div>
+      <p class="gm-note">Positions are an artist’s layout, not measured ones. The planet pictures are artist’s impressions.</p>
+      <p class="gm-note" data-planet-credit>Planet names and facts: NASA Exoplanet Archive.</p>
+    </div>
+  </section>
+  <section class="gm-card" id="card" aria-label="Planet" hidden></section>
+  <div class="gm-tools" id="tools" role="group" aria-label="Map controls">
+    <button type="button" id="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button type="button" id="mode" aria-pressed="false" aria-label="Drag to move the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><button type="button" id="top" aria-pressed="false" aria-label="Look from above"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg></button>
+    <button type="button" id="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  </div>
+  <nav class="gm-dock" id="dock" aria-label="Quick jumps"><button type="button" data-go="home" class="c">Digital Valley</button><button type="button" data-go="sun">The Sun</button><button type="button" data-go="america">Planet America</button><button type="button" data-go="academy">Academy</button><button type="button" data-go="science-lab">Science Lab</button><button type="button" data-go="bricks-studio">Bricks Studio</button></nav>
+  <p class="gm-credit" id="names-by">Planet names: NASA Exoplanet Archive. Positions are an artist’s layout. <button type="button" id="credits">Credits</button></p>
+  <dialog class="gm-about" id="about" aria-labelledby="about-t"><h2 id="about-t">Credits</h2>
+    <h3>Planet names and facts</h3><p data-planet-credit>NASA’s TESS mission and the NASA Exoplanet Archive.</p>
+    <h3>Communities</h3><p>Where a community is named, the dedication is Digital Valley’s own, not an official name of the planet. Communities are invited to correct or decline their entry.</p>
+    <h3>The pictures</h3><p>The galaxy and the planets are artwork made for Digital Valley, not photographs. Positions on this map are an artist’s layout, not measured ones.</p>
+    <h3>Inspiration</h3><p>Thank you to <a href="https://milkywaymap.com/">milkywaymap.com</a> by Adam Jesionkiewicz, which inspired this map, and to Ethan Kruse, whose orrery pictures inspired the planet colors. Neither is connected with Digital Valley, and none of their images or code is used here.</p>
+    <button class="go full" type="button">Back to the map</button></dialog>
+  <p class="gm-wait" id="wait">Opening the galaxy…</p>
+  <noscript><p class="gm-wait">The map needs JavaScript. The <a href="/atlas">atlas</a> lists the planets too.</p></noscript>
+</main>
+<script src="/lib/site.js" defer></script><script src="/lib/planet-art.js" defer></script><script src="/lib/planets.js" defer></script><script src="/lib/galaxy-map.js" defer></script>
+</body></html>

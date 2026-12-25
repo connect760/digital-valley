@@ -1,0 +1,6008 @@
+{
+ "version": 2,
+ "updated": "2026-12-25",
+ "note": "Planets were assigned by Digital Valley: the first 42 for a sourced link given in 'why', the rest by a neutral random draw, so no order or rank is implied. These are dedications, not official NASA or IAU names. Communities are invited to correct or decline their entry. If a planet has no entry, show open_label.",
+ "open_label": "To be named soon",
+ "pairs": {
+  "pi Men c": {
+   "community": "Greek",
+   "id": "DV-COM-0303",
+   "why": "The first planet TESS found, and its star is named with the Greek letter pi.",
+   "status": "research in progress"
+  },
+  "LHS 3844 b": {
+   "community": "Ngäbe",
+   "id": "DV-ADD-150",
+   "why": null,
+   "status": "research in progress"
+  },
+  "GJ 143 b": {
+   "community": "Alur",
+   "id": "DV-ADD-008",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 23472 b": {
+   "community": "Boruca",
+   "id": "DV-COM-0136",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 23472 c": {
+   "community": "Yankunytjatjara",
+   "id": "DV-COM-0977",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 202772 A b": {
+   "community": "K'iche'",
+   "id": "DV-ADD-083",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 1397 b": {
+   "community": "Comanche",
+   "id": "DV-ADD-047",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 219666 b": {
+   "community": "Embera",
+   "id": "DV-COM-0244",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 21749 c": {
+   "community": "Kru",
+   "id": "DV-COM-0482",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 15337 b": {
+   "community": "Ladin",
+   "id": "DV-COM-0498",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 15337 c": {
+   "community": "Waikato-Tainui",
+   "id": "DV-COM-0938",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 2685 b": {
+   "community": "Hadza",
+   "id": "DV-COM-0321",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-172 b": {
+   "community": "Palestinian",
+   "id": "DV-COM-0700",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 221416 b": {
+   "community": "Baloch",
+   "id": "DV-COM-0079",
+   "why": "Its star rings with natural vibrations that astronomers can measure; Baloch history lives in song.",
+   "status": "research in progress"
+  },
+  "TOI-150.01": {
+   "community": "Nuristani",
+   "id": "DV-COM-0671",
+   "why": null,
+   "status": "research in progress"
+  },
+  "L 98-59 b": {
+   "community": "Akan",
+   "id": "DV-COM-0023",
+   "why": "A very light planet that was weighed precisely; Akan traders weighed gold with finely made brass weights.",
+   "status": "research in progress"
+  },
+  "L 98-59 c": {
+   "community": "Idoma",
+   "id": "DV-COM-0356",
+   "why": null,
+   "status": "research in progress"
+  },
+  "L 98-59 d": {
+   "community": "Belarusian",
+   "id": "DV-COM-0106",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-270 b": {
+   "community": "Georgian",
+   "id": "DV-COM-0285",
+   "why": "Three planets move around one star; western Georgian polyphony weaves three sung parts.",
+   "status": "research in progress"
+  },
+  "TOI-270 c": {
+   "community": "Wajarri",
+   "id": "DV-COM-0939",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-270 d": {
+   "community": "Rai",
+   "id": "DV-COM-0738",
+   "why": null,
+   "status": "research in progress"
+  },
+  "DS Tuc A b": {
+   "community": "Vietnamese",
+   "id": "DV-COM-0933",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-216.01": {
+   "community": "Bassari",
+   "id": "DV-ADD-031",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-216.02": {
+   "community": "Nuer",
+   "id": "DV-COM-0668",
+   "why": null,
+   "status": "research in progress"
+  },
+  "GJ 357 b": {
+   "community": "Hui",
+   "id": "DV-COM-0344",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HR 858 b": {
+   "community": "Buryat",
+   "id": "DV-COM-0152",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HR 858 c": {
+   "community": "Bawm",
+   "id": "DV-COM-0102",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HR 858 d": {
+   "community": "Berom",
+   "id": "DV-ADD-032",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LP 791-18 b": {
+   "community": "Birhor",
+   "id": "DV-COM-0125",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LP 791-18 c": {
+   "community": "Munda",
+   "id": "DV-ADD-142",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LTT 1445 A b": {
+   "community": "Punjabi",
+   "id": "DV-COM-0730",
+   "why": "It belongs to a system of three stars; Har Gobind Khorana helped decode the genetic code, which is written in three-letter words.",
+   "status": "research in progress"
+  },
+  "TOI-125 b": {
+   "community": "Lenca",
+   "id": "DV-ADD-119",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-125 c": {
+   "community": "Edo",
+   "id": "DV-COM-0242",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-163 b": {
+   "community": "Laz",
+   "id": "DV-COM-0505",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LTT 9779 b": {
+   "community": "Gogo",
+   "id": "DV-COM-0297",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 213885 b": {
+   "community": "Nubian",
+   "id": "DV-COM-0667",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-813 b": {
+   "community": "Chagga",
+   "id": "DV-COM-0160",
+   "why": null,
+   "status": "research in progress"
+  },
+  "GJ 1252 b": {
+   "community": "Fon",
+   "id": "DV-COM-0262",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1130 b": {
+   "community": "Teochew",
+   "id": "DV-COM-0864",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1130 c": {
+   "community": "Tuluva",
+   "id": "DV-COM-0901",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-125 d": {
+   "community": "Jewish (Sephardi)",
+   "id": "DV-COM-0408",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-132 b": {
+   "community": "Iñupiat",
+   "id": "DV-COM-0396",
+   "why": null,
+   "status": "research in progress"
+  },
+  "WASP-108 b": {
+   "community": "Rapa Nui",
+   "id": "DV-COM-0742",
+   "why": null,
+   "status": "research in progress"
+  },
+  "L 168-9 b": {
+   "community": "Ga",
+   "id": "DV-COM-1003",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LHS 1815 b": {
+   "community": "Dumagat",
+   "id": "DV-COM-0236",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-677 b": {
+   "community": "Bharia",
+   "id": "DV-COM-0118",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 332231 b": {
+   "community": "Chuukese",
+   "id": "DV-ADD-046",
+   "why": null,
+   "status": "research in progress"
+  },
+  "AU Mic b": {
+   "community": "Nasa (Páez)",
+   "id": "DV-COM-0694",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1338 b": {
+   "community": "Brao",
+   "id": "DV-COM-0141",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LTT 3780 b": {
+   "community": "Zaramo",
+   "id": "DV-COM-0995",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LTT 3780 c": {
+   "community": "Shughni",
+   "id": "DV-ADD-180",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1235 b": {
+   "community": "Azerbaijani",
+   "id": "DV-COM-0063",
+   "why": "It sits between two classes of planet; Lotfi Zadeh built fuzzy logic for things that fall between categories.",
+   "status": "research in progress"
+  },
+  "HIP 65 A b": {
+   "community": "Indo-Fijian",
+   "id": "DV-COM-0377",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HIP 67522 b": {
+   "community": "Bunun",
+   "id": "DV-ADD-038",
+   "why": null,
+   "status": "research in progress"
+  },
+  "NGTS-11 b": {
+   "community": "Kwakwaka'wakw",
+   "id": "DV-ADD-112",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-849 b": {
+   "community": "Warao",
+   "id": "DV-ADD-202",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-157 b": {
+   "community": "Zhuang",
+   "id": "DV-COM-0998",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-169 b": {
+   "community": "La Chi",
+   "id": "DV-COM-0496",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 86226 c": {
+   "community": "Langi",
+   "id": "DV-COM-0501",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1728 b": {
+   "community": "Beja",
+   "id": "DV-COM-0105",
+   "why": null,
+   "status": "research in progress"
+  },
+  "WD 1856+534 b": {
+   "community": "Kalinago",
+   "id": "DV-ADD-087",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-700 b": {
+   "community": "Portuguese",
+   "id": "DV-COM-0726",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-700 c": {
+   "community": "Luhya",
+   "id": "DV-COM-0528",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-700 d": {
+   "community": "Kikuyu (Agĩkũyũ)",
+   "id": "DV-COM-0455",
+   "why": "TESS's first Earth-size planet in a habitable zone; Wangari Maathai worked to keep our own planet liveable.",
+   "status": "research in progress"
+  },
+  "HD 191939 b": {
+   "community": "Abkhaz",
+   "id": "DV-COM-0002",
+   "why": "Six known planets circle one star; literary Abkhaz has 58 consonants, one of the richest sound systems of any language.",
+   "status": "research in progress"
+  },
+  "HD 191939 c": {
+   "community": "Lisu",
+   "id": "DV-COM-0515",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 191939 d": {
+   "community": "Kabardian",
+   "id": "DV-COM-0414",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-421 b": {
+   "community": "Somali",
+   "id": "DV-COM-0815",
+   "why": "The Webb telescope found its sky clear of haze; Musa Galaal recorded Somali weather lore and astronomy.",
+   "status": "research in progress"
+  },
+  "TOI-421 c": {
+   "community": "Miskito",
+   "id": "DV-ADD-140",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1899 b": {
+   "community": "Kayah",
+   "id": "DV-COM-0441",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 63433 b": {
+   "community": "Pumi",
+   "id": "DV-ADD-167",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 63433 c": {
+   "community": "Rennellese",
+   "id": "DV-COM-0747",
+   "why": null,
+   "status": "research in progress"
+  },
+  "GJ 3473 b": {
+   "community": "Rohingya",
+   "id": "DV-ADD-172",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1266 b": {
+   "community": "Karamojong",
+   "id": "DV-ADD-092",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1266 c": {
+   "community": "Bubi",
+   "id": "DV-ADD-037",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-824 b": {
+   "community": "Quechua (Runa)",
+   "id": "DV-COM-0736",
+   "why": "Its star is close in the sky to Alpha Centauri, one of the eyes of Yaqana, the dark-cloud llama of Andean astronomy.",
+   "status": "research in progress"
+  },
+  "TOI-763 b": {
+   "community": "Niuean",
+   "id": "DV-COM-0661",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-763 c": {
+   "community": "Konkani",
+   "id": "DV-COM-0469",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-837 b": {
+   "community": "Sihanaka",
+   "id": "DV-COM-0806",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-905 b": {
+   "community": "Dinka",
+   "id": "DV-COM-0226",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-481 b": {
+   "community": "Bakhtiari",
+   "id": "DV-COM-0073",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-564 b": {
+   "community": "Oirats",
+   "id": "DV-COM-0680",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-892 b": {
+   "community": "Sakalava",
+   "id": "DV-COM-0763",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LP 714-47 b": {
+   "community": "Macedonian",
+   "id": "DV-COM-0534",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 237913194 b": {
+   "community": "Amis",
+   "id": "DV-COM-0032",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-540 b": {
+   "community": "Co Ho",
+   "id": "DV-COM-0196",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-776 b": {
+   "community": "Ladakhi",
+   "id": "DV-ADD-113",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-776 c": {
+   "community": "Yurok",
+   "id": "DV-COM-0992",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-836.01": {
+   "community": "Brokpa",
+   "id": "DV-COM-0145",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-237 b": {
+   "community": "Limbu",
+   "id": "DV-COM-0513",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1774.01": {
+   "community": "Argobba",
+   "id": "DV-ADD-015",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-122 b": {
+   "community": "Chuvash",
+   "id": "DV-COM-0194",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1233.01": {
+   "community": "Yao",
+   "id": "DV-COM-0979",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1203.01": {
+   "community": "Tho",
+   "id": "DV-COM-0870",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-469.01": {
+   "community": "Scottish",
+   "id": "DV-COM-0781",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-682.01": {
+   "community": "Burusho",
+   "id": "DV-ADD-039",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1054.01": {
+   "community": "Nara",
+   "id": "DV-COM-0642",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-251 b": {
+   "community": "Gurung",
+   "id": "DV-COM-0313",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-261.01": {
+   "community": "Garasia",
+   "id": "DV-COM-0280",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-261.02": {
+   "community": "Vedda",
+   "id": "DV-COM-0930",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-519 b": {
+   "community": "Ye'kwana",
+   "id": "DV-ADD-208",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1230.01": {
+   "community": "Aragonese",
+   "id": "DV-ADD-014",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-942 b": {
+   "community": "Shambaa",
+   "id": "DV-ADD-177",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-942 c": {
+   "community": "Iatmul",
+   "id": "DV-ADD-074",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 108236 b": {
+   "community": "Hausa",
+   "id": "DV-COM-0328",
+   "why": "Five planets belong to one star; in Abubakar Imam's Magana Jari Ce, many tales are told by one parrot.",
+   "status": "research in progress"
+  },
+  "HD 108236 c": {
+   "community": "Wakhi",
+   "id": "DV-ADD-200",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 108236 e": {
+   "community": "Salar",
+   "id": "DV-COM-0764",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-451 b": {
+   "community": "Baiga",
+   "id": "DV-COM-0069",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-451 c": {
+   "community": "Burgher",
+   "id": "DV-COM-0151",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-451 d": {
+   "community": "Chaoui",
+   "id": "DV-COM-0164",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-954 b": {
+   "community": "Danish",
+   "id": "DV-COM-0216",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 183579 b": {
+   "community": "Avar",
+   "id": "DV-COM-0060",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-561 b": {
+   "community": "Luo",
+   "id": "DV-COM-0530",
+   "why": "Its star is about twice as old as the Sun; the Luo historian Bethwell Ogot devoted his life to Africa's deep past.",
+   "status": "research in progress"
+  },
+  "TOI-561 c": {
+   "community": "Kohistani",
+   "id": "DV-COM-0463",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 5278 b": {
+   "community": "Manchu",
+   "id": "DV-COM-0557",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-257 b": {
+   "community": "Kurdish",
+   "id": "DV-COM-0490",
+   "why": "Astronomers learned its story by measuring its star's vibrations; Kurdish history has been carried by the voices of dengbêj singers.",
+   "status": "research in progress"
+  },
+  "HD 110082 b": {
+   "community": "CHamoru",
+   "id": "DV-ADD-041",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 110113 b": {
+   "community": "Brahui",
+   "id": "DV-COM-0140",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1478 b": {
+   "community": "Lebu",
+   "id": "DV-ADD-117",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-628 b": {
+   "community": "Marind",
+   "id": "DV-COM-0574",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1333 b": {
+   "community": "Pare",
+   "id": "DV-ADD-162",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1601 b": {
+   "community": "Bobo",
+   "id": "DV-COM-0132",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-640 b": {
+   "community": "Itza",
+   "id": "DV-COM-0395",
+   "why": null,
+   "status": "research in progress"
+  },
+  "AU Mic c": {
+   "community": "Puyuma",
+   "id": "DV-COM-0732",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LHS 1478 b": {
+   "community": "Sasak",
+   "id": "DV-COM-0778",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-178 b": {
+   "community": "Marshallese",
+   "id": "DV-ADD-131",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-178 c": {
+   "community": "Arapaho",
+   "id": "DV-COM-0047",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-178 d": {
+   "community": "Tamil",
+   "id": "DV-COM-0848",
+   "why": "Its planets keep a whole-number rhythm; Srinivasa Ramanujan found hidden patterns in whole numbers.",
+   "status": "research in progress"
+  },
+  "TOI-178 e": {
+   "community": "Hehe",
+   "id": "DV-COM-0332",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-178 g": {
+   "community": "Gnawa",
+   "id": "DV-COM-0296",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-201 b": {
+   "community": "Tharu",
+   "id": "DV-COM-0869",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1685 b": {
+   "community": "Uyghur",
+   "id": "DV-COM-0923",
+   "why": "The Webb telescope followed it around its whole orbit; Mahmud al-Kashgari made the first known map of the Turkic-speaking lands.",
+   "status": "research in progress"
+  },
+  "TOI-269 b": {
+   "community": "Tlingit",
+   "id": "DV-ADD-191",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1634 b": {
+   "community": "Sámi",
+   "id": "DV-COM-0766",
+   "why": "Its star is in Perseus, which forms part of Sarvvis, the great reindeer of the Sámi sky.",
+   "status": "research in progress"
+  },
+  "TOI-2076 b": {
+   "community": "Ovambo",
+   "id": "DV-COM-0691",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2076 c": {
+   "community": "Tibetan",
+   "id": "DV-COM-0871",
+   "why": "Its year was found by working through eleven possible answers; Tibetan astronomy has long calculated calendars and eclipses.",
+   "status": "research in progress"
+  },
+  "TOI-2076 d": {
+   "community": "Krahn",
+   "id": "DV-COM-0479",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1807 b": {
+   "community": "Tokelauan",
+   "id": "DV-COM-0881",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1260 b": {
+   "community": "Banyankole",
+   "id": "DV-COM-0088",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1260 c": {
+   "community": "Ewe",
+   "id": "DV-COM-0253",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-220 b": {
+   "community": "Zapotec",
+   "id": "DV-COM-0994",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 152843 b": {
+   "community": "Djab Wurrung",
+   "id": "DV-COM-0227",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 152843 c": {
+   "community": "Aymara",
+   "id": "DV-COM-0061",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1444 b": {
+   "community": "Kuuk Thaayorre",
+   "id": "DV-COM-0493",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1231 b": {
+   "community": "Acehnese",
+   "id": "DV-COM-0004",
+   "why": "Its star is in Vela, the Sails; Aceh was a sea power.",
+   "status": "research in progress"
+  },
+  "TOI-674 b": {
+   "community": "Yazgulyami",
+   "id": "DV-COM-0981",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2406 b": {
+   "community": "Jukun",
+   "id": "DV-ADD-082",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1062 b": {
+   "community": "Yukaghir",
+   "id": "DV-ADD-212",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1298 b": {
+   "community": "Spanish",
+   "id": "DV-COM-0822",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1296 b": {
+   "community": "Pangasinan",
+   "id": "DV-COM-0703",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-431 b": {
+   "community": "Totonac",
+   "id": "DV-COM-0889",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-431 d": {
+   "community": "Nganyaywana",
+   "id": "DV-COM-0656",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1278 b": {
+   "community": "Achomawi",
+   "id": "DV-COM-0006",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1749 b": {
+   "community": "Phouthay",
+   "id": "DV-COM-0717",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1749 c": {
+   "community": "Armenian",
+   "id": "DV-COM-0050",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1749 d": {
+   "community": "Ngai",
+   "id": "DV-COM-0653",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-532 b": {
+   "community": "Huli",
+   "id": "DV-COM-0347",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3362 b": {
+   "community": "Baining",
+   "id": "DV-COM-0070",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 63935 b": {
+   "community": "Cabécar",
+   "id": "DV-COM-0153",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1259 A b": {
+   "community": "Merina",
+   "id": "DV-COM-0594",
+   "why": null,
+   "status": "research in progress"
+  },
+  "GJ 367 b": {
+   "community": "Mehinako",
+   "id": "DV-COM-0589",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1201 b": {
+   "community": "Ingush",
+   "id": "DV-COM-0380",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HIP 97166 b": {
+   "community": "Abazin",
+   "id": "DV-COM-0001",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1431 b": {
+   "community": "Sinhalese",
+   "id": "DV-COM-0809",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2202 b": {
+   "community": "Afar",
+   "id": "DV-COM-0009",
+   "why": "Changes in its timing carry news of a second planet; the Afar share news across the desert through dagu.",
+   "status": "research in progress"
+  },
+  "TIC 172900988 b": {
+   "community": "Q'eqchi'",
+   "id": "DV-ADD-170",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2109 b": {
+   "community": "Bengali",
+   "id": "DV-COM-0110",
+   "why": "One of the hottest planets known; Meghnad Saha explained how heat changes atoms, which lets us read the temperature of stars.",
+   "status": "research in progress"
+  },
+  "TOI-2257 b": {
+   "community": "Italian",
+   "id": "DV-COM-0387",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1789 b": {
+   "community": "Gujarati",
+   "id": "DV-COM-0309",
+   "why": "Discovered by the Physical Research Laboratory in Ahmedabad, which Vikram Sarabhai helped to found.",
+   "status": "research in progress"
+  },
+  "TOI-559 b": {
+   "community": "Dogra",
+   "id": "DV-COM-0230",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-558 b": {
+   "community": "Susu",
+   "id": "DV-COM-0832",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 257060897 b": {
+   "community": "Lega",
+   "id": "DV-COM-0508",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 207897 b": {
+   "community": "Qiang",
+   "id": "DV-COM-0734",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2427 b": {
+   "community": "Norwegian",
+   "id": "DV-COM-0664",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1693 b": {
+   "community": "Gonja",
+   "id": "DV-COM-1006",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1411 b": {
+   "community": "Nêhiyawak (Cree)",
+   "id": "DV-ADD-156",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-544 b": {
+   "community": "Javanese",
+   "id": "DV-COM-0404",
+   "why": "Its star is beside Orion's Belt; Javanese farmers know Orion as Lintang Waluku, the plough that marks the rice season.",
+   "status": "research in progress"
+  },
+  "TOI-1442 b": {
+   "community": "Jewish (Mizrahi)",
+   "id": "DV-COM-0407",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-833 b": {
+   "community": "Zaghawa",
+   "id": "DV-COM-0993",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2285 b": {
+   "community": "Sukuma",
+   "id": "DV-COM-0828",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1860 b": {
+   "community": "Bunak",
+   "id": "DV-COM-0149",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-500 b": {
+   "community": "Akie",
+   "id": "DV-COM-0026",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-206 b": {
+   "community": "Telugu",
+   "id": "DV-COM-0860",
+   "why": "Confirmed by showing that a false signal was very unlikely; C. R. Rao was one of the great builders of modern statistics.",
+   "status": "research in progress"
+  },
+  "TOI-2445 b": {
+   "community": "Soninke",
+   "id": "DV-COM-0817",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2411 b": {
+   "community": "Darkinjung",
+   "id": "DV-COM-0220",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1075 b": {
+   "community": "Chechen",
+   "id": "DV-COM-0166",
+   "why": "A heavy planet for its size; Chechen builders raised stone towers that still stand.",
+   "status": "research in progress"
+  },
+  "TOI-1238 b": {
+   "community": "Melanau",
+   "id": "DV-ADD-136",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1238 c": {
+   "community": "Banyoro",
+   "id": "DV-COM-0089",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2260 b": {
+   "community": "Serer",
+   "id": "DV-COM-0790",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1268 b": {
+   "community": "Kashmiri",
+   "id": "DV-COM-0434",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2180 b": {
+   "community": "Fulani (Fulɓe)",
+   "id": "DV-COM-0271",
+   "why": "It travels a wide path, taking 261 days for one orbit; Fulɓe communities span the Sahel and West Africa.",
+   "status": "research in progress"
+  },
+  "TOI-1842 b": {
+   "community": "Marquesan",
+   "id": "DV-ADD-130",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2184 b": {
+   "community": "Hutu",
+   "id": "DV-COM-0350",
+   "why": null,
+   "status": "research in progress"
+  },
+  "GJ 3929 b": {
+   "community": "Basotho",
+   "id": "DV-COM-0818",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1064 b": {
+   "community": "Xibe",
+   "id": "DV-COM-0967",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1064 c": {
+   "community": "Chatino",
+   "id": "DV-COM-0165",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-530 b": {
+   "community": "Maltese",
+   "id": "DV-ADD-125",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2669 b": {
+   "community": "Deori",
+   "id": "DV-COM-0223",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2337 b": {
+   "community": "Dariganga",
+   "id": "DV-COM-0219",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4329 b": {
+   "community": "Dangme",
+   "id": "DV-COM-1004",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LTT 1445 A c": {
+   "community": "Gola",
+   "id": "DV-COM-0298",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LHS 1678 b": {
+   "community": "Antaisaka",
+   "id": "DV-COM-0040",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LHS 1678 c": {
+   "community": "Shor",
+   "id": "DV-ADD-178",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1759 b": {
+   "community": "Khmer Krom",
+   "id": "DV-COM-0451",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1227 b": {
+   "community": "Basque",
+   "id": "DV-COM-0097",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1670 b": {
+   "community": "Tongva",
+   "id": "DV-COM-0885",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1670 c": {
+   "community": "Temne",
+   "id": "DV-COM-0863",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-620 b": {
+   "community": "Sunuwar",
+   "id": "DV-COM-0830",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2136 b": {
+   "community": "Mbya Guarani",
+   "id": "DV-COM-0588",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HIP 94235 b": {
+   "community": "Chakma",
+   "id": "DV-COM-0161",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1696 b": {
+   "community": "Sara",
+   "id": "DV-COM-0774",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1246 b": {
+   "community": "Malay",
+   "id": "DV-COM-0549",
+   "why": "Four planets share one star; the best-known form of the pantun has four lines.",
+   "status": "research in progress"
+  },
+  "TOI-1246 c": {
+   "community": "Toposa",
+   "id": "DV-COM-0886",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1246 d": {
+   "community": "Albanian",
+   "id": "DV-COM-0028",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1246 e": {
+   "community": "Songhai",
+   "id": "DV-COM-0816",
+   "why": null,
+   "status": "research in progress"
+  },
+  "WASP-132 c": {
+   "community": "Yakoma",
+   "id": "DV-COM-0974",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1516 b": {
+   "community": "Kayapó",
+   "id": "DV-COM-0442",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2046 b": {
+   "community": "Hadiya",
+   "id": "DV-COM-0319",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1181 b": {
+   "community": "Daur",
+   "id": "DV-ADD-054",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 260655 b": {
+   "community": "Shilluk / Chollo",
+   "id": "DV-COM-1035",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 260655 c": {
+   "community": "Dutch",
+   "id": "DV-COM-0239",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 73583 b": {
+   "community": "Khanty",
+   "id": "DV-ADD-099",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 73583 c": {
+   "community": "A'i Cofán",
+   "id": "DV-ADD-002",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-712 b": {
+   "community": "Tarok",
+   "id": "DV-COM-0853",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-712 c": {
+   "community": "Mandjia",
+   "id": "DV-COM-0562",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-712 d": {
+   "community": "Bakonzo",
+   "id": "DV-ADD-026",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3714 b": {
+   "community": "Tu",
+   "id": "DV-COM-0898",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3629 b": {
+   "community": "Himba",
+   "id": "DV-ADD-070",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3693 b": {
+   "community": "Bamileke",
+   "id": "DV-COM-0082",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3331 A b": {
+   "community": "Kalapalo",
+   "id": "DV-COM-0421",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 56414 b": {
+   "community": "Songye",
+   "id": "DV-ADD-182",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1107 b": {
+   "community": "Poqomchi'",
+   "id": "DV-COM-0725",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2421 b": {
+   "community": "Lo Lo",
+   "id": "DV-COM-0517",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4137 b": {
+   "community": "Jarawa",
+   "id": "DV-COM-0402",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2193 A b": {
+   "community": "Maguindanao",
+   "id": "DV-COM-0538",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2236 b": {
+   "community": "Yup'ik",
+   "id": "DV-ADD-213",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2570 b": {
+   "community": "Taungurung",
+   "id": "DV-COM-0855",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2207 b": {
+   "community": "Yugur",
+   "id": "DV-ADD-211",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2567 b": {
+   "community": "Grebo",
+   "id": "DV-COM-0302",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3540 A b": {
+   "community": "Chuj",
+   "id": "DV-COM-0193",
+   "why": null,
+   "status": "research in progress"
+  },
+  "GJ 3090 b": {
+   "community": "Efik",
+   "id": "DV-COM-1016",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1452 b": {
+   "community": "Sindhi",
+   "id": "DV-COM-0808",
+   "why": "A candidate ocean world; Sindh takes its name from the river Sindhu, the Indus.",
+   "status": "research in progress"
+  },
+  "HD 23472 d": {
+   "community": "Makong",
+   "id": "DV-COM-0545",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 23472 e": {
+   "community": "Swazi (Emaswati)",
+   "id": "DV-COM-0834",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 23472 f": {
+   "community": "Samburu",
+   "id": "DV-COM-0765",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2048 b": {
+   "community": "Welsh",
+   "id": "DV-COM-0947",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1272 b": {
+   "community": "Gadaba",
+   "id": "DV-COM-0275",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 28109 b": {
+   "community": "Maleku",
+   "id": "DV-COM-0553",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 28109 c": {
+   "community": "Toda",
+   "id": "DV-ADD-192",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 28109 d": {
+   "community": "Zaza",
+   "id": "DV-COM-0997",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3757 b": {
+   "community": "Tsou",
+   "id": "DV-COM-0896",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1468 b": {
+   "community": "Yimkhiung",
+   "id": "DV-COM-0986",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1468 c": {
+   "community": "Polish",
+   "id": "DV-COM-0721",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2081 b": {
+   "community": "Kamoro",
+   "id": "DV-COM-0425",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4479 b": {
+   "community": "Ixil",
+   "id": "DV-ADD-079",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1710 b": {
+   "community": "Ganda / Baganda",
+   "id": "DV-COM-1042",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2196 b": {
+   "community": "Even",
+   "id": "DV-ADD-057",
+   "why": null,
+   "status": "research in progress"
+  },
+  "NGTS-20 b": {
+   "community": "Balkar",
+   "id": "DV-ADD-027",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5153 b": {
+   "community": "Guajajara",
+   "id": "DV-ADD-064",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LP 890-9 b": {
+   "community": "Tinguian",
+   "id": "DV-COM-0877",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3884 b": {
+   "community": "Cheyenne",
+   "id": "DV-ADD-042",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 93963 A b": {
+   "community": "Pomak",
+   "id": "DV-COM-0723",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 93963 A c": {
+   "community": "Karbi",
+   "id": "DV-ADD-093",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 114082 b": {
+   "community": "Yoeme (Yaqui)",
+   "id": "DV-ADD-209",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2545 b": {
+   "community": "Madurese",
+   "id": "DV-COM-0536",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5398 b": {
+   "community": "Jewish (Ashkenazi)",
+   "id": "DV-COM-0406",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1422 b": {
+   "community": "Banda",
+   "id": "DV-COM-0083",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5174 b": {
+   "community": "Kurukh",
+   "id": "DV-COM-0491",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2158 b": {
+   "community": "Ndau",
+   "id": "DV-ADD-147",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1820 b": {
+   "community": "Cebuano",
+   "id": "DV-COM-0159",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5238 b": {
+   "community": "Mazahua",
+   "id": "DV-COM-0584",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2025 b": {
+   "community": "Ede",
+   "id": "DV-COM-0241",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-411 b": {
+   "community": "Nogai",
+   "id": "DV-ADD-153",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-411 c": {
+   "community": "Dakota",
+   "id": "DV-ADD-052",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 20329 b": {
+   "community": "German",
+   "id": "DV-COM-0286",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5542 b": {
+   "community": "Bamum",
+   "id": "DV-ADD-029",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-969 b": {
+   "community": "Nias",
+   "id": "DV-ADD-151",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-700 e": {
+   "community": "Mahra",
+   "id": "DV-COM-0539",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1695 b": {
+   "community": "Madia",
+   "id": "DV-COM-0535",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-277 b": {
+   "community": "Tebu",
+   "id": "DV-COM-0858",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1260 d": {
+   "community": "Tiv",
+   "id": "DV-COM-0878",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1136 b": {
+   "community": "Yaghan",
+   "id": "DV-COM-0971",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1136 c": {
+   "community": "Kewa",
+   "id": "DV-COM-0447",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1136 d": {
+   "community": "Tigrinya",
+   "id": "DV-COM-0874",
+   "why": "Six planets move in an ordered chain; the Geʽez script sets each consonant in an ordered row of vowel forms.",
+   "status": "research in progress"
+  },
+  "TOI-1136 e": {
+   "community": "Khmer",
+   "id": "DV-COM-0450",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1136 f": {
+   "community": "Haya",
+   "id": "DV-COM-0330",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1136 g": {
+   "community": "Benadiri",
+   "id": "DV-COM-0108",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1288 b": {
+   "community": "Adja",
+   "id": "DV-COM-0008",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1694 b": {
+   "community": "Garo",
+   "id": "DV-COM-0282",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4582 b": {
+   "community": "Tay",
+   "id": "DV-COM-0857",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-244 b": {
+   "community": "Ho",
+   "id": "DV-COM-0342",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-198 b": {
+   "community": "Mangbetu",
+   "id": "DV-COM-0564",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-262 b": {
+   "community": "Amuzgo",
+   "id": "DV-COM-0033",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-444 b": {
+   "community": "Beti",
+   "id": "DV-COM-0115",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4342 b": {
+   "community": "Mon",
+   "id": "DV-COM-0613",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4342 c": {
+   "community": "Croatian",
+   "id": "DV-COM-0208",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3235 b": {
+   "community": "Inuit",
+   "id": "DV-COM-0382",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 109833 b": {
+   "community": "Mam",
+   "id": "DV-ADD-126",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 109833 c": {
+   "community": "Tagalog",
+   "id": "DV-COM-0840",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5205 b": {
+   "community": "Onondaga",
+   "id": "DV-COM-0682",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-470 b": {
+   "community": "Bashkir",
+   "id": "DV-COM-0095",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4463 A b": {
+   "community": "Dongxiang",
+   "id": "DV-COM-0233",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4145 A b": {
+   "community": "Tahitian",
+   "id": "DV-ADD-185",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2364 b": {
+   "community": "Chimbu",
+   "id": "DV-COM-0173",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3364 b": {
+   "community": "Ngāti Whātua",
+   "id": "DV-COM-0660",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4087 b": {
+   "community": "Kalinga",
+   "id": "DV-COM-0423",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2818 b": {
+   "community": "Onödowáʼga꞉ (Seneca)",
+   "id": "DV-ADD-158",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4791 b": {
+   "community": "Kulina",
+   "id": "DV-COM-0486",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4562 b": {
+   "community": "Breton",
+   "id": "DV-COM-0144",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2796 b": {
+   "community": "Maasai",
+   "id": "DV-COM-0533",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2587 A b": {
+   "community": "Kannadiga",
+   "id": "DV-COM-0428",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3023 b": {
+   "community": "Cora",
+   "id": "DV-COM-0202",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3688 A b": {
+   "community": "Venda",
+   "id": "DV-COM-0931",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1937 A b": {
+   "community": "Bakiga",
+   "id": "DV-COM-0074",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3807 b": {
+   "community": "Huilliche",
+   "id": "DV-COM-0346",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2842 b": {
+   "community": "Gwich'in",
+   "id": "DV-ADD-065",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3912 b": {
+   "community": "Serbian",
+   "id": "DV-COM-0789",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2803 A b": {
+   "community": "Makuna",
+   "id": "DV-COM-0547",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3976 A b": {
+   "community": "Nama",
+   "id": "DV-COM-0641",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3819 b": {
+   "community": "Bonan",
+   "id": "DV-COM-0134",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2583 A b": {
+   "community": "Tikuna",
+   "id": "DV-COM-0876",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2977 b": {
+   "community": "Bats",
+   "id": "DV-COM-0101",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-836 b": {
+   "community": "Hiligaynon",
+   "id": "DV-COM-0335",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2096 b": {
+   "community": "Macushi",
+   "id": "DV-ADD-123",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2096 c": {
+   "community": "Q'anjob'al",
+   "id": "DV-ADD-169",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4603 b": {
+   "community": "Maithil",
+   "id": "DV-COM-0540",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 279401253 b": {
+   "community": "Vezo",
+   "id": "DV-COM-0932",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2525 b": {
+   "community": "Alak",
+   "id": "DV-COM-0027",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2525 c": {
+   "community": "Lomwe",
+   "id": "DV-COM-0520",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 207496 b": {
+   "community": "Klamath",
+   "id": "DV-COM-0462",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-181 b": {
+   "community": "Unangax̂ (Aleut)",
+   "id": "DV-ADD-198",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1811 b": {
+   "community": "Cham",
+   "id": "DV-COM-0162",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1221 b": {
+   "community": "Hajong",
+   "id": "DV-COM-0323",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-778 b": {
+   "community": "Ket",
+   "id": "DV-ADD-097",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2145 b": {
+   "community": "Mende",
+   "id": "DV-COM-0592",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2497 b": {
+   "community": "Kokang",
+   "id": "DV-COM-0464",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2154 b": {
+   "community": "Rotuman",
+   "id": "DV-COM-0752",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2152 A b": {
+   "community": "Saho",
+   "id": "DV-COM-0761",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 22946 d": {
+   "community": "Paiwan",
+   "id": "DV-ADD-161",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-733 b": {
+   "community": "Li",
+   "id": "DV-COM-0511",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5678 b": {
+   "community": "Magar",
+   "id": "DV-COM-0537",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2589 b": {
+   "community": "Rakhine",
+   "id": "DV-COM-0740",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4406 b": {
+   "community": "Amhara",
+   "id": "DV-COM-0031",
+   "why": "It circles its star in 30.1 days; twelve months of the Ethiopian calendar have 30 days each.",
+   "status": "research in progress"
+  },
+  "TOI-2338 b": {
+   "community": "Pear",
+   "id": "DV-COM-0712",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4127 b": {
+   "community": "Paniya",
+   "id": "DV-COM-0704",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2194 b": {
+   "community": "Yokuts",
+   "id": "DV-COM-0988",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2443 b": {
+   "community": "Cherokee",
+   "id": "DV-COM-0168",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2459 b": {
+   "community": "Limba",
+   "id": "DV-COM-0512",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 18599 b": {
+   "community": "Cape Verdean",
+   "id": "DV-COM-0155",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-139 b": {
+   "community": "Wolof",
+   "id": "DV-COM-0964",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1470 b": {
+   "community": "Dani",
+   "id": "DV-ADD-053",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1470 c": {
+   "community": "Ayuuk (Mixe)",
+   "id": "DV-ADD-023",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-784 b": {
+   "community": "Nanai",
+   "id": "DV-ADD-145",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-913 b": {
+   "community": "Arhuaco",
+   "id": "DV-ADD-016",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-672 b": {
+   "community": "Tai Daeng",
+   "id": "DV-COM-0842",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5803 b": {
+   "community": "Bilen",
+   "id": "DV-COM-0124",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5704 b": {
+   "community": "Chopi",
+   "id": "DV-ADD-044",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3984 A b": {
+   "community": "Aromanian",
+   "id": "DV-ADD-017",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4308 b": {
+   "community": "Altai",
+   "id": "DV-ADD-007",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3082 b": {
+   "community": "Rama",
+   "id": "DV-COM-0741",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-622 b": {
+   "community": "Hopi",
+   "id": "DV-ADD-071",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5293 A b": {
+   "community": "Bench",
+   "id": "DV-COM-0109",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4010 b": {
+   "community": "Seediq",
+   "id": "DV-COM-0782",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4010 c": {
+   "community": "She",
+   "id": "DV-COM-0797",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4010 d": {
+   "community": "Tolai",
+   "id": "DV-COM-0882",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1859 b": {
+   "community": "Oneida",
+   "id": "DV-COM-0681",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2498 b": {
+   "community": "Frisian",
+   "id": "DV-COM-0268",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2641 b": {
+   "community": "Lotha",
+   "id": "DV-COM-0522",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-615 b": {
+   "community": "Mien",
+   "id": "DV-COM-0601",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2018 b": {
+   "community": "Walloon",
+   "id": "DV-COM-0941",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 15906 b": {
+   "community": "Irula",
+   "id": "DV-ADD-076",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 15906 c": {
+   "community": "Sharchop",
+   "id": "DV-COM-0795",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HIP 9618 b": {
+   "community": "Lepcha",
+   "id": "DV-ADD-120",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HIP 9618 c": {
+   "community": "Bissa",
+   "id": "DV-COM-0126",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3785 b": {
+   "community": "Betsileo",
+   "id": "DV-COM-0116",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1680 b": {
+   "community": "Kalash",
+   "id": "DV-ADD-085",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 235088 b": {
+   "community": "Kuria",
+   "id": "DV-ADD-110",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2095 b": {
+   "community": "Acholi",
+   "id": "DV-COM-0005",
+   "why": "One of two similar-sized planets sharing a star, like Okot p'Bitek's paired poems Song of Lawino and Song of Ocol.",
+   "status": "research in progress"
+  },
+  "TOI-2095 c": {
+   "community": "Batoro",
+   "id": "DV-COM-0100",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1416 b": {
+   "community": "Moor (Bidhan)",
+   "id": "DV-COM-0620",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4184 b": {
+   "community": "Lau",
+   "id": "DV-COM-0503",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2084 b": {
+   "community": "Angolares",
+   "id": "DV-COM-0038",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2000 b": {
+   "community": "Ukrainian",
+   "id": "DV-COM-0918",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2000 c": {
+   "community": "Ilocano",
+   "id": "DV-COM-0362",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-908 b": {
+   "community": "Jino",
+   "id": "DV-ADD-081",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4600 b": {
+   "community": "Misak",
+   "id": "DV-ADD-138",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4600 c": {
+   "community": "Persian",
+   "id": "DV-COM-0716",
+   "why": "When announced, it had the longest year TESS had found; Omar Khayyam is credited with helping to reform the Persian solar calendar.",
+   "status": "research in progress"
+  },
+  "GJ 806 b": {
+   "community": "Tigre",
+   "id": "DV-COM-0873",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 25463 b": {
+   "community": "Otomi",
+   "id": "DV-COM-0688",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 25463 c": {
+   "community": "I-Kiribati",
+   "id": "DV-COM-0351",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 6061 b": {
+   "community": "Moravian",
+   "id": "DV-COM-0621",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 135694 b": {
+   "community": "Tetum",
+   "id": "DV-COM-0867",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4860 b": {
+   "community": "Kalanga",
+   "id": "DV-COM-0420",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1736 b": {
+   "community": "Qom",
+   "id": "DV-COM-0735",
+   "why": null,
+   "status": "research in progress"
+  },
+  "WASP-84 c": {
+   "community": "Orokaiva",
+   "id": "DV-ADD-159",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HIP 8152 b": {
+   "community": "Adiya",
+   "id": "DV-COM-0007",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HIP 8152 c": {
+   "community": "Kyrgyz",
+   "id": "DV-COM-0495",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1052 b": {
+   "community": "Ibanag",
+   "id": "DV-COM-0353",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5344 b": {
+   "community": "Samoan",
+   "id": "DV-COM-0767",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-669 b": {
+   "community": "Ovimbundu",
+   "id": "DV-COM-0692",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1853 b": {
+   "community": "Jola",
+   "id": "DV-COM-0411",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4201 b": {
+   "community": "Slovak",
+   "id": "DV-COM-0814",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LHS 475 b": {
+   "community": "Tigrayan",
+   "id": "DV-COM-1032",
+   "why": "A rocky, Earth-size planet; Tigray has 121 churches carved into rock.",
+   "status": "research in progress"
+  },
+  "TOI-199 b": {
+   "community": "Higaonon",
+   "id": "DV-COM-0334",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1408 b": {
+   "community": "Yi",
+   "id": "DV-COM-0985",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1420 b": {
+   "community": "Tojolabal",
+   "id": "DV-ADD-193",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-332 b": {
+   "community": "Blang",
+   "id": "DV-COM-0131",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-858 B b": {
+   "community": "Sui",
+   "id": "DV-COM-0827",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1801 b": {
+   "community": "Tikopia",
+   "id": "DV-ADD-190",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-904 b": {
+   "community": "Witoto",
+   "id": "DV-COM-0962",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-904 c": {
+   "community": "Pashtun",
+   "id": "DV-COM-0710",
+   "why": "Two planets, one on a short path and one on a long path; a landay has one short line and one longer line.",
+   "status": "research in progress"
+  },
+  "TOI-2141 b": {
+   "community": "Mayangna",
+   "id": "DV-ADD-132",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2010 b": {
+   "community": "Moriori",
+   "id": "DV-COM-0623",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2524 b": {
+   "community": "Khwe",
+   "id": "DV-COM-0454",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2373 b": {
+   "community": "Kefficho",
+   "id": "DV-COM-0444",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2416 b": {
+   "community": "Sena",
+   "id": "DV-COM-0784",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2134 b": {
+   "community": "Goshute",
+   "id": "DV-COM-0300",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2134 c": {
+   "community": "Aimak",
+   "id": "DV-COM-0020",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-715 b": {
+   "community": "Bunurong",
+   "id": "DV-COM-0150",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HIP 113103 b": {
+   "community": "Korean",
+   "id": "DV-COM-0473",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HIP 113103 c": {
+   "community": "Tuscarora",
+   "id": "DV-COM-0909",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5126 b": {
+   "community": "Mi'kmaq",
+   "id": "DV-ADD-137",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5126 c": {
+   "community": "Kamba / Akamba",
+   "id": "DV-COM-1041",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4551 b": {
+   "community": "Tanala",
+   "id": "DV-COM-0850",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4377 b": {
+   "community": "Bemba",
+   "id": "DV-COM-0107",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 63433 d": {
+   "community": "Turkish",
+   "id": "DV-COM-0904",
+   "why": "It circles a young star like the Sun; Dilhan Eryurt studied how the Sun changed over its life.",
+   "status": "research in progress"
+  },
+  "TOI-4641 b": {
+   "community": "Wa",
+   "id": "DV-COM-0937",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5398 c": {
+   "community": "Kenyah",
+   "id": "DV-ADD-096",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4515 b": {
+   "community": "Tzotzil",
+   "id": "DV-COM-0914",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2266 b": {
+   "community": "Loma",
+   "id": "DV-COM-0519",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1194 b": {
+   "community": "Krio",
+   "id": "DV-COM-0481",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 4672985 b": {
+   "community": "Parsi",
+   "id": "DV-ADD-163",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2529 b": {
+   "community": "Sakha (Yakut)",
+   "id": "DV-COM-0975",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1994 b": {
+   "community": "Mano",
+   "id": "DV-COM-0567",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-771 b": {
+   "community": "Tumbuka",
+   "id": "DV-COM-0902",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5799 b": {
+   "community": "Tłı̨chǫ",
+   "id": "DV-COM-0915",
+   "why": null,
+   "status": "research in progress"
+  },
+  "Wolf 327 b": {
+   "community": "Ponca",
+   "id": "DV-COM-0724",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4559 b": {
+   "community": "Maka",
+   "id": "DV-COM-0541",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1467 b": {
+   "community": "Bai",
+   "id": "DV-COM-0068",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2068 b": {
+   "community": "Flemish",
+   "id": "DV-COM-0261",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-871 b": {
+   "community": "Ngāti Raukawa",
+   "id": "DV-COM-0659",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1739 b": {
+   "community": "Tao (Yami)",
+   "id": "DV-ADD-187",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 77946 b": {
+   "community": "Koranko",
+   "id": "DV-COM-0472",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1386 b": {
+   "community": "Cuyunon",
+   "id": "DV-COM-0211",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1347 b": {
+   "community": "Kavango",
+   "id": "DV-COM-0440",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1347 c": {
+   "community": "English",
+   "id": "DV-COM-0247",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1273 b": {
+   "community": "Mijikenda",
+   "id": "DV-COM-0602",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 139270665 b": {
+   "community": "Banjar",
+   "id": "DV-COM-0085",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1199 b": {
+   "community": "Russian",
+   "id": "DV-COM-0755",
+   "why": null,
+   "status": "research in progress"
+  },
+  "NGTS-27 b": {
+   "community": "Futunan",
+   "id": "DV-COM-0273",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4527.01": {
+   "community": "Teenek (Huastec)",
+   "id": "DV-ADD-188",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5388.01": {
+   "community": "Khond",
+   "id": "DV-ADD-100",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4438 b": {
+   "community": "Friulian",
+   "id": "DV-COM-0269",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-406.01": {
+   "community": "Ndebele",
+   "id": "DV-COM-0648",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5082.01": {
+   "community": "Hmar",
+   "id": "DV-COM-0340",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1683.01": {
+   "community": "Tsimihety",
+   "id": "DV-COM-0894",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1806.01": {
+   "community": "Hakka",
+   "id": "DV-ADD-067",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4443.01": {
+   "community": "Taita",
+   "id": "DV-COM-0844",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-654.01": {
+   "community": "Lipan",
+   "id": "DV-COM-0514",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-815 b": {
+   "community": "Ta'ang",
+   "id": "DV-COM-0839",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-815 c": {
+   "community": "Ha",
+   "id": "DV-COM-0318",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-880.02": {
+   "community": "Balinese",
+   "id": "DV-COM-0078",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4602.01": {
+   "community": "Mambai",
+   "id": "DV-COM-0555",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-663 b": {
+   "community": "Baoulé",
+   "id": "DV-ADD-030",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-663 c": {
+   "community": "Purépecha",
+   "id": "DV-ADD-168",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-663 d": {
+   "community": "Maronite",
+   "id": "DV-COM-0576",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-128.01": {
+   "community": "Lur",
+   "id": "DV-COM-0531",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1410.01": {
+   "community": "Fataluku",
+   "id": "DV-COM-0256",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3353.01": {
+   "community": "Tongan",
+   "id": "DV-COM-0884",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-238 b": {
+   "community": "Warli",
+   "id": "DV-ADD-203",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4633 c": {
+   "community": "Han Chinese",
+   "id": "DV-COM-0175",
+   "why": "Its star was understood by returning to records from 1905; Tu Youyou found a malaria treatment with help from a text written in 340.",
+   "status": "research in progress"
+  },
+  "TOI-1798.02": {
+   "community": "Moldovan",
+   "id": "DV-COM-0610",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1751 b": {
+   "community": "Udmurt",
+   "id": "DV-COM-0917",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1135 b": {
+   "community": "Yolŋu",
+   "id": "DV-ADD-210",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4495 c": {
+   "community": "Tswana / Batswana",
+   "id": "DV-COM-1049",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-907.01": {
+   "community": "Hazara",
+   "id": "DV-COM-0331",
+   "why": null,
+   "status": "research in progress"
+  },
+  "Gliese 12 b": {
+   "community": "Nenets",
+   "id": "DV-ADD-148",
+   "why": null,
+   "status": "research in progress"
+  },
+  "GJ 238 b": {
+   "community": "Kogi",
+   "id": "DV-ADD-103",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LHS 1678 d": {
+   "community": "Kapampangan",
+   "id": "DV-COM-0430",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-260 b": {
+   "community": "Bari",
+   "id": "DV-COM-0092",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2120 b": {
+   "community": "Gamo",
+   "id": "DV-COM-0278",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2128 b": {
+   "community": "Rashaida",
+   "id": "DV-COM-0744",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1776 b": {
+   "community": "Asmat",
+   "id": "DV-ADD-018",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-782 b": {
+   "community": "Santal",
+   "id": "DV-COM-0773",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-480 b": {
+   "community": "Talysh",
+   "id": "DV-COM-0846",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1184 b": {
+   "community": "Cayuga",
+   "id": "DV-COM-0158",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1824 b": {
+   "community": "Duala",
+   "id": "DV-COM-0235",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1799 b": {
+   "community": "Garifuna",
+   "id": "DV-COM-0281",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1823 b": {
+   "community": "Kissi",
+   "id": "DV-COM-0461",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1180 b": {
+   "community": "Qashqai",
+   "id": "DV-COM-0733",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1742 b": {
+   "community": "Mongo",
+   "id": "DV-COM-0614",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1448 b": {
+   "community": "Kaingang",
+   "id": "DV-ADD-084",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1898 b": {
+   "community": "Picard",
+   "id": "DV-COM-0719",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1443 b": {
+   "community": "Ngalop",
+   "id": "DV-COM-0655",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1451 b": {
+   "community": "Angami",
+   "id": "DV-ADD-009",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1174 b": {
+   "community": "Dharug",
+   "id": "DV-COM-0224",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1758 b": {
+   "community": "Lak",
+   "id": "DV-ADD-114",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1723 b": {
+   "community": "Daasanach",
+   "id": "DV-ADD-050",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1244 b": {
+   "community": "Gbagyi",
+   "id": "DV-COM-0316",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1437 b": {
+   "community": "Lenape",
+   "id": "DV-ADD-118",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1279 b": {
+   "community": "Diné (Navajo)",
+   "id": "DV-COM-0646",
+   "why": "Its star lies in the Big Dipper, known in Diné astronomy as Náhookǫs Biʼkąʼ, the male revolving one.",
+   "status": "research in progress"
+  },
+  "TOI-1669 c": {
+   "community": "Chol",
+   "id": "DV-COM-0191",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1691 b": {
+   "community": "Kanien'kehá:ka (Mohawk)",
+   "id": "DV-ADD-089",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1798.01": {
+   "community": "Meru",
+   "id": "DV-COM-0595",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1472 b": {
+   "community": "Lunda",
+   "id": "DV-COM-0529",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2088 b": {
+   "community": "Afrikaner",
+   "id": "DV-COM-0012",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1173 b": {
+   "community": "Wergaia",
+   "id": "DV-COM-0949",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1249 b": {
+   "community": "Ati",
+   "id": "DV-COM-0056",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1775 b": {
+   "community": "Siwi",
+   "id": "DV-COM-0813",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1794 b": {
+   "community": "Mpongwe",
+   "id": "DV-COM-0629",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1248 b": {
+   "community": "Chaná",
+   "id": "DV-COM-0163",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1269 b": {
+   "community": "Ishkashmi",
+   "id": "DV-COM-0386",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1836 b": {
+   "community": "Selkup",
+   "id": "DV-ADD-175",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1836 c": {
+   "community": "Yaka",
+   "id": "DV-COM-0972",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2019 b": {
+   "community": "Teke",
+   "id": "DV-COM-0859",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1753 b": {
+   "community": "Manx",
+   "id": "DV-ADD-129",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1439 b": {
+   "community": "Cantabrian",
+   "id": "DV-COM-0154",
+   "why": null,
+   "status": "research in progress"
+  },
+  "NGTS-30 b": {
+   "community": "Lahu",
+   "id": "DV-COM-0499",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-329 b": {
+   "community": "Swedish-speaking Finn",
+   "id": "DV-COM-0836",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1294 b": {
+   "community": "Gelao",
+   "id": "DV-COM-0284",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4336 A b": {
+   "community": "Atayal",
+   "id": "DV-ADD-020",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6008 b": {
+   "community": "Gbaya",
+   "id": "DV-COM-0103",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6086 b": {
+   "community": "Abelam",
+   "id": "DV-ADD-003",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5720 b": {
+   "community": "Tetela",
+   "id": "DV-COM-0866",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1224 b": {
+   "community": "Basoga",
+   "id": "DV-COM-0096",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1224 c": {
+   "community": "Semai",
+   "id": "DV-COM-0783",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5076 b": {
+   "community": "Hawaiian",
+   "id": "DV-COM-0329",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 393818343 b": {
+   "community": "Kazakh",
+   "id": "DV-COM-0443",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1855 b": {
+   "community": "Seychellois Creole",
+   "id": "DV-COM-0791",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2368 b": {
+   "community": "Bagisu",
+   "id": "DV-COM-0067",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2107 b": {
+   "community": "Badaga",
+   "id": "DV-COM-0065",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3321 b": {
+   "community": "Ossetian",
+   "id": "DV-COM-0687",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 241249530 b": {
+   "community": "Bariba",
+   "id": "DV-COM-0093",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3894 b": {
+   "community": "Bambara / Bamana",
+   "id": "DV-COM-1020",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4153 b": {
+   "community": "Ogoni",
+   "id": "DV-ADD-157",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 365102760 b": {
+   "community": "Sedang",
+   "id": "DV-COM-0970",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3919 b": {
+   "community": "Yanomami",
+   "id": "DV-COM-0978",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5232 b": {
+   "community": "Xinh Mun",
+   "id": "DV-COM-0969",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5301 b": {
+   "community": "Maldivian (Dhivehi)",
+   "id": "DV-COM-0552",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1450 A b": {
+   "community": "Masalit",
+   "id": "DV-COM-0579",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2015 b": {
+   "community": "Gagauz",
+   "id": "DV-ADD-062",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-286 b": {
+   "community": "Innu",
+   "id": "DV-COM-0381",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-286 c": {
+   "community": "Zoque",
+   "id": "DV-ADD-214",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2374 b": {
+   "community": "Kashubian",
+   "id": "DV-COM-0435",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1408 c": {
+   "community": "Guan",
+   "id": "DV-COM-0307",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3071 b": {
+   "community": "Aneityumese",
+   "id": "DV-COM-0035",
+   "why": null,
+   "status": "research in progress"
+  },
+  "BD-14 3065 b": {
+   "community": "Mandaya",
+   "id": "DV-COM-0558",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6029 b": {
+   "community": "Korku",
+   "id": "DV-COM-0476",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4379 b": {
+   "community": "Kemak",
+   "id": "DV-COM-0446",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6255 b": {
+   "community": "Tonga (Zambia and Zimbabwe)",
+   "id": "DV-COM-0883",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-757 b": {
+   "community": "Tatar",
+   "id": "DV-COM-0854",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HIP 67522 c": {
+   "community": "Triqui",
+   "id": "DV-COM-0892",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2447 b": {
+   "community": "Narragansett",
+   "id": "DV-COM-0643",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3261 b": {
+   "community": "Luxembourger",
+   "id": "DV-COM-0532",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6002 b": {
+   "community": "Kgalagadi",
+   "id": "DV-COM-0448",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5713 b": {
+   "community": "Agta",
+   "id": "DV-COM-0019",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2274 b": {
+   "community": "Roma",
+   "id": "DV-COM-0749",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5319 b": {
+   "community": "Tausug",
+   "id": "DV-COM-0856",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2768 b": {
+   "community": "Dungan",
+   "id": "DV-COM-0237",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1883 b": {
+   "community": "Nahua",
+   "id": "DV-COM-0639",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2384 b": {
+   "community": "Mixtec",
+   "id": "DV-COM-0605",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3568 b": {
+   "community": "Urhobo",
+   "id": "DV-COM-0921",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2379 b": {
+   "community": "Lozi",
+   "id": "DV-COM-0524",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2485 b": {
+   "community": "Miao",
+   "id": "DV-COM-0599",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2420 b": {
+   "community": "Dan (Gio)",
+   "id": "DV-COM-0294",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 21520 b": {
+   "community": "Sherpa",
+   "id": "DV-COM-0798",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 46432937 b": {
+   "community": "Osage",
+   "id": "DV-COM-0686",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-762 A b": {
+   "community": "Pa-O",
+   "id": "DV-COM-0693",
+   "why": null,
+   "status": "research in progress"
+  },
+  "IRAS 04125+2902 b": {
+   "community": "Kali'na",
+   "id": "DV-ADD-086",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5005 b": {
+   "community": "Lue",
+   "id": "DV-COM-0526",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6651 b": {
+   "community": "Raji",
+   "id": "DV-COM-0739",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4914 b": {
+   "community": "Guarani",
+   "id": "DV-COM-0308",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2981 b": {
+   "community": "Oroqen",
+   "id": "DV-ADD-160",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2714 b": {
+   "community": "Karen",
+   "id": "DV-COM-0433",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-406 c": {
+   "community": "Tiwi",
+   "id": "DV-COM-0879",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6034 b": {
+   "community": "Kiowa",
+   "id": "DV-ADD-101",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6383 A b": {
+   "community": "Embu",
+   "id": "DV-COM-0245",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6130 b": {
+   "community": "Rangi",
+   "id": "DV-ADD-171",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5634 A b": {
+   "community": "Kabye",
+   "id": "DV-COM-0415",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6016 b": {
+   "community": "Apsáalooke (Crow)",
+   "id": "DV-ADD-013",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5218 b": {
+   "community": "Mbuti",
+   "id": "DV-ADD-133",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2580 b": {
+   "community": "Harari",
+   "id": "DV-ADD-069",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1295 b": {
+   "community": "Naxi",
+   "id": "DV-COM-0647",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5616 b": {
+   "community": "Tikar",
+   "id": "DV-COM-0875",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 101581 b": {
+   "community": "Tzeltal",
+   "id": "DV-COM-0913",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 101581 c": {
+   "community": "Dargin",
+   "id": "DV-COM-0218",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2458 b": {
+   "community": "Wayuu",
+   "id": "DV-COM-0946",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4504 b": {
+   "community": "Ijaw / Ijo",
+   "id": "DV-COM-1014",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4504 c": {
+   "community": "Igbo",
+   "id": "DV-COM-0359",
+   "why": "Its orbit shows exceptionally large timing shifts; Chike Obi studied repeating solutions of non-linear equations.",
+   "status": "research in progress"
+  },
+  "NGTS-33 b": {
+   "community": "Kodava",
+   "id": "DV-ADD-102",
+   "why": null,
+   "status": "research in progress"
+  },
+  "NGTS-31 b": {
+   "community": "Azande",
+   "id": "DV-COM-0062",
+   "why": null,
+   "status": "research in progress"
+  },
+  "GJ 341 b": {
+   "community": "Kono",
+   "id": "DV-COM-0470",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1630.01": {
+   "community": "Sidama",
+   "id": "DV-COM-0805",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2211.01": {
+   "community": "Dura",
+   "id": "DV-COM-0238",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6054.01": {
+   "community": "Mansi",
+   "id": "DV-ADD-128",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6054.02": {
+   "community": "Palauan",
+   "id": "DV-COM-0698",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1777.01": {
+   "community": "Kabyle",
+   "id": "DV-COM-1025",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1301.01": {
+   "community": "Lamet",
+   "id": "DV-COM-0500",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1782.01": {
+   "community": "Yapese",
+   "id": "DV-ADD-207",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1782.02": {
+   "community": "Tuareg / Kel Tamasheq",
+   "id": "DV-COM-1026",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1772.01": {
+   "community": "Valencian",
+   "id": "DV-COM-0926",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1716.01": {
+   "community": "Catalan",
+   "id": "DV-COM-0157",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5726.01": {
+   "community": "Moksha",
+   "id": "DV-ADD-141",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1744.01": {
+   "community": "Matis",
+   "id": "DV-COM-0580",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1659.01": {
+   "community": "Mizo",
+   "id": "DV-COM-0606",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2295 b": {
+   "community": "Sorb",
+   "id": "DV-ADD-183",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5108 b": {
+   "community": "Torres Strait Islander",
+   "id": "DV-COM-0888",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1768.01": {
+   "community": "Métis",
+   "id": "DV-COM-0637",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4638.01": {
+   "community": "Bribri",
+   "id": "DV-ADD-036",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2537 b": {
+   "community": "Newar",
+   "id": "DV-COM-0651",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5786 b": {
+   "community": "Odia",
+   "id": "DV-COM-0678",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5027 b": {
+   "community": "Nung",
+   "id": "DV-COM-0669",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2328 b": {
+   "community": "Nupe",
+   "id": "DV-COM-0670",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3837 b": {
+   "community": "Katu",
+   "id": "DV-COM-0197",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6628 b": {
+   "community": "Gié-Trieng",
+   "id": "DV-COM-0295",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4994 b": {
+   "community": "Damara",
+   "id": "DV-COM-0215",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5110 b": {
+   "community": "Konso",
+   "id": "DV-ADD-105",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7041 b": {
+   "community": "Comcaac (Seri)",
+   "id": "DV-ADD-048",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4364 b": {
+   "community": "Jirel",
+   "id": "DV-COM-0410",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-512 b": {
+   "community": "Kaqchikel",
+   "id": "DV-ADD-090",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1803 b": {
+   "community": "Kayan",
+   "id": "DV-ADD-095",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1803 c": {
+   "community": "Kwaio",
+   "id": "DV-COM-0494",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6038 A b": {
+   "community": "Nu",
+   "id": "DV-ADD-154",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5143 c": {
+   "community": "Sri Lankan Tamil",
+   "id": "DV-COM-0824",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5688 A b": {
+   "community": "Ambundu",
+   "id": "DV-COM-0456",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6324 b": {
+   "community": "Mongol",
+   "id": "DV-COM-0615",
+   "why": "It orbits in under seven hours, within one day's light; sun through the roof ring of a ger tells the time.",
+   "status": "research in progress"
+  },
+  "TOI-1453 b": {
+   "community": "Noongar",
+   "id": "DV-COM-0662",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1453 c": {
+   "community": "Matsigenka",
+   "id": "DV-COM-0581",
+   "why": null,
+   "status": "research in progress"
+  },
+  "BD+05 4868 A b": {
+   "community": "Iteso",
+   "id": "DV-COM-0394",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3493 b": {
+   "community": "San",
+   "id": "DV-COM-0768",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2005 b": {
+   "community": "Guugu Yimithirr",
+   "id": "DV-COM-0315",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1266 d": {
+   "community": "Sardinian",
+   "id": "DV-COM-0776",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6478 b": {
+   "community": "Gyeli",
+   "id": "DV-COM-0317",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 434398831 b": {
+   "community": "Shan",
+   "id": "DV-COM-0793",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 434398831 c": {
+   "community": "Awajún",
+   "id": "DV-ADD-021",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6695 b": {
+   "community": "Malayali",
+   "id": "DV-COM-0551",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2076 e": {
+   "community": "Mbochi",
+   "id": "DV-COM-0586",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6894 b": {
+   "community": "Kavalan",
+   "id": "DV-COM-0439",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2407 b": {
+   "community": "Icelandic",
+   "id": "DV-COM-0355",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4465 b": {
+   "community": "Dagomba / Dagbamba",
+   "id": "DV-COM-1005",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6330 b": {
+   "community": "Swahili",
+   "id": "DV-ADD-184",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6303 b": {
+   "community": "Saraiki",
+   "id": "DV-COM-0775",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5573 b": {
+   "community": "Tangkhul",
+   "id": "DV-COM-0852",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5800 b": {
+   "community": "Sora (Savara)",
+   "id": "DV-COM-0780",
+   "why": null,
+   "status": "research in progress"
+  },
+  "Ross 176 b": {
+   "community": "Nez Perce",
+   "id": "DV-COM-0652",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1846 b": {
+   "community": "Kattunayakan",
+   "id": "DV-COM-0438",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1011 b": {
+   "community": "Bajuni",
+   "id": "DV-COM-0072",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 35843 c": {
+   "community": "Yawalapiti",
+   "id": "DV-COM-0980",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-201 c": {
+   "community": "Pataxó",
+   "id": "DV-COM-0711",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 88785435 b": {
+   "community": "Huni Kuin (Kaxinawá)",
+   "id": "DV-ADD-072",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5300 b": {
+   "community": "Manangi",
+   "id": "DV-COM-0556",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2969 b": {
+   "community": "Manobo",
+   "id": "DV-COM-0568",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1117 b": {
+   "community": "Kumyk",
+   "id": "DV-ADD-109",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2989 b": {
+   "community": "Bicolano",
+   "id": "DV-COM-0122",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5882 b": {
+   "community": "Waorani",
+   "id": "DV-ADD-201",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-880 c": {
+   "community": "Kolam",
+   "id": "DV-COM-0465",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6000 b": {
+   "community": "Pokot",
+   "id": "DV-ADD-166",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5817 b": {
+   "community": "Mangarevan",
+   "id": "DV-COM-0563",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1346 b": {
+   "community": "Finnish",
+   "id": "DV-COM-0259",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1346 c": {
+   "community": "S'tiêng",
+   "id": "DV-COM-0760",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3486 b": {
+   "community": "Yuin",
+   "id": "DV-COM-0991",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5795 b": {
+   "community": "Pende",
+   "id": "DV-ADD-164",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4961 b": {
+   "community": "Māori",
+   "id": "DV-COM-0569",
+   "why": "Its star lies in the Southern Cross, Māhutonga, the anchor of Te Waka o Tamarēreti.",
+   "status": "research in progress"
+  },
+  "TOI-3135 b": {
+   "community": "Antaimoro",
+   "id": "DV-COM-0039",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2876 b": {
+   "community": "Ik",
+   "id": "DV-ADD-075",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3593 b": {
+   "community": "iTaukei (Fijian)",
+   "id": "DV-COM-0393",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4155 b": {
+   "community": "Kuku Yalanji",
+   "id": "DV-COM-0485",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2031 A b": {
+   "community": "Lithuanian",
+   "id": "DV-COM-0516",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5210 b": {
+   "community": "Tsáchila",
+   "id": "DV-ADD-195",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3856 b": {
+   "community": "Mapuche",
+   "id": "DV-COM-0570",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4214 b": {
+   "community": "Dolgan",
+   "id": "DV-ADD-056",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2169 A b": {
+   "community": "Malinke",
+   "id": "DV-COM-0554",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5386 A b": {
+   "community": "Ogiek",
+   "id": "DV-COM-0679",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3682 b": {
+   "community": "Manipuri",
+   "id": "DV-COM-0565",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2886 b": {
+   "community": "Juǀʼhoansi",
+   "id": "DV-COM-0413",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3474 b": {
+   "community": "Thai",
+   "id": "DV-COM-0868",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2382 b": {
+   "community": "Sentani",
+   "id": "DV-COM-0785",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2346 b": {
+   "community": "Thakali",
+   "id": "DV-ADD-189",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5322 b": {
+   "community": "Wolayta",
+   "id": "DV-COM-0963",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4487 A b": {
+   "community": "Mossi",
+   "id": "DV-COM-0626",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5181 A b": {
+   "community": "Nyamwezi",
+   "id": "DV-COM-0674",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3980 b": {
+   "community": "Tannese",
+   "id": "DV-ADD-186",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3877 b": {
+   "community": "Zarma",
+   "id": "DV-COM-0996",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5340 b": {
+   "community": "Zulu",
+   "id": "DV-COM-0999",
+   "why": "Its star is beside the Pleiades in the sky, known in isiZulu as isiLimela, the digging stars.",
+   "status": "research in progress"
+  },
+  "TOI-2992 b": {
+   "community": "Jahai",
+   "id": "DV-COM-0397",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4794 b": {
+   "community": "Bété",
+   "id": "DV-ADD-040",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4734 b": {
+   "community": "Tuvan",
+   "id": "DV-COM-0911",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2986 b": {
+   "community": "Nsenga",
+   "id": "DV-COM-0665",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3160 A b": {
+   "community": "Komi",
+   "id": "DV-COM-0467",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2719 b": {
+   "community": "Kalenjin",
+   "id": "DV-COM-0422",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5592 b": {
+   "community": "Asturian",
+   "id": "DV-ADD-019",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3464 b": {
+   "community": "Makassarese",
+   "id": "DV-COM-0543",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3523 A b": {
+   "community": "Mocoví",
+   "id": "DV-COM-0608",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2267 b": {
+   "community": "Yoruba",
+   "id": "DV-COM-0989",
+   "why": "Its home is a close pair of stars; twins, ibeji, hold a cherished place in Yoruba culture.",
+   "status": "research in progress"
+  },
+  "TOI-2267 c": {
+   "community": "Marma",
+   "id": "DV-COM-0575",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5799 c": {
+   "community": "Chokwe",
+   "id": "DV-COM-0190",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1743 b": {
+   "community": "Shoshone",
+   "id": "DV-COM-0803",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2322 b": {
+   "community": "Kolla",
+   "id": "DV-COM-0466",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2322 c": {
+   "community": "Sandawe",
+   "id": "DV-COM-1053",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-756 b": {
+   "community": "Fipa",
+   "id": "DV-ADD-060",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1438 b": {
+   "community": "Dalabon",
+   "id": "DV-COM-0214",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1438 c": {
+   "community": "Sugpiaq",
+   "id": "DV-COM-0826",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7149 b": {
+   "community": "Bosniak",
+   "id": "DV-COM-0137",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6223 b": {
+   "community": "Bajau",
+   "id": "DV-COM-0071",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5350 b": {
+   "community": "Yine",
+   "id": "DV-COM-0987",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5261 b": {
+   "community": "Faroese",
+   "id": "DV-ADD-059",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4773 b": {
+   "community": "Irish",
+   "id": "DV-COM-0385",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6420 b": {
+   "community": "Occitan",
+   "id": "DV-COM-0677",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-283 b": {
+   "community": "Hutsul",
+   "id": "DV-ADD-073",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2093 c": {
+   "community": "Guna",
+   "id": "DV-COM-0310",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2449 b": {
+   "community": "Chipewyan",
+   "id": "DV-COM-0188",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7166 b": {
+   "community": "Melpa",
+   "id": "DV-COM-0591",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2345 b": {
+   "community": "Turkana",
+   "id": "DV-COM-0903",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2345 c": {
+   "community": "Garhwali",
+   "id": "DV-ADD-063",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6109 b": {
+   "community": "Tripura",
+   "id": "DV-COM-0891",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6109 c": {
+   "community": "Murut",
+   "id": "DV-COM-0636",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7510 b": {
+   "community": "Yucatec Maya",
+   "id": "DV-COM-0990",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7510 c": {
+   "community": "Nyakyusa",
+   "id": "DV-COM-0673",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7510 d": {
+   "community": "Latvian",
+   "id": "DV-ADD-116",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-912 b": {
+   "community": "Veps",
+   "id": "DV-ADD-199",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-521 b": {
+   "community": "Tohono O'odham",
+   "id": "DV-COM-0880",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4507 b": {
+   "community": "Svan",
+   "id": "DV-COM-0833",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5349 b": {
+   "community": "Antankarana",
+   "id": "DV-COM-0041",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-333 b": {
+   "community": "Shilha",
+   "id": "DV-COM-0799",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6448 b": {
+   "community": "Haratin",
+   "id": "DV-COM-0326",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-375 b": {
+   "community": "Cuicatec",
+   "id": "DV-COM-0210",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2267 d": {
+   "community": "Bulgarian",
+   "id": "DV-COM-0148",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LHS 1903 b": {
+   "community": "Kelabit",
+   "id": "DV-COM-0445",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LHS 1903 c": {
+   "community": "Bhumij",
+   "id": "DV-COM-0120",
+   "why": null,
+   "status": "research in progress"
+  },
+  "LHS 1903 d": {
+   "community": "Siona",
+   "id": "DV-COM-0811",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5716 b": {
+   "community": "Mlabri",
+   "id": "DV-COM-0607",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5489 b": {
+   "community": "Murle",
+   "id": "DV-COM-0635",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5489 c": {
+   "community": "Bardi-Jawi",
+   "id": "DV-COM-0091",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5728 b": {
+   "community": "Shabak",
+   "id": "DV-COM-0792",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5736 b": {
+   "community": "Konkomba",
+   "id": "DV-ADD-104",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3862 b": {
+   "community": "Montubio",
+   "id": "DV-COM-0618",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5422 b": {
+   "community": "Krahô",
+   "id": "DV-COM-0480",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6716 b": {
+   "community": "Yazidi",
+   "id": "DV-COM-0982",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5789 c": {
+   "community": "Warlpiri",
+   "id": "DV-COM-0945",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4529 b": {
+   "community": "Chickasaw",
+   "id": "DV-COM-0171",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2431 b": {
+   "community": "Bamar",
+   "id": "DV-COM-0080",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1243 b": {
+   "community": "Bouyei (Buyi)",
+   "id": "DV-COM-1075",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7384 b": {
+   "community": "Hamar",
+   "id": "DV-ADD-068",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6041 b": {
+   "community": "Karay-a",
+   "id": "DV-COM-0457",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5788 b": {
+   "community": "Druze",
+   "id": "DV-COM-0234",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5788 c": {
+   "community": "Tukano",
+   "id": "DV-ADD-196",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4495 b": {
+   "community": "Gedeo",
+   "id": "DV-COM-0283",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4666 b": {
+   "community": "Shona",
+   "id": "DV-COM-0802",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3288 b": {
+   "community": "Iban",
+   "id": "DV-COM-0352",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1232 b": {
+   "community": "Choctaw",
+   "id": "DV-ADD-043",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1232 c": {
+   "community": "Lhotshampa",
+   "id": "DV-COM-0510",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2094 b": {
+   "community": "Kisii",
+   "id": "DV-COM-0460",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-201 d": {
+   "community": "Forros",
+   "id": "DV-COM-0263",
+   "why": null,
+   "status": "research in progress"
+  },
+  "NGTS-34 b": {
+   "community": "Mandaean",
+   "id": "DV-ADD-127",
+   "why": null,
+   "status": "research in progress"
+  },
+  "NGTS-35 b": {
+   "community": "Betawi",
+   "id": "DV-COM-0114",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5916 b": {
+   "community": "Herero / OvaHerero",
+   "id": "DV-COM-1050",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5007 b": {
+   "community": "Wapixana",
+   "id": "DV-COM-0942",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 245076932 b": {
+   "community": "Cocopah",
+   "id": "DV-COM-0198",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6692 b": {
+   "community": "Saisiyat",
+   "id": "DV-COM-0762",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5292 A b": {
+   "community": "Tsakhur",
+   "id": "DV-COM-0893",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4940 b": {
+   "community": "Kuba",
+   "id": "DV-ADD-108",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 87422071 b": {
+   "community": "Toraja",
+   "id": "DV-COM-0887",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 147027702 b": {
+   "community": "Kongo / Bakongo",
+   "id": "DV-COM-1056",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1080 b": {
+   "community": "Bororo",
+   "id": "DV-ADD-035",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4552 b": {
+   "community": "Batak",
+   "id": "DV-COM-0099",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 231949697 b": {
+   "community": "Ibibio",
+   "id": "DV-COM-0354",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1718 b": {
+   "community": "Khasi",
+   "id": "DV-COM-0449",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5159 b": {
+   "community": "Kurumba",
+   "id": "DV-COM-0492",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6281 b": {
+   "community": "O Du",
+   "id": "DV-COM-0676",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 88692598 b": {
+   "community": "Wemba-Wemba",
+   "id": "DV-COM-0948",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1732 b": {
+   "community": "Lotuko",
+   "id": "DV-COM-0523",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2104 b": {
+   "community": "Mboum",
+   "id": "DV-COM-0587",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4363 b": {
+   "community": "Wardaman",
+   "id": "DV-COM-0944",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1105 b": {
+   "community": "Ngaju",
+   "id": "DV-COM-0654",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2453 b": {
+   "community": "Muscogee (Creek)",
+   "id": "DV-ADD-144",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6699 b": {
+   "community": "Mursi",
+   "id": "DV-ADD-143",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1466 b": {
+   "community": "Swedish",
+   "id": "DV-COM-0835",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1756 b": {
+   "community": "Nauruan",
+   "id": "DV-ADD-146",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5486 b": {
+   "community": "Phu La",
+   "id": "DV-COM-0718",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5532 b": {
+   "community": "Kpelle",
+   "id": "DV-COM-0478",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 139702105 b": {
+   "community": "Didayi",
+   "id": "DV-COM-0225",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-697 b": {
+   "community": "Asháninka",
+   "id": "DV-COM-0052",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5605 b": {
+   "community": "Katang",
+   "id": "DV-COM-0436",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-808 b": {
+   "community": "Jingpo",
+   "id": "DV-COM-0409",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4898 b": {
+   "community": "Shuar",
+   "id": "DV-ADD-179",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5624 b": {
+   "community": "Chepang",
+   "id": "DV-COM-0167",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5624 c": {
+   "community": "Nganasan",
+   "id": "DV-ADD-149",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5624 d": {
+   "community": "Saramaka",
+   "id": "DV-ADD-174",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5624 e": {
+   "community": "Terena",
+   "id": "DV-COM-0865",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4513 b": {
+   "community": "Naueti",
+   "id": "DV-COM-0645",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-883 b": {
+   "community": "Achang",
+   "id": "DV-ADD-004",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1752 b": {
+   "community": "T'boli",
+   "id": "DV-COM-0838",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1752 c": {
+   "community": "Anishinaabe (Ojibwe)",
+   "id": "DV-ADD-010",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4662 b": {
+   "community": "Uzbek",
+   "id": "DV-COM-0924",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-209 b": {
+   "community": "Tampuan",
+   "id": "DV-COM-0849",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5777 b": {
+   "community": "Minangkabau",
+   "id": "DV-COM-0603",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-929 b": {
+   "community": "Crimean Tatar",
+   "id": "DV-COM-0206",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 390586021 b": {
+   "community": "Korwa",
+   "id": "DV-COM-0477",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 18942729 b": {
+   "community": "Papel",
+   "id": "DV-COM-0705",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1839 b": {
+   "community": "Bassa",
+   "id": "DV-COM-0098",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1839 c": {
+   "community": "Xhosa",
+   "id": "DV-COM-0966",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 260969020 b": {
+   "community": "Indo-Mauritian",
+   "id": "DV-COM-0378",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4511 b": {
+   "community": "Slovene",
+   "id": "DV-ADD-181",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 206466666 b": {
+   "community": "Dai",
+   "id": "DV-COM-0213",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 198190129 b": {
+   "community": "Makasae",
+   "id": "DV-COM-0542",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 153919886 b": {
+   "community": "Kunama",
+   "id": "DV-COM-0488",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5630 b": {
+   "community": "Arrernte",
+   "id": "DV-COM-0051",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5515 b": {
+   "community": "Mulam",
+   "id": "DV-COM-0631",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 423703298 b": {
+   "community": "Bidayuh",
+   "id": "DV-ADD-033",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1722 b": {
+   "community": "Apurinã",
+   "id": "DV-COM-0044",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5595 b": {
+   "community": "Shawnee",
+   "id": "DV-COM-0796",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7155 b": {
+   "community": "Asur",
+   "id": "DV-COM-0055",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 34085383 b": {
+   "community": "Lawa",
+   "id": "DV-COM-0504",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5160 b": {
+   "community": "Karelian",
+   "id": "DV-ADD-094",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 65612701 b": {
+   "community": "Wik-Mungkan",
+   "id": "DV-COM-0961",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4405 b": {
+   "community": "Punu",
+   "id": "DV-COM-0731",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7333 b": {
+   "community": "Lobi",
+   "id": "DV-COM-0518",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-799 b": {
+   "community": "Lugbara",
+   "id": "DV-COM-0527",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2518 b": {
+   "community": "Enga",
+   "id": "DV-COM-0246",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 161045582 b": {
+   "community": "Karachay",
+   "id": "DV-ADD-091",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1750 b": {
+   "community": "Mentawai",
+   "id": "DV-COM-0593",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2227 b": {
+   "community": "Muhajir",
+   "id": "DV-COM-0630",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 38825265 b": {
+   "community": "Ayoreo",
+   "id": "DV-ADD-022",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 142589416 b": {
+   "community": "Munduruku",
+   "id": "DV-COM-0633",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1269 c": {
+   "community": "Stó:lō",
+   "id": "DV-COM-0825",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2092 b": {
+   "community": "Comorian",
+   "id": "DV-COM-0200",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-205 b": {
+   "community": "Sangtam",
+   "id": "DV-COM-0771",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 178172313 b": {
+   "community": "Shipibo-Konibo",
+   "id": "DV-COM-0801",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 24750448 b": {
+   "community": "Wurundjeri",
+   "id": "DV-COM-0965",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 24750448 c": {
+   "community": "Pashai",
+   "id": "DV-COM-0709",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4561 b": {
+   "community": "Vai",
+   "id": "DV-COM-0925",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3896 b": {
+   "community": "Pohnpeian",
+   "id": "DV-ADD-165",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1873 b": {
+   "community": "Mari",
+   "id": "DV-COM-0573",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 270471727 b": {
+   "community": "Penan",
+   "id": "DV-COM-0715",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4578 b": {
+   "community": "Khmu",
+   "id": "DV-COM-0452",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1036 b": {
+   "community": "Igala",
+   "id": "DV-COM-0358",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6393 b": {
+   "community": "Mazatec",
+   "id": "DV-COM-0585",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6080 b": {
+   "community": "Xavante",
+   "id": "DV-ADD-205",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 117642575 b": {
+   "community": "Silesian",
+   "id": "DV-COM-0807",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 294329732 b": {
+   "community": "Lezgin",
+   "id": "DV-COM-0509",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6954 b": {
+   "community": "Pedi",
+   "id": "DV-COM-0713",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 160113658 b": {
+   "community": "Czech",
+   "id": "DV-COM-0212",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4156 b": {
+   "community": "Rarámuri",
+   "id": "DV-COM-0743",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4156 c": {
+   "community": "Iraqw",
+   "id": "DV-COM-0384",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-938 b": {
+   "community": "Nyishi",
+   "id": "DV-ADD-155",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 52059926 b": {
+   "community": "Chukchi",
+   "id": "DV-ADD-045",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5614 b": {
+   "community": "Tamang",
+   "id": "DV-COM-0847",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 154870955 b": {
+   "community": "Wixárika (Huichol)",
+   "id": "DV-COM-0345",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2071 b": {
+   "community": "Fang",
+   "id": "DV-COM-0255",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 445839811 b": {
+   "community": "Seminole",
+   "id": "DV-ADD-176",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 349520724 b": {
+   "community": "Haida",
+   "id": "DV-ADD-066",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 86380416 b": {
+   "community": "Kadazan-Dusun",
+   "id": "DV-COM-0417",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4640 b": {
+   "community": "Chhetri",
+   "id": "DV-COM-0170",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 437041147 b": {
+   "community": "Urak Lawoi'",
+   "id": "DV-COM-0920",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5502 b": {
+   "community": "Amazigh",
+   "id": "DV-COM-1024",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2654 b": {
+   "community": "Baga",
+   "id": "DV-ADD-024",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 67686059 b": {
+   "community": "Karakalpak",
+   "id": "DV-COM-0432",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2200 b": {
+   "community": "Yaghnobi",
+   "id": "DV-ADD-206",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1226 b": {
+   "community": "Senufo",
+   "id": "DV-COM-0786",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-941 b": {
+   "community": "Kanuri",
+   "id": "DV-COM-0429",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 77319217 b": {
+   "community": "Mingrelian",
+   "id": "DV-COM-0604",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4029 b": {
+   "community": "Muong",
+   "id": "DV-COM-0634",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5926 b": {
+   "community": "Xinca",
+   "id": "DV-COM-0968",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 38828280 b": {
+   "community": "Bijagó",
+   "id": "DV-ADD-034",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5380 b": {
+   "community": "Lokono (Arawak)",
+   "id": "DV-ADD-122",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 320419023 b": {
+   "community": "Akha",
+   "id": "DV-COM-0024",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-921 b": {
+   "community": "Ifugao",
+   "id": "DV-COM-0357",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 62895484 b": {
+   "community": "Tutsi",
+   "id": "DV-COM-0910",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 188624430 b": {
+   "community": "Apatani",
+   "id": "DV-ADD-012",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4747 b": {
+   "community": "Cornish",
+   "id": "DV-ADD-049",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5335 b": {
+   "community": "Nuu-chah-nulth",
+   "id": "DV-COM-0672",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6677 b": {
+   "community": "Khakas",
+   "id": "DV-ADD-098",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1814 b": {
+   "community": "Chiquitano",
+   "id": "DV-COM-0189",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 77552382 b": {
+   "community": "Roviana",
+   "id": "DV-COM-0753",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 356227008 b": {
+   "community": "Hindkowan",
+   "id": "DV-COM-0337",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 290487717 b": {
+   "community": "Buginese",
+   "id": "DV-COM-0146",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 249022743 b": {
+   "community": "Dong (Kam)",
+   "id": "DV-COM-1074",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7008 b": {
+   "community": "Ngoni",
+   "id": "DV-COM-0657",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4930 b": {
+   "community": "Kven",
+   "id": "DV-ADD-111",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1291 b": {
+   "community": "Andalusian",
+   "id": "DV-COM-0034",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 32032563 b": {
+   "community": "Gurage",
+   "id": "DV-COM-0311",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 9344899 b": {
+   "community": "Mafa",
+   "id": "DV-ADD-124",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5599 b": {
+   "community": "Fur",
+   "id": "DV-COM-0272",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4030 b": {
+   "community": "Gond",
+   "id": "DV-COM-0299",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6707 b": {
+   "community": "Wichí",
+   "id": "DV-COM-0960",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 183374187 b": {
+   "community": "Jeju people",
+   "id": "DV-COM-0405",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5734 b": {
+   "community": "Nzebi",
+   "id": "DV-COM-0675",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-214 b": {
+   "community": "Kumaoni",
+   "id": "DV-COM-0487",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-214 c": {
+   "community": "Barabaig",
+   "id": "DV-COM-0090",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-713 b": {
+   "community": "Lakota",
+   "id": "DV-ADD-115",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-713 c": {
+   "community": "Mozabite",
+   "id": "DV-COM-0628",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1648 b": {
+   "community": "Rendille",
+   "id": "DV-COM-0746",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2133 b": {
+   "community": "Circassian",
+   "id": "DV-COM-0195",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5938 b": {
+   "community": "Palawa",
+   "id": "DV-COM-0699",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5806 b": {
+   "community": "Wounaan",
+   "id": "DV-ADD-204",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-707 b": {
+   "community": "Evenki",
+   "id": "DV-ADD-058",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4311 b": {
+   "community": "Borana",
+   "id": "DV-COM-0135",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4311 c": {
+   "community": "Motu",
+   "id": "DV-COM-0627",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4492 b": {
+   "community": "'Are'are",
+   "id": "DV-ADD-001",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2040 b": {
+   "community": "Pemon",
+   "id": "DV-COM-0714",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 148797 b": {
+   "community": "Hupa",
+   "id": "DV-COM-0349",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 148797 c": {
+   "community": "Romanian",
+   "id": "DV-COM-0750",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7009 b": {
+   "community": "Bantenese",
+   "id": "DV-COM-0086",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6564 b": {
+   "community": "Pitjantjatjara",
+   "id": "DV-COM-0720",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4427 b": {
+   "community": "Rushani",
+   "id": "DV-COM-0754",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-603 b": {
+   "community": "Kho",
+   "id": "DV-COM-0453",
+   "why": null,
+   "status": "research in progress"
+  },
+  "NGTS-38 b": {
+   "community": "Assamese",
+   "id": "DV-COM-0053",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HAT-P-47 b": {
+   "community": "Ryukyuan",
+   "id": "DV-COM-0759",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2578 b": {
+   "community": "Derung",
+   "id": "DV-ADD-055",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2114 b": {
+   "community": "Yali",
+   "id": "DV-COM-0976",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-791 b": {
+   "community": "Manjaco",
+   "id": "DV-COM-0566",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-791 c": {
+   "community": "Bodo",
+   "id": "DV-COM-0133",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-159 b": {
+   "community": "Dagaaba",
+   "id": "DV-ADD-051",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3457 b": {
+   "community": "Jamaican Maroons",
+   "id": "DV-ADD-080",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3664 b": {
+   "community": "Baka",
+   "id": "DV-ADD-025",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4458 b": {
+   "community": "Jarai",
+   "id": "DV-COM-0401",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6884 b": {
+   "community": "Maranao",
+   "id": "DV-COM-0571",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2049 b": {
+   "community": "Rukai",
+   "id": "DV-ADD-173",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4034 b": {
+   "community": "Buglé",
+   "id": "DV-COM-0147",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4324 b": {
+   "community": "Bhil",
+   "id": "DV-COM-0119",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2540 b": {
+   "community": "Makonde / Wamakonde",
+   "id": "DV-COM-1060",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6662 b": {
+   "community": "Arfak",
+   "id": "DV-COM-0048",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5961 b": {
+   "community": "Rejang",
+   "id": "DV-COM-0745",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 50554 c": {
+   "community": "Rusyn",
+   "id": "DV-COM-0757",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 50554 d": {
+   "community": "Kainai",
+   "id": "DV-COM-0418",
+   "why": null,
+   "status": "research in progress"
+  },
+  "HD 60779 b": {
+   "community": "Monpa",
+   "id": "DV-COM-0616",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4307 b": {
+   "community": "Galician",
+   "id": "DV-COM-0277",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4310 b": {
+   "community": "Oromo",
+   "id": "DV-COM-0685",
+   "why": "It orbits in 29.6 days; a month in the Borana Oromo calendar lasts 29.5 days.",
+   "status": "research in progress"
+  },
+  "TOI-5730 b": {
+   "community": "Moken",
+   "id": "DV-COM-0609",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-789 b": {
+   "community": "Erzya",
+   "id": "DV-COM-0249",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5997 b": {
+   "community": "Anuak",
+   "id": "DV-COM-0042",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-213 b": {
+   "community": "Ottamari",
+   "id": "DV-COM-0689",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-783 b": {
+   "community": "Ngāti Maniapoto",
+   "id": "DV-COM-0658",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1806 c": {
+   "community": "Tajik",
+   "id": "DV-COM-0845",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1806 d": {
+   "community": "Tujia",
+   "id": "DV-COM-0900",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4443 c": {
+   "community": "Kosraean",
+   "id": "DV-ADD-107",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-797 b": {
+   "community": "Sundanese",
+   "id": "DV-COM-0829",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5947 b": {
+   "community": "Chewa",
+   "id": "DV-COM-0169",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5739 b": {
+   "community": "Uspantek",
+   "id": "DV-COM-0922",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2293 b": {
+   "community": "Dogon",
+   "id": "DV-COM-0228",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5696 b": {
+   "community": "Kankanaey",
+   "id": "DV-COM-0427",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5807 b": {
+   "community": "Montenegrin",
+   "id": "DV-COM-0617",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7391 b": {
+   "community": "Balanta",
+   "id": "DV-COM-0077",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-248 b": {
+   "community": "Apache",
+   "id": "DV-COM-0043",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-873 b": {
+   "community": "Gadigal",
+   "id": "DV-COM-0276",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1245 b": {
+   "community": "Udi",
+   "id": "DV-COM-0916",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5531 b": {
+   "community": "Konyak",
+   "id": "DV-COM-0471",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6098 b": {
+   "community": "Romansh",
+   "id": "DV-COM-0751",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2441 b": {
+   "community": "Chuabo",
+   "id": "DV-COM-0192",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4567 b": {
+   "community": "Achuar",
+   "id": "DV-ADD-005",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7182 b": {
+   "community": "Me'phaa (Tlapanec)",
+   "id": "DV-ADD-134",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1435 b": {
+   "community": "Estonian",
+   "id": "DV-COM-0250",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1262 b": {
+   "community": "Koryak",
+   "id": "DV-ADD-106",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1154 b": {
+   "community": "Trobriand Islanders",
+   "id": "DV-ADD-194",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2287 b": {
+   "community": "Tsonga",
+   "id": "DV-COM-0895",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1432 b": {
+   "community": "Hungarian",
+   "id": "DV-COM-0348",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6310 b": {
+   "community": "Mising",
+   "id": "DV-ADD-139",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7389 b": {
+   "community": "Wallisian",
+   "id": "DV-COM-0940",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7550 b": {
+   "community": "Karajá",
+   "id": "DV-COM-0431",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5958 b": {
+   "community": "Nakota",
+   "id": "DV-COM-0640",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5628 A b": {
+   "community": "Yakan",
+   "id": "DV-COM-0973",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5968 b": {
+   "community": "Marathi",
+   "id": "DV-COM-0572",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5543 b": {
+   "community": "Lao",
+   "id": "DV-COM-0502",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4851 b": {
+   "community": "Waray",
+   "id": "DV-COM-0943",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6434 b": {
+   "community": "Temiar",
+   "id": "DV-COM-0862",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3585 b": {
+   "community": "Twa",
+   "id": "DV-COM-0912",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2426 b": {
+   "community": "Jaunsari",
+   "id": "DV-COM-0403",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1441 b": {
+   "community": "Nivkh",
+   "id": "DV-ADD-152",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7265 B b": {
+   "community": "Zuni",
+   "id": "DV-COM-1000",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5177 b": {
+   "community": "Ainu",
+   "id": "DV-COM-0021",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-435 b": {
+   "community": "Turkmen",
+   "id": "DV-COM-0908",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-786 b": {
+   "community": "Ebira",
+   "id": "DV-COM-0240",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-786 c": {
+   "community": "Annang",
+   "id": "DV-ADD-011",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6647 b": {
+   "community": "Raglai",
+   "id": "DV-COM-0737",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4499 b": {
+   "community": "San Chay",
+   "id": "DV-COM-0769",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1281 b": {
+   "community": "Sarikoli",
+   "id": "DV-COM-0777",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4409 b": {
+   "community": "Riffian",
+   "id": "DV-COM-0748",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6158 b": {
+   "community": "Itelmen",
+   "id": "DV-ADD-077",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6729 b": {
+   "community": "Cook Islands Maori",
+   "id": "DV-COM-0201",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6729 c": {
+   "community": "Assyrian",
+   "id": "DV-COM-0054",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7393 b": {
+   "community": "Betsimisaraka",
+   "id": "DV-COM-0117",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7394 B b": {
+   "community": "Bahnar",
+   "id": "DV-COM-0064",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-7189 b": {
+   "community": "Corsican",
+   "id": "DV-COM-0203",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TIC 150070085 b": {
+   "community": "Tem",
+   "id": "DV-COM-0861",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4724 b": {
+   "community": "Hani",
+   "id": "DV-COM-0325",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5493 b": {
+   "community": "Gourmantché",
+   "id": "DV-COM-0301",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-1355 b": {
+   "community": "Tuvaluan",
+   "id": "DV-ADD-197",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5289 b": {
+   "community": "Itsekiri",
+   "id": "DV-ADD-078",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6019 b": {
+   "community": "Kanak",
+   "id": "DV-ADD-088",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2245 b": {
+   "community": "Fore",
+   "id": "DV-ADD-061",
+   "why": null,
+   "status": "research in progress"
+  },
+  "NGTS-39 b": {
+   "community": "French",
+   "id": "DV-COM-0265",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2147 b": {
+   "community": "Balti",
+   "id": "DV-ADD-028",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2238 b": {
+   "community": "Mekeo",
+   "id": "DV-ADD-135",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-6450 b": {
+   "community": "Kuikuro",
+   "id": "DV-COM-0484",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3851 b": {
+   "community": "Livonian",
+   "id": "DV-ADD-121",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-2392 b": {
+   "community": "Japanese (Yamato)",
+   "id": "DV-COM-0398",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-3053 b": {
+   "community": "Makua / Makhuwa",
+   "id": "DV-COM-1059",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4468 b": {
+   "community": "Luba",
+   "id": "DV-COM-0525",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-4468 c": {
+   "community": "Agaw",
+   "id": "DV-ADD-006",
+   "why": null,
+   "status": "research in progress"
+  },
+  "TOI-5646 b": {
+   "community": "Biak",
+   "id": "DV-COM-0121",
+   "why": null,
+   "status": "research in progress"
+  }
+ }
+}

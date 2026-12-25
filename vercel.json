@@ -43,6 +43,10 @@
           "destination": "/atlas.html"
         },
         {
+          "source": "/map",
+          "destination": "/map.html"
+        },
+        {
           "source": "/planet/:slug",
           "destination": "/planet.html"
         }
