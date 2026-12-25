@@ -6,6000 +6,7000 @@
  "pairs": {
   "pi Men c": {
    "community": "Greek",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0303",
    "why": "The first planet TESS found, and its star is named with the Greek letter pi.",
    "status": "research in progress"
   },
   "LHS 3844 b": {
    "community": "Ngäbe",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-150",
    "why": null,
    "status": "research in progress"
   },
   "GJ 143 b": {
    "community": "Russian German",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0756",
    "why": null,
    "status": "research in progress"
   },
   "HD 23472 b": {
    "community": "Boruca",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0136",
    "why": null,
    "status": "research in progress"
   },
   "HD 23472 c": {
    "community": "Yankunytjatjara",
+   "region": "Oceania",
    "id": "DV-COM-0977",
    "why": null,
    "status": "research in progress"
   },
   "HD 202772 A b": {
    "community": "K'iche'",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-083",
    "why": null,
    "status": "research in progress"
   },
   "HD 1397 b": {
    "community": "Comanche",
+   "region": "North America",
    "id": "DV-ADD-047",
    "why": null,
    "status": "research in progress"
   },
   "HD 219666 b": {
    "community": "Embera",
+   "region": "South America",
    "id": "DV-COM-0244",
    "why": null,
    "status": "research in progress"
   },
   "HD 21749 c": {
    "community": "Kru",
+   "region": "West Africa",
    "id": "DV-COM-0482",
    "why": null,
    "status": "research in progress"
   },
   "HD 15337 b": {
    "community": "Ladin",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0498",
    "why": null,
    "status": "research in progress"
   },
   "HD 15337 c": {
    "community": "Waikato-Tainui",
+   "region": "Oceania",
    "id": "DV-COM-0938",
    "why": null,
    "status": "research in progress"
   },
   "HD 2685 b": {
    "community": "Hadza",
+   "region": "East Africa",
    "id": "DV-COM-0321",
    "why": null,
    "status": "research in progress"
   },
   "TOI-172 b": {
    "community": "Palestinian",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0700",
    "why": null,
    "status": "research in progress"
   },
   "HD 221416 b": {
    "community": "Baloch",
+   "region": "South Asia",
    "id": "DV-COM-0079",
    "why": "Its star rings with natural vibrations that astronomers can measure; Baloch history lives in song.",
    "status": "research in progress"
   },
   "TOI-150.01": {
    "community": "Nuristani",
+   "region": "South Asia",
    "id": "DV-COM-0671",
    "why": null,
    "status": "research in progress"
   },
   "L 98-59 b": {
    "community": "Akan",
+   "region": "West Africa",
    "id": "DV-COM-0023",
    "why": "A very light planet that was weighed precisely; Akan traders weighed gold with finely made brass weights.",
    "status": "research in progress"
   },
   "L 98-59 c": {
    "community": "Idoma",
+   "region": "West Africa",
    "id": "DV-COM-0356",
    "why": null,
    "status": "research in progress"
   },
   "L 98-59 d": {
    "community": "Belarusian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0106",
    "why": null,
    "status": "research in progress"
   },
   "TOI-270 b": {
    "community": "Georgian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0285",
    "why": "Three planets move around one star; western Georgian polyphony weaves three sung parts.",
    "status": "research in progress"
   },
   "TOI-270 c": {
    "community": "Wajarri",
+   "region": "Oceania",
    "id": "DV-COM-0939",
    "why": null,
    "status": "research in progress"
   },
   "TOI-270 d": {
    "community": "Rai",
+   "region": "South Asia",
    "id": "DV-COM-0738",
    "why": null,
    "status": "research in progress"
   },
   "DS Tuc A b": {
    "community": "Vietnamese",
+   "region": "Southeast Asia",
    "id": "DV-COM-0933",
    "why": null,
    "status": "research in progress"
   },
   "TOI-216.01": {
    "community": "Bassari",
+   "region": "West Africa",
    "id": "DV-ADD-031",
    "why": null,
    "status": "research in progress"
   },
   "TOI-216.02": {
    "community": "Nuer",
+   "region": "East Africa",
    "id": "DV-COM-0668",
    "why": null,
    "status": "research in progress"
   },
   "GJ 357 b": {
    "community": "Hui",
+   "region": "East Asia",
    "id": "DV-COM-0344",
    "why": null,
    "status": "research in progress"
   },
   "HR 858 b": {
    "community": "Buryat",
+   "region": "North and Central Asia",
    "id": "DV-COM-0152",
    "why": null,
    "status": "research in progress"
   },
   "HR 858 c": {
    "community": "Bawm",
+   "region": "South Asia",
    "id": "DV-COM-0102",
    "why": null,
    "status": "research in progress"
   },
   "HR 858 d": {
    "community": "Berom",
+   "region": "West Africa",
    "id": "DV-ADD-032",
    "why": null,
    "status": "research in progress"
   },
   "LP 791-18 b": {
    "community": "Birhor",
+   "region": "South Asia",
    "id": "DV-COM-0125",
    "why": null,
    "status": "research in progress"
   },
   "LP 791-18 c": {
    "community": "Japanese Brazilian (Nikkei)",
+   "region": "South America",
    "id": "DV-COM-0399",
    "why": null,
    "status": "research in progress"
   },
   "LTT 1445 A b": {
    "community": "Punjabi",
+   "region": "South Asia",
    "id": "DV-COM-0730",
    "why": "It belongs to a system of three stars; Har Gobind Khorana helped decode the genetic code, which is written in three-letter words.",
    "status": "research in progress"
   },
   "TOI-125 b": {
    "community": "Lenca",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-119",
    "why": null,
    "status": "research in progress"
   },
   "TOI-125 c": {
    "community": "Edo",
+   "region": "West Africa",
    "id": "DV-COM-0242",
    "why": null,
    "status": "research in progress"
   },
   "TOI-163 b": {
    "community": "Laz",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0505",
    "why": null,
    "status": "research in progress"
   },
   "LTT 9779 b": {
    "community": "Gogo",
+   "region": "East Africa",
    "id": "DV-COM-0297",
    "why": null,
    "status": "research in progress"
   },
   "HD 213885 b": {
    "community": "Nubian",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0667",
    "why": null,
    "status": "research in progress"
   },
   "TOI-813 b": {
    "community": "Chagga",
+   "region": "East Africa",
    "id": "DV-COM-0160",
    "why": null,
    "status": "research in progress"
   },
   "GJ 1252 b": {
    "community": "Fon",
+   "region": "West Africa",
    "id": "DV-COM-0262",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1130 b": {
    "community": "Teochew",
+   "region": "East Asia",
    "id": "DV-COM-0864",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1130 c": {
    "community": "Tuluva",
+   "region": "South Asia",
    "id": "DV-COM-0901",
    "why": null,
    "status": "research in progress"
   },
   "TOI-125 d": {
    "community": "Jewish (Sephardi)",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0408",
    "why": null,
    "status": "research in progress"
   },
   "TOI-132 b": {
    "community": "Iñupiat",
+   "region": "North America",
    "id": "DV-COM-0396",
    "why": null,
    "status": "research in progress"
   },
   "WASP-108 b": {
    "community": "Rapa Nui",
+   "region": "Oceania",
    "id": "DV-COM-0742",
    "why": null,
    "status": "research in progress"
   },
   "L 168-9 b": {
    "community": "Ga",
+   "region": "West Africa",
    "id": "DV-COM-1003",
    "why": null,
    "status": "research in progress"
   },
   "LHS 1815 b": {
    "community": "Dumagat",
+   "region": "Southeast Asia",
    "id": "DV-COM-0236",
    "why": null,
    "status": "research in progress"
   },
   "TOI-677 b": {
    "community": "Bharia",
+   "region": "South Asia",
    "id": "DV-COM-0118",
    "why": null,
    "status": "research in progress"
   },
   "HD 332231 b": {
    "community": "Chuukese",
+   "region": "Oceania",
    "id": "DV-ADD-046",
    "why": null,
    "status": "research in progress"
   },
   "AU Mic b": {
    "community": "Nasa (Páez)",
+   "region": "South America",
    "id": "DV-COM-0694",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1338 b": {
    "community": "Brao",
+   "region": "Southeast Asia",
    "id": "DV-COM-0141",
    "why": null,
    "status": "research in progress"
   },
   "LTT 3780 b": {
    "community": "Zaramo",
+   "region": "East Africa",
    "id": "DV-COM-0995",
    "why": null,
    "status": "research in progress"
   },
   "LTT 3780 c": {
    "community": "Shughni",
+   "region": "North and Central Asia",
    "id": "DV-ADD-180",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1235 b": {
    "community": "Azerbaijani",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0063",
    "why": "It sits between two classes of planet; Lotfi Zadeh built fuzzy logic for things that fall between categories.",
    "status": "research in progress"
   },
   "HIP 65 A b": {
    "community": "Indo-Fijian",
+   "region": "Oceania",
    "id": "DV-COM-0377",
    "why": null,
    "status": "research in progress"
   },
   "HIP 67522 b": {
    "community": "Bunun",
+   "region": "East Asia",
    "id": "DV-ADD-038",
    "why": null,
    "status": "research in progress"
   },
   "NGTS-11 b": {
    "community": "Kwakwaka'wakw",
+   "region": "North America",
    "id": "DV-ADD-112",
    "why": null,
    "status": "research in progress"
   },
   "TOI-849 b": {
    "community": "Warao",
+   "region": "South America",
    "id": "DV-ADD-202",
    "why": null,
    "status": "research in progress"
   },
   "TOI-157 b": {
    "community": "Zhuang",
+   "region": "East Asia",
    "id": "DV-COM-0998",
    "why": null,
    "status": "research in progress"
   },
   "TOI-169 b": {
    "community": "La Chi",
+   "region": "Southeast Asia",
    "id": "DV-COM-0496",
    "why": null,
    "status": "research in progress"
   },
   "HD 86226 c": {
    "community": "Langi",
+   "region": "East Africa",
    "id": "DV-COM-0501",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1728 b": {
    "community": "Beja",
+   "region": "East Africa",
    "id": "DV-COM-0105",
    "why": null,
    "status": "research in progress"
   },
   "WD 1856+534 b": {
    "community": "Kalinago",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-087",
    "why": null,
    "status": "research in progress"
   },
   "TOI-700 b": {
    "community": "Portuguese",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0726",
    "why": null,
    "status": "research in progress"
   },
   "TOI-700 c": {
    "community": "Luhya",
+   "region": "East Africa",
    "id": "DV-COM-0528",
    "why": null,
    "status": "research in progress"
   },
   "TOI-700 d": {
    "community": "Kikuyu (Agĩkũyũ)",
+   "region": "East Africa",
    "id": "DV-COM-0455",
    "why": "TESS's first Earth-size planet in a habitable zone; Wangari Maathai worked to keep our own planet liveable.",
    "status": "research in progress"
   },
   "HD 191939 b": {
    "community": "Abkhaz",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0002",
    "why": "Six known planets circle one star; literary Abkhaz has 58 consonants, one of the richest sound systems of any language.",
    "status": "research in progress"
   },
   "HD 191939 c": {
    "community": "Lisu",
+   "region": "East Asia",
    "id": "DV-COM-0515",
    "why": null,
    "status": "research in progress"
   },
   "HD 191939 d": {
    "community": "Kabardian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0414",
    "why": null,
    "status": "research in progress"
   },
   "TOI-421 b": {
    "community": "Somali",
+   "region": "East Africa",
    "id": "DV-COM-0815",
    "why": "The Webb telescope found its sky clear of haze; Musa Galaal recorded Somali weather lore and astronomy.",
    "status": "research in progress"
   },
   "TOI-421 c": {
    "community": "Miskito",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-140",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1899 b": {
    "community": "Kayah",
+   "region": "Southeast Asia",
    "id": "DV-COM-0441",
    "why": null,
    "status": "research in progress"
   },
   "HD 63433 b": {
    "community": "Pumi",
+   "region": "East Asia",
    "id": "DV-ADD-167",
    "why": null,
    "status": "research in progress"
   },
   "HD 63433 c": {
    "community": "Rennellese",
+   "region": "Oceania",
    "id": "DV-COM-0747",
    "why": null,
    "status": "research in progress"
   },
   "GJ 3473 b": {
    "community": "Afro-Peruvian",
+   "region": "South America",
    "id": "DV-COM-0017",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1266 b": {
    "community": "Puerto Rican",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0728",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1266 c": {
    "community": "Bubi",
+   "region": "Central Africa",
    "id": "DV-ADD-037",
    "why": null,
    "status": "research in progress"
   },
   "TOI-824 b": {
    "community": "Quechua (Runa)",
+   "region": "South America",
    "id": "DV-COM-0736",
    "why": "Its star is close in the sky to Alpha Centauri, one of the eyes of Yaqana, the dark-cloud llama of Andean astronomy.",
    "status": "research in progress"
   },
   "TOI-763 b": {
    "community": "Niuean",
+   "region": "Oceania",
    "id": "DV-COM-0661",
    "why": null,
    "status": "research in progress"
   },
   "TOI-763 c": {
    "community": "Konkani",
+   "region": "South Asia",
    "id": "DV-COM-0469",
    "why": null,
    "status": "research in progress"
   },
   "TOI-837 b": {
    "community": "Sihanaka",
+   "region": "Southern Africa",
    "id": "DV-COM-0806",
    "why": null,
    "status": "research in progress"
   },
   "TOI-905 b": {
    "community": "Dinka",
+   "region": "East Africa",
    "id": "DV-COM-0226",
    "why": null,
    "status": "research in progress"
   },
   "TOI-481 b": {
    "community": "Bakhtiari",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0073",
    "why": null,
    "status": "research in progress"
   },
   "TOI-564 b": {
    "community": "Oirats",
+   "region": "North and Central Asia",
    "id": "DV-COM-0680",
    "why": null,
    "status": "research in progress"
   },
   "TOI-892 b": {
    "community": "Sakalava",
+   "region": "Southern Africa",
    "id": "DV-COM-0763",
    "why": null,
    "status": "research in progress"
   },
   "LP 714-47 b": {
    "community": "Macedonian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0534",
    "why": null,
    "status": "research in progress"
   },
   "TIC 237913194 b": {
    "community": "Amis",
+   "region": "East Asia",
    "id": "DV-COM-0032",
    "why": null,
    "status": "research in progress"
   },
   "TOI-540 b": {
    "community": "Co Ho",
+   "region": "Southeast Asia",
    "id": "DV-COM-0196",
    "why": null,
    "status": "research in progress"
   },
   "TOI-776 b": {
    "community": "French Canadian",
+   "region": "North America",
    "id": "DV-COM-0266",
    "why": null,
    "status": "research in progress"
   },
   "TOI-776 c": {
    "community": "Yurok",
+   "region": "North America",
    "id": "DV-COM-0992",
    "why": null,
    "status": "research in progress"
   },
   "TOI-836.01": {
    "community": "Brokpa",
+   "region": "South Asia",
    "id": "DV-COM-0145",
    "why": null,
    "status": "research in progress"
   },
   "TOI-237 b": {
    "community": "Limbu",
+   "region": "South Asia",
    "id": "DV-COM-0513",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1774.01": {
    "community": "Iraqi Arab",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0383",
    "why": null,
    "status": "research in progress"
   },
   "TOI-122 b": {
    "community": "Chuvash",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0194",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1233.01": {
    "community": "Yao",
+   "region": "East Africa",
    "id": "DV-COM-0979",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1203.01": {
    "community": "Tho",
+   "region": "Southeast Asia",
    "id": "DV-COM-0870",
    "why": null,
    "status": "research in progress"
   },
   "TOI-469.01": {
    "community": "Scottish",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0781",
    "why": null,
    "status": "research in progress"
   },
   "TOI-682.01": {
    "community": "Shangaan",
+   "region": "Southern Africa",
    "id": "DV-COM-0794",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1054.01": {
    "community": "Nara",
+   "region": "East Africa",
    "id": "DV-COM-0642",
    "why": null,
    "status": "research in progress"
   },
   "TOI-251 b": {
    "community": "Gurung",
+   "region": "South Asia",
    "id": "DV-COM-0313",
    "why": null,
    "status": "research in progress"
   },
   "TOI-261.01": {
    "community": "Garasia",
+   "region": "South Asia",
    "id": "DV-COM-0280",
    "why": null,
    "status": "research in progress"
   },
   "TOI-261.02": {
    "community": "Vedda",
+   "region": "South Asia",
    "id": "DV-COM-0930",
    "why": null,
    "status": "research in progress"
   },
   "TOI-519 b": {
    "community": "Ye'kwana",
+   "region": "South America",
    "id": "DV-ADD-208",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1230.01": {
    "community": "Egyptian",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0243",
    "why": null,
    "status": "research in progress"
   },
   "TOI-942 b": {
    "community": "Chin",
+   "region": "Southeast Asia",
    "id": "DV-COM-0174",
    "why": null,
    "status": "research in progress"
   },
   "TOI-942 c": {
    "community": "Yemeni",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0983",
    "why": null,
    "status": "research in progress"
   },
   "HD 108236 b": {
    "community": "Hausa",
+   "region": "West Africa",
    "id": "DV-COM-0328",
    "why": "Five planets belong to one star; in Abubakar Imam's Magana Jari Ce, many tales are told by one parrot.",
    "status": "research in progress"
   },
   "HD 108236 c": {
    "community": "Wakhi",
+   "region": "North and Central Asia",
    "id": "DV-ADD-200",
    "why": null,
    "status": "research in progress"
   },
   "HD 108236 e": {
    "community": "Salar",
+   "region": "East Asia",
    "id": "DV-COM-0764",
    "why": null,
    "status": "research in progress"
   },
   "TOI-451 b": {
    "community": "Baiga",
+   "region": "South Asia",
    "id": "DV-COM-0069",
    "why": null,
    "status": "research in progress"
   },
   "TOI-451 c": {
    "community": "Burgher",
+   "region": "South Asia",
    "id": "DV-COM-0151",
    "why": null,
    "status": "research in progress"
   },
   "TOI-451 d": {
    "community": "Chaoui",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0164",
    "why": null,
    "status": "research in progress"
   },
   "TOI-954 b": {
    "community": "Danish",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0216",
    "why": null,
    "status": "research in progress"
   },
   "HD 183579 b": {
    "community": "Avar",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0060",
    "why": null,
    "status": "research in progress"
   },
   "TOI-561 b": {
    "community": "Luo",
+   "region": "East Africa",
    "id": "DV-COM-0530",
    "why": "Its star is about twice as old as the Sun; the Luo historian Bethwell Ogot devoted his life to Africa's deep past.",
    "status": "research in progress"
   },
   "TOI-561 c": {
    "community": "Kohistani",
+   "region": "South Asia",
    "id": "DV-COM-0463",
    "why": null,
    "status": "research in progress"
   },
   "HD 5278 b": {
    "community": "Manchu",
+   "region": "East Asia",
    "id": "DV-COM-0557",
    "why": null,
    "status": "research in progress"
   },
   "TOI-257 b": {
    "community": "Kurdish",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0490",
    "why": "Astronomers learned its story by measuring its star's vibrations; Kurdish history has been carried by the voices of dengbêj singers.",
    "status": "research in progress"
   },
   "HD 110082 b": {
    "community": "Omani",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-301",
    "why": null,
    "status": "research in progress"
   },
   "HD 110113 b": {
    "community": "Brahui",
+   "region": "South Asia",
    "id": "DV-COM-0140",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1478 b": {
    "community": "Lebu",
+   "region": "West Africa",
    "id": "DV-ADD-117",
    "why": null,
    "status": "research in progress"
   },
   "TOI-628 b": {
    "community": "Marind",
+   "region": "Oceania",
    "id": "DV-COM-0574",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1333 b": {
    "community": "Saudi",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0779",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1601 b": {
    "community": "Bobo",
+   "region": "West Africa",
    "id": "DV-COM-0132",
    "why": null,
    "status": "research in progress"
   },
   "TOI-640 b": {
    "community": "Itza",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0395",
    "why": null,
    "status": "research in progress"
   },
   "AU Mic c": {
    "community": "Puyuma",
+   "region": "East Asia",
    "id": "DV-COM-0732",
    "why": null,
    "status": "research in progress"
   },
   "LHS 1478 b": {
    "community": "Sasak",
+   "region": "Southeast Asia",
    "id": "DV-COM-0778",
    "why": null,
    "status": "research in progress"
   },
   "TOI-178 b": {
    "community": "Marshallese",
+   "region": "Oceania",
    "id": "DV-ADD-131",
    "why": null,
    "status": "research in progress"
   },
   "TOI-178 c": {
    "community": "Arapaho",
+   "region": "North America",
    "id": "DV-COM-0047",
    "why": null,
    "status": "research in progress"
   },
   "TOI-178 d": {
    "community": "Tamil",
+   "region": "South Asia",
    "id": "DV-COM-0848",
    "why": "Its planets keep a whole-number rhythm; Srinivasa Ramanujan found hidden patterns in whole numbers.",
    "status": "research in progress"
   },
   "TOI-178 e": {
    "community": "Hehe",
+   "region": "East Africa",
    "id": "DV-COM-0332",
    "why": null,
    "status": "research in progress"
   },
   "TOI-178 g": {
    "community": "Gnawa",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0296",
    "why": null,
    "status": "research in progress"
   },
   "TOI-201 b": {
    "community": "Tharu",
+   "region": "South Asia",
    "id": "DV-COM-0869",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1685 b": {
    "community": "Uyghur",
+   "region": "East Asia",
    "id": "DV-COM-0923",
    "why": "The Webb telescope followed it around its whole orbit; Mahmud al-Kashgari made the first known map of the Turkic-speaking lands.",
    "status": "research in progress"
   },
   "TOI-269 b": {
    "community": "Tlingit",
+   "region": "North America",
    "id": "DV-ADD-191",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1634 b": {
    "community": "Sámi",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0766",
    "why": "Its star is in Perseus, which forms part of Sarvvis, the great reindeer of the Sámi sky.",
    "status": "research in progress"
   },
   "TOI-2076 b": {
    "community": "Ovambo",
+   "region": "Southern Africa",
    "id": "DV-COM-0691",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2076 c": {
    "community": "Tibetan",
+   "region": "East Asia",
    "id": "DV-COM-0871",
    "why": "Its year was found by working through eleven possible answers; Tibetan astronomy has long calculated calendars and eclipses.",
    "status": "research in progress"
   },
   "TOI-2076 d": {
    "community": "Krahn",
+   "region": "West Africa",
    "id": "DV-COM-0479",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1807 b": {
    "community": "Tokelauan",
+   "region": "Oceania",
    "id": "DV-COM-0881",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1260 b": {
    "community": "Banyankole",
+   "region": "East Africa",
    "id": "DV-COM-0088",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1260 c": {
    "community": "Ewe",
+   "region": "West Africa",
    "id": "DV-COM-0253",
    "why": null,
    "status": "research in progress"
   },
   "TOI-220 b": {
    "community": "Zapotec",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0994",
    "why": null,
    "status": "research in progress"
   },
   "HD 152843 b": {
    "community": "Djab Wurrung",
+   "region": "Oceania",
    "id": "DV-COM-0227",
    "why": null,
    "status": "research in progress"
   },
   "HD 152843 c": {
    "community": "Aymara",
+   "region": "South America",
    "id": "DV-COM-0061",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1444 b": {
    "community": "Kuuk Thaayorre",
+   "region": "Oceania",
    "id": "DV-COM-0493",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1231 b": {
    "community": "Acehnese",
+   "region": "Southeast Asia",
    "id": "DV-COM-0004",
    "why": "Its star is in Vela, the Sails; Aceh was a sea power.",
    "status": "research in progress"
   },
   "TOI-674 b": {
    "community": "Yazgulyami",
+   "region": "North and Central Asia",
    "id": "DV-COM-0981",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2406 b": {
    "community": "Jukun",
+   "region": "West Africa",
    "id": "DV-ADD-082",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1062 b": {
    "community": "Yukaghir",
+   "region": "North and Central Asia",
    "id": "DV-ADD-212",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1298 b": {
    "community": "Spanish",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0822",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1296 b": {
    "community": "Pangasinan",
+   "region": "Southeast Asia",
    "id": "DV-COM-0703",
    "why": null,
    "status": "research in progress"
   },
   "TOI-431 b": {
    "community": "Totonac",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0889",
    "why": null,
    "status": "research in progress"
   },
   "TOI-431 d": {
    "community": "Nganyaywana",
+   "region": "Oceania",
    "id": "DV-COM-0656",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1278 b": {
    "community": "Achomawi",
+   "region": "North America",
    "id": "DV-COM-0006",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1749 b": {
    "community": "Phouthay",
+   "region": "Southeast Asia",
    "id": "DV-COM-0717",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1749 c": {
    "community": "Armenian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0050",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1749 d": {
    "community": "Ngai",
+   "region": "Southeast Asia",
    "id": "DV-COM-0653",
    "why": null,
    "status": "research in progress"
   },
   "TOI-532 b": {
    "community": "Huli",
+   "region": "Oceania",
    "id": "DV-COM-0347",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3362 b": {
    "community": "Baining",
+   "region": "Oceania",
    "id": "DV-COM-0070",
    "why": null,
    "status": "research in progress"
   },
   "HD 63935 b": {
    "community": "Cabécar",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0153",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1259 A b": {
    "community": "Merina",
+   "region": "Southern Africa",
    "id": "DV-COM-0594",
    "why": null,
    "status": "research in progress"
   },
   "GJ 367 b": {
    "community": "Mehinako",
+   "region": "South America",
    "id": "DV-COM-0589",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1201 b": {
    "community": "Ingush",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0380",
    "why": null,
    "status": "research in progress"
   },
   "HIP 97166 b": {
    "community": "Abazin",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0001",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1431 b": {
    "community": "Sinhalese",
+   "region": "South Asia",
    "id": "DV-COM-0809",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2202 b": {
    "community": "Afar",
+   "region": "East Africa",
    "id": "DV-COM-0009",
    "why": "Changes in its timing carry news of a second planet; the Afar share news across the desert through dagu.",
    "status": "research in progress"
   },
   "TIC 172900988 b": {
    "community": "Q'eqchi'",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-170",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2109 b": {
    "community": "Bengali",
+   "region": "South Asia",
    "id": "DV-COM-0110",
    "why": "One of the hottest planets known; Meghnad Saha explained how heat changes atoms, which lets us read the temperature of stars.",
    "status": "research in progress"
   },
   "TOI-2257 b": {
    "community": "Italian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0387",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1789 b": {
    "community": "Gujarati",
+   "region": "South Asia",
    "id": "DV-COM-0309",
    "why": "Discovered by the Physical Research Laboratory in Ahmedabad, which Vikram Sarabhai helped to found.",
    "status": "research in progress"
   },
   "TOI-559 b": {
    "community": "Dogra",
+   "region": "South Asia",
    "id": "DV-COM-0230",
    "why": null,
    "status": "research in progress"
   },
   "TOI-558 b": {
    "community": "Susu",
+   "region": "West Africa",
    "id": "DV-COM-0832",
    "why": null,
    "status": "research in progress"
   },
   "TIC 257060897 b": {
    "community": "Lega",
+   "region": "Central Africa",
    "id": "DV-COM-0508",
    "why": null,
    "status": "research in progress"
   },
   "HD 207897 b": {
    "community": "Qiang",
+   "region": "East Asia",
    "id": "DV-COM-0734",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2427 b": {
    "community": "Norwegian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0664",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1693 b": {
    "community": "Gonja",
+   "region": "West Africa",
    "id": "DV-COM-1006",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1411 b": {
    "community": "Nêhiyawak (Cree)",
+   "region": "North America",
    "id": "DV-ADD-156",
    "why": null,
    "status": "research in progress"
   },
   "TOI-544 b": {
    "community": "Javanese",
+   "region": "Southeast Asia",
    "id": "DV-COM-0404",
    "why": "Its star is beside Orion's Belt; Javanese farmers know Orion as Lintang Waluku, the plough that marks the rice season.",
    "status": "research in progress"
   },
   "TOI-1442 b": {
    "community": "Jewish (Mizrahi)",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0407",
    "why": null,
    "status": "research in progress"
   },
   "TOI-833 b": {
    "community": "Zaghawa",
+   "region": "Central Africa",
    "id": "DV-COM-0993",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2285 b": {
    "community": "Sukuma",
+   "region": "East Africa",
    "id": "DV-COM-0828",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1860 b": {
    "community": "Bunak",
+   "region": "Southeast Asia",
    "id": "DV-COM-0149",
    "why": null,
    "status": "research in progress"
   },
   "TOI-500 b": {
    "community": "Akie",
+   "region": "East Africa",
    "id": "DV-COM-0026",
    "why": null,
    "status": "research in progress"
   },
   "TOI-206 b": {
    "community": "Telugu",
+   "region": "South Asia",
    "id": "DV-COM-0860",
    "why": "Confirmed by showing that a false signal was very unlikely; C. R. Rao was one of the great builders of modern statistics.",
    "status": "research in progress"
   },
   "TOI-2445 b": {
    "community": "Soninke",
+   "region": "West Africa",
    "id": "DV-COM-0817",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2411 b": {
    "community": "Darkinjung",
+   "region": "Oceania",
    "id": "DV-COM-0220",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1075 b": {
    "community": "Chechen",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0166",
    "why": "A heavy planet for its size; Chechen builders raised stone towers that still stand.",
    "status": "research in progress"
   },
   "TOI-1238 b": {
    "community": "Melanau",
+   "region": "Southeast Asia",
    "id": "DV-ADD-136",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1238 c": {
    "community": "Banyoro",
+   "region": "East Africa",
    "id": "DV-COM-0089",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2260 b": {
    "community": "Serer",
+   "region": "West Africa",
    "id": "DV-COM-0790",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1268 b": {
    "community": "Kashmiri",
+   "region": "South Asia",
    "id": "DV-COM-0434",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2180 b": {
    "community": "Fulani (Fulɓe)",
+   "region": "West Africa",
    "id": "DV-COM-0271",
    "why": "It travels a wide path, taking 261 days for one orbit; Fulɓe communities span the Sahel and West Africa.",
    "status": "research in progress"
   },
   "TOI-1842 b": {
    "community": "Marquesan",
+   "region": "Oceania",
    "id": "DV-COM-0578",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2184 b": {
    "community": "Hutu",
+   "region": "East Africa",
    "id": "DV-COM-0350",
    "why": null,
    "status": "research in progress"
   },
   "GJ 3929 b": {
    "community": "Basotho",
+   "region": "Southern Africa",
    "id": "DV-COM-0818",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1064 b": {
    "community": "Xibe",
+   "region": "East Asia",
    "id": "DV-COM-0967",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1064 c": {
    "community": "Chatino",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0165",
    "why": null,
    "status": "research in progress"
   },
   "TOI-530 b": {
    "community": "Maltese",
+   "region": "Europe and the Caucasus",
    "id": "DV-ADD-125",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2669 b": {
    "community": "Deori",
+   "region": "South Asia",
    "id": "DV-COM-0223",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2337 b": {
    "community": "Dariganga",
+   "region": "North and Central Asia",
    "id": "DV-COM-0219",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4329 b": {
    "community": "Dangme",
+   "region": "West Africa",
    "id": "DV-COM-1004",
    "why": null,
    "status": "research in progress"
   },
   "LTT 1445 A c": {
    "community": "Gola",
+   "region": "West Africa",
    "id": "DV-COM-0298",
    "why": null,
    "status": "research in progress"
   },
   "LHS 1678 b": {
    "community": "Antaisaka",
+   "region": "Southern Africa",
    "id": "DV-COM-0040",
    "why": null,
    "status": "research in progress"
   },
   "LHS 1678 c": {
    "community": "Shor",
+   "region": "North and Central Asia",
    "id": "DV-ADD-178",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1759 b": {
    "community": "Khmer Krom",
+   "region": "Southeast Asia",
    "id": "DV-COM-0451",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1227 b": {
    "community": "Basque",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0097",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1670 b": {
    "community": "Tongva",
+   "region": "North America",
    "id": "DV-COM-0885",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1670 c": {
    "community": "Temne",
+   "region": "West Africa",
    "id": "DV-COM-0863",
    "why": null,
    "status": "research in progress"
   },
   "TOI-620 b": {
    "community": "Sunuwar",
+   "region": "South Asia",
    "id": "DV-COM-0830",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2136 b": {
    "community": "Mbya Guarani",
+   "region": "South America",
    "id": "DV-COM-0588",
    "why": null,
    "status": "research in progress"
   },
   "HIP 94235 b": {
    "community": "Chakma",
+   "region": "South Asia",
    "id": "DV-COM-0161",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1696 b": {
    "community": "Sara",
+   "region": "Central Africa",
    "id": "DV-COM-0774",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1246 b": {
    "community": "Malay",
+   "region": "Southeast Asia",
    "id": "DV-COM-0549",
    "why": "Four planets share one star; the best-known form of the pantun has four lines.",
    "status": "research in progress"
   },
   "TOI-1246 c": {
    "community": "Toposa",
+   "region": "East Africa",
    "id": "DV-COM-0886",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1246 d": {
    "community": "Albanian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0028",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1246 e": {
    "community": "Songhai",
+   "region": "West Africa",
    "id": "DV-COM-0816",
    "why": null,
    "status": "research in progress"
   },
   "WASP-132 c": {
    "community": "Yakoma",
+   "region": "Central Africa",
    "id": "DV-COM-0974",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1516 b": {
    "community": "Kayapó",
+   "region": "South America",
    "id": "DV-COM-0442",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2046 b": {
    "community": "Hadiya",
+   "region": "East Africa",
    "id": "DV-COM-0319",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1181 b": {
    "community": "Daur",
+   "region": "East Asia",
    "id": "DV-ADD-054",
    "why": null,
    "status": "research in progress"
   },
   "HD 260655 b": {
    "community": "Shilluk / Chollo",
+   "region": "East Africa",
    "id": "DV-COM-1035",
    "why": null,
    "status": "research in progress"
   },
   "HD 260655 c": {
    "community": "Dutch",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0239",
    "why": null,
    "status": "research in progress"
   },
   "HD 73583 b": {
    "community": "Khanty",
+   "region": "North and Central Asia",
    "id": "DV-ADD-099",
    "why": null,
    "status": "research in progress"
   },
   "HD 73583 c": {
    "community": "A'i Cofán",
+   "region": "South America",
    "id": "DV-ADD-002",
    "why": null,
    "status": "research in progress"
   },
   "TOI-712 b": {
    "community": "Tarok",
+   "region": "West Africa",
    "id": "DV-COM-0853",
    "why": null,
    "status": "research in progress"
   },
   "TOI-712 c": {
    "community": "Mandjia",
+   "region": "Central Africa",
    "id": "DV-COM-0562",
    "why": null,
    "status": "research in progress"
   },
   "TOI-712 d": {
    "community": "Bakonzo",
+   "region": "East Africa",
    "id": "DV-ADD-026",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3714 b": {
    "community": "Tu",
+   "region": "East Asia",
    "id": "DV-COM-0898",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3629 b": {
    "community": "Himba",
+   "region": "Southern Africa",
    "id": "DV-ADD-070",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3693 b": {
    "community": "Bamileke",
+   "region": "Central Africa",
    "id": "DV-COM-0082",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3331 A b": {
    "community": "Kalapalo",
+   "region": "South America",
    "id": "DV-COM-0421",
    "why": null,
    "status": "research in progress"
   },
   "HD 56414 b": {
    "community": "Songye",
+   "region": "Central Africa",
    "id": "DV-ADD-182",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1107 b": {
    "community": "Poqomchi'",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0725",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2421 b": {
    "community": "Lo Lo",
+   "region": "Southeast Asia",
    "id": "DV-COM-0517",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4137 b": {
    "community": "Jarawa",
+   "region": "South Asia",
    "id": "DV-COM-0402",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2193 A b": {
    "community": "Maguindanao",
+   "region": "Southeast Asia",
    "id": "DV-COM-0538",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2236 b": {
    "community": "Yup'ik",
+   "region": "North America",
    "id": "DV-ADD-213",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2570 b": {
    "community": "Taungurung",
+   "region": "Oceania",
    "id": "DV-COM-0855",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2207 b": {
    "community": "Yugur",
+   "region": "East Asia",
    "id": "DV-ADD-211",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2567 b": {
    "community": "Grebo",
+   "region": "West Africa",
    "id": "DV-COM-0302",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3540 A b": {
    "community": "Chuj",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0193",
    "why": null,
    "status": "research in progress"
   },
   "GJ 3090 b": {
    "community": "Efik",
+   "region": "West Africa",
    "id": "DV-COM-1016",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1452 b": {
    "community": "Sindhi",
+   "region": "South Asia",
    "id": "DV-COM-0808",
    "why": "A candidate ocean world; Sindh takes its name from the river Sindhu, the Indus.",
    "status": "research in progress"
   },
   "HD 23472 d": {
    "community": "Makong",
+   "region": "Southeast Asia",
    "id": "DV-COM-0545",
    "why": null,
    "status": "research in progress"
   },
   "HD 23472 e": {
    "community": "Swazi (Emaswati)",
+   "region": "Southern Africa",
    "id": "DV-COM-0834",
    "why": null,
    "status": "research in progress"
   },
   "HD 23472 f": {
    "community": "Samburu",
+   "region": "East Africa",
    "id": "DV-COM-0765",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2048 b": {
    "community": "Welsh",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0947",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1272 b": {
    "community": "Gadaba",
+   "region": "South Asia",
    "id": "DV-COM-0275",
    "why": null,
    "status": "research in progress"
   },
   "HD 28109 b": {
    "community": "Maleku",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0553",
    "why": null,
    "status": "research in progress"
   },
   "HD 28109 c": {
    "community": "Nuba",
+   "region": "East Africa",
    "id": "DV-COM-0666",
    "why": null,
    "status": "research in progress"
   },
   "HD 28109 d": {
    "community": "Zaza",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0997",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3757 b": {
    "community": "Tsou",
+   "region": "East Asia",
    "id": "DV-COM-0896",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1468 b": {
    "community": "Yimkhiung",
+   "region": "South Asia",
    "id": "DV-COM-0986",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1468 c": {
    "community": "Polish",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0721",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2081 b": {
    "community": "Kamoro",
+   "region": "Oceania",
    "id": "DV-COM-0425",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4479 b": {
    "community": "Ixil",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-079",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1710 b": {
    "community": "Ganda / Baganda",
+   "region": "East Africa",
    "id": "DV-COM-1042",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2196 b": {
    "community": "Even",
+   "region": "North and Central Asia",
    "id": "DV-ADD-057",
    "why": null,
    "status": "research in progress"
   },
   "NGTS-20 b": {
    "community": "Afro-Venezuelan",
+   "region": "South America",
    "id": "DV-COM-0018",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5153 b": {
    "community": "Guajajara",
+   "region": "South America",
    "id": "DV-ADD-064",
    "why": null,
    "status": "research in progress"
   },
   "LP 890-9 b": {
    "community": "Tinguian",
+   "region": "Southeast Asia",
    "id": "DV-COM-0877",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3884 b": {
    "community": "Cheyenne",
+   "region": "North America",
    "id": "DV-ADD-042",
    "why": null,
    "status": "research in progress"
   },
   "HD 93963 A b": {
    "community": "Pomak",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0723",
    "why": null,
    "status": "research in progress"
   },
   "HD 93963 A c": {
    "community": "Samaritan",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-310",
    "why": null,
    "status": "research in progress"
   },
   "HD 114082 b": {
    "community": "Yoeme (Yaqui)",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-209",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2545 b": {
    "community": "Madurese",
+   "region": "Southeast Asia",
    "id": "DV-COM-0536",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5398 b": {
    "community": "Jewish (Ashkenazi)",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0406",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1422 b": {
    "community": "Banda",
+   "region": "Central Africa",
    "id": "DV-COM-0083",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5174 b": {
    "community": "Kurukh",
+   "region": "South Asia",
    "id": "DV-COM-0491",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2158 b": {
    "community": "Ndau",
+   "region": "Southern Africa",
    "id": "DV-ADD-147",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1820 b": {
    "community": "Cebuano",
+   "region": "Southeast Asia",
    "id": "DV-COM-0159",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5238 b": {
    "community": "Mazahua",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0584",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2025 b": {
    "community": "Ede",
+   "region": "Southeast Asia",
    "id": "DV-COM-0241",
    "why": null,
    "status": "research in progress"
   },
   "TOI-411 b": {
    "community": "Guarani-Kaiowá",
+   "region": "South America",
    "id": "DV-ADD-314",
    "why": null,
    "status": "research in progress"
   },
   "TOI-411 c": {
    "community": "Dakota",
+   "region": "North America",
    "id": "DV-ADD-052",
    "why": null,
    "status": "research in progress"
   },
   "HD 20329 b": {
    "community": "German",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0286",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5542 b": {
    "community": "Bamum",
+   "region": "Central Africa",
    "id": "DV-ADD-029",
    "why": null,
    "status": "research in progress"
   },
   "TOI-969 b": {
    "community": "Afro-Colombian",
+   "region": "South America",
    "id": "DV-COM-0013",
    "why": null,
    "status": "research in progress"
   },
   "TOI-700 e": {
    "community": "Mahra",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0539",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1695 b": {
    "community": "Madia",
+   "region": "South Asia",
    "id": "DV-COM-0535",
    "why": null,
    "status": "research in progress"
   },
   "TOI-277 b": {
    "community": "Tebu",
+   "region": "Central Africa",
    "id": "DV-COM-0858",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1260 d": {
    "community": "Tiv",
+   "region": "West Africa",
    "id": "DV-COM-0878",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1136 b": {
    "community": "Yaghan",
+   "region": "South America",
    "id": "DV-COM-0971",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1136 c": {
    "community": "Kewa",
+   "region": "Oceania",
    "id": "DV-COM-0447",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1136 d": {
    "community": "Tigrinya",
+   "region": "East Africa",
    "id": "DV-COM-0874",
    "why": "Six planets move in an ordered chain; the Geʽez script sets each consonant in an ordered row of vowel forms.",
    "status": "research in progress"
   },
   "TOI-1136 e": {
    "community": "Khmer",
+   "region": "Southeast Asia",
    "id": "DV-COM-0450",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1136 f": {
    "community": "Haya",
+   "region": "East Africa",
    "id": "DV-COM-0330",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1136 g": {
    "community": "Benadiri",
+   "region": "East Africa",
    "id": "DV-COM-0108",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1288 b": {
    "community": "Adja",
+   "region": "West Africa",
    "id": "DV-COM-0008",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1694 b": {
    "community": "Garo",
+   "region": "South Asia",
    "id": "DV-COM-0282",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4582 b": {
    "community": "Tay",
+   "region": "Southeast Asia",
    "id": "DV-COM-0857",
    "why": null,
    "status": "research in progress"
   },
   "TOI-244 b": {
    "community": "Ho",
+   "region": "South Asia",
    "id": "DV-COM-0342",
    "why": null,
    "status": "research in progress"
   },
   "TOI-198 b": {
    "community": "Mangbetu",
+   "region": "Central Africa",
    "id": "DV-COM-0564",
    "why": null,
    "status": "research in progress"
   },
   "TOI-262 b": {
    "community": "Amuzgo",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0033",
    "why": null,
    "status": "research in progress"
   },
   "TOI-444 b": {
    "community": "Beti",
+   "region": "Central Africa",
    "id": "DV-COM-0115",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4342 b": {
    "community": "Mon",
+   "region": "Southeast Asia",
    "id": "DV-COM-0613",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4342 c": {
    "community": "Croatian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0208",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3235 b": {
    "community": "Inuit",
+   "region": "North America",
    "id": "DV-COM-0382",
    "why": null,
    "status": "research in progress"
   },
   "HD 109833 b": {
    "community": "Mam",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-126",
    "why": null,
    "status": "research in progress"
   },
   "HD 109833 c": {
    "community": "Tagalog",
+   "region": "Southeast Asia",
    "id": "DV-COM-0840",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5205 b": {
    "community": "Onondaga",
+   "region": "North America",
    "id": "DV-COM-0682",
    "why": null,
    "status": "research in progress"
   },
   "TOI-470 b": {
    "community": "Bashkir",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0095",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4463 A b": {
    "community": "Dongxiang",
+   "region": "East Asia",
    "id": "DV-COM-0233",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4145 A b": {
    "community": "Mandinka",
+   "region": "West Africa",
    "id": "DV-COM-0561",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2364 b": {
    "community": "Chimbu",
+   "region": "Oceania",
    "id": "DV-COM-0173",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3364 b": {
    "community": "Ngāti Whātua",
+   "region": "Oceania",
    "id": "DV-COM-0660",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4087 b": {
    "community": "Kalinga",
+   "region": "Southeast Asia",
    "id": "DV-COM-0423",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2818 b": {
    "community": "Onödowáʼga꞉ (Seneca)",
+   "region": "North America",
    "id": "DV-ADD-158",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4791 b": {
    "community": "Kulina",
+   "region": "South America",
    "id": "DV-COM-0486",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4562 b": {
    "community": "Breton",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0144",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2796 b": {
    "community": "Maasai",
+   "region": "East Africa",
    "id": "DV-COM-0533",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2587 A b": {
    "community": "Kannadiga",
+   "region": "South Asia",
    "id": "DV-COM-0428",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3023 b": {
    "community": "Cora",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0202",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3688 A b": {
    "community": "Venda",
+   "region": "Southern Africa",
    "id": "DV-COM-0931",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1937 A b": {
    "community": "Bakiga",
+   "region": "East Africa",
    "id": "DV-COM-0074",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3807 b": {
    "community": "Huilliche",
+   "region": "South America",
    "id": "DV-COM-0346",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2842 b": {
    "community": "Gwich'in",
+   "region": "North America",
    "id": "DV-ADD-065",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3912 b": {
    "community": "Serbian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0789",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2803 A b": {
    "community": "Makuna",
+   "region": "South America",
    "id": "DV-COM-0547",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3976 A b": {
    "community": "Nama",
+   "region": "Southern Africa",
    "id": "DV-COM-0641",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3819 b": {
    "community": "Bonan",
+   "region": "East Asia",
    "id": "DV-COM-0134",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2583 A b": {
    "community": "Tikuna",
+   "region": "South America",
    "id": "DV-COM-0876",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2977 b": {
    "community": "Bats",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0101",
    "why": null,
    "status": "research in progress"
   },
   "TOI-836 b": {
    "community": "Hiligaynon",
+   "region": "Southeast Asia",
    "id": "DV-COM-0335",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2096 b": {
    "community": "Macushi",
+   "region": "South America",
    "id": "DV-ADD-123",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2096 c": {
    "community": "Q'anjob'al",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-169",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4603 b": {
    "community": "Maithil",
+   "region": "South Asia",
    "id": "DV-COM-0540",
    "why": null,
    "status": "research in progress"
   },
   "TIC 279401253 b": {
    "community": "Vezo",
+   "region": "Southern Africa",
    "id": "DV-COM-0932",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2525 b": {
    "community": "Alak",
+   "region": "Southeast Asia",
    "id": "DV-COM-0027",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2525 c": {
    "community": "Lomwe",
+   "region": "Southern Africa",
    "id": "DV-COM-0520",
    "why": null,
    "status": "research in progress"
   },
   "HD 207496 b": {
    "community": "Klamath",
+   "region": "North America",
    "id": "DV-COM-0462",
    "why": null,
    "status": "research in progress"
   },
   "TOI-181 b": {
    "community": "Unangax̂ (Aleut)",
+   "region": "North America",
    "id": "DV-ADD-198",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1811 b": {
    "community": "Cham",
+   "region": "Southeast Asia",
    "id": "DV-COM-0162",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1221 b": {
    "community": "Hajong",
+   "region": "South Asia",
    "id": "DV-COM-0323",
    "why": null,
    "status": "research in progress"
   },
   "TOI-778 b": {
    "community": "Ket",
+   "region": "North and Central Asia",
    "id": "DV-ADD-097",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2145 b": {
    "community": "Mende",
+   "region": "West Africa",
    "id": "DV-COM-0592",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2497 b": {
    "community": "Kokang",
+   "region": "Southeast Asia",
    "id": "DV-COM-0464",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2154 b": {
    "community": "Rotuman",
+   "region": "Oceania",
    "id": "DV-COM-0752",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2152 A b": {
    "community": "Saho",
+   "region": "East Africa",
    "id": "DV-COM-0761",
    "why": null,
    "status": "research in progress"
   },
   "HD 22946 d": {
    "community": "Paiwan",
+   "region": "East Asia",
    "id": "DV-ADD-161",
    "why": null,
    "status": "research in progress"
   },
   "TOI-733 b": {
    "community": "Li",
+   "region": "East Asia",
    "id": "DV-COM-0511",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5678 b": {
    "community": "Magar",
+   "region": "South Asia",
    "id": "DV-COM-0537",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2589 b": {
    "community": "Rakhine",
+   "region": "Southeast Asia",
    "id": "DV-COM-0740",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4406 b": {
    "community": "Amhara",
+   "region": "East Africa",
    "id": "DV-COM-0031",
    "why": "It circles its star in 30.1 days; twelve months of the Ethiopian calendar have 30 days each.",
    "status": "research in progress"
   },
   "TOI-2338 b": {
    "community": "Pear",
+   "region": "Southeast Asia",
    "id": "DV-COM-0712",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4127 b": {
    "community": "Paniya",
+   "region": "South Asia",
    "id": "DV-COM-0704",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2194 b": {
    "community": "Yokuts",
+   "region": "North America",
    "id": "DV-COM-0988",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2443 b": {
    "community": "Cherokee",
+   "region": "North America",
    "id": "DV-COM-0168",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2459 b": {
    "community": "Limba",
+   "region": "West Africa",
    "id": "DV-COM-0512",
    "why": null,
    "status": "research in progress"
   },
   "HD 18599 b": {
    "community": "Cape Verdean",
+   "region": "West Africa",
    "id": "DV-COM-0155",
    "why": null,
    "status": "research in progress"
   },
   "TOI-139 b": {
    "community": "Wolof",
+   "region": "West Africa",
    "id": "DV-COM-0964",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1470 b": {
    "community": "Franco-Mauritian",
+   "region": "Southern Africa",
    "id": "DV-COM-0264",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1470 c": {
    "community": "Ayuuk (Mixe)",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-023",
    "why": null,
    "status": "research in progress"
   },
   "TOI-784 b": {
    "community": "Nanai",
+   "region": "North and Central Asia",
    "id": "DV-ADD-145",
    "why": null,
    "status": "research in progress"
   },
   "TOI-913 b": {
    "community": "Arhuaco",
+   "region": "South America",
    "id": "DV-ADD-016",
    "why": null,
    "status": "research in progress"
   },
   "TOI-672 b": {
    "community": "Tai Daeng",
+   "region": "Southeast Asia",
    "id": "DV-COM-0842",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5803 b": {
    "community": "Bilen",
+   "region": "East Africa",
    "id": "DV-COM-0124",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5704 b": {
    "community": "Chopi",
+   "region": "Southern Africa",
    "id": "DV-ADD-044",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3984 A b": {
    "community": "Aromanian",
+   "region": "Europe and the Caucasus",
    "id": "DV-ADD-017",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4308 b": {
    "community": "Altai",
+   "region": "North and Central Asia",
    "id": "DV-ADD-007",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3082 b": {
    "community": "Rama",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0741",
    "why": null,
    "status": "research in progress"
   },
   "TOI-622 b": {
    "community": "Hopi",
+   "region": "North America",
    "id": "DV-ADD-071",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5293 A b": {
    "community": "Bench",
+   "region": "East Africa",
    "id": "DV-COM-0109",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4010 b": {
    "community": "Seediq",
+   "region": "East Asia",
    "id": "DV-COM-0782",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4010 c": {
    "community": "She",
+   "region": "East Asia",
    "id": "DV-COM-0797",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4010 d": {
    "community": "Tolai",
+   "region": "Oceania",
    "id": "DV-COM-0882",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1859 b": {
    "community": "Oneida",
+   "region": "North America",
    "id": "DV-COM-0681",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2498 b": {
    "community": "Frisian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0268",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2641 b": {
    "community": "Lotha",
+   "region": "South Asia",
    "id": "DV-COM-0522",
    "why": null,
    "status": "research in progress"
   },
   "TOI-615 b": {
    "community": "Mien",
+   "region": "Southeast Asia",
    "id": "DV-COM-0601",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2018 b": {
    "community": "Walloon",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0941",
    "why": null,
    "status": "research in progress"
   },
   "HD 15906 b": {
    "community": "Pākehā (New Zealand European)",
+   "region": "Oceania",
    "id": "DV-COM-0650",
    "why": null,
    "status": "research in progress"
   },
   "HD 15906 c": {
    "community": "Sharchop",
+   "region": "South Asia",
    "id": "DV-COM-0795",
    "why": null,
    "status": "research in progress"
   },
   "HIP 9618 b": {
    "community": "Lepcha",
+   "region": "South Asia",
    "id": "DV-ADD-120",
    "why": null,
    "status": "research in progress"
   },
   "HIP 9618 c": {
    "community": "Bissa",
+   "region": "West Africa",
    "id": "DV-COM-0126",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3785 b": {
    "community": "Betsileo",
+   "region": "Southern Africa",
    "id": "DV-COM-0116",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1680 b": {
    "community": "Copt",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-309",
    "why": null,
    "status": "research in progress"
   },
   "HD 235088 b": {
    "community": "Muhamasheen",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0025",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2095 b": {
    "community": "Acholi",
+   "region": "East Africa",
    "id": "DV-COM-0005",
    "why": "One of two similar-sized planets sharing a star, like Okot p'Bitek's paired poems Song of Lawino and Song of Ocol.",
    "status": "research in progress"
   },
   "TOI-2095 c": {
    "community": "Batoro",
+   "region": "East Africa",
    "id": "DV-COM-0100",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1416 b": {
    "community": "Moor (Bidhan)",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0620",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4184 b": {
    "community": "Lau",
+   "region": "Oceania",
    "id": "DV-COM-0503",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2084 b": {
    "community": "Angolares",
+   "region": "Central Africa",
    "id": "DV-COM-0038",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2000 b": {
    "community": "Ukrainian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0918",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2000 c": {
    "community": "Ilocano",
+   "region": "Southeast Asia",
    "id": "DV-COM-0362",
    "why": null,
    "status": "research in progress"
   },
   "TOI-908 b": {
    "community": "Jino",
+   "region": "East Asia",
    "id": "DV-ADD-081",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4600 b": {
    "community": "Misak",
+   "region": "South America",
    "id": "DV-ADD-138",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4600 c": {
    "community": "Persian",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0716",
    "why": "When announced, it had the longest year TESS had found; Omar Khayyam is credited with helping to reform the Persian solar calendar.",
    "status": "research in progress"
   },
   "GJ 806 b": {
    "community": "Tigre",
+   "region": "East Africa",
    "id": "DV-COM-0873",
    "why": null,
    "status": "research in progress"
   },
   "HD 25463 b": {
    "community": "Otomi",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0688",
    "why": null,
    "status": "research in progress"
   },
   "HD 25463 c": {
    "community": "I-Kiribati",
+   "region": "Oceania",
    "id": "DV-COM-0351",
    "why": null,
    "status": "research in progress"
   },
   "HD 6061 b": {
    "community": "Moravian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0621",
    "why": null,
    "status": "research in progress"
   },
   "HD 135694 b": {
    "community": "Tetum",
+   "region": "Southeast Asia",
    "id": "DV-COM-0867",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4860 b": {
    "community": "Kalanga",
+   "region": "Southern Africa",
    "id": "DV-COM-0420",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1736 b": {
    "community": "Qom",
+   "region": "South America",
    "id": "DV-COM-0735",
    "why": null,
    "status": "research in progress"
   },
   "WASP-84 c": {
    "community": "Syrian",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0837",
    "why": null,
    "status": "research in progress"
   },
   "HIP 8152 b": {
    "community": "Adiya",
+   "region": "South Asia",
    "id": "DV-COM-0007",
    "why": null,
    "status": "research in progress"
   },
   "HIP 8152 c": {
    "community": "Kyrgyz",
+   "region": "North and Central Asia",
    "id": "DV-COM-0495",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1052 b": {
    "community": "Ibanag",
+   "region": "Southeast Asia",
    "id": "DV-COM-0353",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5344 b": {
    "community": "Samoan",
+   "region": "Oceania",
    "id": "DV-COM-0767",
    "why": null,
    "status": "research in progress"
   },
   "TOI-669 b": {
    "community": "Ovimbundu",
+   "region": "Southern Africa",
    "id": "DV-COM-0692",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1853 b": {
    "community": "Jola",
+   "region": "West Africa",
    "id": "DV-COM-0411",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4201 b": {
    "community": "Slovak",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0814",
    "why": null,
    "status": "research in progress"
   },
   "LHS 475 b": {
    "community": "Tigrayan",
+   "region": "East Africa",
    "id": "DV-COM-1032",
    "why": "A rocky, Earth-size planet; Tigray has 121 churches carved into rock.",
    "status": "research in progress"
   },
   "TOI-199 b": {
    "community": "Higaonon",
+   "region": "Southeast Asia",
    "id": "DV-COM-0334",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1408 b": {
    "community": "Yi",
+   "region": "East Asia",
    "id": "DV-COM-0985",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1420 b": {
    "community": "Tojolabal",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-193",
    "why": null,
    "status": "research in progress"
   },
   "TOI-332 b": {
    "community": "Blang",
+   "region": "East Asia",
    "id": "DV-COM-0131",
    "why": null,
    "status": "research in progress"
   },
   "TOI-858 B b": {
    "community": "Sui",
+   "region": "East Asia",
    "id": "DV-COM-0827",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1801 b": {
    "community": "Sudanese Arab",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-308",
    "why": null,
    "status": "research in progress"
   },
   "TOI-904 b": {
    "community": "Witoto",
+   "region": "South America",
    "id": "DV-COM-0962",
    "why": null,
    "status": "research in progress"
   },
   "TOI-904 c": {
    "community": "Pashtun",
+   "region": "South Asia",
    "id": "DV-COM-0710",
    "why": "Two planets, one on a short path and one on a long path; a landay has one short line and one longer line.",
    "status": "research in progress"
   },
   "TOI-2141 b": {
    "community": "Mayangna",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-132",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2010 b": {
    "community": "Moriori",
+   "region": "Oceania",
    "id": "DV-COM-0623",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2524 b": {
    "community": "Khwe",
+   "region": "Southern Africa",
    "id": "DV-COM-0454",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2373 b": {
    "community": "Kefficho",
+   "region": "East Africa",
    "id": "DV-COM-0444",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2416 b": {
    "community": "Sena",
+   "region": "Southern Africa",
    "id": "DV-COM-0784",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2134 b": {
    "community": "Goshute",
+   "region": "North America",
    "id": "DV-COM-0300",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2134 c": {
    "community": "Aimak",
+   "region": "South Asia",
    "id": "DV-COM-0020",
    "why": null,
    "status": "research in progress"
   },
   "TOI-715 b": {
    "community": "Bunurong",
+   "region": "Oceania",
    "id": "DV-COM-0150",
    "why": null,
    "status": "research in progress"
   },
   "HIP 113103 b": {
    "community": "Korean",
+   "region": "East Asia",
    "id": "DV-COM-0473",
    "why": null,
    "status": "research in progress"
   },
   "HIP 113103 c": {
    "community": "Tuscarora",
+   "region": "North America",
    "id": "DV-COM-0909",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5126 b": {
    "community": "Mi'kmaq",
+   "region": "North America",
    "id": "DV-ADD-137",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5126 c": {
    "community": "Kamba / Akamba",
+   "region": "East Africa",
    "id": "DV-COM-1041",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4551 b": {
    "community": "Tanala",
+   "region": "Southern Africa",
    "id": "DV-COM-0850",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4377 b": {
    "community": "Bemba",
+   "region": "Southern Africa",
    "id": "DV-COM-0107",
    "why": null,
    "status": "research in progress"
   },
   "HD 63433 d": {
    "community": "Turkish",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0904",
    "why": "It circles a young star like the Sun; Dilhan Eryurt studied how the Sun changed over its life.",
    "status": "research in progress"
   },
   "TOI-4641 b": {
    "community": "Wa",
+   "region": "East Asia",
    "id": "DV-COM-0937",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5398 c": {
    "community": "Austrian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0059",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4515 b": {
    "community": "Tzotzil",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0914",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2266 b": {
    "community": "Loma",
+   "region": "West Africa",
    "id": "DV-COM-0519",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1194 b": {
    "community": "Krio",
+   "region": "West Africa",
    "id": "DV-COM-0481",
    "why": null,
    "status": "research in progress"
   },
   "TIC 4672985 b": {
    "community": "Parsi",
+   "region": "South Asia",
    "id": "DV-ADD-163",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2529 b": {
    "community": "Sakha (Yakut)",
+   "region": "North and Central Asia",
    "id": "DV-COM-0975",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1994 b": {
    "community": "Mano",
+   "region": "West Africa",
    "id": "DV-COM-0567",
    "why": null,
    "status": "research in progress"
   },
   "TOI-771 b": {
    "community": "Tumbuka",
+   "region": "Southern Africa",
    "id": "DV-COM-0902",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5799 b": {
    "community": "Tłı̨chǫ",
+   "region": "North America",
    "id": "DV-COM-0915",
    "why": null,
    "status": "research in progress"
   },
   "Wolf 327 b": {
    "community": "Ponca",
+   "region": "North America",
    "id": "DV-COM-0724",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4559 b": {
    "community": "Maka",
+   "region": "Central Africa",
    "id": "DV-COM-0541",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1467 b": {
    "community": "Bai",
+   "region": "East Asia",
    "id": "DV-COM-0068",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2068 b": {
    "community": "Flemish",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0261",
    "why": null,
    "status": "research in progress"
   },
   "TOI-871 b": {
    "community": "Ngāti Raukawa",
+   "region": "Oceania",
    "id": "DV-COM-0659",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1739 b": {
    "community": "Tao (Yami)",
+   "region": "East Asia",
    "id": "DV-ADD-187",
    "why": null,
    "status": "research in progress"
   },
   "HD 77946 b": {
    "community": "Koranko",
+   "region": "West Africa",
    "id": "DV-COM-0472",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1386 b": {
    "community": "Cuyunon",
+   "region": "Southeast Asia",
    "id": "DV-COM-0211",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1347 b": {
    "community": "Kavango",
+   "region": "Southern Africa",
    "id": "DV-COM-0440",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1347 c": {
    "community": "English",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0247",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1273 b": {
    "community": "Mijikenda",
+   "region": "East Africa",
    "id": "DV-COM-0602",
    "why": null,
    "status": "research in progress"
   },
   "TIC 139270665 b": {
    "community": "Banjar",
+   "region": "Southeast Asia",
    "id": "DV-COM-0085",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1199 b": {
    "community": "Russian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0755",
    "why": null,
    "status": "research in progress"
   },
   "NGTS-27 b": {
    "community": "Futunan",
+   "region": "Oceania",
    "id": "DV-COM-0273",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4527.01": {
    "community": "Teenek (Huastec)",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-188",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5388.01": {
    "community": "Jordanian",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0412",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4438 b": {
    "community": "Friulian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0269",
    "why": null,
    "status": "research in progress"
   },
   "TOI-406.01": {
    "community": "Ndebele",
+   "region": "Southern Africa",
    "id": "DV-COM-0648",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5082.01": {
    "community": "Hmar",
+   "region": "South Asia",
    "id": "DV-COM-0340",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1683.01": {
    "community": "Tsimihety",
+   "region": "Southern Africa",
    "id": "DV-COM-0894",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1806.01": {
    "community": "Hakka",
+   "region": "East Asia",
    "id": "DV-ADD-067",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4443.01": {
    "community": "Taita",
+   "region": "East Africa",
    "id": "DV-COM-0844",
    "why": null,
    "status": "research in progress"
   },
   "TOI-654.01": {
    "community": "Lipan",
+   "region": "North America",
    "id": "DV-COM-0514",
    "why": null,
    "status": "research in progress"
   },
   "TOI-815 b": {
    "community": "Ta'ang",
+   "region": "Southeast Asia",
    "id": "DV-COM-0839",
    "why": null,
    "status": "research in progress"
   },
   "TOI-815 c": {
    "community": "Ha",
+   "region": "East Africa",
    "id": "DV-COM-0318",
    "why": null,
    "status": "research in progress"
   },
   "TOI-880.02": {
    "community": "Balinese",
+   "region": "Southeast Asia",
    "id": "DV-COM-0078",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4602.01": {
    "community": "Mambai",
+   "region": "Southeast Asia",
    "id": "DV-COM-0555",
    "why": null,
    "status": "research in progress"
   },
   "TOI-663 b": {
    "community": "Baoulé",
+   "region": "West Africa",
    "id": "DV-ADD-030",
    "why": null,
    "status": "research in progress"
   },
   "TOI-663 c": {
    "community": "Purépecha",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-168",
    "why": null,
    "status": "research in progress"
   },
   "TOI-663 d": {
    "community": "Maronite",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0576",
    "why": null,
    "status": "research in progress"
   },
   "TOI-128.01": {
    "community": "Lur",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0531",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1410.01": {
    "community": "Fataluku",
+   "region": "Southeast Asia",
    "id": "DV-COM-0256",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3353.01": {
    "community": "Tongan",
+   "region": "Oceania",
    "id": "DV-COM-0884",
    "why": null,
    "status": "research in progress"
   },
   "TOI-238 b": {
    "community": "Hadjerai",
+   "region": "Central Africa",
    "id": "DV-COM-0320",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4633 c": {
    "community": "Han Chinese",
+   "region": "East Asia",
    "id": "DV-COM-0175",
    "why": "Its star was understood by returning to records from 1905; Tu Youyou found a malaria treatment with help from a text written in 340.",
    "status": "research in progress"
   },
   "TOI-1798.02": {
    "community": "Moldovan",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0610",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1751 b": {
    "community": "Udmurt",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0917",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1135 b": {
    "community": "Yolŋu",
+   "region": "Oceania",
    "id": "DV-ADD-210",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4495 c": {
    "community": "Tswana / Batswana",
+   "region": "Southern Africa",
    "id": "DV-COM-1049",
    "why": null,
    "status": "research in progress"
   },
   "TOI-907.01": {
    "community": "Hazara",
+   "region": "South Asia",
    "id": "DV-COM-0331",
    "why": null,
    "status": "research in progress"
   },
   "Gliese 12 b": {
    "community": "Nenets",
+   "region": "North and Central Asia",
    "id": "DV-ADD-148",
    "why": null,
    "status": "research in progress"
   },
   "GJ 238 b": {
    "community": "Kogi",
+   "region": "South America",
    "id": "DV-ADD-103",
    "why": null,
    "status": "research in progress"
   },
   "LHS 1678 d": {
    "community": "Kapampangan",
+   "region": "Southeast Asia",
    "id": "DV-COM-0430",
    "why": null,
    "status": "research in progress"
   },
   "TOI-260 b": {
    "community": "Bari",
+   "region": "East Africa",
    "id": "DV-COM-0092",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2120 b": {
    "community": "Gamo",
+   "region": "East Africa",
    "id": "DV-COM-0278",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2128 b": {
    "community": "Rashaida",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0744",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1776 b": {
    "community": "Asmat",
+   "region": "Oceania",
    "id": "DV-ADD-018",
    "why": null,
    "status": "research in progress"
   },
   "TOI-782 b": {
    "community": "Santal",
+   "region": "South Asia",
    "id": "DV-COM-0773",
    "why": null,
    "status": "research in progress"
   },
   "TOI-480 b": {
    "community": "Talysh",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0846",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1184 b": {
    "community": "Cayuga",
+   "region": "North America",
    "id": "DV-COM-0158",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1824 b": {
    "community": "Duala",
+   "region": "Central Africa",
    "id": "DV-COM-0235",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1799 b": {
    "community": "Garifuna",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0281",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1823 b": {
    "community": "Kissi",
+   "region": "West Africa",
    "id": "DV-COM-0461",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1180 b": {
    "community": "Qashqai",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0733",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1742 b": {
    "community": "Mongo",
+   "region": "Central Africa",
    "id": "DV-COM-0614",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1448 b": {
    "community": "Kaingang",
+   "region": "South America",
    "id": "DV-ADD-084",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1898 b": {
    "community": "Picard",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0719",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1443 b": {
    "community": "Ngalop",
+   "region": "South Asia",
    "id": "DV-COM-0655",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1451 b": {
    "community": "Malaiyaha Tamil",
+   "region": "South Asia",
    "id": "DV-COM-0372",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1174 b": {
    "community": "Dharug",
+   "region": "Oceania",
    "id": "DV-COM-0224",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1758 b": {
    "community": "Afro-Ecuadorian",
+   "region": "South America",
    "id": "DV-COM-0015",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1723 b": {
    "community": "Greek Cypriot",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0305",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1244 b": {
    "community": "Gbagyi",
+   "region": "West Africa",
    "id": "DV-COM-0316",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1437 b": {
    "community": "Lenape",
+   "region": "North America",
    "id": "DV-ADD-118",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1279 b": {
    "community": "Diné (Navajo)",
+   "region": "North America",
    "id": "DV-COM-0646",
    "why": "Its star lies in the Big Dipper, known in Diné astronomy as Náhookǫs Biʼkąʼ, the male revolving one.",
    "status": "research in progress"
   },
   "TOI-1669 c": {
    "community": "Chol",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0191",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1691 b": {
    "community": "Kanien'kehá:ka (Mohawk)",
+   "region": "North America",
    "id": "DV-ADD-089",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1798.01": {
    "community": "Meru",
+   "region": "East Africa",
    "id": "DV-COM-0595",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1472 b": {
    "community": "Lunda",
+   "region": "Central Africa",
    "id": "DV-COM-0529",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2088 b": {
    "community": "Afrikaner",
+   "region": "Southern Africa",
    "id": "DV-COM-0012",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1173 b": {
    "community": "Wergaia",
+   "region": "Oceania",
    "id": "DV-COM-0949",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1249 b": {
    "community": "Ati",
+   "region": "Southeast Asia",
    "id": "DV-COM-0056",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1775 b": {
    "community": "Siwi",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0813",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1794 b": {
    "community": "Mpongwe",
+   "region": "Central Africa",
    "id": "DV-COM-0629",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1248 b": {
    "community": "Chaná",
+   "region": "South America",
    "id": "DV-COM-0163",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1269 b": {
    "community": "Ishkashmi",
+   "region": "North and Central Asia",
    "id": "DV-COM-0386",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1836 b": {
    "community": "Selkup",
+   "region": "North and Central Asia",
    "id": "DV-ADD-175",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1836 c": {
    "community": "Yaka",
+   "region": "Central Africa",
    "id": "DV-COM-0972",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2019 b": {
    "community": "Teke",
+   "region": "Central Africa",
    "id": "DV-COM-0859",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1753 b": {
    "community": "Zainichi Korean",
+   "region": "East Asia",
    "id": "DV-COM-0475",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1439 b": {
    "community": "Cantabrian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0154",
    "why": null,
    "status": "research in progress"
   },
   "NGTS-30 b": {
    "community": "Lahu",
+   "region": "East Asia",
    "id": "DV-COM-0499",
    "why": null,
    "status": "research in progress"
   },
   "TOI-329 b": {
    "community": "Swedish-speaking Finn",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0836",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1294 b": {
    "community": "Gelao",
+   "region": "East Asia",
    "id": "DV-COM-0284",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4336 A b": {
    "community": "Atayal",
+   "region": "East Asia",
    "id": "DV-ADD-020",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6008 b": {
    "community": "Gbaya",
+   "region": "Central Africa",
    "id": "DV-COM-0103",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6086 b": {
    "community": "Mazandarani",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-313",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5720 b": {
    "community": "Tetela",
+   "region": "Central Africa",
    "id": "DV-COM-0866",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1224 b": {
    "community": "Basoga",
+   "region": "East Africa",
    "id": "DV-COM-0096",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1224 c": {
    "community": "Semai",
+   "region": "Southeast Asia",
    "id": "DV-COM-0783",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5076 b": {
    "community": "Hawaiian",
+   "region": "North America",
    "id": "DV-COM-0329",
    "why": null,
    "status": "research in progress"
   },
   "TIC 393818343 b": {
    "community": "Kazakh",
+   "region": "North and Central Asia",
    "id": "DV-COM-0443",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1855 b": {
    "community": "Seychellois Creole",
+   "region": "Central Africa",
    "id": "DV-COM-0791",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2368 b": {
    "community": "Bagisu",
+   "region": "East Africa",
    "id": "DV-COM-0067",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2107 b": {
    "community": "Badaga",
+   "region": "South Asia",
    "id": "DV-COM-0065",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3321 b": {
    "community": "Ossetian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0687",
    "why": null,
    "status": "research in progress"
   },
   "TIC 241249530 b": {
    "community": "Bariba",
+   "region": "West Africa",
    "id": "DV-COM-0093",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3894 b": {
    "community": "Bambara / Bamana",
+   "region": "West Africa",
    "id": "DV-COM-1020",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4153 b": {
    "community": "Ogoni",
+   "region": "West Africa",
    "id": "DV-ADD-157",
    "why": null,
    "status": "research in progress"
   },
   "TIC 365102760 b": {
    "community": "Sedang",
+   "region": "Southeast Asia",
    "id": "DV-COM-0970",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3919 b": {
    "community": "Yanomami",
+   "region": "South America",
    "id": "DV-COM-0978",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5232 b": {
    "community": "Xinh Mun",
+   "region": "Southeast Asia",
    "id": "DV-COM-0969",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5301 b": {
    "community": "Maldivian (Dhivehi)",
+   "region": "South Asia",
    "id": "DV-COM-0552",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1450 A b": {
    "community": "Masalit",
+   "region": "Central Africa",
    "id": "DV-COM-0579",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2015 b": {
    "community": "Hoa",
+   "region": "Southeast Asia",
    "id": "DV-COM-0343",
    "why": null,
    "status": "research in progress"
   },
   "TOI-286 b": {
    "community": "Innu",
+   "region": "North America",
    "id": "DV-COM-0381",
    "why": null,
    "status": "research in progress"
   },
   "TOI-286 c": {
    "community": "Zoque",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-214",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2374 b": {
    "community": "Kashubian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0435",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1408 c": {
    "community": "Guan",
+   "region": "West Africa",
    "id": "DV-COM-0307",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3071 b": {
    "community": "Aneityumese",
+   "region": "Oceania",
    "id": "DV-COM-0035",
    "why": null,
    "status": "research in progress"
   },
   "BD-14 3065 b": {
    "community": "Mandaya",
+   "region": "Southeast Asia",
    "id": "DV-COM-0558",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6029 b": {
    "community": "Korku",
+   "region": "South Asia",
    "id": "DV-COM-0476",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4379 b": {
    "community": "Kemak",
+   "region": "Southeast Asia",
    "id": "DV-COM-0446",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6255 b": {
    "community": "Tonga (Zambia and Zimbabwe)",
+   "region": "Southern Africa",
    "id": "DV-COM-0883",
    "why": null,
    "status": "research in progress"
   },
   "TOI-757 b": {
    "community": "Tatar",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0854",
    "why": null,
    "status": "research in progress"
   },
   "HIP 67522 c": {
    "community": "Triqui",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0892",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2447 b": {
    "community": "Narragansett",
+   "region": "North America",
    "id": "DV-COM-0643",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3261 b": {
    "community": "Luxembourger",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0532",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6002 b": {
    "community": "Kgalagadi",
+   "region": "Southern Africa",
    "id": "DV-COM-0448",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5713 b": {
    "community": "Agta",
+   "region": "Southeast Asia",
    "id": "DV-COM-0019",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2274 b": {
    "community": "Roma",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0749",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5319 b": {
    "community": "Tausug",
+   "region": "Southeast Asia",
    "id": "DV-COM-0856",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2768 b": {
    "community": "Dungan",
+   "region": "North and Central Asia",
    "id": "DV-COM-0237",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1883 b": {
    "community": "Nahua",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0639",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2384 b": {
    "community": "Mixtec",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0605",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3568 b": {
    "community": "Urhobo",
+   "region": "West Africa",
    "id": "DV-COM-0921",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2379 b": {
    "community": "Lozi",
+   "region": "Southern Africa",
    "id": "DV-COM-0524",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2485 b": {
    "community": "Miao",
+   "region": "East Asia",
    "id": "DV-COM-0599",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2420 b": {
    "community": "Dan (Gio)",
+   "region": "West Africa",
    "id": "DV-COM-0294",
    "why": null,
    "status": "research in progress"
   },
   "HD 21520 b": {
    "community": "Sherpa",
+   "region": "South Asia",
    "id": "DV-COM-0798",
    "why": null,
    "status": "research in progress"
   },
   "TIC 46432937 b": {
    "community": "Osage",
+   "region": "North America",
    "id": "DV-COM-0686",
    "why": null,
    "status": "research in progress"
   },
   "TOI-762 A b": {
    "community": "Pa-O",
+   "region": "Southeast Asia",
    "id": "DV-COM-0693",
    "why": null,
    "status": "research in progress"
   },
   "IRAS 04125+2902 b": {
    "community": "Kali'na",
+   "region": "South America",
    "id": "DV-ADD-086",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5005 b": {
    "community": "Lue",
+   "region": "Southeast Asia",
    "id": "DV-COM-0526",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6651 b": {
    "community": "Raji",
+   "region": "South Asia",
    "id": "DV-COM-0739",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4914 b": {
    "community": "Guarani",
+   "region": "South America",
    "id": "DV-COM-0308",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2981 b": {
    "community": "Oroqen",
+   "region": "East Asia",
    "id": "DV-ADD-160",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2714 b": {
    "community": "Karen",
+   "region": "Southeast Asia",
    "id": "DV-COM-0433",
    "why": null,
    "status": "research in progress"
   },
   "TOI-406 c": {
    "community": "Tiwi",
+   "region": "Oceania",
    "id": "DV-COM-0879",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6034 b": {
    "community": "Kiowa",
+   "region": "North America",
    "id": "DV-ADD-101",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6383 A b": {
    "community": "Embu",
+   "region": "East Africa",
    "id": "DV-COM-0245",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6130 b": {
    "community": "Dao",
+   "region": "Southeast Asia",
    "id": "DV-COM-0217",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5634 A b": {
    "community": "Kabye",
+   "region": "West Africa",
    "id": "DV-COM-0415",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6016 b": {
    "community": "Apsáalooke (Crow)",
+   "region": "North America",
    "id": "DV-ADD-013",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5218 b": {
    "community": "Mbuti",
+   "region": "Central Africa",
    "id": "DV-ADD-133",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2580 b": {
    "community": "Harari",
+   "region": "East Africa",
    "id": "DV-ADD-069",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1295 b": {
    "community": "Naxi",
+   "region": "East Asia",
    "id": "DV-COM-0647",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5616 b": {
    "community": "Tikar",
+   "region": "Central Africa",
    "id": "DV-COM-0875",
    "why": null,
    "status": "research in progress"
   },
   "HD 101581 b": {
    "community": "Tzeltal",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0913",
    "why": null,
    "status": "research in progress"
   },
   "HD 101581 c": {
    "community": "Dargin",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0218",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2458 b": {
    "community": "Wayuu",
+   "region": "South America",
    "id": "DV-COM-0946",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4504 b": {
    "community": "Ijaw / Ijo",
+   "region": "West Africa",
    "id": "DV-COM-1014",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4504 c": {
    "community": "Igbo",
+   "region": "West Africa",
    "id": "DV-COM-0359",
    "why": "Its orbit shows exceptionally large timing shifts; Chike Obi studied repeating solutions of non-linear equations.",
    "status": "research in progress"
   },
   "NGTS-33 b": {
    "community": "Kodava",
+   "region": "South Asia",
    "id": "DV-ADD-102",
    "why": null,
    "status": "research in progress"
   },
   "NGTS-31 b": {
    "community": "Azande",
+   "region": "Central Africa",
    "id": "DV-COM-0062",
    "why": null,
    "status": "research in progress"
   },
   "GJ 341 b": {
    "community": "Kono",
+   "region": "West Africa",
    "id": "DV-COM-0470",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1630.01": {
    "community": "Sidama",
+   "region": "East Africa",
    "id": "DV-COM-0805",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2211.01": {
    "community": "Dura",
+   "region": "South Asia",
    "id": "DV-COM-0238",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6054.01": {
    "community": "Mansi",
+   "region": "North and Central Asia",
    "id": "DV-ADD-128",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6054.02": {
    "community": "Palauan",
+   "region": "Oceania",
    "id": "DV-COM-0698",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1777.01": {
    "community": "Kabyle",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-1025",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1301.01": {
    "community": "Lamet",
+   "region": "Southeast Asia",
    "id": "DV-COM-0500",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1782.01": {
    "community": "Yapese",
+   "region": "Oceania",
    "id": "DV-ADD-207",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1782.02": {
    "community": "Tuareg / Kel Tamasheq",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-1026",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1772.01": {
    "community": "Valencian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0926",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1716.01": {
    "community": "Catalan",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0157",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5726.01": {
    "community": "Moksha",
+   "region": "Europe and the Caucasus",
    "id": "DV-ADD-141",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1744.01": {
    "community": "Matis",
+   "region": "South America",
    "id": "DV-COM-0580",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1659.01": {
    "community": "Mizo",
+   "region": "South Asia",
    "id": "DV-COM-0606",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2295 b": {
    "community": "Sorb",
+   "region": "Europe and the Caucasus",
    "id": "DV-ADD-183",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5108 b": {
    "community": "Torres Strait Islander",
+   "region": "Oceania",
    "id": "DV-COM-0888",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1768.01": {
    "community": "Métis",
+   "region": "North America",
    "id": "DV-COM-0637",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4638.01": {
    "community": "Bribri",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-036",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2537 b": {
    "community": "Newar",
+   "region": "South Asia",
    "id": "DV-COM-0651",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5786 b": {
    "community": "Odia",
+   "region": "South Asia",
    "id": "DV-COM-0678",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5027 b": {
    "community": "Nung",
+   "region": "Southeast Asia",
    "id": "DV-COM-0669",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2328 b": {
    "community": "Nupe",
+   "region": "West Africa",
    "id": "DV-COM-0670",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3837 b": {
    "community": "Katu",
+   "region": "Southeast Asia",
    "id": "DV-COM-0197",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6628 b": {
    "community": "Gié-Trieng",
+   "region": "Southeast Asia",
    "id": "DV-COM-0295",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4994 b": {
    "community": "Damara",
+   "region": "Southern Africa",
    "id": "DV-COM-0215",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5110 b": {
    "community": "Gilak",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-312",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7041 b": {
    "community": "Comcaac (Seri)",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-048",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4364 b": {
    "community": "Jirel",
+   "region": "South Asia",
    "id": "DV-COM-0410",
    "why": null,
    "status": "research in progress"
   },
   "TOI-512 b": {
    "community": "Kaqchikel",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-090",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1803 b": {
    "community": "Kayan",
+   "region": "Southeast Asia",
    "id": "DV-ADD-095",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1803 c": {
    "community": "Kwaio",
+   "region": "Oceania",
    "id": "DV-COM-0494",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6038 A b": {
    "community": "Nu",
+   "region": "East Asia",
    "id": "DV-ADD-154",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5143 c": {
    "community": "Sri Lankan Tamil",
+   "region": "South Asia",
    "id": "DV-COM-0824",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5688 A b": {
    "community": "Ambundu",
+   "region": "Southern Africa",
    "id": "DV-COM-0456",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6324 b": {
    "community": "Mongol",
+   "region": "North and Central Asia",
    "id": "DV-COM-0615",
    "why": "It orbits in under seven hours, within one day's light; sun through the roof ring of a ger tells the time.",
    "status": "research in progress"
   },
   "TOI-1453 b": {
    "community": "Noongar",
+   "region": "Oceania",
    "id": "DV-COM-0662",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1453 c": {
    "community": "Matsigenka",
+   "region": "South America",
    "id": "DV-COM-0581",
    "why": null,
    "status": "research in progress"
   },
   "BD+05 4868 A b": {
    "community": "Iteso",
+   "region": "East Africa",
    "id": "DV-COM-0394",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3493 b": {
    "community": "San",
+   "region": "Southern Africa",
    "id": "DV-COM-0768",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2005 b": {
    "community": "Guugu Yimithirr",
+   "region": "Oceania",
    "id": "DV-COM-0315",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1266 d": {
    "community": "Sardinian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0776",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6478 b": {
    "community": "Gyeli",
+   "region": "Central Africa",
    "id": "DV-COM-0317",
    "why": null,
    "status": "research in progress"
   },
   "TIC 434398831 b": {
    "community": "Shan",
+   "region": "Southeast Asia",
    "id": "DV-COM-0793",
    "why": null,
    "status": "research in progress"
   },
   "TIC 434398831 c": {
    "community": "Awajún",
+   "region": "South America",
    "id": "DV-ADD-021",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6695 b": {
    "community": "Malayali",
+   "region": "South Asia",
    "id": "DV-COM-0551",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2076 e": {
    "community": "Mbochi",
+   "region": "Central Africa",
    "id": "DV-COM-0586",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6894 b": {
    "community": "Kavalan",
+   "region": "East Asia",
    "id": "DV-COM-0439",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2407 b": {
    "community": "Icelandic",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0355",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4465 b": {
    "community": "Dagomba / Dagbamba",
+   "region": "West Africa",
    "id": "DV-COM-1005",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6330 b": {
    "community": "Swahili",
+   "region": "East Africa",
    "id": "DV-ADD-184",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6303 b": {
    "community": "Saraiki",
+   "region": "South Asia",
    "id": "DV-COM-0775",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5573 b": {
    "community": "Tangkhul",
+   "region": "South Asia",
    "id": "DV-COM-0852",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5800 b": {
    "community": "Sora (Savara)",
+   "region": "South Asia",
    "id": "DV-COM-0780",
    "why": null,
    "status": "research in progress"
   },
   "Ross 176 b": {
    "community": "Nez Perce",
+   "region": "North America",
    "id": "DV-COM-0652",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1846 b": {
    "community": "Kattunayakan",
+   "region": "South Asia",
    "id": "DV-COM-0438",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1011 b": {
    "community": "Bajuni",
+   "region": "East Africa",
    "id": "DV-COM-0072",
    "why": null,
    "status": "research in progress"
   },
   "HD 35843 c": {
    "community": "Yawalapiti",
+   "region": "South America",
    "id": "DV-COM-0980",
    "why": null,
    "status": "research in progress"
   },
   "TOI-201 c": {
    "community": "Pataxó",
+   "region": "South America",
    "id": "DV-COM-0711",
    "why": null,
    "status": "research in progress"
   },
   "TIC 88785435 b": {
    "community": "Huni Kuin (Kaxinawá)",
+   "region": "South America",
    "id": "DV-ADD-072",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5300 b": {
    "community": "Manangi",
+   "region": "South Asia",
    "id": "DV-COM-0556",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2969 b": {
    "community": "Manobo",
+   "region": "Southeast Asia",
    "id": "DV-COM-0568",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1117 b": {
    "community": "Moroccan",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0624",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2989 b": {
    "community": "Bicolano",
+   "region": "Southeast Asia",
    "id": "DV-COM-0122",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5882 b": {
    "community": "Waorani",
+   "region": "South America",
    "id": "DV-ADD-201",
    "why": null,
    "status": "research in progress"
   },
   "TOI-880 c": {
    "community": "Kolam",
+   "region": "South Asia",
    "id": "DV-COM-0465",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6000 b": {
    "community": "Hmong",
+   "region": "Southeast Asia",
    "id": "DV-COM-0341",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5817 b": {
    "community": "Mangarevan",
+   "region": "Oceania",
    "id": "DV-COM-0563",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1346 b": {
    "community": "Finnish",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0259",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1346 c": {
    "community": "S'tiêng",
+   "region": "Southeast Asia",
    "id": "DV-COM-0760",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3486 b": {
    "community": "Yuin",
+   "region": "Oceania",
    "id": "DV-COM-0991",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5795 b": {
    "community": "Pende",
+   "region": "Central Africa",
    "id": "DV-ADD-164",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4961 b": {
    "community": "Māori",
+   "region": "Oceania",
    "id": "DV-COM-0569",
    "why": "Its star lies in the Southern Cross, Māhutonga, the anchor of Te Waka o Tamarēreti.",
    "status": "research in progress"
   },
   "TOI-3135 b": {
    "community": "Antaimoro",
+   "region": "Southern Africa",
    "id": "DV-COM-0039",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2876 b": {
    "community": "Ik",
+   "region": "East Africa",
    "id": "DV-ADD-075",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3593 b": {
    "community": "iTaukei (Fijian)",
+   "region": "Oceania",
    "id": "DV-COM-0393",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4155 b": {
    "community": "Kuku Yalanji",
+   "region": "Oceania",
    "id": "DV-COM-0485",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2031 A b": {
    "community": "Lithuanian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0516",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5210 b": {
    "community": "Tsáchila",
+   "region": "South America",
    "id": "DV-ADD-195",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3856 b": {
    "community": "Mapuche",
+   "region": "South America",
    "id": "DV-COM-0570",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4214 b": {
    "community": "Dolgan",
+   "region": "North and Central Asia",
    "id": "DV-ADD-056",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2169 A b": {
    "community": "Malinke",
+   "region": "West Africa",
    "id": "DV-COM-0554",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5386 A b": {
    "community": "Ogiek",
+   "region": "East Africa",
    "id": "DV-COM-0679",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3682 b": {
    "community": "Manipuri",
+   "region": "South Asia",
    "id": "DV-COM-0565",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2886 b": {
    "community": "Juǀʼhoansi",
+   "region": "Southern Africa",
    "id": "DV-COM-0413",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3474 b": {
    "community": "Thai",
+   "region": "Southeast Asia",
    "id": "DV-COM-0868",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2382 b": {
    "community": "Sentani",
+   "region": "Oceania",
    "id": "DV-COM-0785",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2346 b": {
    "community": "Sino-Mauritian",
+   "region": "Southern Africa",
    "id": "DV-COM-0810",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5322 b": {
    "community": "Wolayta",
+   "region": "East Africa",
    "id": "DV-COM-0963",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4487 A b": {
    "community": "Mossi",
+   "region": "West Africa",
    "id": "DV-COM-0626",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5181 A b": {
    "community": "Nyamwezi",
+   "region": "East Africa",
    "id": "DV-COM-0674",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3980 b": {
    "community": "Algerian Arab",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-306",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3877 b": {
    "community": "Zarma",
+   "region": "West Africa",
    "id": "DV-COM-0996",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5340 b": {
    "community": "Zulu",
+   "region": "Southern Africa",
    "id": "DV-COM-0999",
    "why": "Its star is beside the Pleiades in the sky, known in isiZulu as isiLimela, the digging stars.",
    "status": "research in progress"
   },
   "TOI-2992 b": {
    "community": "Jahai",
+   "region": "Southeast Asia",
    "id": "DV-COM-0397",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4794 b": {
    "community": "Bété",
+   "region": "West Africa",
    "id": "DV-ADD-040",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4734 b": {
    "community": "Tuvan",
+   "region": "North and Central Asia",
    "id": "DV-COM-0911",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2986 b": {
    "community": "Nsenga",
+   "region": "Southern Africa",
    "id": "DV-COM-0665",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3160 A b": {
    "community": "Komi",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0467",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2719 b": {
    "community": "Kalenjin",
+   "region": "East Africa",
    "id": "DV-COM-0422",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5592 b": {
    "community": "Turkish Cypriot",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0905",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3464 b": {
    "community": "Makassarese",
+   "region": "Southeast Asia",
    "id": "DV-COM-0543",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3523 A b": {
    "community": "Mocoví",
+   "region": "South America",
    "id": "DV-COM-0608",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2267 b": {
    "community": "Yoruba",
+   "region": "West Africa",
    "id": "DV-COM-0989",
    "why": "Its home is a close pair of stars; twins, ibeji, hold a cherished place in Yoruba culture.",
    "status": "research in progress"
   },
   "TOI-2267 c": {
    "community": "Marma",
+   "region": "South Asia",
    "id": "DV-COM-0575",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5799 c": {
    "community": "Chokwe",
+   "region": "Southern Africa",
    "id": "DV-COM-0190",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1743 b": {
    "community": "Shoshone",
+   "region": "North America",
    "id": "DV-COM-0803",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2322 b": {
    "community": "Kolla",
+   "region": "South America",
    "id": "DV-COM-0466",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2322 c": {
    "community": "Sandawe",
+   "region": "East Africa",
    "id": "DV-COM-1053",
    "why": null,
    "status": "research in progress"
   },
   "TOI-756 b": {
    "community": "Haitian",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0322",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1438 b": {
    "community": "Dalabon",
+   "region": "Oceania",
    "id": "DV-COM-0214",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1438 c": {
    "community": "Sugpiaq",
+   "region": "North America",
    "id": "DV-COM-0826",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7149 b": {
    "community": "Bosniak",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0137",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6223 b": {
    "community": "Bajau",
+   "region": "Southeast Asia",
    "id": "DV-COM-0071",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5350 b": {
    "community": "Yine",
+   "region": "South America",
    "id": "DV-COM-0987",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5261 b": {
    "community": "Faroese",
+   "region": "Europe and the Caucasus",
    "id": "DV-ADD-059",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4773 b": {
    "community": "Irish",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0385",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6420 b": {
    "community": "Occitan",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0677",
    "why": null,
    "status": "research in progress"
   },
   "TOI-283 b": {
    "community": "Tunisian",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-305",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2093 c": {
    "community": "Guna",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0310",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2449 b": {
    "community": "Chipewyan",
+   "region": "North America",
    "id": "DV-COM-0188",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7166 b": {
    "community": "Melpa",
+   "region": "Oceania",
    "id": "DV-COM-0591",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2345 b": {
    "community": "Turkana",
+   "region": "East Africa",
    "id": "DV-COM-0903",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2345 c": {
    "community": "Qatari",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-302",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6109 b": {
    "community": "Tripura",
+   "region": "South Asia",
    "id": "DV-COM-0891",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6109 c": {
    "community": "Murut",
+   "region": "Southeast Asia",
    "id": "DV-COM-0636",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7510 b": {
    "community": "Yucatec Maya",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0990",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7510 c": {
    "community": "Nyakyusa",
+   "region": "East Africa",
    "id": "DV-COM-0673",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7510 d": {
    "community": "Latvian",
+   "region": "Europe and the Caucasus",
    "id": "DV-ADD-116",
    "why": null,
    "status": "research in progress"
   },
   "TOI-912 b": {
    "community": "Veps",
+   "region": "Europe and the Caucasus",
    "id": "DV-ADD-199",
    "why": null,
    "status": "research in progress"
   },
   "TOI-521 b": {
    "community": "Tohono O'odham",
+   "region": "North America",
    "id": "DV-COM-0880",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4507 b": {
    "community": "Svan",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0833",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5349 b": {
    "community": "Antankarana",
+   "region": "Southern Africa",
    "id": "DV-COM-0041",
    "why": null,
    "status": "research in progress"
   },
   "TOI-333 b": {
    "community": "Shilha",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0799",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6448 b": {
    "community": "Haratin",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0326",
    "why": null,
    "status": "research in progress"
   },
   "TOI-375 b": {
    "community": "Cuicatec",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0210",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2267 d": {
    "community": "Bulgarian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0148",
    "why": null,
    "status": "research in progress"
   },
   "LHS 1903 b": {
    "community": "Kelabit",
+   "region": "Southeast Asia",
    "id": "DV-COM-0445",
    "why": null,
    "status": "research in progress"
   },
   "LHS 1903 c": {
    "community": "Bhumij",
+   "region": "South Asia",
    "id": "DV-COM-0120",
    "why": null,
    "status": "research in progress"
   },
   "LHS 1903 d": {
    "community": "Siona",
+   "region": "South America",
    "id": "DV-COM-0811",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5716 b": {
    "community": "Mlabri",
+   "region": "Southeast Asia",
    "id": "DV-COM-0607",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5489 b": {
    "community": "Murle",
+   "region": "East Africa",
    "id": "DV-COM-0635",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5489 c": {
    "community": "Bardi-Jawi",
+   "region": "Oceania",
    "id": "DV-COM-0091",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5728 b": {
    "community": "Shabak",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0792",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5736 b": {
    "community": "Konkomba",
+   "region": "West Africa",
    "id": "DV-ADD-104",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3862 b": {
    "community": "Montubio",
+   "region": "South America",
    "id": "DV-COM-0618",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5422 b": {
    "community": "Krahô",
+   "region": "South America",
    "id": "DV-COM-0480",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6716 b": {
    "community": "Yazidi",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0982",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5789 c": {
    "community": "Warlpiri",
+   "region": "Oceania",
    "id": "DV-COM-0945",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4529 b": {
    "community": "Chickasaw",
+   "region": "North America",
    "id": "DV-COM-0171",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2431 b": {
    "community": "Bamar",
+   "region": "Southeast Asia",
    "id": "DV-COM-0080",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1243 b": {
    "community": "Bouyei (Buyi)",
+   "region": "East Asia",
    "id": "DV-COM-1075",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7384 b": {
    "community": "Hamar",
+   "region": "East Africa",
    "id": "DV-ADD-068",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6041 b": {
    "community": "Karay-a",
+   "region": "Southeast Asia",
    "id": "DV-COM-0457",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5788 b": {
    "community": "Druze",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0234",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5788 c": {
    "community": "Tukano",
+   "region": "South America",
    "id": "DV-ADD-196",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4495 b": {
    "community": "Gedeo",
+   "region": "East Africa",
    "id": "DV-COM-0283",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4666 b": {
    "community": "Shona",
+   "region": "Southern Africa",
    "id": "DV-COM-0802",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3288 b": {
    "community": "Iban",
+   "region": "Southeast Asia",
    "id": "DV-COM-0352",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1232 b": {
    "community": "Choctaw",
+   "region": "North America",
    "id": "DV-ADD-043",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1232 c": {
    "community": "Lhotshampa",
+   "region": "South Asia",
    "id": "DV-COM-0510",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2094 b": {
    "community": "Kisii",
+   "region": "East Africa",
    "id": "DV-COM-0460",
    "why": null,
    "status": "research in progress"
   },
   "TOI-201 d": {
    "community": "Forros",
+   "region": "Central Africa",
    "id": "DV-COM-0263",
    "why": null,
    "status": "research in progress"
   },
   "NGTS-34 b": {
    "community": "Mandaean",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-127",
    "why": null,
    "status": "research in progress"
   },
   "NGTS-35 b": {
    "community": "Betawi",
+   "region": "Southeast Asia",
    "id": "DV-COM-0114",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5916 b": {
    "community": "Herero / OvaHerero",
+   "region": "Southern Africa",
    "id": "DV-COM-1050",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5007 b": {
    "community": "Wapixana",
+   "region": "South America",
    "id": "DV-COM-0942",
    "why": null,
    "status": "research in progress"
   },
   "TIC 245076932 b": {
    "community": "Cocopah",
+   "region": "North America",
    "id": "DV-COM-0198",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6692 b": {
    "community": "Saisiyat",
+   "region": "East Asia",
    "id": "DV-COM-0762",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5292 A b": {
    "community": "Tsakhur",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0893",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4940 b": {
    "community": "Kuba",
+   "region": "Central Africa",
    "id": "DV-ADD-108",
    "why": null,
    "status": "research in progress"
   },
   "TIC 87422071 b": {
    "community": "Toraja",
+   "region": "Southeast Asia",
    "id": "DV-COM-0887",
    "why": null,
    "status": "research in progress"
   },
   "TIC 147027702 b": {
    "community": "Kongo / Bakongo",
+   "region": "Central Africa",
    "id": "DV-COM-1056",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1080 b": {
    "community": "Bororo",
+   "region": "South America",
    "id": "DV-ADD-035",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4552 b": {
    "community": "Batak",
+   "region": "Southeast Asia",
    "id": "DV-COM-0099",
    "why": null,
    "status": "research in progress"
   },
   "TIC 231949697 b": {
    "community": "Ibibio",
+   "region": "West Africa",
    "id": "DV-COM-0354",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1718 b": {
    "community": "Khasi",
+   "region": "South Asia",
    "id": "DV-COM-0449",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5159 b": {
    "community": "Kurumba",
+   "region": "South Asia",
    "id": "DV-COM-0492",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6281 b": {
    "community": "O Du",
+   "region": "Southeast Asia",
    "id": "DV-COM-0676",
    "why": null,
    "status": "research in progress"
   },
   "TIC 88692598 b": {
    "community": "Wemba-Wemba",
+   "region": "Oceania",
    "id": "DV-COM-0948",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1732 b": {
    "community": "Lotuko",
+   "region": "East Africa",
    "id": "DV-COM-0523",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2104 b": {
    "community": "Mboum",
+   "region": "Central Africa",
    "id": "DV-COM-0587",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4363 b": {
    "community": "Wardaman",
+   "region": "Oceania",
    "id": "DV-COM-0944",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1105 b": {
    "community": "Ngaju",
+   "region": "Southeast Asia",
    "id": "DV-COM-0654",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2453 b": {
    "community": "Muscogee (Creek)",
+   "region": "North America",
    "id": "DV-ADD-144",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6699 b": {
    "community": "Bedouin",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0104",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1466 b": {
    "community": "Swedish",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0835",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1756 b": {
    "community": "Nauruan",
+   "region": "Oceania",
    "id": "DV-ADD-146",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5486 b": {
    "community": "Phu La",
+   "region": "Southeast Asia",
    "id": "DV-COM-0718",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5532 b": {
    "community": "Kpelle",
+   "region": "West Africa",
    "id": "DV-COM-0478",
    "why": null,
    "status": "research in progress"
   },
   "TIC 139702105 b": {
    "community": "Didayi",
+   "region": "South Asia",
    "id": "DV-COM-0225",
    "why": null,
    "status": "research in progress"
   },
   "TOI-697 b": {
    "community": "Asháninka",
+   "region": "South America",
    "id": "DV-COM-0052",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5605 b": {
    "community": "Katang",
+   "region": "Southeast Asia",
    "id": "DV-COM-0436",
    "why": null,
    "status": "research in progress"
   },
   "TOI-808 b": {
    "community": "Jingpo",
+   "region": "East Asia",
    "id": "DV-COM-0409",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4898 b": {
    "community": "Shuar",
+   "region": "South America",
    "id": "DV-ADD-179",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5624 b": {
    "community": "Chepang",
+   "region": "South Asia",
    "id": "DV-COM-0167",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5624 c": {
    "community": "Nganasan",
+   "region": "North and Central Asia",
    "id": "DV-ADD-149",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5624 d": {
    "community": "Saramaka",
+   "region": "South America",
    "id": "DV-ADD-174",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5624 e": {
    "community": "Terena",
+   "region": "South America",
    "id": "DV-COM-0865",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4513 b": {
    "community": "Naueti",
+   "region": "Southeast Asia",
    "id": "DV-COM-0645",
    "why": null,
    "status": "research in progress"
   },
   "TOI-883 b": {
    "community": "Achang",
+   "region": "East Asia",
    "id": "DV-ADD-004",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1752 b": {
    "community": "T'boli",
+   "region": "Southeast Asia",
    "id": "DV-COM-0838",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1752 c": {
    "community": "Anishinaabe (Ojibwe)",
+   "region": "North America",
    "id": "DV-ADD-010",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4662 b": {
    "community": "Uzbek",
+   "region": "North and Central Asia",
    "id": "DV-COM-0924",
    "why": null,
    "status": "research in progress"
   },
   "TOI-209 b": {
    "community": "Tampuan",
+   "region": "Southeast Asia",
    "id": "DV-COM-0849",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5777 b": {
    "community": "Minangkabau",
+   "region": "Southeast Asia",
    "id": "DV-COM-0603",
    "why": null,
    "status": "research in progress"
   },
   "TOI-929 b": {
    "community": "Crimean Tatar",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0206",
    "why": null,
    "status": "research in progress"
   },
   "TIC 390586021 b": {
    "community": "Korwa",
+   "region": "South Asia",
    "id": "DV-COM-0477",
    "why": null,
    "status": "research in progress"
   },
   "TIC 18942729 b": {
    "community": "Papel",
+   "region": "West Africa",
    "id": "DV-COM-0705",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1839 b": {
    "community": "Bassa",
+   "region": "West Africa",
    "id": "DV-COM-0098",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1839 c": {
    "community": "Xhosa",
+   "region": "Southern Africa",
    "id": "DV-COM-0966",
    "why": null,
    "status": "research in progress"
   },
   "TIC 260969020 b": {
    "community": "Indo-Mauritian",
+   "region": "Southern Africa",
    "id": "DV-COM-0378",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4511 b": {
    "community": "Slovene",
+   "region": "Europe and the Caucasus",
    "id": "DV-ADD-181",
    "why": null,
    "status": "research in progress"
   },
   "TIC 206466666 b": {
    "community": "Dai",
+   "region": "East Asia",
    "id": "DV-COM-0213",
    "why": null,
    "status": "research in progress"
   },
   "TIC 198190129 b": {
    "community": "Makasae",
+   "region": "Southeast Asia",
    "id": "DV-COM-0542",
    "why": null,
    "status": "research in progress"
   },
   "TIC 153919886 b": {
    "community": "Kunama",
+   "region": "East Africa",
    "id": "DV-COM-0488",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5630 b": {
    "community": "Arrernte",
+   "region": "Oceania",
    "id": "DV-COM-0051",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5515 b": {
    "community": "Mulam",
+   "region": "East Asia",
    "id": "DV-COM-0631",
    "why": null,
    "status": "research in progress"
   },
   "TIC 423703298 b": {
    "community": "Bidayuh",
+   "region": "Southeast Asia",
    "id": "DV-ADD-033",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1722 b": {
    "community": "Apurinã",
+   "region": "South America",
    "id": "DV-COM-0044",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5595 b": {
    "community": "Shawnee",
+   "region": "North America",
    "id": "DV-COM-0796",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7155 b": {
    "community": "Asur",
+   "region": "South Asia",
    "id": "DV-COM-0055",
    "why": null,
    "status": "research in progress"
   },
   "TIC 34085383 b": {
    "community": "Lawa",
+   "region": "Southeast Asia",
    "id": "DV-COM-0504",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5160 b": {
    "community": "Kuwaiti",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-303",
    "why": null,
    "status": "research in progress"
   },
   "TIC 65612701 b": {
    "community": "Wik-Mungkan",
+   "region": "Oceania",
    "id": "DV-COM-0961",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4405 b": {
    "community": "Punu",
+   "region": "Central Africa",
    "id": "DV-COM-0731",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7333 b": {
    "community": "Lobi",
+   "region": "West Africa",
    "id": "DV-COM-0518",
    "why": null,
    "status": "research in progress"
   },
   "TOI-799 b": {
    "community": "Lugbara",
+   "region": "East Africa",
    "id": "DV-COM-0527",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2518 b": {
    "community": "Enga",
+   "region": "Oceania",
    "id": "DV-COM-0246",
    "why": null,
    "status": "research in progress"
   },
   "TIC 161045582 b": {
    "community": "Karachay-Balkar",
+   "region": "Europe and the Caucasus",
    "id": "DV-ADD-091",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1750 b": {
    "community": "Mentawai",
+   "region": "Southeast Asia",
    "id": "DV-COM-0593",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2227 b": {
    "community": "Muhajir",
+   "region": "South Asia",
    "id": "DV-COM-0630",
    "why": null,
    "status": "research in progress"
   },
   "TIC 38825265 b": {
    "community": "Ayoreo",
+   "region": "South America",
    "id": "DV-ADD-022",
    "why": null,
    "status": "research in progress"
   },
   "TIC 142589416 b": {
    "community": "Munduruku",
+   "region": "South America",
    "id": "DV-COM-0633",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1269 c": {
    "community": "Stó:lō",
+   "region": "North America",
    "id": "DV-COM-0825",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2092 b": {
    "community": "Comorian",
+   "region": "East Africa",
    "id": "DV-COM-0200",
    "why": null,
    "status": "research in progress"
   },
   "TOI-205 b": {
    "community": "Sangtam",
+   "region": "South Asia",
    "id": "DV-COM-0771",
    "why": null,
    "status": "research in progress"
   },
   "TIC 178172313 b": {
    "community": "Shipibo-Konibo",
+   "region": "South America",
    "id": "DV-COM-0801",
    "why": null,
    "status": "research in progress"
   },
   "TIC 24750448 b": {
    "community": "Wurundjeri",
+   "region": "Oceania",
    "id": "DV-COM-0965",
    "why": null,
    "status": "research in progress"
   },
   "TIC 24750448 c": {
    "community": "Pashai",
+   "region": "South Asia",
    "id": "DV-COM-0709",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4561 b": {
    "community": "Vai",
+   "region": "West Africa",
    "id": "DV-COM-0925",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3896 b": {
    "community": "Emirati",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-300",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1873 b": {
    "community": "Mari",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0573",
    "why": null,
    "status": "research in progress"
   },
   "TIC 270471727 b": {
    "community": "Penan",
+   "region": "Southeast Asia",
    "id": "DV-COM-0715",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4578 b": {
    "community": "Khmu",
+   "region": "Southeast Asia",
    "id": "DV-COM-0452",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1036 b": {
    "community": "Igala",
+   "region": "West Africa",
    "id": "DV-COM-0358",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6393 b": {
    "community": "Mazatec",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0585",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6080 b": {
    "community": "Xavante",
+   "region": "South America",
    "id": "DV-ADD-205",
    "why": null,
    "status": "research in progress"
   },
   "TIC 117642575 b": {
    "community": "Silesian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0807",
    "why": null,
    "status": "research in progress"
   },
   "TIC 294329732 b": {
    "community": "Lezgin",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0509",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6954 b": {
    "community": "Pedi",
+   "region": "Southern Africa",
    "id": "DV-COM-0713",
    "why": null,
    "status": "research in progress"
   },
   "TIC 160113658 b": {
    "community": "Czech",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0212",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4156 b": {
    "community": "Rarámuri",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0743",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4156 c": {
    "community": "Iraqw",
+   "region": "East Africa",
    "id": "DV-COM-0384",
    "why": null,
    "status": "research in progress"
   },
   "TOI-938 b": {
    "community": "South Tyrolean",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0287",
    "why": null,
    "status": "research in progress"
   },
   "TIC 52059926 b": {
    "community": "Chukchi",
+   "region": "North and Central Asia",
    "id": "DV-ADD-045",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5614 b": {
    "community": "Tamang",
+   "region": "South Asia",
    "id": "DV-COM-0847",
    "why": null,
    "status": "research in progress"
   },
   "TIC 154870955 b": {
    "community": "Wixárika (Huichol)",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0345",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2071 b": {
    "community": "Fang",
+   "region": "Central Africa",
    "id": "DV-COM-0255",
    "why": null,
    "status": "research in progress"
   },
   "TIC 445839811 b": {
    "community": "Seminole",
+   "region": "North America",
    "id": "DV-ADD-176",
    "why": null,
    "status": "research in progress"
   },
   "TIC 349520724 b": {
    "community": "Haida",
+   "region": "North America",
    "id": "DV-ADD-066",
    "why": null,
    "status": "research in progress"
   },
   "TIC 86380416 b": {
    "community": "Kadazan-Dusun",
+   "region": "Southeast Asia",
    "id": "DV-COM-0417",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4640 b": {
    "community": "Chhetri",
+   "region": "South Asia",
    "id": "DV-COM-0170",
    "why": null,
    "status": "research in progress"
   },
   "TIC 437041147 b": {
    "community": "Urak Lawoi'",
+   "region": "Southeast Asia",
    "id": "DV-COM-0920",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5502 b": {
    "community": "Amazigh",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-1024",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2654 b": {
    "community": "Baga",
+   "region": "West Africa",
    "id": "DV-ADD-024",
    "why": null,
    "status": "research in progress"
   },
   "TIC 67686059 b": {
    "community": "Karakalpak",
+   "region": "North and Central Asia",
    "id": "DV-COM-0432",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2200 b": {
    "community": "Yaghnobi",
+   "region": "North and Central Asia",
    "id": "DV-ADD-206",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1226 b": {
    "community": "Senufo",
+   "region": "West Africa",
    "id": "DV-COM-0786",
    "why": null,
    "status": "research in progress"
   },
   "TOI-941 b": {
    "community": "Kanuri",
+   "region": "West Africa",
    "id": "DV-COM-0429",
    "why": null,
    "status": "research in progress"
   },
   "TIC 77319217 b": {
    "community": "Mingrelian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0604",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4029 b": {
    "community": "Muong",
+   "region": "Southeast Asia",
    "id": "DV-COM-0634",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5926 b": {
    "community": "Xinca",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0968",
    "why": null,
    "status": "research in progress"
   },
   "TIC 38828280 b": {
    "community": "Bijagó",
+   "region": "West Africa",
    "id": "DV-ADD-034",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5380 b": {
    "community": "Lokono (Arawak)",
+   "region": "South America",
    "id": "DV-ADD-122",
    "why": null,
    "status": "research in progress"
   },
   "TIC 320419023 b": {
    "community": "Akha",
+   "region": "Southeast Asia",
    "id": "DV-COM-0024",
    "why": null,
    "status": "research in progress"
   },
   "TOI-921 b": {
    "community": "Ifugao",
+   "region": "Southeast Asia",
    "id": "DV-COM-0357",
    "why": null,
    "status": "research in progress"
   },
   "TIC 62895484 b": {
    "community": "Tutsi",
+   "region": "East Africa",
    "id": "DV-COM-0910",
    "why": null,
    "status": "research in progress"
   },
   "TIC 188624430 b": {
    "community": "Apatani",
+   "region": "South Asia",
    "id": "DV-ADD-012",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4747 b": {
    "community": "Soqotri",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-311",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5335 b": {
    "community": "Nuu-chah-nulth",
+   "region": "North America",
    "id": "DV-COM-0672",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6677 b": {
    "community": "Khakas",
+   "region": "North and Central Asia",
    "id": "DV-ADD-098",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1814 b": {
    "community": "Chiquitano",
+   "region": "South America",
    "id": "DV-COM-0189",
    "why": null,
    "status": "research in progress"
   },
   "TIC 77552382 b": {
    "community": "Roviana",
+   "region": "Oceania",
    "id": "DV-COM-0753",
    "why": null,
    "status": "research in progress"
   },
   "TIC 356227008 b": {
    "community": "Hindkowan",
+   "region": "South Asia",
    "id": "DV-COM-0337",
    "why": null,
    "status": "research in progress"
   },
   "TIC 290487717 b": {
    "community": "Buginese",
+   "region": "Southeast Asia",
    "id": "DV-COM-0146",
    "why": null,
    "status": "research in progress"
   },
   "TIC 249022743 b": {
    "community": "Dong (Kam)",
+   "region": "East Asia",
    "id": "DV-COM-1074",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7008 b": {
    "community": "Ngoni",
+   "region": "Southern Africa",
    "id": "DV-COM-0657",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4930 b": {
    "community": "Moluccan",
+   "region": "Southeast Asia",
    "id": "DV-COM-0612",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1291 b": {
    "community": "Andalusian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0034",
    "why": null,
    "status": "research in progress"
   },
   "TIC 32032563 b": {
    "community": "Gurage",
+   "region": "East Africa",
    "id": "DV-COM-0311",
    "why": null,
    "status": "research in progress"
   },
   "TIC 9344899 b": {
    "community": "Mafa",
+   "region": "Central Africa",
    "id": "DV-ADD-124",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5599 b": {
    "community": "Fur",
+   "region": "East Africa",
    "id": "DV-COM-0272",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4030 b": {
    "community": "Gond",
+   "region": "South Asia",
    "id": "DV-COM-0299",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6707 b": {
    "community": "Wichí",
+   "region": "South America",
    "id": "DV-COM-0960",
    "why": null,
    "status": "research in progress"
   },
   "TIC 183374187 b": {
    "community": "Jeju people",
+   "region": "East Asia",
    "id": "DV-COM-0405",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5734 b": {
    "community": "Nzebi",
+   "region": "Central Africa",
    "id": "DV-COM-0675",
    "why": null,
    "status": "research in progress"
   },
   "TOI-214 b": {
    "community": "Kumaoni",
+   "region": "South Asia",
    "id": "DV-COM-0487",
    "why": null,
    "status": "research in progress"
   },
   "TOI-214 c": {
    "community": "Barabaig",
+   "region": "East Africa",
    "id": "DV-COM-0090",
    "why": null,
    "status": "research in progress"
   },
   "TOI-713 b": {
    "community": "Lakota",
+   "region": "North America",
    "id": "DV-ADD-115",
    "why": null,
    "status": "research in progress"
   },
   "TOI-713 c": {
    "community": "Mozabite",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0628",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1648 b": {
    "community": "Rendille",
+   "region": "East Africa",
    "id": "DV-COM-0746",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2133 b": {
    "community": "Circassian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0195",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5938 b": {
    "community": "Palawa",
+   "region": "Oceania",
    "id": "DV-COM-0699",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5806 b": {
    "community": "Wounaan",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-204",
    "why": null,
    "status": "research in progress"
   },
   "TOI-707 b": {
    "community": "Evenki",
+   "region": "North and Central Asia",
    "id": "DV-ADD-058",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4311 b": {
    "community": "Borana",
+   "region": "East Africa",
    "id": "DV-COM-0135",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4311 c": {
    "community": "Motu",
+   "region": "Oceania",
    "id": "DV-COM-0627",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4492 b": {
    "community": "Bahraini",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-304",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2040 b": {
    "community": "Pemon",
+   "region": "South America",
    "id": "DV-COM-0714",
    "why": null,
    "status": "research in progress"
   },
   "HD 148797 b": {
    "community": "Hupa",
+   "region": "North America",
    "id": "DV-COM-0349",
    "why": null,
    "status": "research in progress"
   },
   "HD 148797 c": {
    "community": "Romanian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0750",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7009 b": {
    "community": "Bantenese",
+   "region": "Southeast Asia",
    "id": "DV-COM-0086",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6564 b": {
    "community": "Pitjantjatjara",
+   "region": "Oceania",
    "id": "DV-COM-0720",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4427 b": {
    "community": "Rushani",
+   "region": "North and Central Asia",
    "id": "DV-COM-0754",
    "why": null,
    "status": "research in progress"
   },
   "TOI-603 b": {
    "community": "Kho",
+   "region": "South Asia",
    "id": "DV-COM-0453",
    "why": null,
    "status": "research in progress"
   },
   "NGTS-38 b": {
    "community": "Assamese",
+   "region": "South Asia",
    "id": "DV-COM-0053",
    "why": null,
    "status": "research in progress"
   },
   "HAT-P-47 b": {
    "community": "Ryukyuan",
+   "region": "East Asia",
    "id": "DV-COM-0759",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2578 b": {
    "community": "Derung",
+   "region": "East Asia",
    "id": "DV-ADD-055",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2114 b": {
    "community": "Yali",
+   "region": "Oceania",
    "id": "DV-COM-0976",
    "why": null,
    "status": "research in progress"
   },
   "TOI-791 b": {
    "community": "Manjaco",
+   "region": "West Africa",
    "id": "DV-COM-0566",
    "why": null,
    "status": "research in progress"
   },
   "TOI-791 c": {
    "community": "Bodo",
+   "region": "South Asia",
    "id": "DV-COM-0133",
    "why": null,
    "status": "research in progress"
   },
   "TOI-159 b": {
    "community": "Dagaaba",
+   "region": "West Africa",
    "id": "DV-ADD-051",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3457 b": {
    "community": "Jamaican Maroons",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-080",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3664 b": {
    "community": "Baka",
+   "region": "Central Africa",
    "id": "DV-ADD-025",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4458 b": {
    "community": "Jarai",
+   "region": "Southeast Asia",
    "id": "DV-COM-0401",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6884 b": {
    "community": "Maranao",
+   "region": "Southeast Asia",
    "id": "DV-COM-0571",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2049 b": {
    "community": "Rukai",
+   "region": "East Asia",
    "id": "DV-ADD-173",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4034 b": {
    "community": "Buglé",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0147",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4324 b": {
    "community": "Bhil",
+   "region": "South Asia",
    "id": "DV-COM-0119",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2540 b": {
    "community": "Makonde / Wamakonde",
+   "region": "Southern Africa",
    "id": "DV-COM-1060",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6662 b": {
    "community": "Arfak",
+   "region": "Oceania",
    "id": "DV-COM-0048",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5961 b": {
    "community": "Rejang",
+   "region": "Southeast Asia",
    "id": "DV-COM-0745",
    "why": null,
    "status": "research in progress"
   },
   "HD 50554 c": {
    "community": "Rusyn",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0757",
    "why": null,
    "status": "research in progress"
   },
   "HD 50554 d": {
    "community": "Kainai",
+   "region": "North America",
    "id": "DV-COM-0418",
    "why": null,
    "status": "research in progress"
   },
   "HD 60779 b": {
    "community": "Monpa",
+   "region": "South Asia",
    "id": "DV-COM-0616",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4307 b": {
    "community": "Galician",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0277",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4310 b": {
    "community": "Oromo",
+   "region": "East Africa",
    "id": "DV-COM-0685",
    "why": "It orbits in 29.6 days; a month in the Borana Oromo calendar lasts 29.5 days.",
    "status": "research in progress"
   },
   "TOI-5730 b": {
    "community": "Moken",
+   "region": "Southeast Asia",
    "id": "DV-COM-0609",
    "why": null,
    "status": "research in progress"
   },
   "TOI-789 b": {
    "community": "Erzya",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0249",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5997 b": {
    "community": "Anuak",
+   "region": "East Africa",
    "id": "DV-COM-0042",
    "why": null,
    "status": "research in progress"
   },
   "TOI-213 b": {
    "community": "Ottamari",
+   "region": "West Africa",
    "id": "DV-COM-0689",
    "why": null,
    "status": "research in progress"
   },
   "TOI-783 b": {
    "community": "Ngāti Maniapoto",
+   "region": "Oceania",
    "id": "DV-COM-0658",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1806 c": {
    "community": "Tajik",
+   "region": "North and Central Asia",
    "id": "DV-COM-0845",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1806 d": {
    "community": "Tujia",
+   "region": "East Asia",
    "id": "DV-COM-0900",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4443 c": {
    "community": "Lebanese",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0506",
    "why": null,
    "status": "research in progress"
   },
   "TOI-797 b": {
    "community": "Sundanese",
+   "region": "Southeast Asia",
    "id": "DV-COM-0829",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5947 b": {
    "community": "Chewa",
+   "region": "Southern Africa",
    "id": "DV-COM-0169",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5739 b": {
    "community": "Uspantek",
+   "region": "Middle America and the Caribbean",
    "id": "DV-COM-0922",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2293 b": {
    "community": "Dogon",
+   "region": "West Africa",
    "id": "DV-COM-0228",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5696 b": {
    "community": "Kankanaey",
+   "region": "Southeast Asia",
    "id": "DV-COM-0427",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5807 b": {
    "community": "Montenegrin",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0617",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7391 b": {
    "community": "Balanta",
+   "region": "West Africa",
    "id": "DV-COM-0077",
    "why": null,
    "status": "research in progress"
   },
   "TOI-248 b": {
    "community": "Apache",
+   "region": "North America",
    "id": "DV-COM-0043",
    "why": null,
    "status": "research in progress"
   },
   "TOI-873 b": {
    "community": "Gadigal",
+   "region": "Oceania",
    "id": "DV-COM-0276",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1245 b": {
    "community": "Udi",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0916",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5531 b": {
    "community": "Konyak",
+   "region": "South Asia",
    "id": "DV-COM-0471",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6098 b": {
    "community": "Romansh",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0751",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2441 b": {
    "community": "Chuabo",
+   "region": "Southern Africa",
    "id": "DV-COM-0192",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4567 b": {
    "community": "Achuar",
+   "region": "South America",
    "id": "DV-ADD-005",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7182 b": {
    "community": "Me'phaa (Tlapanec)",
+   "region": "Middle America and the Caribbean",
    "id": "DV-ADD-134",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1435 b": {
    "community": "Estonian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0250",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1262 b": {
    "community": "Koryak",
+   "region": "North and Central Asia",
    "id": "DV-ADD-106",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1154 b": {
    "community": "Maba",
+   "region": "Central Africa",
    "id": "DV-ADD-316",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2287 b": {
    "community": "Tsonga",
+   "region": "Southern Africa",
    "id": "DV-COM-0895",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1432 b": {
    "community": "Hungarian",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0348",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6310 b": {
    "community": "Mising",
+   "region": "South Asia",
    "id": "DV-ADD-139",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7389 b": {
    "community": "Wallisian",
+   "region": "Oceania",
    "id": "DV-COM-0940",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7550 b": {
    "community": "Karajá",
+   "region": "South America",
    "id": "DV-COM-0431",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5958 b": {
    "community": "Nakota",
+   "region": "North America",
    "id": "DV-COM-0640",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5628 A b": {
    "community": "Yakan",
+   "region": "Southeast Asia",
    "id": "DV-COM-0973",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5968 b": {
    "community": "Marathi",
+   "region": "South Asia",
    "id": "DV-COM-0572",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5543 b": {
    "community": "Lao",
+   "region": "Southeast Asia",
    "id": "DV-COM-0502",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4851 b": {
    "community": "Waray",
+   "region": "Southeast Asia",
    "id": "DV-COM-0943",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6434 b": {
    "community": "Temiar",
+   "region": "Southeast Asia",
    "id": "DV-COM-0862",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3585 b": {
    "community": "Twa",
+   "region": "East Africa",
    "id": "DV-COM-0912",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2426 b": {
    "community": "Jaunsari",
+   "region": "South Asia",
    "id": "DV-COM-0403",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1441 b": {
    "community": "Nivkh",
+   "region": "North and Central Asia",
    "id": "DV-ADD-152",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7265 B b": {
    "community": "Zuni",
+   "region": "North America",
    "id": "DV-COM-1000",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5177 b": {
    "community": "Ainu",
+   "region": "East Asia",
    "id": "DV-COM-0021",
    "why": null,
    "status": "research in progress"
   },
   "TOI-435 b": {
    "community": "Turkmen",
+   "region": "North and Central Asia",
    "id": "DV-COM-0908",
    "why": null,
    "status": "research in progress"
   },
   "TOI-786 b": {
    "community": "Ebira",
+   "region": "West Africa",
    "id": "DV-COM-0240",
    "why": null,
    "status": "research in progress"
   },
   "TOI-786 c": {
    "community": "Annang",
+   "region": "West Africa",
    "id": "DV-ADD-011",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6647 b": {
    "community": "Raglai",
+   "region": "Southeast Asia",
    "id": "DV-COM-0737",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4499 b": {
    "community": "San Chay",
+   "region": "Southeast Asia",
    "id": "DV-COM-0769",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1281 b": {
    "community": "Sarikoli",
+   "region": "East Asia",
    "id": "DV-COM-0777",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4409 b": {
    "community": "Riffian",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0748",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6158 b": {
    "community": "Itelmen",
+   "region": "North and Central Asia",
    "id": "DV-ADD-077",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6729 b": {
    "community": "Cook Islands Maori",
+   "region": "Oceania",
    "id": "DV-COM-0201",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6729 c": {
    "community": "Assyrian",
+   "region": "Middle East and North Africa",
    "id": "DV-COM-0054",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7393 b": {
    "community": "Betsimisaraka",
+   "region": "Southern Africa",
    "id": "DV-COM-0117",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7394 B b": {
    "community": "Bahnar",
+   "region": "Southeast Asia",
    "id": "DV-COM-0064",
    "why": null,
    "status": "research in progress"
   },
   "TOI-7189 b": {
    "community": "Corsican",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0203",
    "why": null,
    "status": "research in progress"
   },
   "TIC 150070085 b": {
    "community": "Tem",
+   "region": "West Africa",
    "id": "DV-COM-0861",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4724 b": {
    "community": "Hani",
+   "region": "East Asia",
    "id": "DV-COM-0325",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5493 b": {
    "community": "Gourmantché",
+   "region": "West Africa",
    "id": "DV-COM-0301",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1355 b": {
    "community": "Tuvaluan",
+   "region": "Oceania",
    "id": "DV-ADD-197",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5289 b": {
    "community": "Itsekiri",
+   "region": "West Africa",
    "id": "DV-ADD-078",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6019 b": {
    "community": "Kanak",
+   "region": "Oceania",
    "id": "DV-ADD-088",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2245 b": {
    "community": "Kanembu",
+   "region": "Central Africa",
    "id": "DV-ADD-315",
    "why": null,
    "status": "research in progress"
   },
   "NGTS-39 b": {
    "community": "French",
+   "region": "Europe and the Caucasus",
    "id": "DV-COM-0265",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2147 b": {
    "community": "Southern Thai",
+   "region": "Southeast Asia",
    "id": "DV-COM-0821",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2238 b": {
    "community": "Mexican American (Chicano)",
+   "region": "North America",
    "id": "DV-COM-0598",
    "why": null,
    "status": "research in progress"
   },
   "TOI-6450 b": {
    "community": "Kuikuro",
+   "region": "South America",
    "id": "DV-COM-0484",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3851 b": {
    "community": "Libyan Arab",
+   "region": "Middle East and North Africa",
    "id": "DV-ADD-307",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2392 b": {
    "community": "Japanese (Yamato)",
+   "region": "East Asia",
    "id": "DV-COM-0398",
    "why": null,
    "status": "research in progress"
   },
   "TOI-3053 b": {
    "community": "Makua / Makhuwa",
+   "region": "Southern Africa",
    "id": "DV-COM-1059",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4468 b": {
    "community": "Luba",
+   "region": "Central Africa",
    "id": "DV-COM-0525",
    "why": null,
    "status": "research in progress"
   },
   "TOI-4468 c": {
    "community": "Austral Islander",
+   "region": "Oceania",
    "id": "DV-COM-0058",
    "why": null,
    "status": "research in progress"
   },
   "TOI-5646 b": {
    "community": "Biak",
+   "region": "Oceania",
    "id": "DV-COM-0121",
    "why": null,
    "status": "research in progress"
