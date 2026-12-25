@@ -95,6 +95,63 @@
   },
   "redirects": [
     {
+      "source": "/usa/street.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "office",
+          "value": "(?<id>FS-\\d{4})"
+        }
+      ],
+      "destination": "/office.html?id=:id",
+      "permanent": false
+    },
+    {
+      "source": "/usa/street.html",
+      "destination": "/planet/america",
+      "permanent": false
+    },
+    {
+      "source": "/usa/street",
+      "destination": "/planet/america",
+      "permanent": false
+    },
+    {
+      "source": "/usa/diamonds.html",
+      "destination": "/planet/america",
+      "permanent": false
+    },
+    {
+      "source": "/usa/dashboard.html",
+      "destination": "/planet/america",
+      "permanent": false
+    },
+    {
+      "source": "/usa/src/street/:path*",
+      "destination": "/planet/america",
+      "permanent": false
+    },
+    {
+      "source": "/planets",
+      "destination": "/atlas",
+      "permanent": false
+    },
+    {
+      "source": "/planets/",
+      "destination": "/atlas",
+      "permanent": false
+    },
+    {
+      "source": "/planets/index.html",
+      "destination": "/atlas",
+      "permanent": false
+    },
+    {
+      "source": "/planets/bench/:path*",
+      "destination": "/atlas",
+      "permanent": false
+    },
+    {
       "source": "/planets/america/commerce-square",
       "destination": "/digitalcommercesquare",
       "permanent": false

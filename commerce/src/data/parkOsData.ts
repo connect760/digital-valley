@@ -976,17 +976,6 @@ export const COMPARATIVE_PARK_BENCHMARKS: ComparativeBenchmarkEntry[] = [
       'Demonstrates the power of pairing a Digital Botanical Academy and biodiversity telemetry with transparent publishing & events revenue.',
   },
   {
-    institution: 'Central Park Conservancy (External Third-Party Research Benchmark Only)',
-    country: 'United States',
-    benchmarkCategory: 'Nonprofit Conservancy & Civic Park Stewardship Model',
-    operatingStructure: 'Private non-profit partner managing maintenance, horticulture & visitor programming under municipal agreement.',
-    publishedFactAndFigure:
-      'Frequently cited ~42 million estimated annual visits and ~$100M+ annual operating scale predominantly funded through philanthropic endowment, membership & special events. Cited strictly as an institutional governance benchmark—NOT imitated in Digital Commerce Square geography or naming.',
-    sourceAndFiscalDate: 'Central Park Conservancy FY2024 Annual Report (External Reference Only)',
-    adaptationLessonForDcs:
-      'Highlights how structured stewardship endowments, patron grants, and acoustic quiet zones sustain heavily visited parkland without turning the landscape into a billboard mall.',
-  },
-  {
     institution: 'The Butchart Gardens (External Benchmark Study)',
     country: 'Canada',
     benchmarkCategory: 'Seasonal Floral Choreography & Independent Dining',
