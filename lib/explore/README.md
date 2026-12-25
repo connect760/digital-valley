@@ -7,4 +7,5 @@ name into a complete design (land, sky, buildings, layout), and the same name al
 - Communities come from `data/community-planets.json` through `lib/planets.js`. A community never changes how its planet looks.
 - `net.js` uses Supabase Realtime on the free plan. No typed text and no typed names are sent.
 - `three.min.js` is Three.js r187 (MIT, licence in `lib/three/LICENSE`) with GLTFLoader and SkeletonUtils, reduced with esbuild.
+- `rooms.js` fills the research hall and the ten community spaces of the planets in `FURNISHED` (`world.js`), so far TOI-700 e only. Its facts are checked by hand against the sources each card links to. Nothing a visitor draws, types or photographs leaves their device.
 - For checks: `?still` stops the draw loop, `?solo` stays offline, `?tier=phone|desktop` forces a quality level.
