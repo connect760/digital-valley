@@ -49,6 +49,10 @@
         {
           "source": "/planet/:slug",
           "destination": "/planet.html"
+        },
+        {
+          "source": "/visit/:slug",
+          "destination": "/visit.html"
         }
       ]
     },
