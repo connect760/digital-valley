@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "updated": "2026-12-25",
  "note": "First draft. Planets were assigned by Digital Valley: the first 42 for a sourced link given in 'why', the rest by a neutral random draw, so no order or rank is implied. These are dedications, not official NASA or IAU names. Communities are invited to correct or decline their entry. If a planet has no entry, show open_label.",
  "open_label": "To be named soon",
@@ -17,8 +17,8 @@
    "status": "research in progress"
   },
   "GJ 143 b": {
-   "community": "Alur",
-   "id": "DV-ADD-008",
+   "community": "Russian German",
+   "id": "DV-COM-0756",
    "why": null,
    "status": "research in progress"
   },
@@ -179,8 +179,8 @@
    "status": "research in progress"
   },
   "LP 791-18 c": {
-   "community": "Munda",
-   "id": "DV-ADD-142",
+   "community": "Japanese Brazilian (Nikkei)",
+   "id": "DV-COM-0399",
    "why": null,
    "status": "research in progress"
   },
@@ -437,14 +437,14 @@
    "status": "research in progress"
   },
   "GJ 3473 b": {
-   "community": "Rohingya",
-   "id": "DV-ADD-172",
+   "community": "Afro-Peruvian",
+   "id": "DV-COM-0017",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1266 b": {
-   "community": "Karamojong",
-   "id": "DV-ADD-092",
+   "community": "Puerto Rican",
+   "id": "DV-COM-0728",
    "why": null,
    "status": "research in progress"
   },
@@ -521,8 +521,8 @@
    "status": "research in progress"
   },
   "TOI-776 b": {
-   "community": "Ladakhi",
-   "id": "DV-ADD-113",
+   "community": "French Canadian",
+   "id": "DV-COM-0266",
    "why": null,
    "status": "research in progress"
   },
@@ -545,8 +545,8 @@
    "status": "research in progress"
   },
   "TOI-1774.01": {
-   "community": "Argobba",
-   "id": "DV-ADD-015",
+   "community": "Iraqi Arab",
+   "id": "DV-COM-0383",
    "why": null,
    "status": "research in progress"
   },
@@ -575,8 +575,8 @@
    "status": "research in progress"
   },
   "TOI-682.01": {
-   "community": "Burusho",
-   "id": "DV-ADD-039",
+   "community": "Shangaan",
+   "id": "DV-COM-0794",
    "why": null,
    "status": "research in progress"
   },
@@ -611,20 +611,20 @@
    "status": "research in progress"
   },
   "TOI-1230.01": {
-   "community": "Aragonese",
-   "id": "DV-ADD-014",
+   "community": "Egyptian",
+   "id": "DV-COM-0243",
    "why": null,
    "status": "research in progress"
   },
   "TOI-942 b": {
-   "community": "Shambaa",
-   "id": "DV-ADD-177",
+   "community": "Chin",
+   "id": "DV-COM-0174",
    "why": null,
    "status": "research in progress"
   },
   "TOI-942 c": {
-   "community": "Iatmul",
-   "id": "DV-ADD-074",
+   "community": "Yemeni",
+   "id": "DV-COM-0983",
    "why": null,
    "status": "research in progress"
   },
@@ -701,8 +701,8 @@
    "status": "research in progress"
   },
   "HD 110082 b": {
-   "community": "CHamoru",
-   "id": "DV-ADD-041",
+   "community": "Omani",
+   "id": "DV-ADD-301",
    "why": null,
    "status": "research in progress"
   },
@@ -725,8 +725,8 @@
    "status": "research in progress"
   },
   "TOI-1333 b": {
-   "community": "Pare",
-   "id": "DV-ADD-162",
+   "community": "Saudi",
+   "id": "DV-COM-0779",
    "why": null,
    "status": "research in progress"
   },
@@ -1152,7 +1152,7 @@
   },
   "TOI-1842 b": {
    "community": "Marquesan",
-   "id": "DV-ADD-130",
+   "id": "DV-COM-0578",
    "why": null,
    "status": "research in progress"
   },
@@ -1493,8 +1493,8 @@
    "status": "research in progress"
   },
   "HD 28109 c": {
-   "community": "Toda",
-   "id": "DV-ADD-192",
+   "community": "Nuba",
+   "id": "DV-COM-0666",
    "why": null,
    "status": "research in progress"
   },
@@ -1547,8 +1547,8 @@
    "status": "research in progress"
   },
   "NGTS-20 b": {
-   "community": "Balkar",
-   "id": "DV-ADD-027",
+   "community": "Afro-Venezuelan",
+   "id": "DV-COM-0018",
    "why": null,
    "status": "research in progress"
   },
@@ -1577,8 +1577,8 @@
    "status": "research in progress"
   },
   "HD 93963 A c": {
-   "community": "Karbi",
-   "id": "DV-ADD-093",
+   "community": "Samaritan",
+   "id": "DV-ADD-310",
    "why": null,
    "status": "research in progress"
   },
@@ -1637,8 +1637,8 @@
    "status": "research in progress"
   },
   "TOI-411 b": {
-   "community": "Nogai",
-   "id": "DV-ADD-153",
+   "community": "Guarani-Kaiowá",
+   "id": "DV-ADD-314",
    "why": null,
    "status": "research in progress"
   },
@@ -1661,8 +1661,8 @@
    "status": "research in progress"
   },
   "TOI-969 b": {
-   "community": "Nias",
-   "id": "DV-ADD-151",
+   "community": "Afro-Colombian",
+   "id": "DV-COM-0013",
    "why": null,
    "status": "research in progress"
   },
@@ -1817,8 +1817,8 @@
    "status": "research in progress"
   },
   "TOI-4145 A b": {
-   "community": "Tahitian",
-   "id": "DV-ADD-185",
+   "community": "Mandinka",
+   "id": "DV-COM-0561",
    "why": null,
    "status": "research in progress"
   },
@@ -2105,8 +2105,8 @@
    "status": "research in progress"
   },
   "TOI-1470 b": {
-   "community": "Dani",
-   "id": "DV-ADD-053",
+   "community": "Franco-Mauritian",
+   "id": "DV-COM-0264",
    "why": null,
    "status": "research in progress"
   },
@@ -2225,8 +2225,8 @@
    "status": "research in progress"
   },
   "HD 15906 b": {
-   "community": "Irula",
-   "id": "DV-ADD-076",
+   "community": "Pākehā (New Zealand European)",
+   "id": "DV-COM-0650",
    "why": null,
    "status": "research in progress"
   },
@@ -2255,14 +2255,14 @@
    "status": "research in progress"
   },
   "TOI-1680 b": {
-   "community": "Kalash",
-   "id": "DV-ADD-085",
+   "community": "Copt",
+   "id": "DV-ADD-309",
    "why": null,
    "status": "research in progress"
   },
   "HD 235088 b": {
-   "community": "Kuria",
-   "id": "DV-ADD-110",
+   "community": "Muhamasheen",
+   "id": "DV-COM-0025",
    "why": null,
    "status": "research in progress"
   },
@@ -2369,8 +2369,8 @@
    "status": "research in progress"
   },
   "WASP-84 c": {
-   "community": "Orokaiva",
-   "id": "DV-ADD-159",
+   "community": "Syrian",
+   "id": "DV-COM-0837",
    "why": null,
    "status": "research in progress"
   },
@@ -2453,8 +2453,8 @@
    "status": "research in progress"
   },
   "TOI-1801 b": {
-   "community": "Tikopia",
-   "id": "DV-ADD-190",
+   "community": "Sudanese Arab",
+   "id": "DV-ADD-308",
    "why": null,
    "status": "research in progress"
   },
@@ -2567,8 +2567,8 @@
    "status": "research in progress"
   },
   "TOI-5398 c": {
-   "community": "Kenyah",
-   "id": "DV-ADD-096",
+   "community": "Austrian",
+   "id": "DV-COM-0059",
    "why": null,
    "status": "research in progress"
   },
@@ -2711,8 +2711,8 @@
    "status": "research in progress"
   },
   "TOI-5388.01": {
-   "community": "Khond",
-   "id": "DV-ADD-100",
+   "community": "Jordanian",
+   "id": "DV-COM-0412",
    "why": null,
    "status": "research in progress"
   },
@@ -2819,8 +2819,8 @@
    "status": "research in progress"
   },
   "TOI-238 b": {
-   "community": "Warli",
-   "id": "DV-ADD-203",
+   "community": "Hadjerai",
+   "id": "DV-COM-0320",
    "why": null,
    "status": "research in progress"
   },
@@ -2969,8 +2969,8 @@
    "status": "research in progress"
   },
   "TOI-1451 b": {
-   "community": "Angami",
-   "id": "DV-ADD-009",
+   "community": "Malaiyaha Tamil",
+   "id": "DV-COM-0372",
    "why": null,
    "status": "research in progress"
   },
@@ -2981,14 +2981,14 @@
    "status": "research in progress"
   },
   "TOI-1758 b": {
-   "community": "Lak",
-   "id": "DV-ADD-114",
+   "community": "Afro-Ecuadorian",
+   "id": "DV-COM-0015",
    "why": null,
    "status": "research in progress"
   },
   "TOI-1723 b": {
-   "community": "Daasanach",
-   "id": "DV-ADD-050",
+   "community": "Greek Cypriot",
+   "id": "DV-COM-0305",
    "why": null,
    "status": "research in progress"
   },
@@ -3095,8 +3095,8 @@
    "status": "research in progress"
   },
   "TOI-1753 b": {
-   "community": "Manx",
-   "id": "DV-ADD-129",
+   "community": "Zainichi Korean",
+   "id": "DV-COM-0475",
    "why": null,
    "status": "research in progress"
   },
@@ -3137,8 +3137,8 @@
    "status": "research in progress"
   },
   "TOI-6086 b": {
-   "community": "Abelam",
-   "id": "DV-ADD-003",
+   "community": "Mazandarani",
+   "id": "DV-ADD-313",
    "why": null,
    "status": "research in progress"
   },
@@ -3245,8 +3245,8 @@
    "status": "research in progress"
   },
   "TOI-2015 b": {
-   "community": "Gagauz",
-   "id": "DV-ADD-062",
+   "community": "Hoa",
+   "id": "DV-COM-0343",
    "why": null,
    "status": "research in progress"
   },
@@ -3467,8 +3467,8 @@
    "status": "research in progress"
   },
   "TOI-6130 b": {
-   "community": "Rangi",
-   "id": "DV-ADD-171",
+   "community": "Dao",
+   "id": "DV-COM-0217",
    "why": null,
    "status": "research in progress"
   },
@@ -3701,8 +3701,8 @@
    "status": "research in progress"
   },
   "TOI-5110 b": {
-   "community": "Konso",
-   "id": "DV-ADD-105",
+   "community": "Gilak",
+   "id": "DV-ADD-312",
    "why": null,
    "status": "research in progress"
   },
@@ -3917,8 +3917,8 @@
    "status": "research in progress"
   },
   "TOI-1117 b": {
-   "community": "Kumyk",
-   "id": "DV-ADD-109",
+   "community": "Moroccan",
+   "id": "DV-COM-0624",
    "why": null,
    "status": "research in progress"
   },
@@ -3941,8 +3941,8 @@
    "status": "research in progress"
   },
   "TOI-6000 b": {
-   "community": "Pokot",
-   "id": "DV-ADD-166",
+   "community": "Hmong",
+   "id": "DV-COM-0341",
    "why": null,
    "status": "research in progress"
   },
@@ -4067,8 +4067,8 @@
    "status": "research in progress"
   },
   "TOI-2346 b": {
-   "community": "Thakali",
-   "id": "DV-ADD-189",
+   "community": "Sino-Mauritian",
+   "id": "DV-COM-0810",
    "why": null,
    "status": "research in progress"
   },
@@ -4091,8 +4091,8 @@
    "status": "research in progress"
   },
   "TOI-3980 b": {
-   "community": "Tannese",
-   "id": "DV-ADD-186",
+   "community": "Algerian Arab",
+   "id": "DV-ADD-306",
    "why": null,
    "status": "research in progress"
   },
@@ -4145,8 +4145,8 @@
    "status": "research in progress"
   },
   "TOI-5592 b": {
-   "community": "Asturian",
-   "id": "DV-ADD-019",
+   "community": "Turkish Cypriot",
+   "id": "DV-COM-0905",
    "why": null,
    "status": "research in progress"
   },
@@ -4199,8 +4199,8 @@
    "status": "research in progress"
   },
   "TOI-756 b": {
-   "community": "Fipa",
-   "id": "DV-ADD-060",
+   "community": "Haitian",
+   "id": "DV-COM-0322",
    "why": null,
    "status": "research in progress"
   },
@@ -4253,8 +4253,8 @@
    "status": "research in progress"
   },
   "TOI-283 b": {
-   "community": "Hutsul",
-   "id": "DV-ADD-073",
+   "community": "Tunisian",
+   "id": "DV-ADD-305",
    "why": null,
    "status": "research in progress"
   },
@@ -4283,8 +4283,8 @@
    "status": "research in progress"
   },
   "TOI-2345 c": {
-   "community": "Garhwali",
-   "id": "DV-ADD-063",
+   "community": "Qatari",
+   "id": "DV-ADD-302",
    "why": null,
    "status": "research in progress"
   },
@@ -4655,8 +4655,8 @@
    "status": "research in progress"
   },
   "TOI-6699 b": {
-   "community": "Mursi",
-   "id": "DV-ADD-143",
+   "community": "Bedouin",
+   "id": "DV-COM-0104",
    "why": null,
    "status": "research in progress"
   },
@@ -4883,8 +4883,8 @@
    "status": "research in progress"
   },
   "TOI-5160 b": {
-   "community": "Karelian",
-   "id": "DV-ADD-094",
+   "community": "Kuwaiti",
+   "id": "DV-ADD-303",
    "why": null,
    "status": "research in progress"
   },
@@ -4919,7 +4919,7 @@
    "status": "research in progress"
   },
   "TIC 161045582 b": {
-   "community": "Karachay",
+   "community": "Karachay-Balkar",
    "id": "DV-ADD-091",
    "why": null,
    "status": "research in progress"
@@ -4991,8 +4991,8 @@
    "status": "research in progress"
   },
   "TOI-3896 b": {
-   "community": "Pohnpeian",
-   "id": "DV-ADD-165",
+   "community": "Emirati",
+   "id": "DV-ADD-300",
    "why": null,
    "status": "research in progress"
   },
@@ -5069,8 +5069,8 @@
    "status": "research in progress"
   },
   "TOI-938 b": {
-   "community": "Nyishi",
-   "id": "DV-ADD-155",
+   "community": "South Tyrolean",
+   "id": "DV-COM-0287",
    "why": null,
    "status": "research in progress"
   },
@@ -5219,8 +5219,8 @@
    "status": "research in progress"
   },
   "TOI-4747 b": {
-   "community": "Cornish",
-   "id": "DV-ADD-049",
+   "community": "Soqotri",
+   "id": "DV-ADD-311",
    "why": null,
    "status": "research in progress"
   },
@@ -5273,8 +5273,8 @@
    "status": "research in progress"
   },
   "TOI-4930 b": {
-   "community": "Kven",
-   "id": "DV-ADD-111",
+   "community": "Moluccan",
+   "id": "DV-COM-0612",
    "why": null,
    "status": "research in progress"
   },
@@ -5393,8 +5393,8 @@
    "status": "research in progress"
   },
   "TOI-4492 b": {
-   "community": "'Are'are",
-   "id": "DV-ADD-001",
+   "community": "Bahraini",
+   "id": "DV-ADD-304",
    "why": null,
    "status": "research in progress"
   },
@@ -5615,8 +5615,8 @@
    "status": "research in progress"
   },
   "TOI-4443 c": {
-   "community": "Kosraean",
-   "id": "DV-ADD-107",
+   "community": "Lebanese",
+   "id": "DV-COM-0506",
    "why": null,
    "status": "research in progress"
   },
@@ -5723,8 +5723,8 @@
    "status": "research in progress"
   },
   "TOI-1154 b": {
-   "community": "Trobriand Islanders",
-   "id": "DV-ADD-194",
+   "community": "Maba",
+   "id": "DV-ADD-316",
    "why": null,
    "status": "research in progress"
   },
@@ -5939,8 +5939,8 @@
    "status": "research in progress"
   },
   "TOI-2245 b": {
-   "community": "Fore",
-   "id": "DV-ADD-061",
+   "community": "Kanembu",
+   "id": "DV-ADD-315",
    "why": null,
    "status": "research in progress"
   },
@@ -5951,14 +5951,14 @@
    "status": "research in progress"
   },
   "TOI-2147 b": {
-   "community": "Balti",
-   "id": "DV-ADD-028",
+   "community": "Southern Thai",
+   "id": "DV-COM-0821",
    "why": null,
    "status": "research in progress"
   },
   "TOI-2238 b": {
-   "community": "Mekeo",
-   "id": "DV-ADD-135",
+   "community": "Mexican American (Chicano)",
+   "id": "DV-COM-0598",
    "why": null,
    "status": "research in progress"
   },
@@ -5969,8 +5969,8 @@
    "status": "research in progress"
   },
   "TOI-3851 b": {
-   "community": "Livonian",
-   "id": "DV-ADD-121",
+   "community": "Libyan Arab",
+   "id": "DV-ADD-307",
    "why": null,
    "status": "research in progress"
   },
@@ -5993,8 +5993,8 @@
    "status": "research in progress"
   },
   "TOI-4468 c": {
-   "community": "Agaw",
-   "id": "DV-ADD-006",
+   "community": "Austral Islander",
+   "id": "DV-COM-0058",
    "why": null,
    "status": "research in progress"
   },
@@ -6004,5 +6004,6 @@
    "why": null,
    "status": "research in progress"
   }
- }
+ },
+ "definition": "A community here is a group of people who share a name they recognize as their own, and a history, culture or homeland that sets them apart. Language is supporting evidence, not the test: communities that share a language can still be separate communities."
 }
