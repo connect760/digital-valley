@@ -1119,7 +1119,7 @@ export function CommerceSquare3DView({
   return (
     <div className="space-y-6">
       {/* Interactive Photorealistic Cinema Tour (Default) or 3D Spatial Massing Map */}
-      <section className="relative h-[620px] lg:h-[680px] w-full overflow-hidden rounded-2xl border border-[#1B325E] bg-[#060F22]">
+      <section className="relative h-[620px] lg:h-[680px] w-full overflow-hidden rounded-2xl border border-[#DDCDAA] bg-[#FCFAF4]">
         {viewEngine === 'cinema' ? (
           <PhotorealisticCinemaTour
             transitMode={transitMode}
@@ -1142,25 +1142,25 @@ export function CommerceSquare3DView({
         />
 
         {webglError && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#060F22] p-6 text-center">
-            <Compass className="h-8 w-8 text-[#D9B471]" />
-            <h2 className="mt-3 text-lg font-bold text-[#D9B471]">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#FCFAF4] p-6 text-center">
+            <Compass className="h-8 w-8 text-[#765211]" />
+            <h2 className="mt-3 text-lg font-bold text-[#765211]">
               3D Spatial Renderer Unavailable
             </h2>
-            <p className="mt-1 max-w-md text-xs text-[#9BB0D4]">{webglError}</p>
+            <p className="mt-1 max-w-md text-xs text-[#5C4D3A]">{webglError}</p>
           </div>
         )}
 
-        {/* Top-Left Brand & Masterplan Badge (solid midnight navy, zero backdrop-blur) */}
-        <div className="pointer-events-auto absolute left-4 top-4 z-10 max-w-md rounded-xl border border-[#D9B471]/40 bg-[#0B1B3A]/95 px-4 py-3">
+        {/* Top-Left Brand & Masterplan Badge (solid midnight navy, zero) */}
+        <div className="pointer-events-auto absolute left-4 top-4 z-10 max-w-md rounded-xl border border-[#C19644]/40 bg-[#FAF5EA]/95 px-4 py-3">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <DcsEmblem className="h-7 w-7 shrink-0" />
               <div>
-                <div className="text-[11px] font-bold tracking-[0.08em] text-[#FFFFFF]">
+                <div className="text-[11px] font-bold tracking-[0.08em] text-[#352B20]">
                   DIGITAL COMMERCE SQUARE
                 </div>
-                <div className="font-mono text-[10px] tracking-[0.12em] text-[#00B7B3]">
+                <div className="font-mono text-[10px] tracking-[0.12em] text-[#17635E]">
                   AURELIA SANCTUARY PARK · PLANET AMERICA
                 </div>
               </div>
@@ -1171,8 +1171,8 @@ export function CommerceSquare3DView({
                 onClick={handleToggleShowroom}
                 className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
                   insideShowroom
-                    ? 'border-[#D9B471] bg-[#D9B471] text-[#060F22]'
-                    : 'border-[#3EECE7]/55 bg-[#072133] text-[#3EECE7] hover:bg-[#3EECE7] hover:text-[#050C1B]'
+                    ? 'border-[#C19644] bg-[#D9B471] text-[#352B20]'
+                    : 'border-[#A17127]/55 bg-[#FAF5EA] text-[#17635E] hover:bg-[#F1D18A] hover:text-[#352B20]'
                 }`}
               >
                 {insideShowroom ? 'Exit Salon' : 'Enter Salon'}
@@ -1180,7 +1180,7 @@ export function CommerceSquare3DView({
               <button
                 type="button"
                 onClick={() => setViewEngine('cinema')}
-                className="inline-flex items-center gap-1 rounded border border-[#D9B471]/45 bg-[#060F22] px-2 py-0.5 font-mono text-[10px] text-[#D9B471] hover:bg-[#D9B471] hover:text-[#060F22]"
+                className="inline-flex items-center gap-1 rounded border border-[#C19644]/45 bg-[#FCFAF4] px-2 py-0.5 font-mono text-[10px] text-[#765211] hover:bg-[#D9B471] hover:text-[#352B20]"
               >
                 <Sparkles className="h-2.5 w-2.5" />
                 <span>Concept Stills</span>
@@ -1188,20 +1188,20 @@ export function CommerceSquare3DView({
               <button
                 type="button"
                 onClick={() => setShow2DPlanRef((v) => !v)}
-                className="rounded border border-[#D9B471]/45 bg-[#060F22] px-2 py-0.5 font-mono text-[10px] text-[#D9B471] hover:bg-[#D9B471] hover:text-[#060F22]"
+                className="rounded border border-[#C19644]/45 bg-[#FCFAF4] px-2 py-0.5 font-mono text-[10px] text-[#765211] hover:bg-[#D9B471] hover:text-[#352B20]"
               >
                 {show2DPlanRef ? 'Hide Ref' : 'Masterplan'}
               </button>
             </div>
           </div>
-          <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#FFFFFF]">
-            <span className="font-mono text-[#D9B471]">{focusTransect}</span>
-            <span className="text-[#27467C]">·</span>
-            <span className="font-mono tabular-nums text-[#9BB0D4]">
+          <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#352B20]">
+            <span className="font-mono text-[#765211]">{focusTransect}</span>
+            <span className="text-[#7A6A54]">·</span>
+            <span className="font-mono tabular-nums text-[#5C4D3A]">
               26 Districts · 70 Towers · 8 Park Experiences
             </span>
           </div>
-          <div className="mt-2.5 flex flex-wrap items-center gap-1 rounded-lg border border-[#1B325E] bg-[#060F22] p-1">
+          <div className="mt-2.5 flex flex-wrap items-center gap-1 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-1">
             {(
               [
                 { id: 'orbit', label: 'Orbit', icon: Compass },
@@ -1220,9 +1220,9 @@ export function CommerceSquare3DView({
                   className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     active
                       ? m.id === 'carpet'
-                        ? 'bg-[#3EECE7] text-[#050C1B]'
-                        : 'bg-[#D9B471] text-[#050C1B]'
-                      : 'text-[#A7B9DC] hover:text-white'
+                        ? 'bg-[#F1D18A] text-[#352B20]'
+                        : 'bg-[#D9B471] text-[#352B20]'
+                      : 'text-[#5C4D3A] hover:text-[#352B20]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -1231,7 +1231,7 @@ export function CommerceSquare3DView({
               );
             })}
           </div>
-          <div className="mt-1.5 text-[10.5px] text-[#8FA4CD]">
+          <div className="mt-1.5 text-[10.5px] text-[#5C4D3A]">
             {transitMode === 'orbit' && 'Drag orbit · Scroll zoom · WASD move · Pick a ride above to visit inside'}
             {transitMode === 'walk' && 'Walking Mode · Auto-cruise ON or steer with WASD / Arrow keys'}
             {transitMode === 'carpet' && 'Magic Carpet · Q/E to adjust altitude · WASD / Arrows to fly freely'}
@@ -1241,22 +1241,22 @@ export function CommerceSquare3DView({
 
         {/* Live Transit HUD Badge when Visiting Inside (Walk / Magic Carpet / E-Bike) */}
         {transitMode !== 'orbit' && (
-          <div className="absolute right-4 top-4 z-10 flex items-center gap-2.5 rounded-xl border border-[#D9B471]/45 bg-[#050C1B]/92 px-3.5 py-2.5 shadow-2xl">
+          <div className="absolute right-4 top-4 z-10 flex items-center gap-2.5 rounded-xl border border-[#C19644]/45 bg-[#FCFAF4]/95 px-3.5 py-2.5 shadow-2xl">
             <div className="text-right">
-              <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#3EECE7]">
+              <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#17635E]">
                 {transitMode === 'walk' ? 'Walking Pace' : transitMode === 'carpet' ? 'Carpet Altitude' : 'E-Bike Speed'}
               </div>
-              <div className="font-mono text-sm font-semibold tabular-nums whitespace-nowrap text-white">
+              <div className="font-mono text-sm font-semibold tabular-nums whitespace-nowrap text-[#352B20]">
                 {transitMode === 'carpet'
                   ? `${rideTelemetry.speedKmh} km/h · ${rideTelemetry.altitudeM} m`
                   : `${rideTelemetry.speedKmh} km/h`}
               </div>
             </div>
-            <div className="h-7 w-px bg-[#1B325E]" />
+            <div className="h-7 w-px bg-[#F3E9D3]" />
             <button
               type="button"
               onClick={() => setAutoCruise((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#29447A] bg-[#0B1B3A] px-2.5 py-1.5 text-[11px] font-medium text-[#F0D6A0] hover:border-[#D9B471]"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#DDCDAA] bg-[#FAF5EA] px-2.5 py-1.5 text-[11px] font-medium text-[#765211] hover:border-[#C19644]"
               title={autoCruise ? 'Pause guided tour' : 'Resume guided tour'}
             >
               {autoCruise ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -1265,7 +1265,7 @@ export function CommerceSquare3DView({
             <button
               type="button"
               onClick={handleResetRide}
-              className="rounded-lg border border-[#29447A] bg-[#0B1B3A] px-2.5 py-1.5 text-[11px] text-[#A7B9DC] hover:text-white"
+              className="rounded-lg border border-[#DDCDAA] bg-[#FAF5EA] px-2.5 py-1.5 text-[11px] text-[#5C4D3A] hover:text-[#352B20]"
             >
               Reset
             </button>
@@ -1274,13 +1274,13 @@ export function CommerceSquare3DView({
 
         {/* In-Scene Showroom Furniture Customizer (visible when inside District C Salon) */}
         {insideShowroom && (
-          <div className="pointer-events-auto absolute right-4 top-4 z-10 w-64 rounded-xl border border-[#D9B471]/50 bg-[#0B1B3A]/95 p-3 shadow-2xl space-y-2.5">
+          <div className="pointer-events-auto absolute right-4 top-4 z-10 w-64 rounded-xl border border-[#C19644]/50 bg-[#FAF5EA]/95 p-3 shadow-2xl space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#D9B471]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#765211]">
                 District C · Studio
               </span>
               {studioSaveNote && (
-                <span className="font-mono text-[9.5px] text-[#3EECE7]">{studioSaveNote}</span>
+                <span className="font-mono text-[9.5px] text-[#17635E]">{studioSaveNote}</span>
               )}
             </div>
             <div className="grid grid-cols-2 gap-1">
@@ -1296,8 +1296,8 @@ export function CommerceSquare3DView({
                   onClick={() => setSelectedFurnitureId(it.id)}
                   className={`rounded px-2 py-1 text-[10.5px] font-medium ${
                     selectedFurnitureId === it.id
-                      ? 'bg-[#D9B471] text-[#050C1B]'
-                      : 'border border-[#1B325E] bg-[#060F22] text-[#9BB0D4] hover:text-white'
+                      ? 'bg-[#D9B471] text-[#352B20]'
+                      : 'border border-[#DDCDAA] bg-[#FCFAF4] text-[#5C4D3A] hover:text-[#352B20]'
                   }`}
                 >
                   {it.label}
@@ -1308,14 +1308,14 @@ export function CommerceSquare3DView({
               <button
                 type="button"
                 onClick={() => handleRotateFurniture(-Math.PI / 4)}
-                className="flex-1 rounded border border-[#1B325E] bg-[#060F22] py-1 text-[10.5px] text-[#F0D6A0] hover:border-[#D9B471]"
+                className="flex-1 rounded border border-[#DDCDAA] bg-[#FCFAF4] py-1 text-[10.5px] text-[#765211] hover:border-[#C19644]"
               >
                 Rotate -45°
               </button>
               <button
                 type="button"
                 onClick={() => handleRotateFurniture(Math.PI / 4)}
-                className="flex-1 rounded border border-[#1B325E] bg-[#060F22] py-1 text-[10.5px] text-[#F0D6A0] hover:border-[#D9B471]"
+                className="flex-1 rounded border border-[#DDCDAA] bg-[#FCFAF4] py-1 text-[10.5px] text-[#765211] hover:border-[#C19644]"
               >
                 Rotate +45°
               </button>
@@ -1328,7 +1328,7 @@ export function CommerceSquare3DView({
                   onClick={() => handleTintFurniture(hex)}
                   aria-label={`Apply color ${hex}`}
                   style={{ backgroundColor: hex }}
-                  className="h-5 w-5 rounded-full border border-white/40 hover:scale-110 transition-transform"
+                  className="h-5 w-5 rounded-full border border-[#DDCDAA] hover:scale-110 transition-transform"
                 />
               ))}
             </div>
@@ -1337,23 +1337,23 @@ export function CommerceSquare3DView({
 
         {/* Masterplan Visual Reference Card (Top-Right) */}
         {show2DPlanRef && (
-          <div className="absolute right-4 top-4 z-10 w-80 overflow-hidden rounded-xl border border-[#D9B471]/45 bg-[#0B1B3A]/95 p-2.5 shadow-2xl">
+          <div className="absolute right-4 top-4 z-10 w-80 overflow-hidden rounded-xl border border-[#C19644]/45 bg-[#FAF5EA]/95 p-2.5 shadow-2xl">
             <div className="mb-2 flex items-center justify-between text-[11px]">
-              <span className="font-mono uppercase tracking-[0.08em] text-[#D9B471]">
+              <span className="font-mono uppercase tracking-[0.08em] text-[#765211]">
                 The Global Commerce District
               </span>
               <button
                 type="button"
                 onClick={() => setShow2DPlanRef(false)}
-                className="text-[#9BB0D4] hover:text-white"
+                className="text-[#5C4D3A] hover:text-[#352B20]"
               >
                 Close
               </button>
             </div>
-            <div className="overflow-hidden rounded-lg border border-[#1B325E]">
+            <div className="overflow-hidden rounded-lg border border-[#DDCDAA]">
               <MasterplanSchematic compact />
             </div>
-            <div className="mt-2 flex items-center justify-between font-mono text-[10px] tabular-nums text-[#9BB0D4]">
+            <div className="mt-2 flex items-center justify-between font-mono text-[10px] tabular-nums text-[#5C4D3A]">
               <span>10M sf Commercial · 4M sf Park</span>
               <span>1,000 Brands · 100 Shops</span>
             </div>
@@ -1370,23 +1370,23 @@ export function CommerceSquare3DView({
             <button
               type="button"
               onClick={() => setDockCollapsed((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 border-[#1B325E] bg-[#0B1B3A]/95 px-3.5 py-1 text-[11px] font-medium text-[#9BB0D4] hover:text-[#D9B471]"
+              className="inline-flex items-center gap-1.5 rounded-t-lg border border-b-0 border-[#DDCDAA] bg-[#FAF5EA]/95 px-3.5 py-1 text-[11px] font-medium text-[#5C4D3A] hover:text-[#765211]"
             >
               {dockCollapsed ? (
                 <>
-                  <ChevronUp className="h-3.5 w-3.5 text-[#D9B471]" />
+                  <ChevronUp className="h-3.5 w-3.5 text-[#765211]" />
                   <span>Show Controls (H)</span>
                 </>
               ) : (
                 <>
-                  <ChevronDown className="h-3.5 w-3.5 text-[#D9B471]" />
+                  <ChevronDown className="h-3.5 w-3.5 text-[#765211]" />
                   <span>Hide Controls (H)</span>
                 </>
               )}
             </button>
           </div>
 
-          <div className="rounded-xl border border-[#D9B471]/35 bg-[#0B1B3A]/95 p-3 shadow-2xl space-y-2.5">
+          <div className="rounded-xl border border-[#C19644]/35 bg-[#FAF5EA]/95 p-3 shadow-2xl space-y-2.5">
             <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
               {/* Camera Presets */}
               <div className="flex flex-wrap items-center gap-1.5">
@@ -1399,8 +1399,8 @@ export function CommerceSquare3DView({
                       onClick={() => handleSelectPreset(preset)}
                       className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
                         active
-                          ? 'bg-[#D9B471] text-[#060F22]'
-                          : 'border border-[#1B325E] bg-[#060F22] text-[#9BB0D4] hover:border-[#D9B471]/50 hover:text-white'
+                          ? 'bg-[#D9B471] text-[#352B20]'
+                          : 'border border-[#DDCDAA] bg-[#FCFAF4] text-[#5C4D3A] hover:border-[#C19644]/50 hover:text-[#352B20]'
                       }`}
                     >
                       <span>{preset.shortLabel}</span>
@@ -1410,7 +1410,7 @@ export function CommerceSquare3DView({
               </div>
 
               {/* Daytime / Sunset / Nighttime Atmosphere Switcher */}
-              <div className="flex items-center gap-1 rounded-lg border border-[#1B325E] bg-[#060F22] p-0.5 shrink-0 self-start lg:self-auto">
+              <div className="flex items-center gap-1 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-0.5 shrink-0 self-start lg:self-auto">
                 {(
                   [
                     { id: 'day', label: 'Daytime', icon: Sun },
@@ -1427,8 +1427,8 @@ export function CommerceSquare3DView({
                       onClick={() => setTimeOfDay(mode.id)}
                       className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
                         isActive
-                          ? 'bg-[#00B7B3] text-[#060F22]'
-                          : 'text-[#9BB0D4] hover:text-white'
+                          ? 'bg-[#F1D18A] text-[#352B20]'
+                          : 'text-[#5C4D3A] hover:text-[#352B20]'
                       }`}
                     >
                       <Icon className="h-3 w-3" />
@@ -1439,10 +1439,10 @@ export function CommerceSquare3DView({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1B325E] pt-2.5 text-[11px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#DDCDAA] pt-2.5 text-[11px]">
               {/* Layer Toggles */}
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#7D94BD]">
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#5C4D3A]">
                   <Layers className="h-3 w-3" />
                   Layers:
                 </span>
@@ -1465,8 +1465,8 @@ export function CommerceSquare3DView({
                       }
                       className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-2 py-1 transition-colors ${
                         enabled
-                          ? 'border-[#27467C] bg-[#0F2347] text-[#FFFFFF]'
-                          : 'border-[#1B325E] bg-[#060F22] text-[#7D94BD]'
+                          ? 'border-[#DDCDAA] bg-[#F3E9D3] text-[#352B20]'
+                          : 'border-[#DDCDAA] bg-[#FCFAF4] text-[#5C4D3A]'
                       }`}
                     >
                       <span
@@ -1480,7 +1480,7 @@ export function CommerceSquare3DView({
               </div>
 
               {/* West / East Wing Filter */}
-              <div className="flex items-center gap-1 rounded-lg border border-[#1B325E] bg-[#060F22] p-0.5 shrink-0">
+              <div className="flex items-center gap-1 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-0.5 shrink-0">
                 {(
                   [
                     { id: 'all', label: 'All (A–Z)' },
@@ -1494,8 +1494,8 @@ export function CommerceSquare3DView({
                     onClick={() => setSideFilter(s.id)}
                     className={`whitespace-nowrap rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${
                       sideFilter === s.id
-                        ? 'bg-[#D9B471] text-[#060F22]'
-                        : 'text-[#9BB0D4] hover:text-white'
+                        ? 'bg-[#D9B471] text-[#352B20]'
+                        : 'text-[#5C4D3A] hover:text-[#352B20]'
                     }`}
                   >
                     {s.label}
@@ -1503,7 +1503,7 @@ export function CommerceSquare3DView({
                 ))}
               </div>
               {/* Quality Profile (High / Medium / Low) */}
-              <div className="flex items-center gap-1 rounded-lg border border-[#1B325E] bg-[#060F22] p-0.5 shrink-0">
+              <div className="flex items-center gap-1 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-0.5 shrink-0">
                 {(['high', 'medium', 'low'] as const).map((q) => (
                   <button
                     key={q}
@@ -1511,8 +1511,8 @@ export function CommerceSquare3DView({
                     onClick={() => setQualityProfile(q)}
                     className={`whitespace-nowrap rounded-md px-2 py-1 text-[10px] font-mono uppercase transition-colors ${
                       qualityProfile === q
-                        ? 'bg-[#3EECE7] text-[#060F22] font-semibold'
-                        : 'text-[#9BB0D4] hover:text-white'
+                        ? 'bg-[#F1D18A] text-[#352B20] font-semibold'
+                        : 'text-[#5C4D3A] hover:text-[#352B20]'
                     }`}
                   >
                     {q}
@@ -1527,18 +1527,18 @@ export function CommerceSquare3DView({
       </section>
 
       {/* Quick-Fly Bar for Aurelia Sanctuary Park Experiences */}
-      <section className="rounded-xl border border-[#1B325E] bg-[#0B1B3A] p-4">
-        <div className="flex flex-col justify-between gap-2 border-b border-[#1B325E] pb-3 sm:flex-row sm:items-center">
+      <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
+        <div className="flex flex-col justify-between gap-2 border-b border-[#DDCDAA] pb-3 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
-            <Trees className="h-4 w-4 text-[#00B7B3]" />
-            <span className="text-xs font-bold text-[#FFFFFF]">
+            <Trees className="h-4 w-4 text-[#17635E]" />
+            <span className="text-xs font-bold text-[#352B20]">
               Fly Directly to Aurelia Sanctuary Park Experiences
             </span>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('great-park')}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00B7B3] hover:text-[#3EECE7]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#17635E] hover:text-[#17635E]"
           >
             <span>Open Architectural Masterplan &amp; 100 Park Shops</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -1550,9 +1550,9 @@ export function CommerceSquare3DView({
               key={exp.id}
               type="button"
               onClick={() => flyToCoordinates(exp.cameraPosition, exp.cameraTarget)}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-[#1B325E] bg-[#060F22] px-3 py-1.5 text-xs text-[#E4ECF8] transition-colors hover:border-[#00B7B3] hover:text-[#00B7B3]"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-1.5 text-xs text-[#352B20] transition-colors hover:border-[#A17127] hover:text-[#17635E]"
             >
-              <span className="font-mono text-[10px] text-[#D9B471]">{exp.number}</span>
+              <span className="font-mono text-[10px] text-[#765211]">{exp.number}</span>
               <span>{exp.name}</span>
             </button>
           ))}
@@ -1561,50 +1561,50 @@ export function CommerceSquare3DView({
 
       {/* Primary KPI Strip */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-xl border border-[#1B325E] bg-[#0B1B3A] p-4">
-          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#D9B471]">
+        <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
+          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#765211]">
             01 · Proposed Commercial District
           </div>
-          <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-[#D9B471]">
+          <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-[#765211]">
             {formatSqFt(totalSqFt)}
           </div>
-          <p className="mt-1 text-xs text-[#9BB0D4]">
+          <p className="mt-1 text-xs text-[#5C4D3A]">
             West {formatSqFt(westSqFt)} · East {formatSqFt(eastSqFt)}
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#1B325E] bg-[#0B1B3A] p-4">
-          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#00B7B3]">
+        <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
+          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">
             02 · 26 Districts (A–Z)
           </div>
-          <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-[#FFFFFF]">
+          <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-[#352B20]">
             ~{avgDistrictSqFt.toLocaleString('en-US')} sq. ft. avg
           </div>
-          <p className="mt-1 text-xs text-[#9BB0D4]">
+          <p className="mt-1 text-xs text-[#5C4D3A]">
             1,000 brand capacity (622 W + 378 E)
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#1B325E] bg-[#0B1B3A] p-4">
-          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#62C8FF]">
+        <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
+          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">
             03 · 70 Futuristic Towers
           </div>
-          <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-[#FFFFFF]">
+          <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-[#352B20]">
             ~{avgTowerSqFt.toLocaleString('en-US')} sq. ft. avg
           </div>
-          <p className="mt-1 text-xs text-[#9BB0D4]">
+          <p className="mt-1 text-xs text-[#5C4D3A]">
             T-L01..35 &amp; T-R01..35 · Distinct vertical lens
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#1B325E] bg-[#0B1B3A] p-4">
-          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#5CE0A8]">
+        <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
+          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">
             04 · Aurelia Sanctuary Park
           </div>
-          <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-[#FFFFFF]">
+          <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-[#352B20]">
             4,000,000 sq. ft. Envelope
           </div>
-          <p className="mt-1 text-xs text-[#9BB0D4]">
+          <p className="mt-1 text-xs text-[#5C4D3A]">
             2M Core Park · 5 Villages · 100 Shops (80k sf)
           </p>
         </div>
@@ -1612,19 +1612,19 @@ export function CommerceSquare3DView({
 
       {/* Inspector (Left) + Unified Searchable Directory (Right) */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        <section className="rounded-xl border border-[#1B325E] bg-[#0B1B3A] p-5 xl:col-span-7">
+        <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 xl:col-span-7">
           {selectedItem?.kind === 'district' && (
             <>
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1B325E] pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DDCDAA] pb-4">
                 <div>
-                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#D9B471]">
+                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#765211]">
                     <span>
                       District {selectedItem.data.slot.letter} · {selectedItem.data.slot.side} Wing
                     </span>
-                    <span className="text-[#27467C]">·</span>
+                    <span className="text-[#7A6A54]">·</span>
                     <span>{selectedItem.data.unit.retailCategory}</span>
                   </div>
-                  <h2 className="mt-1 text-xl font-bold text-[#FFFFFF]">
+                  <h2 className="mt-1 text-xl font-bold text-[#352B20]">
                     {selectedItem.data.unit.unitCode} — {selectedItem.data.unit.title}
                   </h2>
                 </div>
@@ -1633,15 +1633,15 @@ export function CommerceSquare3DView({
 
               <div className="mt-4 space-y-4 text-xs">
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div className="rounded-lg border border-[#1B325E] bg-[#060F22] p-3">
-                    <div className="font-mono text-[10px] uppercase text-[#7D94BD]">Target Area</div>
-                    <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#FFFFFF]">
+                  <div className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3">
+                    <div className="font-mono text-[10px] uppercase text-[#5C4D3A]">Target Area</div>
+                    <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#352B20]">
                       {formatSqFt(selectedItem.data.unit.sqFt)}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-[#1B325E] bg-[#060F22] p-3">
-                    <div className="font-mono text-[10px] uppercase text-[#7D94BD]">Monthly Ask</div>
-                    <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#D9B471]">
+                  <div className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3">
+                    <div className="font-mono text-[10px] uppercase text-[#5C4D3A]">Monthly Ask</div>
+                    <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#765211]">
                       {formatCurrency(
                         getMonthlyRent(
                           selectedItem.data.unit.sqFt,
@@ -1650,41 +1650,41 @@ export function CommerceSquare3DView({
                       )}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-[#1B325E] bg-[#060F22] p-3">
-                    <div className="font-mono text-[10px] uppercase text-[#7D94BD]">Brand Target</div>
-                    <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#00B7B3]">
+                  <div className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3">
+                    <div className="font-mono text-[10px] uppercase text-[#5C4D3A]">Brand Target</div>
+                    <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#17635E]">
                       {selectedItem.data.unit.brandTarget ?? selectedItem.data.slot.brandTarget} positions
                     </div>
                   </div>
-                  <div className="rounded-lg border border-[#1B325E] bg-[#060F22] p-3">
-                    <div className="font-mono text-[10px] uppercase text-[#7D94BD]">Member Host</div>
-                    <div className="mt-1 font-medium text-[#FFFFFF]">
+                  <div className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3">
+                    <div className="font-mono text-[10px] uppercase text-[#5C4D3A]">Member Host</div>
+                    <div className="mt-1 font-medium text-[#352B20]">
                       {selectedItem.data.unit.memberHost}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#9BB0D4]">
-                  <MapPin className="h-3.5 w-3.5 text-[#D9B471]" />
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C4D3A]">
+                  <MapPin className="h-3.5 w-3.5 text-[#765211]" />
                   <span>
                     {selectedItem.data.unit.blockCorridor} · {selectedItem.data.unit.zone} ·{' '}
                     {selectedItem.data.unit.floorLabel}
                   </span>
                 </div>
 
-                <p className="text-xs leading-relaxed text-[#9BB0D4]">
+                <p className="text-xs leading-relaxed text-[#5C4D3A]">
                   {selectedItem.data.unit.sioMandateNote}
                 </p>
 
                 {selectedItem.assignedSio ? (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#00B7B3]/40 bg-[#07212E] px-3.5 py-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#A17127]/40 bg-[#FAF5EA] px-3.5 py-2.5">
                     <div>
-                      <div className="font-mono text-[10px] uppercase text-[#00B7B3]">
+                      <div className="font-mono text-[10px] uppercase text-[#17635E]">
                         Assigned Institutional / Luxury SIO
                       </div>
-                      <div className="mt-0.5 text-xs font-medium text-[#FFFFFF]">
+                      <div className="mt-0.5 text-xs font-medium text-[#352B20]">
                         {selectedItem.assignedSio.companyName} ·{' '}
-                        <span className="font-mono text-[#00B7B3]">
+                        <span className="font-mono text-[#17635E]">
                           {selectedItem.assignedSio.sioCode}
                         </span>
                       </div>
@@ -1695,22 +1695,22 @@ export function CommerceSquare3DView({
                         onSelectSio(selectedItem.assignedSio!.id);
                         onNavigate('sio-network');
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#00B7B3] px-3 py-1.5 text-xs font-semibold text-[#060F22] hover:bg-[#3EECE7]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#F1D18A] px-3 py-1.5 text-xs font-semibold text-[#352B20] hover:bg-[#F1D18A]"
                     >
                       <Network className="h-3.5 w-3.5" />
                       <span>Open SIO</span>
                     </button>
                   </div>
                 ) : (
-                  <div className="flex items-center justify-between gap-3 rounded-lg border border-[#1B325E] bg-[#060F22] px-3.5 py-2.5">
-                    <div className="flex items-center gap-2 text-xs text-[#9BB0D4]">
-                      <Sparkles className="h-3.5 w-3.5 text-[#D9B471]" />
+                  <div className="flex items-center justify-between gap-3 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3.5 py-2.5">
+                    <div className="flex items-center gap-2 text-xs text-[#5C4D3A]">
+                      <Sparkles className="h-3.5 w-3.5 text-[#765211]" />
                       <span>SIO onboarding ready upon luxury, banking, or exchange house lease close.</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => onNavigate('sio-network')}
-                      className="font-mono text-[11px] font-medium text-[#D9B471] hover:underline"
+                      className="font-mono text-[11px] font-medium text-[#765211] hover:underline"
                     >
                       SIO Directory →
                     </button>
@@ -1722,7 +1722,7 @@ export function CommerceSquare3DView({
                     <button
                       type="button"
                       onClick={() => onEnterDistrict(selectedItem.data.slot.letter)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#3EECE7] px-3.5 py-2 text-xs font-semibold text-[#050C1B] hover:bg-[#7CF5F1]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#F1D18A] px-3.5 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#F1D18A]"
                     >
                       <Sparkles className="h-3.5 w-3.5" />
                       <span>Step Inside District {selectedItem.data.slot.letter}</span>
@@ -1734,7 +1734,7 @@ export function CommerceSquare3DView({
                       const d = selectedItem.data;
                       flyToCoordinates([d.x + (d.x >= 0 ? 22 : -22), 34, d.z + 28], [d.x, 3, d.z]);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#27467C] bg-[#060F22] px-3 py-2 text-xs font-medium text-[#D9B471] hover:border-[#D9B471]/60"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs font-medium text-[#765211] hover:border-[#C19644]/60"
                   >
                     <Crosshair className="h-3.5 w-3.5" />
                     <span>Fly to District {selectedItem.data.slot.letter}</span>
@@ -1742,14 +1742,14 @@ export function CommerceSquare3DView({
                   <button
                     type="button"
                     onClick={() => onInspectZone(selectedItem.data.unit.zone)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#27467C] bg-[#060F22] px-3 py-2 text-xs font-medium text-[#FFFFFF] hover:border-[#D9B471]/50"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs font-medium text-[#352B20] hover:border-[#C19644]/50"
                   >
                     <span>Subdivide / Manage Lot</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate('marketplace')}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#D9B471] px-3 py-2 text-xs font-semibold text-[#060F22] hover:bg-[#F0D6A0]"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#D9B471] px-3 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#F0D6A0]"
                   >
                     <Store className="h-3.5 w-3.5" />
                     <span>Luxury &amp; Banking Market</span>
@@ -1762,54 +1762,54 @@ export function CommerceSquare3DView({
 
           {selectedItem?.kind === 'tower' && (
             <>
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1B325E] pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DDCDAA] pb-4">
                 <div>
-                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#00B7B3]">
+                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">
                     <Building2 className="h-3.5 w-3.5" />
                     <span>
                       Tower {selectedItem.data.towerCode} · {selectedItem.data.side} Flank (#{selectedItem.data.indexOnSide}/35)
                     </span>
                   </div>
-                  <h2 className="mt-1 text-xl font-bold text-[#FFFFFF]">
+                  <h2 className="mt-1 text-xl font-bold text-[#352B20]">
                     {selectedItem.data.towerCode} — {selectedItem.data.style}
                   </h2>
                 </div>
-                <span className="rounded border border-[#00B7B3]/40 bg-[#060F22] px-2.5 py-1 font-mono text-[11px] text-[#00B7B3]">
+                <span className="rounded border border-[#A17127]/40 bg-[#FCFAF4] px-2.5 py-1 font-mono text-[11px] text-[#17635E]">
                   {selectedItem.data.floors} Stories
                 </span>
               </div>
 
               <div className="mt-4 space-y-4 text-xs">
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div className="rounded-lg border border-[#1B325E] bg-[#060F22] p-3">
-                    <div className="font-mono text-[10px] uppercase text-[#7D94BD]">Tower Retail Lens</div>
-                    <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#D9B471]">
+                  <div className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3">
+                    <div className="font-mono text-[10px] uppercase text-[#5C4D3A]">Tower Retail Lens</div>
+                    <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#765211]">
                       {formatSqFt(selectedItem.data.avgRetailAllocationSqFt)}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-[#1B325E] bg-[#060F22] p-3">
-                    <div className="font-mono text-[10px] uppercase text-[#7D94BD]">Primary Tenant Use</div>
-                    <div className="mt-1 font-medium text-[#FFFFFF]">
+                  <div className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3">
+                    <div className="font-mono text-[10px] uppercase text-[#5C4D3A]">Primary Tenant Use</div>
+                    <div className="mt-1 font-medium text-[#352B20]">
                       {selectedItem.data.primaryFocus}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-[#1B325E] bg-[#060F22] p-3">
-                    <div className="font-mono text-[10px] uppercase text-[#7D94BD]">Adjacent District</div>
-                    <div className="mt-1 font-mono text-sm font-semibold text-[#00B7B3]">
+                  <div className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3">
+                    <div className="font-mono text-[10px] uppercase text-[#5C4D3A]">Adjacent District</div>
+                    <div className="mt-1 font-mono text-sm font-semibold text-[#17635E]">
                       {selectedItem.data.linkedDistrictCode}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-[#1B325E] bg-[#060F22] p-3">
-                    <div className="font-mono text-[10px] uppercase text-[#7D94BD]">Sky Deck</div>
-                    <div className="mt-1 font-medium text-[#FFFFFF]">
+                  <div className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3">
+                    <div className="font-mono text-[10px] uppercase text-[#5C4D3A]">Sky Deck</div>
+                    <div className="mt-1 font-medium text-[#352B20]">
                       {selectedItem.data.observationDeck ? 'Observation Halo' : 'Executive Suites'}
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-xs leading-relaxed text-[#9BB0D4]">
-                    Part of the 70 futuristic architectural towers (35 West <span className="font-mono text-[#FFFFFF]">T-L01–T-L35</span> &amp; 35 East <span className="font-mono text-[#FFFFFF]">T-R01–T-R35</span>) framing Digital Commerce Square and Aurelia Sanctuary Park. Tower allocation (~142,857 sq. ft. avg) expresses the vertical lens of the 10,000,000 sq. ft. district inventory and is never double-counted.
+                  <p className="text-xs leading-relaxed text-[#5C4D3A]">
+                    Part of the 70 futuristic architectural towers (35 West <span className="font-mono text-[#352B20]">T-L01–T-L35</span> &amp; 35 East <span className="font-mono text-[#352B20]">T-R01–T-R35</span>) framing Digital Commerce Square and Aurelia Sanctuary Park. Tower allocation (~142,857 sq. ft. avg) expresses the vertical lens of the 10,000,000 sq. ft. district inventory and is never double-counted.
                   </p>
                   <NonAdditiveTooltip label="Single 10M sf baseline" />
                 </div>
@@ -1821,7 +1821,7 @@ export function CommerceSquare3DView({
                       const t = selectedItem.data;
                       flyToCoordinates([t.x + (t.x >= 0 ? 34 : -34), 48, t.z + 36], [t.x, t.height * 0.45, t.z]);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#27467C] bg-[#060F22] px-3 py-2 text-xs font-medium text-[#D9B471] hover:border-[#D9B471]/60"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs font-medium text-[#765211] hover:border-[#C19644]/60"
                   >
                     <Crosshair className="h-3.5 w-3.5" />
                     <span>Fly to {selectedItem.data.towerCode}</span>
@@ -1840,7 +1840,7 @@ export function CommerceSquare3DView({
                         });
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#D9B471] px-3 py-2 text-xs font-semibold text-[#060F22] hover:bg-[#F0D6A0]"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#D9B471] px-3 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#F0D6A0]"
                   >
                     <span>Inspect {selectedItem.data.linkedDistrictCode}</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -1852,29 +1852,29 @@ export function CommerceSquare3DView({
 
           {selectedItem?.kind === 'gate' && (
             <>
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#1B325E] pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DDCDAA] pb-4">
                 <div>
-                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#00B7B3]">
+                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">
                     <Landmark className="h-3.5 w-3.5" />
                     <span>{selectedItem.data.code}</span>
                   </div>
-                  <h2 className="mt-1 text-xl font-bold text-[#FFFFFF]">
+                  <h2 className="mt-1 text-xl font-bold text-[#352B20]">
                     {selectedItem.data.name}
                   </h2>
                 </div>
               </div>
 
               <div className="mt-4 space-y-4 text-xs">
-                <div className="flex items-center gap-2 text-[#9BB0D4]">
-                  <MapPin className="h-3.5 w-3.5 text-[#D9B471]" />
+                <div className="flex items-center gap-2 text-[#5C4D3A]">
+                  <MapPin className="h-3.5 w-3.5 text-[#765211]" />
                   <span>{selectedItem.data.location}</span>
                 </div>
-                <p className="leading-relaxed text-[#9BB0D4]">{selectedItem.data.summary}</p>
+                <p className="leading-relaxed text-[#5C4D3A]">{selectedItem.data.summary}</p>
                 <div className="flex flex-wrap gap-2">
                   {selectedItem.data.highlights.map((h) => (
                     <span
                       key={h}
-                      className="rounded-lg border border-[#1B325E] bg-[#060F22] px-2.5 py-1 text-[11px] text-[#FFFFFF]"
+                      className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-2.5 py-1 text-[11px] text-[#352B20]"
                     >
                       {h}
                     </span>
@@ -1886,7 +1886,7 @@ export function CommerceSquare3DView({
                     const [gx, , gz] = selectedItem.data.position;
                     flyToCoordinates([0, 32, gz + (gz > 0 ? 48 : 54)], [gx, 4, gz]);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#D9B471] px-3 py-2 text-xs font-semibold text-[#060F22] hover:bg-[#F0D6A0]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#D9B471] px-3 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#F0D6A0]"
                 >
                   <Crosshair className="h-3.5 w-3.5" />
                   <span>Focus {selectedItem.data.code}</span>
@@ -1895,40 +1895,40 @@ export function CommerceSquare3DView({
             </>
           )}
 
-          <div className="mt-5 border-t border-[#1B325E] pt-4">
-            <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#D9B471]">
+          <div className="mt-5 border-t border-[#DDCDAA] pt-4">
+            <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#765211]">
               Digital Valley Spatial &amp; Area Verification
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#9BB0D4]">
-              Original Planet America destination owned by Global Institute of People LLC, USA: <span className="font-mono text-[#FFFFFF]">10,000,000 sq. ft.</span> Commercial District portfolio (26 Districts A–Z + 70 flanking Towers as a vertical lens) integrated cleanly with the <span className="font-mono text-[#00B7B3]">4,000,000 sq. ft.</span> Aurelia Sanctuary Park planning envelope (2M Core Park · 5 Villages · 100 Shops totaling 80,000 sq. ft.).
+            <p className="mt-1.5 text-xs leading-relaxed text-[#5C4D3A]">
+              Original Planet America destination owned by Global Institute of People LLC, USA: <span className="font-mono text-[#352B20]">10,000,000 sq. ft.</span> Commercial District portfolio (26 Districts A–Z + 70 flanking Towers as a vertical lens) integrated cleanly with the <span className="font-mono text-[#17635E]">4,000,000 sq. ft.</span> Aurelia Sanctuary Park planning envelope (2M Core Park · 5 Villages · 100 Shops totaling 80,000 sq. ft.).
             </p>
           </div>
         </section>
 
         {/* Unified Searchable Directory */}
-        <section className="flex flex-col rounded-xl border border-[#1B325E] bg-[#0B1B3A] p-5 xl:col-span-5">
+        <section className="flex flex-col rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 xl:col-span-5">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#D9B471]">
+              <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#765211]">
                 Spatial Navigator (26 Districts · 70 Towers)
               </div>
-              <h2 className="mt-0.5 text-lg font-bold text-[#FFFFFF]">
+              <h2 className="mt-0.5 text-lg font-bold text-[#352B20]">
                 Inspect Districts, Towers &amp; Gates
               </h2>
             </div>
-            <span className="rounded border border-[#1B325E] bg-[#060F22] px-2 py-1 font-mono text-[10px] tabular-nums text-[#9BB0D4]">
+            <span className="rounded border border-[#DDCDAA] bg-[#FCFAF4] px-2 py-1 font-mono text-[10px] tabular-nums text-[#5C4D3A]">
               {directoryItems.length} items
             </span>
           </div>
 
           <div className="relative mt-3">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7D94BD]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C4D3A]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search District A–Z, Tower T-L01..T-R35, Banking, FX..."
-              className="w-full rounded-lg border border-[#1B325E] bg-[#060F22] py-2 pl-9 pr-3 text-xs text-[#FFFFFF] placeholder:text-[#7D94BD] focus:border-[#D9B471] focus:outline-none"
+              className="w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] py-2 pl-9 pr-3 text-xs text-[#352B20] placeholder:text-[#5C4D3A] focus:border-[#C19644] focus:outline-none"
             />
           </div>
 
@@ -1947,8 +1947,8 @@ export function CommerceSquare3DView({
                 onClick={() => setDirectoryTab(tab.id)}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
                   directoryTab === tab.id
-                    ? 'bg-[#D9B471] text-[#060F22]'
-                    : 'border border-[#1B325E] bg-[#060F22] text-[#9BB0D4] hover:text-white'
+                    ? 'bg-[#D9B471] text-[#352B20]'
+                    : 'border border-[#DDCDAA] bg-[#FCFAF4] text-[#5C4D3A] hover:text-[#352B20]'
                 }`}
               >
                 {tab.label}
@@ -1975,19 +1975,19 @@ export function CommerceSquare3DView({
                     }}
                     className={`flex w-full items-center justify-between gap-3 rounded-lg border p-2.5 text-left transition-colors ${
                       isSelected
-                        ? 'border-[#D9B471]/70 bg-[#12264D]'
-                        : 'border-[#1B325E] bg-[#060F22] hover:border-[#27467C]'
+                        ? 'border-[#C19644]/70 bg-[#F3E9D3]'
+                        : 'border-[#DDCDAA] bg-[#FCFAF4] hover:border-[#DDCDAA]'
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[#D9B471]/45 bg-[#0B1B3A] font-mono text-xs font-bold text-[#D9B471]">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[#C19644]/45 bg-[#FAF5EA] font-mono text-xs font-bold text-[#765211]">
                         {lot.slot.letter}
                       </span>
                       <div className="min-w-0">
-                        <div className="truncate text-xs font-medium text-[#FFFFFF]">
+                        <div className="truncate text-xs font-medium text-[#352B20]">
                           {lot.unit.title}
                         </div>
-                        <div className="mt-0.5 truncate font-mono text-[10px] text-[#9BB0D4]">
+                        <div className="mt-0.5 truncate font-mono text-[10px] text-[#5C4D3A]">
                           {lot.unit.blockCorridor} · {formatSqFt(lot.unit.sqFt)} · {lot.unit.brandTarget ?? lot.slot.brandTarget} brands
                         </div>
                       </div>
@@ -2013,24 +2013,24 @@ export function CommerceSquare3DView({
                     }}
                     className={`flex w-full items-center justify-between gap-3 rounded-lg border p-2.5 text-left transition-colors ${
                       isSelected
-                        ? 'border-[#00B7B3]/70 bg-[#0E2942]'
-                        : 'border-[#1B325E] bg-[#060F22] hover:border-[#27467C]'
+                        ? 'border-[#A17127]/70 bg-[#FAF5EA]'
+                        : 'border-[#DDCDAA] bg-[#FCFAF4] hover:border-[#DDCDAA]'
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="flex h-7 min-w-[46px] shrink-0 items-center justify-center rounded border border-[#00B7B3]/45 bg-[#0B1B3A] px-1 font-mono text-[10px] font-bold text-[#00B7B3]">
+                      <span className="flex h-7 min-w-[46px] shrink-0 items-center justify-center rounded border border-[#A17127]/45 bg-[#FAF5EA] px-1 font-mono text-[10px] font-bold text-[#17635E]">
                         {t.towerCode}
                       </span>
                       <div className="min-w-0">
-                        <div className="truncate text-xs font-medium text-[#FFFFFF]">
+                        <div className="truncate text-xs font-medium text-[#352B20]">
                           {t.style} · {t.primaryFocus}
                         </div>
-                        <div className="mt-0.5 truncate font-mono text-[10px] text-[#9BB0D4]">
+                        <div className="mt-0.5 truncate font-mono text-[10px] text-[#5C4D3A]">
                           {t.side} Wing · {t.floors}F · Linked {t.linkedDistrictCode}
                         </div>
                       </div>
                     </div>
-                    <span className="shrink-0 font-mono text-[10px] text-[#00B7B3]">Tower</span>
+                    <span className="shrink-0 font-mono text-[10px] text-[#17635E]">Tower</span>
                   </button>
                 );
               }
@@ -2048,22 +2048,22 @@ export function CommerceSquare3DView({
                   }}
                   className={`flex w-full items-center justify-between gap-3 rounded-lg border p-2.5 text-left transition-colors ${
                     isSelected
-                      ? 'border-[#00B7B3]/70 bg-[#0B2A38]'
-                      : 'border-[#1B325E] bg-[#060F22] hover:border-[#27467C]'
+                      ? 'border-[#A17127]/70 bg-[#FAF5EA]'
+                      : 'border-[#DDCDAA] bg-[#FCFAF4] hover:border-[#DDCDAA]'
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[#00B7B3]/45 bg-[#0B1B3A] text-[#00B7B3]">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[#A17127]/45 bg-[#FAF5EA] text-[#17635E]">
                       <Landmark className="h-3.5 w-3.5" />
                     </span>
                     <div className="min-w-0">
-                      <div className="truncate text-xs font-medium text-[#FFFFFF]">{g.name}</div>
-                      <div className="mt-0.5 truncate font-mono text-[10px] text-[#9BB0D4]">
+                      <div className="truncate text-xs font-medium text-[#352B20]">{g.name}</div>
+                      <div className="mt-0.5 truncate font-mono text-[10px] text-[#5C4D3A]">
                         {g.location}
                       </div>
                     </div>
                   </div>
-                  <span className="shrink-0 font-mono text-[10px] text-[#00B7B3]">Park Gate</span>
+                  <span className="shrink-0 font-mono text-[10px] text-[#17635E]">Park Gate</span>
                 </button>
               );
             })}

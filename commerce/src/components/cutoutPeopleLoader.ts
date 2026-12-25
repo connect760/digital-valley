@@ -1,10 +1,10 @@
 import * as THREE from 'three';
-import camelCoatUrl from '../assets/images/cutout_exec_camel_coat_1797839608639.jpg';
-import creamSuitUrl from '../assets/images/cutout_exec_cream_suit_1797839608121.jpg';
-import emeraldJumpsuitUrl from '../assets/images/cutout_exec_emerald_jumpsuit_1797839606676.jpg';
-import handshakePairUrl from '../assets/images/cutout_exec_handshake_pair_1797839610362.jpg';
-import navyBlazerUrl from '../assets/images/cutout_exec_navy_blazer_1797839610001.jpg';
-import valetNavyUrl from '../assets/images/cutout_valet_navy_gloves_1797839610323.jpg';
+import camelCoatUrl from '../assets/images/cutout_exec_camel_coat_1797839608639.webp';
+import creamSuitUrl from '../assets/images/cutout_exec_cream_suit_1797839608121.webp';
+import emeraldJumpsuitUrl from '../assets/images/cutout_exec_emerald_jumpsuit_1797839606676.webp';
+import handshakePairUrl from '../assets/images/cutout_exec_handshake_pair_1797839610362.webp';
+import navyBlazerUrl from '../assets/images/cutout_exec_navy_blazer_1797839610001.webp';
+import valetNavyUrl from '../assets/images/cutout_valet_navy_gloves_1797839610323.webp';
 
 export type CutoutId =
   | 'creamSuit'

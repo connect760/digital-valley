@@ -54,22 +54,22 @@ export function AdminControlPlaneView({
 
   if (!isAuthorized) {
     return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-[#D9B471]/40 bg-[#0B1B3A] p-8 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D9B471]/45 bg-[#060F22] text-[#D9B471]">
+      <div className="mx-auto max-w-xl rounded-2xl border border-[#C19644]/40 bg-[#FAF5EA] p-8 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#C19644]/45 bg-[#FCFAF4] text-[#765211]">
           <Lock className="h-5 w-5" />
         </div>
-        <h1 className="mt-4 font-editorial text-3xl font-semibold text-white">
+        <h1 className="mt-4 font-editorial text-3xl font-semibold text-[#352B20]">
           Admin Control Plane · Role-Gated
         </h1>
-        <p className="mt-2 text-xs leading-relaxed text-[#A7B9DC]">
-          This workspace requires <strong className="text-white">D-2 Reviewer</strong> or{' '}
-          <strong className="text-white">Super Admin</strong> privileges to manage the 1,000-seat
+        <p className="mt-2 text-xs leading-relaxed text-[#5C4D3A]">
+          This workspace requires <strong className="text-[#352B20]">D-2 Reviewer</strong> or{' '}
+          <strong className="text-[#352B20]">Super Admin</strong> privileges to manage the 1,000-seat
           cap, place holds, and approve compliance evidence.
         </p>
         <button
           type="button"
           onClick={onOpenAuth}
-          className="mt-6 rounded-lg bg-[#D9B471] px-5 py-2.5 text-xs font-semibold text-[#050C1B] hover:bg-[#F0D6A0]"
+          className="mt-6 rounded-lg bg-[#D9B471] px-5 py-2.5 text-xs font-semibold text-[#352B20] hover:bg-[#F0D6A0]"
         >
           Switch Role / Sign In
         </button>
@@ -90,15 +90,15 @@ export function AdminControlPlaneView({
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-col justify-between gap-4 border-b border-[#1D3566] pb-5 md:flex-row md:items-end">
+      <section className="flex flex-col justify-between gap-4 border-b border-[#DDCDAA] pb-5 md:flex-row md:items-end">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D9B471]">
+          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#765211]">
             Admin Control Plane · {session.role === 'super_admin' ? 'Super Admin' : 'D-2 Reviewer'}
           </div>
-          <h1 className="mt-1 font-editorial text-3xl font-semibold text-white">
+          <h1 className="mt-1 font-editorial text-3xl font-semibold text-[#352B20]">
             Inventory, Seat Cap &amp; Compliance Queue
           </h1>
-          <p className="mt-1 text-xs text-[#A7B9DC]">
+          <p className="mt-1 text-xs text-[#5C4D3A]">
             Enforce the single 10,000,000 sq. ft. baseline, 1,000-seat registry cap, and evidence-reviewed onboarding.
           </p>
         </div>
@@ -108,7 +108,7 @@ export function AdminControlPlaneView({
             <button
               type="button"
               onClick={onResetDemo}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1D3566] bg-[#0B1B3A] px-3.5 py-2 text-xs font-medium text-[#A7B9DC] hover:border-[#D9B471]/60 hover:text-white"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#DDCDAA] bg-[#FAF5EA] px-3.5 py-2 text-xs font-medium text-[#5C4D3A] hover:border-[#C19644]/60 hover:text-[#352B20]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset Demo</span>
@@ -117,7 +117,7 @@ export function AdminControlPlaneView({
           <button
             type="button"
             onClick={onVerifyAudit}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#00B7B3]/50 bg-[#0B1B3A] px-4 py-2 text-xs font-medium text-[#3EECE7] hover:bg-[#00B7B3]/10"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#A17127]/50 bg-[#FAF5EA] px-4 py-2 text-xs font-medium text-[#17635E] hover:bg-[#F1D18A]/10"
           >
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>
@@ -133,69 +133,69 @@ export function AdminControlPlaneView({
 
       {/* Non-Additive Inventory & 1,000-Seat Cap Allocator */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5">
+        <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#D9B471]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#765211]">
               1,000-Seat Cap
             </span>
-            <span className="font-mono text-[10px] text-[#5CE0A8]">
+            <span className="font-mono text-[10px] text-[#17635E]">
               {Math.min(100, Math.round((seatsAllocated / 1000) * 100))}% Mapped
             </span>
           </div>
-          <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-white">
+          <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#352B20]">
             {seatsAllocated} / 1,000 Seats
           </div>
-          <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#060F22]">
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#FCFAF4]">
             <div
               className="h-full bg-[#D9B471]"
               style={{ width: `${Math.min(100, (seatsAllocated / 1000) * 100)}%` }}
             />
           </div>
-          <div className="mt-2 flex justify-between text-[10px] font-mono text-[#8FA4CD]">
+          <div className="mt-2 flex justify-between text-[10px] font-mono text-[#5C4D3A]">
             <span>West cap: 622</span>
             <span>East cap: 378</span>
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5">
+        <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#62C8FF]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#17635E]">
               Single Baseline Rule
             </span>
             <NonAdditiveTooltip label="Enforced" />
           </div>
-          <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-white">
+          <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#352B20]">
             {formatSqFt(totalSqFt)}
           </div>
-          <div className="mt-2 flex justify-between text-[11px] font-mono tabular-nums text-[#A7B9DC]">
+          <div className="mt-2 flex justify-between text-[11px] font-mono tabular-nums text-[#5C4D3A]">
             <span>West: {formatSqFt(westSqFt)}</span>
             <span>East: {formatSqFt(eastSqFt)}</span>
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5">
-          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#3EECE7]">
+        <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5">
+          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#17635E]">
             Active Hold Controls
           </div>
-          <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#3EECE7]">
+          <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#17635E]">
             {heldCount} Held · {pendingCount} Open
           </div>
-          <div className="mt-2 text-[11px] text-[#A7B9DC]">
+          <div className="mt-2 text-[11px] text-[#5C4D3A]">
             Explicit human decision required to convert holds to leases.
           </div>
         </div>
       </section>
 
       {/* Evidence & Compliance Queue */}
-      <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1D3566] pb-3.5">
+      <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDCDAA] pb-3.5">
           <div className="flex items-center gap-2">
-            <FileCheck2 className="h-4 w-4 text-[#5CE0A8]" />
-            <h2 className="font-editorial text-xl font-semibold text-white">
+            <FileCheck2 className="h-4 w-4 text-[#17635E]" />
+            <h2 className="font-editorial text-xl font-semibold text-[#352B20]">
               Evidence &amp; Compliance Queue
             </h2>
           </div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8FA4CD]">
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5C4D3A]">
             Evidence Needed → Evidence Submitted → Verified
           </span>
         </div>
@@ -203,36 +203,36 @@ export function AdminControlPlaneView({
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#1D3566] font-mono text-[10px] uppercase tracking-[0.08em] text-[#8FA4CD]">
+              <tr className="border-b border-[#DDCDAA] font-mono text-[10px] uppercase tracking-[0.08em] text-[#5C4D3A]">
                 <th className="py-2.5 pr-3">Entity / District</th>
                 <th className="py-2.5 px-2">Lease State</th>
                 <th className="py-2.5 px-2">Evidence Stage</th>
                 <th className="py-2.5 pl-2 text-right">Admin Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#162B54]">
+            <tbody className="divide-y divide-[#DDCDAA]">
               {applications.map((app) => {
                 const ev: VerificationEvidenceStatus =
                   app.evidenceStatus || (app.status === 'Approved' ? 'Verified' : 'Evidence Submitted');
                 return (
                   <tr key={app.id}>
                     <td className="py-3 pr-3">
-                      <div className="font-semibold text-white">{app.applicantBrand}</div>
-                      <div className="font-mono text-[10px] text-[#D9B471]">
+                      <div className="font-semibold text-[#352B20]">{app.applicantBrand}</div>
+                      <div className="font-mono text-[10px] text-[#765211]">
                         {app.unitCode} · {formatSqFt(app.requestedSqFt)}
                       </div>
                     </td>
-                    <td className="py-3 px-2 font-mono text-[11px] text-[#A7B9DC]">
+                    <td className="py-3 px-2 font-mono text-[11px] text-[#5C4D3A]">
                       {app.status}
                     </td>
                     <td className="py-3 px-2">
                       <span
                         className={`inline-flex items-center gap-1 font-mono text-[10px] font-semibold ${
                           ev === 'Verified'
-                            ? 'text-[#5CE0A8]'
+                            ? 'text-[#17635E]'
                             : ev === 'Evidence Submitted'
-                              ? 'text-[#3EECE7]'
-                              : 'text-[#F5C451]'
+                              ? 'text-[#17635E]'
+                              : 'text-[#765211]'
                         }`}
                       >
                         <ShieldAlert className="h-3 w-3" />
@@ -245,7 +245,7 @@ export function AdminControlPlaneView({
                           <button
                             type="button"
                             onClick={() => onUpdateEvidenceStatus(app.id, 'Verified')}
-                            className="inline-flex items-center gap-1 rounded border border-[#5CE0A8]/50 bg-[#082622] px-2.5 py-1 text-[10px] font-medium text-[#5CE0A8] hover:bg-[#5CE0A8]/15"
+                            className="inline-flex items-center gap-1 rounded border border-[#A17127]/50 bg-[#FCFAF4] px-2.5 py-1 text-[10px] font-medium text-[#17635E] hover:bg-[#BFE3D6]/15"
                           >
                             <Check className="h-3 w-3" />
                             Approve Evidence
@@ -255,7 +255,7 @@ export function AdminControlPlaneView({
                           <button
                             type="button"
                             onClick={() => onUpdateEvidenceStatus(app.id, 'Evidence Needed')}
-                            className="rounded border border-[#F5C451]/45 px-2.5 py-1 text-[10px] text-[#F5C451] hover:bg-[#F5C451]/10"
+                            className="rounded border border-[#C19644]/45 px-2.5 py-1 text-[10px] text-[#765211] hover:bg-[#F5C451]/10"
                           >
                             Request Docs
                           </button>
@@ -264,7 +264,7 @@ export function AdminControlPlaneView({
                           <button
                             type="button"
                             onClick={() => onHoldApplication(app.id)}
-                            className="inline-flex items-center gap-1 rounded border border-[#62C8FF]/45 px-2.5 py-1 text-[10px] text-[#62C8FF]"
+                            className="inline-flex items-center gap-1 rounded border border-[#A17127]/45 px-2.5 py-1 text-[10px] text-[#17635E]"
                           >
                             <Bookmark className="h-3 w-3" />
                             Hold
@@ -274,7 +274,7 @@ export function AdminControlPlaneView({
                           <button
                             type="button"
                             onClick={() => onApproveApplication(app.id)}
-                            className="rounded bg-[#D9B471] px-2.5 py-1 text-[10px] font-semibold text-[#050C1B]"
+                            className="rounded bg-[#D9B471] px-2.5 py-1 text-[10px] font-semibold text-[#352B20]"
                           >
                             Approve Lease
                           </button>
@@ -290,24 +290,24 @@ export function AdminControlPlaneView({
       </section>
 
       {/* Dual-Ledger Reconciliation & Export Stubs */}
-      <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1D3566] pb-3.5">
+      <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDCDAA] pb-3.5">
           <div className="flex items-center gap-2">
-            <Landmark className="h-4 w-4 text-[#D9B471]" />
-            <h2 className="font-editorial text-xl font-semibold text-white">
+            <Landmark className="h-4 w-4 text-[#765211]" />
+            <h2 className="font-editorial text-xl font-semibold text-[#352B20]">
               Dual-Ledger Reconciliation
             </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-lg border border-[#1D3566] bg-[#060F22] p-0.5">
+            <div className="inline-flex rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-0.5">
               <button
                 type="button"
                 onClick={() => setLedgerTab('operator')}
                 className={`rounded-md px-3 py-1 font-mono text-[10px] font-medium transition-colors ${
                   ledgerTab === 'operator'
-                    ? 'bg-[#D9B471] text-[#050C1B]'
-                    : 'text-[#A7B9DC] hover:text-white'
+                    ? 'bg-[#D9B471] text-[#352B20]'
+                    : 'text-[#5C4D3A] hover:text-[#352B20]'
                 }`}
               >
                 Operator Ledger
@@ -317,8 +317,8 @@ export function AdminControlPlaneView({
                 onClick={() => setLedgerTab('merchant')}
                 className={`rounded-md px-3 py-1 font-mono text-[10px] font-medium transition-colors ${
                   ledgerTab === 'merchant'
-                    ? 'bg-[#3EECE7] text-[#050C1B]'
-                    : 'text-[#A7B9DC] hover:text-white'
+                    ? 'bg-[#F1D18A] text-[#352B20]'
+                    : 'text-[#5C4D3A] hover:text-[#352B20]'
                 }`}
               >
                 Merchant Ledger
@@ -356,7 +356,7 @@ export function AdminControlPlaneView({
                 a.click();
                 URL.revokeObjectURL(url);
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#1D3566] bg-[#060F22] px-2.5 py-1.5 font-mono text-[10px] text-[#D5E1F5] hover:border-[#D9B471]"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-2.5 py-1.5 font-mono text-[10px] text-[#352B20] hover:border-[#C19644]"
             >
               <Download className="h-3 w-3" />
               CSV
@@ -385,7 +385,7 @@ export function AdminControlPlaneView({
                 a.click();
                 URL.revokeObjectURL(url);
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#1D3566] bg-[#060F22] px-2.5 py-1.5 font-mono text-[10px] text-[#D5E1F5] hover:border-[#3EECE7]"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-2.5 py-1.5 font-mono text-[10px] text-[#352B20] hover:border-[#A17127]"
             >
               <Download className="h-3 w-3" />
               JSON
@@ -393,7 +393,7 @@ export function AdminControlPlaneView({
           </div>
         </div>
 
-        <p className="mt-3 text-[11px] text-[#A7B9DC]">
+        <p className="mt-3 text-[11px] text-[#5C4D3A]">
           {ledgerTab === 'operator'
             ? 'Strictly tracks platform lease, booth, virtual-office, and exhibition fees payable to Digital Commerce Square.'
             : 'Strictly isolates participant-to-participant gross trade, advisory retainers, and retail payouts (non-custodial).'}
@@ -403,15 +403,15 @@ export function AdminControlPlaneView({
           {applications.slice(0, 5).map((app) => (
             <div
               key={`${ledgerTab}-${app.id}`}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#162B54] bg-[#060F22] px-3.5 py-2.5 text-xs"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3.5 py-2.5 text-xs"
             >
               <div>
-                <span className="font-mono text-[11px] text-[#D9B471]">{app.unitCode}</span>{' '}
-                <span className="font-medium text-white">{app.applicantBrand}</span>
+                <span className="font-mono text-[11px] text-[#765211]">{app.unitCode}</span>{' '}
+                <span className="font-medium text-[#352B20]">{app.applicantBrand}</span>
               </div>
               <span
                 className={`font-mono text-[11px] tabular-nums whitespace-nowrap ${
-                  ledgerTab === 'operator' ? 'text-[#F0D6A0]' : 'text-[#3EECE7]'
+                  ledgerTab === 'operator' ? 'text-[#765211]' : 'text-[#17635E]'
                 }`}
               >
                 {ledgerTab === 'operator'
@@ -424,23 +424,23 @@ export function AdminControlPlaneView({
       </section>
 
       {/* Compact Hash-Chained Audit Log */}
-      <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5">
-        <div className="flex items-center justify-between border-b border-[#1D3566] pb-3">
-          <h2 className="font-editorial text-lg font-semibold text-white">
+      <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5">
+        <div className="flex items-center justify-between border-b border-[#DDCDAA] pb-3">
+          <h2 className="font-editorial text-lg font-semibold text-[#352B20]">
             Hash-Chained Audit Ledger (Latest 6)
           </h2>
-          <span className="font-mono text-[10px] text-[#8FA4CD]">{auditEvents.length} records</span>
+          <span className="font-mono text-[10px] text-[#5C4D3A]">{auditEvents.length} records</span>
         </div>
         <div className="mt-3 space-y-2 font-mono text-[11px]">
           {auditEvents.slice(0, 6).map((ev) => (
             <div
               key={`${ev.seq}-${ev.hash}`}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#162B54] bg-[#060F22] px-3 py-2"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2"
             >
-              <span className="text-[#D5E1F5]">
-                <span className="text-[#D9B471]">#{ev.seq}</span> · {ev.action}
+              <span className="text-[#352B20]">
+                <span className="text-[#765211]">#{ev.seq}</span> · {ev.action}
               </span>
-              <span className="text-[10px] text-[#6C82AE]">
+              <span className="text-[10px] text-[#5C4D3A]">
                 {ev.layer} · {ev.decision} · {ev.hash.slice(0, 12)}
               </span>
             </div>

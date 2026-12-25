@@ -1,21 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: Georgia, Gelasio, serif;
+  --font-sans: "Avenir Next", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Avenir Next", Inter, ui-sans-serif, system-ui, sans-serif; /* one typeface for labels and figures, as on the Science Lab page */
 }
+
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 700; font-display: swap; src: url(/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: Gelasio; font-weight: 400; font-display: swap; src: url(/fonts/gelasio-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Gelasio; font-weight: 400; font-style: italic; font-display: swap; src: url(/fonts/gelasio-latin-400-italic.woff2) format("woff2"); }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   .font-editorial {
     font-family: var(--font-display);
-    letter-spacing: 0.005em;
+    letter-spacing: -0.03em;
+    font-weight: 400;
   }
 }
 
@@ -29,41 +36,41 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #050C1B;
+  background: #FCFAF4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1B325E;
+  background: #CCB58C;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D9B471;
+  background: #A17127;
 }
 
 /* Premium presentation layer */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --dcs-ink: #050c1b;
-  --dcs-panel: #0b1b3a;
-  --dcs-line: rgba(117, 151, 211, 0.2);
+  --dcs-ink: #fffefa;
+  --dcs-panel: #fcfaf4;
+  --dcs-line: #ddcdaa;
   --dcs-gold: #d9b471;
-  --dcs-aqua: #3eece7;
+  --dcs-aqua: #a17127;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 78% -12%, rgba(31, 91, 133, 0.22), transparent 42rem),
-    radial-gradient(ellipse at 4% 32%, rgba(25, 54, 105, 0.16), transparent 38rem),
+    radial-gradient(ellipse at 78% -12%, rgba(233, 205, 140, 0.35), transparent 42rem),
+    radial-gradient(ellipse at 4% 32%, rgba(233, 205, 140, 0.18), transparent 38rem),
     var(--dcs-ink);
 }
 
 ::selection {
-  color: #061126;
+  color: #352b20;
   background: rgba(217, 180, 113, 0.82);
 }
 
@@ -97,12 +104,20 @@ img {
 }
 
 /* Refined panel depth without changing the existing information architecture */
-[class*="rounded-xl"][class*="border-[#1D3566]"],
-[class*="rounded-2xl"][class*="border-[#1D3566]"] {
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.13);
+[class*="rounded-xl"][class*="border-[#DDCDAA]"],
+[class*="rounded-2xl"][class*="border-[#DDCDAA]"] {
+  box-shadow: 0 12px 34px rgba(90, 60, 20, 0.08);
 }
 
 @media (max-width: 640px) {
   h1 { text-wrap: balance; }
   button { min-height: 38px; }
+}
+
+/* The gold button used across Digital Valley */
+button[class*="bg-[#D9B471]"], a[class*="bg-[#D9B471]"], button[class*="bg-[#F5C451]"], button[class*="from-[#D9B471]"], a[class*="from-[#D9B471]"] {
+  background-image: linear-gradient(112deg, #e0b459, #ffedba 42%, #f1d18a 66%, #dbab50);
+  color: #412800;
+  border-color: #c19644;
+  border-radius: 50px;
 }

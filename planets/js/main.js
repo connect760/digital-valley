@@ -28,7 +28,9 @@ async function boot() {
   if (PLANET === 'america') { const h = document.querySelector('#nav [data-p=hausa]'); if (h) h.remove(); }
   $('#legalBtn').onclick = openLegal; $('#listBtn').onclick = () => setFlat(!document.body.classList.contains('flat'));
   wireAI(); wireSheet();
-  [DEMO] = await Promise.all([loadDemo().catch(() => DEMO), store.init()]);
+  // The account check runs beside the 3D start, never in front of it: a slow network must not leave the visitor on a loading screen.
+  store.init().then(() => { banner(); });
+  DEMO = await loadDemo().catch(() => DEMO);
   banner();
   const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
   if (Q.get('mode') === '2d' || (!webgl && !navigator.gpu)) { done(); renderWhere(); return setFlat(true, !webgl ? 'This device does not support 3D (WebGL 2), so the list view is shown.' : ''); }

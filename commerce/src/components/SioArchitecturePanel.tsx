@@ -91,17 +91,17 @@ export function SioAutonomousLeadsPanel({
   return (
     <div className="space-y-6">
       {/* Background Autonomous Selling Controls & 7-Stage Protocol */}
-      <section className="rounded-xl border border-[#1E2B4D] bg-[#0A1124] p-5 space-y-4">
+      <section className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-5 space-y-4">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div>
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#F5C451]">
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#765211]">
               <Radar className="h-3.5 w-3.5" />
               <span>Autonomous Background Matching · Institutional Selling Flywheel</span>
             </div>
-            <h2 className="mt-1 font-editorial text-base font-semibold text-[#F4F6FB]">
+            <h2 className="mt-1 font-editorial text-base font-semibold text-[#352B20]">
               Proactive Lead Qualification &amp; Relationship Invites for {activeSio.companyName}
             </h2>
-            <p className="mt-1 max-w-2xl text-xs text-[#94A3C4]">
+            <p className="mt-1 max-w-2xl text-xs text-[#5C4D3A]">
               Your assigned SIO continuously discovers aligned Digital Commerce Square luxury flagships, investment banks, and global exchange houses within your L1–L2 mandate, screens out competitors via Guardian, and queues ready-to-send invitations for owner sign-off.
             </p>
           </div>
@@ -112,8 +112,8 @@ export function SioAutonomousLeadsPanel({
               onClick={onToggleAutoSweep}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
                 autoSweepEnabled
-                  ? 'border-[#5CE0A8]/45 bg-[#050914] text-[#5CE0A8]'
-                  : 'border-[#304372] bg-[#050914] text-[#94A3C4]'
+                  ? 'border-[#A17127]/45 bg-[#FFFEFA] text-[#17635E]'
+                  : 'border-[#DDCDAA] bg-[#FFFEFA] text-[#5C4D3A]'
               }`}
             >
               <Bot className="h-3.5 w-3.5" />
@@ -126,8 +126,8 @@ export function SioAutonomousLeadsPanel({
               onClick={onRunSweepNow}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold ${
                 activeSio.status === 'active'
-                  ? 'bg-[#F5C451] text-[#050914] hover:bg-[#FFD875]'
-                  : 'cursor-not-allowed bg-[#0E1730] text-[#6C7C9E]'
+                  ? 'bg-[#F5C451] text-[#352B20] hover:bg-[#FFD875]'
+                  : 'cursor-not-allowed bg-[#FAF5EA] text-[#7A6A54]'
               }`}
             >
               <Radar className="h-3.5 w-3.5" />
@@ -137,12 +137,12 @@ export function SioAutonomousLeadsPanel({
         </div>
 
         {/* 7-Stage SIO-to-SIO Protocol Stepper */}
-        <div className="border-t border-[#1E2B4D] pt-4">
-          <div className="mb-2 flex items-center justify-between text-[11px] text-[#6C7C9E]">
+        <div className="border-t border-[#DDCDAA] pt-4">
+          <div className="mb-2 flex items-center justify-between text-[11px] text-[#7A6A54]">
             <span className="font-mono uppercase tracking-[0.08em]">
               7-Stage SIO-to-SIO Protocol (White Paper §4)
             </span>
-            <span className="font-mono tabular-nums text-[#F4F6FB]">
+            <span className="font-mono tabular-nums text-[#352B20]">
               {queuedCount} awaiting owner · {sentOrBookedCount} active invites
             </span>
           </div>
@@ -154,11 +154,11 @@ export function SioAutonomousLeadsPanel({
                   key={stage}
                   className={`rounded-lg border px-2.5 py-2 text-xs ${
                     isHumanGate
-                      ? 'border-[#5CE0A8]/45 bg-[#050914] text-[#5CE0A8]'
-                      : 'border-[#1E2B4D] bg-[#050914] text-[#F4F6FB]'
+                      ? 'border-[#A17127]/45 bg-[#FFFEFA] text-[#17635E]'
+                      : 'border-[#DDCDAA] bg-[#FFFEFA] text-[#352B20]'
                   }`}
                 >
-                  <div className="font-mono text-[10px] text-[#6C7C9E]">
+                  <div className="font-mono text-[10px] text-[#7A6A54]">
                     0{idx + 1}
                   </div>
                   <div className="mt-0.5 font-medium">{stage}</div>
@@ -173,20 +173,20 @@ export function SioAutonomousLeadsPanel({
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <section className="space-y-4 xl:col-span-8">
           <div className="flex items-center justify-between">
-            <h3 className="font-editorial text-sm font-semibold text-[#F4F6FB]">
+            <h3 className="font-editorial text-sm font-semibold text-[#352B20]">
               Generated Leads &amp; Relationship Invites ({myLeads.length})
             </h3>
-            <span className="font-mono text-[11px] text-[#6C7C9E]">
+            <span className="font-mono text-[11px] text-[#7A6A54]">
               D-2 Non-Binding · L1–L2 Verified
             </span>
           </div>
 
           {myLeads.length === 0 ? (
-            <div className="rounded-xl border border-[#1E2B4D] bg-[#0A1124] px-6 py-10 text-center">
-              <p className="font-editorial text-sm font-semibold text-[#F4F6FB]">
+            <div className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] px-6 py-10 text-center">
+              <p className="font-editorial text-sm font-semibold text-[#352B20]">
                 No background leads queued yet for {activeSio.companyName}
               </p>
-              <p className="mt-1 text-xs text-[#94A3C4]">
+              <p className="mt-1 text-xs text-[#5C4D3A]">
                 Run the Autonomous Lead Sweep to match open District A–Z retail parcels, private wealth suites, and compatible network houses.
               </p>
             </div>
@@ -195,49 +195,49 @@ export function SioAutonomousLeadsPanel({
               {myLeads.map((lead) => (
                 <article
                   key={lead.id}
-                  className="rounded-xl border border-[#1E2B4D] bg-[#0A1124] p-5 space-y-3.5"
+                  className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-5 space-y-3.5"
                 >
-                  <div className="flex flex-col justify-between gap-3 border-b border-[#1E2B4D] pb-3 sm:flex-row sm:items-start">
+                  <div className="flex flex-col justify-between gap-3 border-b border-[#DDCDAA] pb-3 sm:flex-row sm:items-start">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 text-xs">
-                        <span className="font-mono font-semibold text-[#F5C451]">
+                        <span className="font-mono font-semibold text-[#765211]">
                           {lead.targetSioCode}
                         </span>
-                        <span className="text-[#6C7C9E]">{lead.targetDistrict}</span>
-                        <span className="font-mono text-[11px] text-[#5CE0A8]">
+                        <span className="text-[#7A6A54]">{lead.targetDistrict}</span>
+                        <span className="font-mono text-[11px] text-[#17635E]">
                           Guardian {lead.guardianVerdict}
                         </span>
                       </div>
-                      <h4 className="mt-1 font-display text-base font-semibold text-[#F4F6FB]">
+                      <h4 className="mt-1 font-display text-base font-semibold text-[#352B20]">
                         {lead.targetCompanyName}
                       </h4>
-                      <p className="mt-0.5 text-xs text-[#94A3C4]">
+                      <p className="mt-0.5 text-xs text-[#5C4D3A]">
                         {lead.retailCategoryOrUse} ·{' '}
-                        <span className="text-[#F4F6FB]">{lead.estimatedDealValue}</span>
+                        <span className="text-[#352B20]">{lead.estimatedDealValue}</span>
                       </p>
                     </div>
 
                     <div className="text-left sm:text-right shrink-0">
-                      <div className="font-mono text-xl font-semibold tabular-nums text-[#F4F6FB]">
+                      <div className="font-mono text-xl font-semibold tabular-nums text-[#352B20]">
                         {lead.fitScore.toFixed(1)}
-                        <span className="text-xs font-normal text-[#6C7C9E]">/100</span>
+                        <span className="text-xs font-normal text-[#7A6A54]">/100</span>
                       </div>
-                      <div className="mt-0.5 font-mono text-[11px] text-[#94A3C4]">
+                      <div className="mt-0.5 font-mono text-[11px] text-[#5C4D3A]">
                         {OPPORTUNITY_CATEGORY_LABELS[lead.category]}
                       </div>
                     </div>
                   </div>
 
-                  <p className="text-xs leading-relaxed text-[#F4F6FB]">
+                  <p className="text-xs leading-relaxed text-[#352B20]">
                     {lead.summaryBrief}
                   </p>
 
-                  <div className="rounded-lg border border-[#1E2B4D] bg-[#050914] px-3.5 py-2.5 text-xs text-[#94A3C4]">
-                    <div className="mb-1 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-[#6C7C9E]">
+                  <div className="rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3.5 py-2.5 text-xs text-[#5C4D3A]">
+                    <div className="mb-1 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-[#7A6A54]">
                       <span>Sub-Agent: {lead.handledByAgent} · Ready Invite Draft</span>
                       <span>{lead.guardianNote}</span>
                     </div>
-                    <p className="leading-relaxed text-[#F4F6FB]">
+                    <p className="leading-relaxed text-[#352B20]">
                       “{lead.suggestedInviteMessage}”
                     </p>
                   </div>
@@ -246,12 +246,12 @@ export function SioAutonomousLeadsPanel({
                     <span
                       className={`font-mono text-xs font-medium ${
                         lead.status === 'Meeting Booked'
-                          ? 'text-[#5CE0A8]'
+                          ? 'text-[#17635E]'
                           : lead.status === 'Invite Sent'
-                            ? 'text-[#62C8FF]'
+                            ? 'text-[#17635E]'
                             : lead.status === 'Declined'
-                              ? 'text-[#FF8A7A]'
-                              : 'text-[#F5C451]'
+                              ? 'text-[#A8341C]'
+                              : 'text-[#765211]'
                       }`}
                     >
                       Status: {lead.status} · Stage: {lead.protocolStage}
@@ -262,7 +262,7 @@ export function SioAutonomousLeadsPanel({
                         <button
                           type="button"
                           onClick={() => onLeadDecision(lead.id, 'Declined')}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#304372] bg-[#050914] px-3 py-1.5 text-xs font-medium text-[#94A3C4] hover:border-[#FF8A7A]/50 hover:text-[#FF8A7A]"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-1.5 text-xs font-medium text-[#5C4D3A] hover:border-[#FF8A7A]/50 hover:text-[#A8341C]"
                         >
                           <X className="h-3.5 w-3.5" />
                           <span>Decline</span>
@@ -270,7 +270,7 @@ export function SioAutonomousLeadsPanel({
                         <button
                           type="button"
                           onClick={() => onLeadDecision(lead.id, 'Invite Sent')}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#F5C451]/45 bg-[#050914] px-3 py-1.5 text-xs font-medium text-[#F5C451] hover:bg-[#F5C451]/10"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#C19644]/45 bg-[#FFFEFA] px-3 py-1.5 text-xs font-medium text-[#765211] hover:bg-[#F5C451]/10"
                         >
                           <MailPlus className="h-3.5 w-3.5" />
                           <span>Approve &amp; Send Invite</span>
@@ -278,7 +278,7 @@ export function SioAutonomousLeadsPanel({
                         <button
                           type="button"
                           onClick={() => onLeadDecision(lead.id, 'Meeting Booked')}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#5CE0A8] px-3 py-1.5 text-xs font-semibold text-[#050914] hover:bg-[#7CEBB8]"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#BFE3D6] px-3 py-1.5 text-xs font-semibold text-[#352B20] hover:bg-[#BFE3D6]"
                         >
                           <Check className="h-3.5 w-3.5" />
                           <span>Book Exec Meeting</span>
@@ -294,23 +294,23 @@ export function SioAutonomousLeadsPanel({
 
         {/* Right Column: Send Network Invitations to Grow the Selling Network */}
         <section className="space-y-4 xl:col-span-4">
-          <div className="rounded-xl border border-[#1E2B4D] bg-[#0A1124] p-5 space-y-4">
-            <div className="border-b border-[#1E2B4D] pb-3">
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#62C8FF]">
+          <div className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-5 space-y-4">
+            <div className="border-b border-[#DDCDAA] pb-3">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">
                 <UserPlus className="h-3.5 w-3.5" />
                 <span>Network Growth &amp; Invites</span>
               </div>
-              <h3 className="mt-1 font-editorial text-sm font-semibold text-[#F4F6FB]">
+              <h3 className="mt-1 font-editorial text-sm font-semibold text-[#352B20]">
                 Invite a Brand, Bank or Exchange to GIP SIO™
               </h3>
-              <p className="mt-1 text-xs text-[#94A3C4]">
+              <p className="mt-1 text-xs text-[#5C4D3A]">
                 Issue a single-use GIP invitation code so luxury maisons, investment banks, and exchange houses onboard their own verified SIO.
               </p>
             </div>
 
             <form onSubmit={handleSubmitInvite} className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-[#94A3C4]">
+                <label className="block text-xs font-medium text-[#5C4D3A]">
                   Business or Brand Name
                 </label>
                 <input
@@ -319,11 +319,11 @@ export function SioAutonomousLeadsPanel({
                   value={recipientCompany}
                   onChange={(e) => setRecipientCompany(e.target.value)}
                   placeholder="e.g. Meridian Global Exchange House"
-                  className="mt-1 w-full rounded-lg border border-[#304372] bg-[#050914] px-3 py-2 text-xs text-[#F4F6FB] placeholder:text-[#6C7C9E] focus:border-[#F5C451] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 text-xs text-[#352B20] placeholder:text-[#7A6A54] focus:border-[#C19644] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#94A3C4]">
+                <label className="block text-xs font-medium text-[#5C4D3A]">
                   Owner / Executive Contact
                 </label>
                 <input
@@ -332,11 +332,11 @@ export function SioAutonomousLeadsPanel({
                   value={recipientContact}
                   onChange={(e) => setRecipientContact(e.target.value)}
                   placeholder="e.g. director@meridianfx.com"
-                  className="mt-1 w-full rounded-lg border border-[#304372] bg-[#050914] px-3 py-2 text-xs text-[#F4F6FB] placeholder:text-[#6C7C9E] focus:border-[#F5C451] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 text-xs text-[#352B20] placeholder:text-[#7A6A54] focus:border-[#C19644] focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#94A3C4]">
+                <label className="block text-xs font-medium text-[#5C4D3A]">
                   District &amp; Institutional Intent
                 </label>
                 <input
@@ -344,54 +344,54 @@ export function SioAutonomousLeadsPanel({
                   value={targetUse}
                   onChange={(e) => setTargetUse(e.target.value)}
                   placeholder="e.g. District S Flagship & Cross-Border Private Wealth Desk"
-                  className="mt-1 w-full rounded-lg border border-[#304372] bg-[#050914] px-3 py-2 text-xs text-[#F4F6FB] placeholder:text-[#6C7C9E] focus:border-[#F5C451] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 text-xs text-[#352B20] placeholder:text-[#7A6A54] focus:border-[#C19644] focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#F5C451] px-4 py-2 text-xs font-semibold text-[#050914] hover:bg-[#FFD875]"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#F5C451] px-4 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#FFD875]"
               >
                 <MailPlus className="h-3.5 w-3.5" />
                 <span>Generate Single-Use GIP Invite</span>
               </button>
             </form>
 
-            <div className="border-t border-[#1E2B4D] pt-4 space-y-2.5">
-              <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#6C7C9E]">
+            <div className="border-t border-[#DDCDAA] pt-4 space-y-2.5">
+              <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#7A6A54]">
                 Issued Invitations ({networkInvites.length})
               </div>
               {networkInvites.map((inv) => (
                 <div
                   key={inv.id}
-                  className="rounded-lg border border-[#1E2B4D] bg-[#050914] p-3 text-xs space-y-1.5"
+                  className="rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] p-3 text-xs space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-semibold text-[#F5C451]">
+                    <span className="font-mono font-semibold text-[#765211]">
                       {inv.code}
                     </span>
                     <span
                       className={`font-mono text-[11px] ${
                         inv.status === 'Joined Network'
-                          ? 'text-[#5CE0A8]'
+                          ? 'text-[#17635E]'
                           : inv.status === 'Withdrawn'
-                            ? 'text-[#94A3C4]'
-                            : 'text-[#62C8FF]'
+                            ? 'text-[#5C4D3A]'
+                            : 'text-[#17635E]'
                       }`}
                     >
                       {inv.status}
                     </span>
                   </div>
-                  <div className="font-medium text-[#F4F6FB]">
+                  <div className="font-medium text-[#352B20]">
                     {inv.recipientCompany}
                   </div>
-                  <div className="text-[11px] text-[#94A3C4]">{inv.targetUse}</div>
+                  <div className="text-[11px] text-[#5C4D3A]">{inv.targetUse}</div>
                   <div className="flex items-center justify-between pt-1 text-[11px]">
-                    <span className="font-mono text-[#6C7C9E]">{inv.createdAt}</span>
+                    <span className="font-mono text-[#7A6A54]">{inv.createdAt}</span>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => handleCopyCode(inv.id, inv.code)}
-                        className="inline-flex items-center gap-1 text-[#94A3C4] hover:text-[#F5C451]"
+                        className="inline-flex items-center gap-1 text-[#5C4D3A] hover:text-[#765211]"
                       >
                         <Copy className="h-3 w-3" />
                         <span>{copiedCodeId === inv.id ? 'Copied' : 'Copy Code'}</span>
@@ -400,7 +400,7 @@ export function SioAutonomousLeadsPanel({
                         <button
                           type="button"
                           onClick={() => onWithdrawNetworkInvite(inv.id)}
-                          className="text-[#94A3C4] hover:text-[#FF8A7A]"
+                          className="text-[#5C4D3A] hover:text-[#A8341C]"
                         >
                           Withdraw
                         </button>
@@ -432,18 +432,18 @@ export function SioArchitectureAuditPanel({
     <div className="space-y-6">
       {/* 7-Layer Architecture & 7 Sub-Agents */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        <section className="rounded-xl border border-[#1E2B4D] bg-[#0A1124] p-5 xl:col-span-7 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#1E2B4D] pb-3">
+        <section className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-5 xl:col-span-7 space-y-4">
+          <div className="flex items-center justify-between border-b border-[#DDCDAA] pb-3">
             <div>
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#F5C451]">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#765211]">
                 <Layers className="h-3.5 w-3.5" />
                 <span>7-Layer Reference Architecture (Figure 1)</span>
               </div>
-              <h3 className="mt-1 font-editorial text-sm font-semibold text-[#F4F6FB]">
+              <h3 className="mt-1 font-editorial text-sm font-semibold text-[#352B20]">
                 Private Tenant Stack &amp; Layer 5 Trust Gate
               </h3>
             </div>
-            <span className="font-mono text-[11px] text-[#6C7C9E]">
+            <span className="font-mono text-[11px] text-[#7A6A54]">
               Tenant-Isolated Keys
             </span>
           </div>
@@ -456,20 +456,20 @@ export function SioArchitectureAuditPanel({
                   key={item.layer}
                   className={`flex flex-col justify-between gap-2 rounded-lg border px-3.5 py-2.5 sm:flex-row sm:items-center ${
                     isTrustGate
-                      ? 'border-[#F5C451]/45 bg-[#050914]'
-                      : 'border-[#1E2B4D] bg-[#050914]'
+                      ? 'border-[#C19644]/45 bg-[#FFFEFA]'
+                      : 'border-[#DDCDAA] bg-[#FFFEFA]'
                   }`}
                 >
                   <div>
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#F4F6FB]">
-                      {isTrustGate && <Lock className="h-3.5 w-3.5 text-[#F5C451]" />}
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#352B20]">
+                      {isTrustGate && <Lock className="h-3.5 w-3.5 text-[#765211]" />}
                       <span>{item.title}</span>
                     </div>
-                    <p className="mt-0.5 text-[11px] text-[#94A3C4]">{item.role}</p>
+                    <p className="mt-0.5 text-[11px] text-[#5C4D3A]">{item.role}</p>
                   </div>
                   <span
                     className={`shrink-0 font-mono text-[10px] uppercase tracking-[0.06em] ${
-                      isTrustGate ? 'text-[#F5C451]' : 'text-[#6C7C9E]'
+                      isTrustGate ? 'text-[#765211]' : 'text-[#7A6A54]'
                     }`}
                   >
                     {item.tenantBoundary}
@@ -480,31 +480,31 @@ export function SioArchitectureAuditPanel({
           </div>
         </section>
 
-        <section className="rounded-xl border border-[#1E2B4D] bg-[#0A1124] p-5 xl:col-span-5 space-y-4">
-          <div className="border-b border-[#1E2B4D] pb-3">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#62C8FF]">
+        <section className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-5 xl:col-span-5 space-y-4">
+          <div className="border-b border-[#DDCDAA] pb-3">
+            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">
               <Bot className="h-3.5 w-3.5" />
               <span>Layer 3 · Specialized Sub-Agents</span>
             </div>
-            <h3 className="mt-1 font-editorial text-sm font-semibold text-[#F4F6FB]">
+            <h3 className="mt-1 font-editorial text-sm font-semibold text-[#352B20]">
               7 Coordinated Agents Behind Every Match
             </h3>
           </div>
 
-          <div className="divide-y divide-[#151F3B]">
+          <div className="divide-y divide-[#DDCDAA]">
             {SIO_SUB_AGENTS.map((agent) => (
               <div key={agent.role} className="py-2.5 first:pt-0 last:pb-0">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono font-semibold text-[#F4F6FB]">
+                  <span className="font-mono font-semibold text-[#352B20]">
                     {agent.role}
                   </span>
                   {agent.role === 'Guardian' && (
-                    <span className="font-mono text-[10px] text-[#F5C451]">
+                    <span className="font-mono text-[10px] text-[#765211]">
                       Outbound Firewall
                     </span>
                   )}
                 </div>
-                <p className="mt-0.5 text-[11px] text-[#94A3C4]">
+                <p className="mt-0.5 text-[11px] text-[#5C4D3A]">
                   {agent.responsibility}
                 </p>
               </div>
@@ -514,14 +514,14 @@ export function SioArchitectureAuditPanel({
       </div>
 
       {/* Append-Only Hash-Chained Audit Log */}
-      <section className="rounded-xl border border-[#1E2B4D] bg-[#0A1124] p-5 space-y-4">
-        <div className="flex flex-col justify-between gap-3 border-b border-[#1E2B4D] pb-3 sm:flex-row sm:items-center">
+      <section className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-5 space-y-4">
+        <div className="flex flex-col justify-between gap-3 border-b border-[#DDCDAA] pb-3 sm:flex-row sm:items-center">
           <div>
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#5CE0A8]">
+            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>Layer 5 · Append-Only Hash-Chained Audit Ledger</span>
             </div>
-            <h3 className="mt-1 font-editorial text-sm font-semibold text-[#F4F6FB]">
+            <h3 className="mt-1 font-editorial text-sm font-semibold text-[#352B20]">
               Every Background Sweep, Guardian Block &amp; Owner Decision ({auditEvents.length} records)
             </h3>
           </div>
@@ -530,7 +530,7 @@ export function SioArchitectureAuditPanel({
             {chainVerified !== null && (
               <span
                 className={`inline-flex items-center gap-1.5 font-mono text-xs ${
-                  chainVerified ? 'text-[#5CE0A8]' : 'text-[#FF8A7A]'
+                  chainVerified ? 'text-[#17635E]' : 'text-[#A8341C]'
                 }`}
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
@@ -544,7 +544,7 @@ export function SioArchitectureAuditPanel({
             <button
               type="button"
               onClick={onVerifyAudit}
-              className="rounded-lg border border-[#304372] bg-[#050914] px-3 py-1.5 text-xs font-medium text-[#F5C451] hover:border-[#F5C451]/60"
+              className="rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-1.5 text-xs font-medium text-[#765211] hover:border-[#C19644]/60"
             >
               Verify Hash Integrity
             </button>
@@ -554,7 +554,7 @@ export function SioArchitectureAuditPanel({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#1E2B4D] font-mono text-[10px] uppercase tracking-[0.08em] text-[#6C7C9E]">
+              <tr className="border-b border-[#DDCDAA] font-mono text-[10px] uppercase tracking-[0.08em] text-[#7A6A54]">
                 <th className="py-2 pr-3">Seq</th>
                 <th className="py-2 px-2">Layer / Agent</th>
                 <th className="py-2 px-2">Action &amp; Detail</th>
@@ -562,38 +562,38 @@ export function SioArchitectureAuditPanel({
                 <th className="py-2 pl-2 text-right">Chain Hash</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#151F3B]">
+            <tbody className="divide-y divide-[#DDCDAA]">
               {auditEvents.map((ev) => (
                 <tr key={`${ev.seq}-${ev.hash}`}>
-                  <td className="py-2.5 pr-3 font-mono tabular-nums text-[#6C7C9E]">
+                  <td className="py-2.5 pr-3 font-mono tabular-nums text-[#7A6A54]">
                     #{String(ev.seq).padStart(3, '0')}
                   </td>
                   <td className="py-2.5 px-2">
-                    <div className="font-mono text-[11px] text-[#F4F6FB]">
+                    <div className="font-mono text-[11px] text-[#352B20]">
                       {ev.layer}
                     </div>
-                    <div className="text-[11px] text-[#6C7C9E]">
+                    <div className="text-[11px] text-[#7A6A54]">
                       {ev.subAgent} · {ev.actor}
                     </div>
                   </td>
                   <td className="py-2.5 px-2">
-                    <div className="font-mono text-[11px] text-[#F5C451]">
+                    <div className="font-mono text-[11px] text-[#765211]">
                       {ev.action}
                     </div>
-                    <div className="text-[11px] text-[#94A3C4]">{ev.detail}</div>
+                    <div className="text-[11px] text-[#5C4D3A]">{ev.detail}</div>
                   </td>
                   <td
                     className={`py-2.5 px-2 font-mono text-[11px] font-semibold ${
                       ev.decision === 'ALLOW'
-                        ? 'text-[#5CE0A8]'
+                        ? 'text-[#17635E]'
                         : ev.decision === 'REQUIRE_APPROVAL'
-                          ? 'text-[#F5C451]'
-                          : 'text-[#FF8A7A]'
+                          ? 'text-[#765211]'
+                          : 'text-[#A8341C]'
                     }`}
                   >
                     {ev.decision}
                   </td>
-                  <td className="py-2.5 pl-2 text-right font-mono text-[11px] text-[#6C7C9E]">
+                  <td className="py-2.5 pl-2 text-right font-mono text-[11px] text-[#7A6A54]">
                     {ev.hash}
                   </td>
                 </tr>
@@ -604,7 +604,7 @@ export function SioArchitectureAuditPanel({
       </section>
 
       {/* Appendix A White Paper Compliance Notice */}
-      <footer className="rounded-xl border border-[#1E2B4D] bg-[#050914] px-4 py-3 text-[11px] text-[#6C7C9E]">
+      <footer className="rounded-xl border border-[#DDCDAA] bg-[#FFFEFA] px-4 py-3 text-[11px] text-[#7A6A54]">
         SIO™ (Super Intelligent Officer) is a private-sector AI business agent architecture originated by Ahmer Hilal Shah, Global Institute of People LLC (ORCID 0009-0008-6142-7151). Every outbound exchange carries D-2 non-binding AI representation notice; no government CSIO authority is implied, and human executives retain all binding commercial commitments.
       </footer>
     </div>
