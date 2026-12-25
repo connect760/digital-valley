@@ -67,6 +67,7 @@ if(/^#(planet-america|fifth-spire|fifth-avenue|office-|shop-|go-)/.test(h)||/[#&
  .hall{padding:0 0 50px;min-height:0;display:block}.hall>.pic{position:relative;inset:auto;width:100%;-webkit-mask:none;mask:none;aspect-ratio:4/3}.hall>.pic img,.hall>.pic video{object-position:78% 50%}.flip>.pic img{object-position:22% 50%}.hall .txt{max-width:none;padding:30px var(--pad) 0}
  .sky .top,.aims{grid-template-columns:1fr}.list a{flex-direction:column;gap:2px}.list span{text-align:left}}
 .sky .tomap{margin-top:16px}
+.kin{margin-top:clamp(28px,5vh,48px)!important;color:var(--ink2);font-size:16.5px;max-width:64ch}.kin b{display:block;text-wrap:balance;font:400 clamp(28px,3.2vw,48px)/1.12 var(--disp);letter-spacing:-.04em;color:var(--ink);margin-bottom:10px}.kin a{color:var(--gold)!important;text-underline-offset:4px}
 </style>
 </head>
 <body class="dv">
@@ -90,6 +91,7 @@ if(/^#(planet-america|fifth-spire|fifth-avenue|office-|shop-|go-)/.test(h)||/[#&
     <form class="find" action="/atlas" role="search"><input name="q" type="search" aria-label="Search planets by name or star" placeholder="Try TOI-700"><button>Search the atlas</button></form><p class="tomap"><a class="go full" href="/map">Open the 3D map</a></p></div></div>
   <div class="orbit" id="orbit" tabindex="0" aria-label="A few of the planets"></div>
   <div class="aims rise"><h3>What the universe is for</h3><p><b>Prosperity</b>Help every community trade, hire and build across borders.</p><p><b>Science and technology</b>Put lessons, experiments and working tools in everyone’s hands.</p><p><b>A closer world</b>Let people from distant places meet, and learn from each other.</p></div>
+  <p class="kin rise"><b>8.3 billion people, one human family.</b> Estimated world population on 1 July 2026, from <a href="https://www.worldometers.info/world-population/">Worldometer</a>, based on UN World Population Prospects 2024. <a href="/references">Meet the organizations that bring its communities together</a>.</p>
 </section>
 
 <section class="hall" id="academy">
