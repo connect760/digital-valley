@@ -20,7 +20,7 @@
   <canvas id="names" tabindex="0" role="img" aria-label="3D map of the galaxy. Use the arrow keys to turn it and plus or minus to zoom. Every planet is also in the search and the arm lists."></canvas>
   <section class="gm-find" id="find" aria-label="Find a planet">
     <div class="gm-head"><h1>The galaxy map</h1><p>The first 1,000 planets confirmed from NASA’s TESS mission, found by teams all over the world working together.</p></div>
-    <div class="gm-search"><input id="q" type="search" placeholder="Find a planet" aria-label="Search a planet or star" autocomplete="off" spellcheck="false"><button type="button" id="go" class="rt" aria-expanded="false" aria-controls="route">Route</button><button type="button" id="browse" aria-expanded="false" aria-controls="lists">Browse</button></div>
+    <div class="gm-search"><input id="q" type="search" placeholder="Search" aria-label="Search by planet, star or community" autocomplete="off" spellcheck="false"><button type="button" id="go" class="rt" aria-expanded="false" aria-controls="route">Route</button><button type="button" id="browse" aria-expanded="false" aria-controls="lists">Browse</button></div>
     <form id="route" class="gm-route" hidden><label>From <input name="a" list="all" autocomplete="off"></label><label>To <input name="b" list="all" autocomplete="off" placeholder="For example TOI-700 d"></label><datalist id="all"></datalist><div><button class="go full" type="submit">Fly the route</button><button class="go" type="button" id="noroute">Close</button></div><div id="stops" role="status"></div></form>
     <p id="said" class="gm-said" role="status"></p>
     <ul id="hits" class="gm-list" hidden></ul>
