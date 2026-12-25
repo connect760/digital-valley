@@ -16,7 +16,7 @@ button,.b{font:600 14px/1.2 var(--ui);color:var(--ink);background:var(--paper);b
 .b.gold{background:linear-gradient(100deg,#7d5714,#a87a2a);color:#fff;border-color:transparent}
 h1,h2{font:400 26px/1.15 var(--disp);margin:0;letter-spacing:-.01em}p{margin:0}
 #veil{position:fixed;inset:0;z-index:30;background:radial-gradient(90% 70% at 50% 38%,#fff,#fffcf5 50%,#f3e8d0);display:grid;place-content:center;justify-items:center;text-align:center;padding:24px}
-#veil h1{font-size:clamp(40px,8vw,84px);max-width:12em}#veil p{color:var(--soft);margin-top:16px;min-height:1.5em;max-width:30em}#veil .t{width:min(300px,70vw);height:2px;background:var(--line);margin-top:26px;overflow:hidden}#fill{height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform .4s}
+#veil h1{font-size:clamp(40px,8vw,84px);max-width:12em}#veil p{color:var(--soft);margin-top:16px;min-height:1.5em;max-width:30em}#veil .t{width:min(300px,70vw);height:2px;background:var(--line);margin-top:26px;overflow:hidden}#veil small{position:absolute;left:24px;right:24px;bottom:22px;color:var(--soft);font-size:13px}#veil small a{color:var(--gold)}#card small{display:block;margin-top:12px;font-size:12px;color:var(--soft)}#card small a{color:var(--gold)}#fill{height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform .4s}
 .orb{width:92px;height:92px;margin-bottom:26px;overflow:visible}.orb ellipse{fill:none;stroke:#b08433;stroke-width:1.6;transform-origin:50px 50px;animation:o 5s linear infinite}.orb ellipse:nth-child(2){animation-duration:7s;animation-direction:reverse}@keyframes o{to{transform:rotate(360deg)}}
 .hud{position:fixed;z-index:10;opacity:0;transition:opacity .5s;pointer-events:none}.in .hud{opacity:1}.hud>*{pointer-events:auto}
 #head{left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px)}
@@ -39,7 +39,7 @@ h1,h2{font:400 26px/1.15 var(--disp);margin:0;letter-spacing:-.01em}p{margin:0}
 <div class="hud" id="log" aria-live="polite"></div>
 <p class="hud" id="help">W A S D to walk, Shift to run, drag to look around</p>
 <section class="hud" id="card" aria-live="polite" hidden></section>
-<div id="veil"><svg class="orb" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="46" ry="16"/><ellipse cx="50" cy="50" rx="46" ry="16" style="rotate:60deg"/><circle cx="50" cy="50" r="9" fill="#b08433"/></svg><h1 id="to">Digital Valley</h1><p id="step" role="status">Reading the atlas</p><div class="t"><div id="fill"></div></div></div>
+<div id="veil"><svg class="orb" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="46" ry="16"/><ellipse cx="50" cy="50" rx="46" ry="16" style="rotate:60deg"/><circle cx="50" cy="50" r="9" fill="#b08433"/></svg><h1 id="to">Digital Valley</h1><p id="step" role="status">Reading the atlas</p><div class="t"><div id="fill"></div></div><small data-planet-credit></small></div>
 <noscript>This page needs JavaScript. The atlas describes every planet.</noscript>
 <script src="lib/planet-art.js"></script><script src="lib/planets.js"></script><script type="module" src="lib/explore/world.js"></script>
 </body></html>
