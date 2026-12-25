@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Planet · Digital Valley</title>
 <meta name="description" content="A planet in the Digital Valley atlas.">
-<meta name="theme-color" content="#04060d">
+<meta name="theme-color" content="#ffffff">
 
-<link rel="preload" href="/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lib/theme.css">
 <link rel="stylesheet" href="/lib/site.css">
 <style>
-.world{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:30px;padding:110px var(--pad) 60px;overflow:hidden;background:radial-gradient(70% 80% at 78% 45%,#111a35,var(--night) 78%)}
-.world.pic{background:none;isolation:isolate}.world.pic>#art{position:absolute;inset:0;z-index:-1}.world.pic>#art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,6,13,.82),rgba(4,6,13,.5) 40%,transparent 62%)}.world.pic #art img{width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.world{position:relative;min-height:calc(100svh - 72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:30px;padding:50px var(--pad) 60px;overflow:hidden;background:radial-gradient(60% 75% at 76% 48%,#f3e3bd,var(--dv-paper) 78%)}
+.world.pic{background:none;isolation:isolate}.world.pic>#art{position:absolute;inset:0;z-index:-1}.world.pic>#art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dv-paper) 26%,rgba(255,254,250,.86) 42%,transparent 66%)}.world.pic #art img{width:100%;height:100%;object-fit:cover;object-position:70% 30%}
 #art canvas{width:min(100%,84vh);aspect-ratio:1;height:auto;display:block;margin:auto}
-.info h1{font-size:clamp(44px,6.2vw,100px);line-height:1}.info .tag{font-size:20px;margin-top:18px;max-width:34em}.info .abt{color:var(--dim);margin-top:14px;max-width:36em}
+.info h1{font-size:clamp(44px,6.2vw,100px);line-height:1}.info .tag{font-size:20px;margin-top:18px;max-width:34em}.info .abt{color:var(--ink2);margin-top:14px;max-width:36em}
 .stat{color:var(--gold);font-weight:600;margin-bottom:14px!important}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:26px 0 0;font-size:16px}dt{color:var(--dim)}dd{margin:0}
-.lk{list-style:none;margin:26px 0 0;padding:0;max-width:560px}.lk a{display:block;padding:14px 0;border-top:1px solid var(--rule);text-decoration:none}.lk b{display:block;font:400 22px/1.25 var(--disp)}.lk span{color:var(--dim);font-size:15px}.lk a:hover b{color:var(--gold)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:26px 0 0;font-size:16px}dt{color:var(--ink2)}dd{margin:0}
+.lk{list-style:none;margin:26px 0 0;padding:0;max-width:560px}.lk a{display:block;padding:14px 0;border-top:1px solid var(--rule);text-decoration:none}.lk b{display:block;font:400 22px/1.25 var(--disp)}.lk span{color:var(--ink2);font-size:15px}.lk a:hover b{color:var(--gold)}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .sib{padding:20px var(--pad) 70px}.sib h2{font-size:30px;margin-bottom:18px}.sib div{display:flex;flex-wrap:wrap;gap:30px}.sib a{text-decoration:none;text-align:center;width:130px}.sib canvas{width:100%;height:auto;aspect-ratio:1}
 .pn{display:flex;justify-content:space-between;gap:20px;padding:22px var(--pad);border-top:1px solid var(--rule)}.pn a{padding:12px 0;text-decoration:none}.pn a:hover{color:var(--gold)}
-@media(max-width:820px){.world{grid-template-columns:1fr;padding-top:84px;min-height:0}#art{order:-1}.world.pic #art{bottom:auto;height:70vh}.world.pic #art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--night))}.world.pic{padding-top:38vh}#art canvas{width:86%}}
+@media(max-width:820px){.world{grid-template-columns:1fr;padding-top:24px;min-height:0}#art{order:-1}.world.pic #art{bottom:auto;height:70vh}.world.pic #art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--dv-paper))}.world.pic{padding-top:38vh}#art canvas{width:86%}}
 </style></head><body class="dv">
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="logo" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><polygon points="14,2 26,11 21.5,25 6.5,25 2,11" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="14,9 19.5,13 17.4,19.6 10.6,19.6 8.5,13" fill="currentColor"/></svg>Digital Valley</a>
+<header class="dvbar"><a class="logo" href="/"><img src="/img/dv-s.webp" alt="" width="62" height="37"><span><b>Digital Valley</b><small>by Global Institute of People</small></span></a>
 <nav aria-label="Main"><a href="/academy">Academy</a><a href="/sciencelab">Science Lab</a><a href="/digitalbricksplatform/">Digital Bricks Studio</a><a href="/atlas">Planets</a><a href="/planet/america">Planet America</a></nav>
 <a class="join" href="/members.html">Join free</a><button class="menu" type="button" data-dv-menu>Menu</button></header>
 <main id="main"><section class="world" id="world"><div class="info" id="info"><h1>Finding this planet…</h1></div><div id="art"></div></section><section class="sib" id="sib" hidden></section><nav class="pn" id="pn" aria-label="Other planets"></nav></main>
@@ -34,14 +34,14 @@ DVPlanets.load().then(all => {
   const $ = id => document.getElementById(id), esc = DVPlanets.esc, slug = decodeURIComponent((location.pathname.match(/\/planet\/([^/]+)/) || [])[1] || new URLSearchParams(location.search).get('id') || ''), i = all.findIndex(p => p.slug === slug), p = all[i];
   if(!p){ document.title = 'Planet not found · Digital Valley'; $('info').innerHTML = '<h1>No planet by that name</h1><p class="abt">It may be spelled differently in the atlas.</p><div class="row"><a class="go full" href="/atlas">Search the atlas</a></div>'; return; }
   document.title = p.name + ' · Digital Valley';
-  $('info').innerHTML = `<p class="stat">${esc(DVPlanets.STATUS[p.status])}</p><h1>${esc(p.name)}</h1><p class="tag">${esc(p.tagline || DVPlanets.LOOKS[p.look] + ' in the ' + p.star + ' system.')}</p><p class="abt">${esc(p.about || 'This planet has a place in the atlas but no host yet. When one is approved, its rooms, events and work will appear on this page.')}</p>
+  $('info').innerHTML = `<p class="stat">${esc(DVPlanets.STATUS[p.status])}</p><h1>${esc(p.name)}</h1><p class="tag">${esc(p.tagline || DVPlanets.LOOKS[p.look] + ' in the ' + p.star + ' system.')}</p><p class="abt">${esc(p.about || 'This planet is waiting for its community. Once it is matched with one, the research about that community, its people and its work will appear on this page.')}</p>
     ${p.links ? `<ul class="lk">${p.links.map(([n,u,d]) => `<li><a href="${esc(u)}"><b>${esc(n)}</b><span>${esc(d)}</span></a></li>`).join('')}</ul>` : `<div class="row"><a class="go full" href="/world#go-host">Apply to host a planet</a><a class="go" href="/atlas">Back to the atlas</a></div>`}
     <dl>${p.no ? `<dt>Atlas number</dt><dd>${p.no} of 1,000</dd><dt>Star</dt><dd>${esc(p.star)}</dd>` : ''}<dt>Source</dt><dd>${esc(p.source)}</dd>${p.image ? '' : '<dt>Picture</dt><dd>Artist’s impression</dd>'}</dl>`;
   if(p.image){ $('world').classList.add('pic'); const m = new Image(); m.src = p.hero || p.image; m.alt = p.name + ' seen from orbit'; $('art').append(m); }
   else { const c = document.createElement('canvas'); c.setAttribute('role','img'); c.setAttribute('aria-label', 'Artist’s impression of ' + p.name); $('art').append(c); const small = innerWidth < 820, px = small ? 520 : 900;
     if(!PlanetArt.paint(c, p.name, {px, look:p.look})) c.hidden = true;
     /* turn slowly where the device can keep up, otherwise stay still */
-    else if(!matchMedia('(prefers-reduced-motion:reduce)').matches){ const t0 = performance.now(); let last = 0, slow = 0, n = 0; const turn = t => { if(document.hidden || scrollY > innerHeight){ requestAnimationFrame(turn); return; } if(t - last > 40){ const gap = t - last; if(++n > 3 && gap > 140 && ++slow > 4) return; last = t; PlanetArt.paint(c, p.name, {px, look:p.look, spin:(t - t0) / 26000}); } requestAnimationFrame(turn); }; requestAnimationFrame(turn); } }
+    else if(!matchMedia('(prefers-reduced-motion:reduce)').matches && PlanetArt.cost(520) < 7){ const spx = Math.min(px, 640); const t0 = performance.now(); let last = 0, slow = 0, n = 0; const turn = t => { if(document.hidden || scrollY > innerHeight){ requestAnimationFrame(turn); return; } if(t - last > 40){ const gap = t - last; if(++n > 3 && gap > 140 && ++slow > 4) return; last = t; PlanetArt.paint(c, p.name, {px:spx, look:p.look, spin:(t - t0) / 26000}); } requestAnimationFrame(turn); }; requestAnimationFrame(turn); } }
   const sib = p.no ? all.filter(o => o !== p && o.star === p.star) : [];
   if(sib.length){ $('sib').hidden = false; $('sib').innerHTML = `<h2>Also circling ${esc(p.star)}</h2><div>${sib.map(o => `<a href="/planet/${o.slug}"><canvas width="10" height="10" aria-hidden="true"></canvas>${esc(o.name)}</a>`).join('')}</div>`; $('sib').querySelectorAll('canvas').forEach((c, k) => { if(!PlanetArt.paint(c, sib[k].name, {px:260, look:sib[k].look})) c.hidden = true; }); }
   const a = all[(i - 1 + all.length) % all.length], b = all[(i + 1) % all.length]; $('pn').innerHTML = `<a href="/planet/${a.slug}">Previous: ${esc(a.name)}</a><a href="/planet/${b.slug}">Next: ${esc(b.name)}</a>`;

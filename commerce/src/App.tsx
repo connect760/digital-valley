@@ -1,29 +1,10 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type ComponentProps, type ComponentType } from 'react';
 import { CheckCircle2, Lock, X } from 'lucide-react';
-import { AdminControlPlaneView } from './components/AdminControlPlaneView';
-import { ApplicationsView } from './components/ApplicationsView';
 import { AuthModal, DEMO_ACCOUNTS } from './components/AuthModal';
-import { CommerceSquare3DView } from './components/CommerceSquare3DView';
 import { DashboardShell } from './components/DashboardShell';
-import { DistrictExperienceModal } from './components/DistrictExperienceModal';
-import { GreatParkView, type SkyBookingItem, type SkyIncidentItem } from './components/GreatParkView';
-import { GrowthTechView } from './components/GrowthTechView';
+import type { SkyBookingItem, SkyIncidentItem } from './components/GreatParkView';
 import { LandingView } from './components/LandingView';
-import { LegalNoticeView } from './components/LegalNoticeView';
-import { MarketplaceView } from './components/MarketplaceView';
-import { MemberWorkspaceView } from './components/MemberWorkspaceView';
-import { OfferSpaceDrawer } from './components/OfferSpaceDrawer';
-import { OfferSpaceView } from './components/OfferSpaceView';
-import { OverviewView } from './components/OverviewView';
-import {
-  ParkOsView,
-  type ParkCreatorSubmission,
-  type ParkEventSubmission,
-  type ParkJobApplication,
-} from './components/ParkOsView';
-import { SioNetworkView } from './components/SioNetworkView';
-import { SpaceOrganizerView } from './components/SpaceOrganizerView';
-import { WhitePaperView } from './components/WhitePaperView';
+import type { ParkCreatorSubmission, ParkEventSubmission, ParkJobApplication } from './components/ParkOsView';
 import { PARK_SHOP_UNITS } from './data/greatParkArchitecture';
 import { INITIAL_APPLICATIONS, INITIAL_RETAIL_SPACES } from './data/retailSpaces';
 import {
@@ -58,6 +39,35 @@ import type {
   VerificationEvidenceStatus,
 } from './types';
 import { computePortfolioMetrics } from './utils/format';
+
+function area<P extends object>(load: () => Promise<ComponentType<P>>) {
+  const Area = lazy(() => load().then((component) => ({ default: component })));
+  return (props: P) => (
+    <Suspense
+      fallback={<p role="status" className="p-10 text-center text-sm text-[#5C4D3A]">Opening this area of the Square…</p>}
+    >
+      <Area {...(props as ComponentProps<typeof Area>)} />
+    </Suspense>
+  );
+}
+
+// Each area of the Square is downloaded when a visitor opens it, so the landing page stays light.
+const AdminControlPlaneView = area(() => import('./components/AdminControlPlaneView').then((m) => m.AdminControlPlaneView));
+const ApplicationsView = area(() => import('./components/ApplicationsView').then((m) => m.ApplicationsView));
+const CommerceSquare3DView = area(() => import('./components/CommerceSquare3DView').then((m) => m.CommerceSquare3DView));
+const DistrictExperienceModal = area(() => import('./components/DistrictExperienceModal').then((m) => m.DistrictExperienceModal));
+const GreatParkView = area(() => import('./components/GreatParkView').then((m) => m.GreatParkView));
+const GrowthTechView = area(() => import('./components/GrowthTechView').then((m) => m.GrowthTechView));
+const LegalNoticeView = area(() => import('./components/LegalNoticeView').then((m) => m.LegalNoticeView));
+const MarketplaceView = area(() => import('./components/MarketplaceView').then((m) => m.MarketplaceView));
+const MemberWorkspaceView = area(() => import('./components/MemberWorkspaceView').then((m) => m.MemberWorkspaceView));
+const OfferSpaceDrawer = area(() => import('./components/OfferSpaceDrawer').then((m) => m.OfferSpaceDrawer));
+const OfferSpaceView = area(() => import('./components/OfferSpaceView').then((m) => m.OfferSpaceView));
+const OverviewView = area(() => import('./components/OverviewView').then((m) => m.OverviewView));
+const ParkOsView = area(() => import('./components/ParkOsView').then((m) => m.ParkOsView));
+const SioNetworkView = area(() => import('./components/SioNetworkView').then((m) => m.SioNetworkView));
+const SpaceOrganizerView = area(() => import('./components/SpaceOrganizerView').then((m) => m.SpaceOrganizerView));
+const WhitePaperView = area(() => import('./components/WhitePaperView').then((m) => m.WhitePaperView));
 
 const AUTH_SESSION_STORAGE_KEY = 'dcs_pa_auth_session_v1';
 const SPACES_STORAGE_KEY = 'dcs_pa_retail_spaces_v5';
@@ -1147,14 +1157,14 @@ export default function App() {
   const seatsAllocatedCount = spaces.reduce((sum, u) => sum + (u.brandTarget || 1), 0);
 
   const authGateFallback = (
-    <div className="mx-auto max-w-xl rounded-2xl border border-[#D9B471]/40 bg-[#0B1B3A] p-8 text-center">
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D9B471]/45 bg-[#060F22] text-[#D9B471]">
+    <div className="mx-auto max-w-xl rounded-2xl border border-[#C19644]/40 bg-[#FAF5EA] p-8 text-center">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#C19644]/45 bg-[#FCFAF4] text-[#765211]">
         <Lock className="h-5 w-5" />
       </div>
-      <h1 className="mt-4 font-editorial text-3xl font-semibold text-white">
+      <h1 className="mt-4 font-editorial text-3xl font-semibold text-[#352B20]">
         Client Portal Sign-In Required
       </h1>
-      <p className="mt-2 text-xs leading-relaxed text-[#A7B9DC]">
+      <p className="mt-2 text-xs leading-relaxed text-[#5C4D3A]">
         Public visitors may explore the Showcase Landing page, 3D District, White Paper, and IP &amp;
         Legal Charter openly. Sign in with a preview role to access leasing, Dual-Ledger, Member, or
         Admin workspaces.
@@ -1163,14 +1173,14 @@ export default function App() {
         <button
           type="button"
           onClick={() => setAuthModalOpen(true)}
-          className="rounded-lg bg-[#D9B471] px-5 py-2.5 text-xs font-semibold text-[#050C1B] hover:bg-[#F0D6A0]"
+          className="rounded-lg bg-[#D9B471] px-5 py-2.5 text-xs font-semibold text-[#352B20] hover:bg-[#F0D6A0]"
         >
           Sign In / Preview Roles
         </button>
         <button
           type="button"
           onClick={() => setActiveView('landing')}
-          className="rounded-lg border border-[#29447A] bg-[#060F22] px-4 py-2.5 text-xs font-medium text-[#D5E1F5] hover:border-[#D9B471]/60"
+          className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-4 py-2.5 text-xs font-medium text-[#352B20] hover:border-[#C19644]/60"
         >
           Back to Showcase
         </button>
@@ -1249,14 +1259,14 @@ export default function App() {
         {toastMessage && (
           <div
             role="status"
-            className="fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-2.5 rounded-xl border border-[#D9B471]/50 bg-[#0B1B3A] px-4 py-3 text-xs text-white shadow-2xl"
+            className="fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-2.5 rounded-xl border border-[#C19644]/50 bg-[#FAF5EA] px-4 py-3 text-xs text-[#352B20] shadow-2xl"
           >
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#5CE0A8]" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#17635E]" />
             <span className="flex-1">{toastMessage}</span>
             <button
               type="button"
               onClick={() => setToastMessage(null)}
-              className="text-[#A7B9DC] hover:text-white"
+              className="text-[#5C4D3A] hover:text-[#352B20]"
               aria-label="Dismiss notification"
             >
               <X className="h-3.5 w-3.5" />
@@ -1492,14 +1502,14 @@ export default function App() {
       {toastMessage && (
         <div
           role="status"
-          className="fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-2.5 rounded-xl border border-[#D9B471]/50 bg-[#0B1B3A] px-4 py-3 text-xs text-white shadow-2xl"
+          className="fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-2.5 rounded-xl border border-[#C19644]/50 bg-[#FAF5EA] px-4 py-3 text-xs text-[#352B20] shadow-2xl"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#5CE0A8]" />
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#17635E]" />
           <span className="flex-1">{toastMessage}</span>
           <button
             type="button"
             onClick={() => setToastMessage(null)}
-            className="text-[#A7B9DC] hover:text-white"
+            className="text-[#5C4D3A] hover:text-[#352B20]"
             aria-label="Dismiss notification"
           >
             <X className="h-3.5 w-3.5" />

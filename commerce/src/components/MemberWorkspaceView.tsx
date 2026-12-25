@@ -57,17 +57,17 @@ export function MemberWorkspaceView({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <section className="flex flex-col justify-between gap-4 border-b border-[#1D3566] pb-5 md:flex-row md:items-end">
+      <section className="flex flex-col justify-between gap-4 border-b border-[#DDCDAA] pb-5 md:flex-row md:items-end">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D9B471]">
+          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#765211]">
             Member Brand Workspace · {session.seatCode}
           </div>
-          <h1 className="mt-1 font-editorial text-3xl font-semibold text-white">
+          <h1 className="mt-1 font-editorial text-3xl font-semibold text-[#352B20]">
             {session.organization}
           </h1>
-          <p className="mt-1 text-xs text-[#A7B9DC]">
-            Signed in as <strong className="text-white">{session.name}</strong> · Active SIO™:{' '}
-            <span className="font-mono text-[#3EECE7]">{activeSio?.sioCode || 'GIP-SIO-US-IL-0001'}</span>
+          <p className="mt-1 text-xs text-[#5C4D3A]">
+            Signed in as <strong className="text-[#352B20]">{session.name}</strong> · Active SIO™:{' '}
+            <span className="font-mono text-[#17635E]">{activeSio?.sioCode || 'GIP-SIO-US-IL-0001'}</span>
           </p>
         </div>
 
@@ -75,14 +75,14 @@ export function MemberWorkspaceView({
           <button
             type="button"
             onClick={() => onNavigate('sio-network')}
-            className="whitespace-nowrap rounded-lg border border-[#29447A] bg-[#0B1B3A] px-3.5 py-2 text-xs font-medium text-[#D5E1F5] hover:border-[#00B7B3]/60"
+            className="whitespace-nowrap rounded-lg border border-[#DDCDAA] bg-[#FAF5EA] px-3.5 py-2 text-xs font-medium text-[#352B20] hover:border-[#A17127]/60"
           >
             Open Full SIO Network
           </button>
           <button
             type="button"
             onClick={onOpenReserveDrawer}
-            className="whitespace-nowrap rounded-lg bg-[#D9B471] px-4 py-2 text-xs font-semibold text-[#050C1B] hover:bg-[#F0D6A0]"
+            className="whitespace-nowrap rounded-lg bg-[#D9B471] px-4 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#F0D6A0]"
           >
             + Add Showroom / Seat
           </button>
@@ -91,50 +91,50 @@ export function MemberWorkspaceView({
 
       {/* Portfolio KPIs */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-4">
-          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8FA4CD]">
+        <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
+          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5C4D3A]">
             Allocated Sq. Ft.
           </div>
-          <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-white">
+          <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#352B20]">
             {formatSqFt(allocatedSqFt)}
           </div>
-          <div className="mt-1 text-[11px] text-[#A7B9DC]">
+          <div className="mt-1 text-[11px] text-[#5C4D3A]">
             Committed across active suites
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-4">
-          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#D9B471]">
+        <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
+          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#765211]">
             Active Showrooms
           </div>
-          <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#F0D6A0]">
+          <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#765211]">
             {memberSpaces.length} Spaces
           </div>
-          <div className="mt-1 text-[11px] text-[#A7B9DC]">
+          <div className="mt-1 text-[11px] text-[#5C4D3A]">
             {activeApps.length} lease application(s) open
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-4">
-          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#3EECE7]">
+        <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
+          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#17635E]">
             Pending D-2 Briefs
           </div>
-          <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#3EECE7]">
+          <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#17635E]">
             {queuedLeads.length} Briefs
           </div>
-          <div className="mt-1 text-[11px] text-[#A7B9DC]">
+          <div className="mt-1 text-[11px] text-[#5C4D3A]">
             Awaiting explicit human sign-off
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-4">
-          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5CE0A8]">
+        <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
+          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#17635E]">
             Ledger Settlement
           </div>
-          <div className="mt-2 font-mono text-xl font-semibold whitespace-nowrap text-[#5CE0A8]">
+          <div className="mt-2 font-mono text-xl font-semibold whitespace-nowrap text-[#17635E]">
             Dual-Ledger Clear
           </div>
-          <div className="mt-1 text-[11px] text-[#A7B9DC]">
+          <div className="mt-1 text-[11px] text-[#5C4D3A]">
             Operator &amp; Merchant separated
           </div>
         </div>
@@ -143,13 +143,13 @@ export function MemberWorkspaceView({
       {/* Main Split: D-2 Approval Queue & Commerce/Asset Manager */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         {/* SIO D-2 Approval Queue */}
-        <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 xl:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1D3566] pb-4">
+        <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 xl:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDCDAA] pb-4">
             <div>
-              <h2 className="font-editorial text-xl font-semibold text-white">
+              <h2 className="font-editorial text-xl font-semibold text-[#352B20]">
                 SIO™ D-2 Approval Queue
               </h2>
-              <p className="mt-0.5 text-xs text-[#A7B9DC]">
+              <p className="mt-0.5 text-xs text-[#5C4D3A]">
                 Non-binding synergy briefs requiring explicit human executive decision
               </p>
             </div>
@@ -160,8 +160,8 @@ export function MemberWorkspaceView({
                 onClick={() => setCompetitorIsolationOn((v) => !v)}
                 className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1.5 font-mono text-[10px] font-medium transition-colors ${
                   competitorIsolationOn
-                    ? 'border-[#5CE0A8]/50 bg-[#082622] text-[#5CE0A8]'
-                    : 'border-[#FF8A7A]/50 bg-[#2A1014] text-[#FF8A7A]'
+                    ? 'border-[#A17127]/50 bg-[#FCFAF4] text-[#17635E]'
+                    : 'border-[#FF8A7A]/50 bg-[#FAF5EA] text-[#A8341C]'
                 }`}
               >
                 <Lock className="h-3 w-3" />
@@ -171,8 +171,8 @@ export function MemberWorkspaceView({
           </div>
 
           {/* Selective Disclosure L0-L4 Control */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#1D3566] bg-[#060F22] px-4 py-3">
-            <span className="text-xs text-[#A7B9DC]">Active Disclosure Ceiling (L0–L4):</span>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-4 py-3">
+            <span className="text-xs text-[#5C4D3A]">Active Disclosure Ceiling (L0–L4):</span>
             <div className="flex items-center gap-1.5">
               {(['L0', 'L1', 'L2', 'L3', 'L4'] as DisclosureLevel[]).map((lvl) => (
                 <button
@@ -181,8 +181,8 @@ export function MemberWorkspaceView({
                   onClick={() => setDisclosureLevel(lvl)}
                   className={`rounded px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
                     disclosureLevel === lvl
-                      ? 'bg-[#D9B471] text-[#050C1B]'
-                      : 'text-[#A7B9DC] hover:bg-[#0B1B3A] hover:text-white'
+                      ? 'bg-[#D9B471] text-[#352B20]'
+                      : 'text-[#5C4D3A] hover:bg-[#FAF5EA] hover:text-[#352B20]'
                   }`}
                 >
                   {lvl}
@@ -197,30 +197,30 @@ export function MemberWorkspaceView({
               return (
                 <article
                   key={lead.id}
-                  className="rounded-xl border border-[#1D3566] bg-[#060F22] p-4"
+                  className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-4"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-semibold text-white">
+                        <span className="text-xs font-semibold text-[#352B20]">
                           {lead.targetCompanyName}
                         </span>
-                        <span className="font-mono text-[10px] text-[#D9B471]">
+                        <span className="font-mono text-[10px] text-[#765211]">
                           {lead.targetSioCode}
                         </span>
-                        <span className="font-mono text-[10px] text-[#5CE0A8]">
+                        <span className="font-mono text-[10px] text-[#17635E]">
                           Fit {lead.fitScore.toFixed(1)}%
                         </span>
                       </div>
-                      <p className="mt-1 text-[11px] text-[#A7B9DC]">{lead.summaryBrief}</p>
+                      <p className="mt-1 text-[11px] text-[#5C4D3A]">{lead.summaryBrief}</p>
                     </div>
-                    <span className="font-mono text-[10px] text-[#3EECE7] whitespace-nowrap">
+                    <span className="font-mono text-[10px] text-[#17635E] whitespace-nowrap">
                       {lead.estimatedDealValue}
                     </span>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#162B54] pt-3">
-                    <span className="text-[10px] font-mono text-[#8FA4CD]">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#DDCDAA] pt-3">
+                    <span className="text-[10px] font-mono text-[#5C4D3A]">
                       Guardian: {lead.guardianVerdict} · {lead.status}
                     </span>
                     {isQueued && (
@@ -228,7 +228,7 @@ export function MemberWorkspaceView({
                         <button
                           type="button"
                           onClick={() => onLeadDecision(lead.id, 'Meeting Booked')}
-                          className="inline-flex items-center gap-1 rounded-md bg-[#5CE0A8] px-2.5 py-1 text-[11px] font-semibold text-[#050C1B] hover:bg-[#7CEBB8]"
+                          className="inline-flex items-center gap-1 rounded-md bg-[#BFE3D6] px-2.5 py-1 text-[11px] font-semibold text-[#352B20] hover:bg-[#BFE3D6]"
                         >
                           <Check className="h-3 w-3" />
                           <span>Human Sign-Off</span>
@@ -236,7 +236,7 @@ export function MemberWorkspaceView({
                         <button
                           type="button"
                           onClick={() => onLeadDecision(lead.id, 'Declined')}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#304372] px-2.5 py-1 text-[11px] text-[#FF8A7A] hover:border-[#FF8A7A]/60"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#DDCDAA] px-2.5 py-1 text-[11px] text-[#A8341C] hover:border-[#FF8A7A]/60"
                         >
                           <X className="h-3 w-3" />
                           <span>Decline</span>
@@ -252,15 +252,15 @@ export function MemberWorkspaceView({
 
         {/* Commerce & Asset Manager */}
         <section className="space-y-6 xl:col-span-5">
-          <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5">
-            <div className="flex items-center justify-between gap-2 border-b border-[#1D3566] pb-3.5">
+          <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5">
+            <div className="flex items-center justify-between gap-2 border-b border-[#DDCDAA] pb-3.5">
               <div className="flex items-center gap-2">
-                <Store className="h-4 w-4 text-[#D9B471]" />
-                <h2 className="font-editorial text-xl font-semibold text-white">
+                <Store className="h-4 w-4 text-[#765211]" />
+                <h2 className="font-editorial text-xl font-semibold text-[#352B20]">
                   Commerce &amp; Asset Manager
                 </h2>
               </div>
-              <span className="font-mono text-[10px] text-[#5CE0A8]">IP Attested</span>
+              <span className="font-mono text-[10px] text-[#17635E]">IP Attested</span>
             </div>
 
             <div className="mt-4 space-y-2.5">
@@ -274,18 +274,18 @@ export function MemberWorkspaceView({
                 return (
                   <div
                     key={unit.id}
-                    className="rounded-lg border border-[#1D3566] bg-[#060F22] p-3"
+                    className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-semibold text-[#D9B471]">
+                      <span className="font-mono text-[11px] font-semibold text-[#765211]">
                         {unit.unitCode}
                       </span>
-                      <span className="font-mono text-[10px] text-[#3EECE7]">{mode}</span>
+                      <span className="font-mono text-[10px] text-[#17635E]">{mode}</span>
                     </div>
-                    <div className="mt-1 truncate text-xs font-medium text-white">{unit.title}</div>
-                    <div className="mt-1.5 flex items-center justify-between text-[10px] text-[#8FA4CD]">
+                    <div className="mt-1 truncate text-xs font-medium text-[#352B20]">{unit.title}</div>
+                    <div className="mt-1.5 flex items-center justify-between text-[10px] text-[#5C4D3A]">
                       <span className="font-mono tabular-nums">{formatSqFt(unit.sqFt)}</span>
-                      <span className="inline-flex items-center gap-1 text-[#5CE0A8]">
+                      <span className="inline-flex items-center gap-1 text-[#17635E]">
                         <ShieldCheck className="h-3 w-3" />
                         Export Rights OK
                       </span>
@@ -297,10 +297,10 @@ export function MemberWorkspaceView({
           </div>
 
           {/* Exhibition Calendar */}
-          <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5">
-            <div className="flex items-center gap-2 border-b border-[#1D3566] pb-3.5">
-              <CalendarDays className="h-4 w-4 text-[#3EECE7]" />
-              <h2 className="font-editorial text-xl font-semibold text-white">
+          <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5">
+            <div className="flex items-center gap-2 border-b border-[#DDCDAA] pb-3.5">
+              <CalendarDays className="h-4 w-4 text-[#17635E]" />
+              <h2 className="font-editorial text-xl font-semibold text-[#352B20]">
                 Exhibition Calendar
               </h2>
             </div>
@@ -308,13 +308,13 @@ export function MemberWorkspaceView({
               {EXHIBITION_CALENDAR.map((ex) => (
                 <div
                   key={ex.name}
-                  className="flex items-start justify-between gap-3 border-b border-[#162B54] pb-2.5 last:border-b-0 last:pb-0"
+                  className="flex items-start justify-between gap-3 border-b border-[#DDCDAA] pb-2.5 last:border-b-0 last:pb-0"
                 >
                   <div>
-                    <div className="font-mono text-[10px] text-[#D9B471]">{ex.quarter} · {ex.sector}</div>
-                    <div className="mt-0.5 text-xs font-medium text-white">{ex.name}</div>
+                    <div className="font-mono text-[10px] text-[#765211]">{ex.quarter} · {ex.sector}</div>
+                    <div className="mt-0.5 text-xs font-medium text-[#352B20]">{ex.name}</div>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-[#5CE0A8]">
+                  <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-[#17635E]">
                     <Sparkles className="h-3 w-3" />
                     {ex.eligibility}
                   </span>

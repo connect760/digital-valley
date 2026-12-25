@@ -15,14 +15,14 @@ import {
   Waves,
   X,
 } from 'lucide-react';
-import aerialTwilightImg from '../assets/images/dcs_aerial_twilight_1797837773871.jpg';
-import coutureMotorcadeEsplanadeImg from '../assets/images/district_c_vip_esplanade_1797838466781.jpg';
-import couturePromenadeImg from '../assets/images/dcs_couture_promenade_clean_1797837849990.jpg';
-import coutureSalonImg from '../assets/images/dcs_couture_salon_interior_1797838030066.jpg';
-import grandSovereignPromenadeImg from '../assets/images/grand_sovereign_promenade_1797838170107.jpg';
-import horologyLoungeImg from '../assets/images/dcs_horology_lounge_interior_1797838030632.jpg';
-import luxuryArrivalImg from '../assets/images/dcs_luxury_arrival_1797837832760.jpg';
-import promenadeWaterfallsImg from '../assets/images/dcs_promenade_waterfalls_1797837775502.jpg';
+import aerialTwilightImg from '../assets/images/dcs_aerial_twilight_1797837773871.webp';
+import coutureMotorcadeEsplanadeImg from '../assets/images/district_c_vip_esplanade_1797838466781.webp';
+import couturePromenadeImg from '../assets/images/dcs_couture_promenade_clean_1797837849990.webp';
+import coutureSalonImg from '../assets/images/dcs_couture_salon_interior_1797838030066.webp';
+import grandSovereignPromenadeImg from '../assets/images/grand_sovereign_promenade_1797838170107.webp';
+import horologyLoungeImg from '../assets/images/dcs_horology_lounge_interior_1797838030632.webp';
+import luxuryArrivalImg from '../assets/images/dcs_luxury_arrival_1797837832760.webp';
+import promenadeWaterfallsImg from '../assets/images/dcs_promenade_waterfalls_1797837775502.webp';
 import {
   buildSuitesForDistrict,
   parseOfficeCodeToDistrict,
@@ -264,28 +264,28 @@ export function DistrictExperienceModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#020612]/86 p-3 backdrop-blur-md sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#FFFEFA]/95 p-3 sm:p-6"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={`Inside District ${districtLetter}`}
     >
       <div
-        className="flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#D9B471]/45 bg-[#071329] shadow-2xl"
+        className="flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#C19644]/45 bg-[#FCFAF4] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Bar with Instant A-Z Jump Strip */}
-        <div className="border-b border-[#1D3566] bg-[#050C1B] px-5 py-3.5">
+        <div className="border-b border-[#DDCDAA] bg-[#FCFAF4] px-5 py-3.5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D9B471]/70 bg-[#102348] font-editorial text-lg font-bold text-[#F0D6A0]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#C19644]/70 bg-[#F3E9D3] font-editorial text-lg font-bold text-[#765211]">
                 {districtLetter}
               </span>
               <div className="min-w-0">
-                <div className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#3EECE7]">
+                <div className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#17635E]">
                   {side} · District {districtLetter} Experience Tour
                 </div>
-                <h2 className="truncate font-editorial text-xl font-semibold text-white sm:text-2xl">
+                <h2 className="truncate font-editorial text-xl font-semibold text-[#352B20] sm:text-2xl">
                   {districtUnit.title}
                 </h2>
               </div>
@@ -295,7 +295,7 @@ export function DistrictExperienceModal({
               <button
                 type="button"
                 onClick={() => onSelectDistrict(prevLetter)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#1D3566] bg-[#0B1B3A] px-2.5 py-1.5 font-mono text-[10px] text-[#D5E1F5] hover:border-[#D9B471]"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#DDCDAA] bg-[#FAF5EA] px-2.5 py-1.5 font-mono text-[10px] text-[#352B20] hover:border-[#C19644]"
                 aria-label={`Previous District ${prevLetter}`}
               >
                 <ArrowLeft className="h-3 w-3" />
@@ -304,7 +304,7 @@ export function DistrictExperienceModal({
               <button
                 type="button"
                 onClick={() => onSelectDistrict(nextLetter)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#1D3566] bg-[#0B1B3A] px-2.5 py-1.5 font-mono text-[10px] text-[#D5E1F5] hover:border-[#D9B471]"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#DDCDAA] bg-[#FAF5EA] px-2.5 py-1.5 font-mono text-[10px] text-[#352B20] hover:border-[#C19644]"
                 aria-label={`Next District ${nextLetter}`}
               >
                 <span className="hidden sm:inline">{nextLetter}</span>
@@ -313,7 +313,7 @@ export function DistrictExperienceModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg p-1.5 text-[#8FA4CD] hover:bg-[#0B1B3A] hover:text-white"
+                className="rounded-lg p-1.5 text-[#5C4D3A] hover:bg-[#FAF5EA] hover:text-[#352B20]"
                 aria-label="Close district tour"
               >
                 <X className="h-4 w-4" />
@@ -334,9 +334,9 @@ export function DistrictExperienceModal({
                   className={`h-6 min-w-6 shrink-0 rounded font-mono text-[10px] font-semibold transition-colors ${
                     active
                       ? isWest
-                        ? 'bg-[#D9B471] text-[#050C1B]'
-                        : 'bg-[#3EECE7] text-[#050C1B]'
-                      : 'border border-[#1D3566]/80 bg-[#08152F] text-[#A7B9DC] hover:border-[#D9B471]/60 hover:text-white'
+                        ? 'bg-[#D9B471] text-[#352B20]'
+                        : 'bg-[#F1D18A] text-[#352B20]'
+                      : 'border border-[#DDCDAA]/80 bg-[#FAF5EA] text-[#5C4D3A] hover:border-[#C19644]/60 hover:text-[#352B20]'
                   }`}
                 >
                   {l}
@@ -349,18 +349,18 @@ export function DistrictExperienceModal({
           <div className="mt-2.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <form onSubmit={handleOfficeJump} className="flex flex-1 items-center gap-2 max-w-md">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8FA4CD]" />
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C4D3A]" />
                 <input
                   type="text"
                   value={officeQuery}
                   onChange={(e) => setOfficeQuery(e.target.value)}
                   placeholder={`Enter office # (e.g. ${districtLetter}-101, N-201) or showroom...`}
-                  className="w-full rounded-lg border border-[#1D3566] bg-[#08152F] py-1.5 pl-8 pr-3 font-mono text-[11px] text-white placeholder:text-[#6E86B5] focus:border-[#D9B471] focus:outline-none"
+                  className="w-full rounded-lg border border-[#DDCDAA] bg-[#FAF5EA] py-1.5 pl-8 pr-3 font-mono text-[11px] text-[#352B20] placeholder:text-[#5C4D3A] focus:border-[#C19644] focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#D9B471] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#050C1B] hover:bg-[#F0D6A0]"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#D9B471] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#352B20] hover:bg-[#F0D6A0]"
               >
                 <DoorOpen className="h-3.5 w-3.5" />
                 <span>Walk In</span>
@@ -372,14 +372,14 @@ export function DistrictExperienceModal({
               <button
                 type="button"
                 onClick={() => setActiveOfficeNumber(null)}
-                className={`hover:text-white ${activeSuite ? 'text-[#8FA4CD] underline underline-offset-2' : 'text-[#F0D6A0] font-semibold'}`}
+                className={`hover:text-[#352B20] ${activeSuite ? 'text-[#5C4D3A] underline underline-offset-2' : 'text-[#765211] font-semibold'}`}
               >
                 District {districtLetter} Corridor
               </button>
               {activeSuite && (
                 <>
-                  <span className="text-[#29447A]">/</span>
-                  <span className="font-semibold text-[#3EECE7]">
+                  <span className="text-[#7A6A54]">/</span>
+                  <span className="font-semibold text-[#17635E]">
                     {activeSuite.officeNumber} · {activeSuite.kind}
                   </span>
                   {prevSuite && nextSuite && (
@@ -387,7 +387,7 @@ export function DistrictExperienceModal({
                       <button
                         type="button"
                         onClick={() => handleWalkIntoSuite(prevSuite)}
-                        className="rounded border border-[#1D3566] bg-[#08152F] px-1.5 py-0.5 text-[#A7B9DC] hover:border-[#D9B471] hover:text-white"
+                        className="rounded border border-[#DDCDAA] bg-[#FAF5EA] px-1.5 py-0.5 text-[#5C4D3A] hover:border-[#C19644] hover:text-[#352B20]"
                         title={`Walk to ${prevSuite.officeNumber}`}
                       >
                         &larr; {prevSuite.officeNumber}
@@ -395,7 +395,7 @@ export function DistrictExperienceModal({
                       <button
                         type="button"
                         onClick={() => handleWalkIntoSuite(nextSuite)}
-                        className="rounded border border-[#1D3566] bg-[#08152F] px-1.5 py-0.5 text-[#A7B9DC] hover:border-[#D9B471] hover:text-white"
+                        className="rounded border border-[#DDCDAA] bg-[#FAF5EA] px-1.5 py-0.5 text-[#5C4D3A] hover:border-[#C19644] hover:text-[#352B20]"
                         title={`Walk to ${nextSuite.officeNumber}`}
                       >
                         {nextSuite.officeNumber} &rarr;
@@ -407,14 +407,14 @@ export function DistrictExperienceModal({
             </div>
           </div>
           {jumpNotice && (
-            <div className="mt-1.5 font-mono text-[10px] text-[#3EECE7]">{jumpNotice}</div>
+            <div className="mt-1.5 font-mono text-[10px] text-[#17635E]">{jumpNotice}</div>
           )}
         </div>
 
         {/* Scrollable Editorial Interior */}
         <div className="flex-1 overflow-y-auto">
           {/* Hero Interior Visual with Live Walk / Magic Carpet / E-Bike Motion */}
-          <div className="relative h-[300px] w-full overflow-hidden bg-[#050C1B] sm:h-[410px]">
+          <div className="relative h-[300px] w-full overflow-hidden bg-[#FCFAF4] sm:h-[410px]">
             {(() => {
               const panX =
                 visitMode === 'still'
@@ -444,7 +444,7 @@ export function DistrictExperienceModal({
                     ? Math.cos(tourPhase) * 0.85
                     : 0;
               return (
-                <img
+                <img loading="lazy" decoding="async"
                   src={scene.src}
                   alt={`${districtUnit.title} — ${scene.eyebrow}`}
                   referrerPolicy="no-referrer"
@@ -455,14 +455,14 @@ export function DistrictExperienceModal({
                 />
               );
             })()}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071329] via-[#071329]/20 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FCFAF4] via-[#FCFAF4]/20 to-transparent" />
             {visitMode === 'carpet' && (
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#3EECE7]/18 via-[#D9B471]/8 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F1D18A]/18 via-[#D9B471]/8 to-transparent" />
             )}
 
             {/* Top Overlay Controls: Mode Switcher & Scene Selector */}
             <div className="absolute left-4 right-4 top-4 flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#D9B471]/50 bg-[#050C1B]/88 p-1 backdrop-blur-xs">
+              <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#C19644]/50 bg-[#FCFAF4]/95 p-1">
                 {(
                   [
                     { id: 'walk', label: 'Walk', icon: Footprints },
@@ -484,9 +484,9 @@ export function DistrictExperienceModal({
                       className={`inline-flex items-center gap-1 rounded px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors ${
                         active
                           ? mode.id === 'carpet'
-                            ? 'bg-[#3EECE7] text-[#050C1B]'
-                            : 'bg-[#D9B471] text-[#050C1B]'
-                          : 'text-[#D5E1F5] hover:text-white'
+                            ? 'bg-[#F1D18A] text-[#352B20]'
+                            : 'bg-[#D9B471] text-[#352B20]'
+                          : 'text-[#352B20] hover:text-[#352B20]'
                       }`}
                     >
                       <Icon className="h-3 w-3" />
@@ -496,7 +496,7 @@ export function DistrictExperienceModal({
                 })}
               </div>
 
-              <div className="inline-flex flex-wrap gap-1 rounded-lg border border-[#1D3566] bg-[#050C1B]/85 p-1 backdrop-blur-xs">
+              <div className="inline-flex flex-wrap gap-1 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4]/95 p-1">
                 {SCENE_GALLERY.map((item, i) => (
                   <button
                     key={item.id}
@@ -504,8 +504,8 @@ export function DistrictExperienceModal({
                     onClick={() => setSceneIdx(i)}
                     className={`rounded px-2 py-1 font-mono text-[10px] transition-colors ${
                       sceneIdx === i
-                        ? 'bg-[#D9B471] font-semibold text-[#050C1B]'
-                        : 'text-[#A7B9DC] hover:text-white'
+                        ? 'bg-[#D9B471] font-semibold text-[#352B20]'
+                        : 'text-[#5C4D3A] hover:text-[#352B20]'
                     }`}
                   >
                     {item.label}
@@ -517,27 +517,27 @@ export function DistrictExperienceModal({
             {/* Bottom Caption + Live Ride Telemetry */}
             <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 px-6 pb-4 pt-12">
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#F0D6A0]">
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#765211]">
                   {scene.eyebrow}
                 </div>
-                <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-[#E5ECF9]">
+                <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-[#352B20]">
                   {scene.caption}
                 </p>
               </div>
 
               {visitMode !== 'still' && (
-                <div className="flex items-center gap-2.5 rounded-lg border border-[#1D3566] bg-[#050C1B]/88 px-3 py-1.5 font-mono text-[10px] backdrop-blur-xs">
+                <div className="flex items-center gap-2.5 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4]/95 px-3 py-1.5 font-mono text-[10px]">
                   <button
                     type="button"
                     onClick={() => setTourPlaying((p) => !p)}
-                    className="inline-flex items-center gap-1 text-[#F0D6A0] hover:text-white"
+                    className="inline-flex items-center gap-1 text-[#765211] hover:text-[#352B20]"
                   >
                     {tourPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                     <span>{tourPlaying ? 'Pause' : 'Resume'}</span>
                   </button>
-                  <span className="h-3.5 w-px bg-[#1D3566]" />
+                  <span className="h-3.5 w-px bg-[#F3E9D3]" />
                   {visitMode === 'carpet' ? (
-                    <label className="inline-flex items-center gap-1.5 text-[#3EECE7]">
+                    <label className="inline-flex items-center gap-1.5 text-[#17635E]">
                       <span>Alt {carpetAlt}m</span>
                       <input
                         type="range"
@@ -545,12 +545,12 @@ export function DistrictExperienceModal({
                         max={42}
                         value={carpetAlt}
                         onChange={(e) => setCarpetAlt(Number(e.target.value))}
-                        className="h-1 w-14 accent-[#3EECE7]"
+                        className="h-1 w-14 accent-[#A17127]"
                         aria-label="Magic carpet altitude"
                       />
                     </label>
                   ) : (
-                    <span className="tabular-nums text-[#5CE0A8]">
+                    <span className="tabular-nums text-[#17635E]">
                       {visitMode === 'walk' ? '4.5 km/h stroll' : '22 km/h e-bike'}
                     </span>
                   )}
@@ -562,20 +562,20 @@ export function DistrictExperienceModal({
           {/* District or Active Suite Metrics, Narrative & Showroom Directory */}
           <div className="space-y-5 p-6">
             {activeSuite && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#3EECE7]/45 bg-[#061A2C] px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#A17127]/45 bg-[#FCFAF4] px-4 py-3">
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#3EECE7]">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#17635E]">
                     Now Inside · Office {activeSuite.officeNumber} · {activeSuite.floorLabel}
                   </div>
-                  <div className="mt-0.5 font-editorial text-xl font-semibold text-white">
+                  <div className="mt-0.5 font-editorial text-xl font-semibold text-[#352B20]">
                     {activeSuite.name}
                   </div>
-                  <p className="mt-0.5 text-[11px] text-[#C8D8F0]">{activeSuite.description}</p>
+                  <p className="mt-0.5 text-[11px] text-[#352B20]">{activeSuite.description}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveOfficeNumber(null)}
-                  className="rounded-lg border border-[#3EECE7]/50 bg-[#050C1B] px-3 py-1.5 font-mono text-[10px] font-semibold text-[#3EECE7] hover:bg-[#3EECE7]/10"
+                  className="rounded-lg border border-[#A17127]/50 bg-[#FCFAF4] px-3 py-1.5 font-mono text-[10px] font-semibold text-[#17635E] hover:bg-[#F1D18A]/10"
                 >
                   Back to Corridor
                 </button>
@@ -583,48 +583,48 @@ export function DistrictExperienceModal({
             )}
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-3.5">
-                <div className="font-mono text-[9.5px] uppercase text-[#8FA4CD]">
+              <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-3.5">
+                <div className="font-mono text-[9.5px] uppercase text-[#5C4D3A]">
                   {activeSuite ? 'Suite Floorplate' : 'Floorplate'}
                 </div>
-                <div className="mt-1 font-mono text-base font-semibold tabular-nums whitespace-nowrap text-white">
+                <div className="mt-1 font-mono text-base font-semibold tabular-nums whitespace-nowrap text-[#352B20]">
                   {formatSqFt(activeSuite ? activeSuite.sqFt : districtUnit.sqFt)}
                 </div>
               </div>
-              <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-3.5">
-                <div className="font-mono text-[9.5px] uppercase text-[#D9B471]">
+              <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-3.5">
+                <div className="font-mono text-[9.5px] uppercase text-[#765211]">
                   {activeSuite ? 'Office Number' : 'Target Seats'}
                 </div>
-                <div className="mt-1 font-mono text-base font-semibold tabular-nums whitespace-nowrap text-[#F0D6A0]">
+                <div className="mt-1 font-mono text-base font-semibold tabular-nums whitespace-nowrap text-[#765211]">
                   {activeSuite ? activeSuite.officeNumber : `${districtUnit.brandTarget || 24} Brands`}
                 </div>
               </div>
-              <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-3.5">
-                <div className="font-mono text-[9.5px] uppercase text-[#3EECE7]">Architecture</div>
-                <div className="mt-1 font-mono text-base font-semibold tabular-nums whitespace-nowrap text-[#3EECE7]">
+              <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-3.5">
+                <div className="font-mono text-[9.5px] uppercase text-[#17635E]">Architecture</div>
+                <div className="mt-1 font-mono text-base font-semibold tabular-nums whitespace-nowrap text-[#17635E]">
                   {activeSuite ? activeSuite.ceilingFt : districtUnit.ceilingFt} ft Ceiling
                 </div>
               </div>
-              <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-3.5">
-                <div className="font-mono text-[9.5px] uppercase text-[#5CE0A8]">Monthly Ask</div>
-                <div className="mt-1 font-mono text-base font-semibold tabular-nums whitespace-nowrap text-[#5CE0A8]">
+              <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-3.5">
+                <div className="font-mono text-[9.5px] uppercase text-[#17635E]">Monthly Ask</div>
+                <div className="mt-1 font-mono text-base font-semibold tabular-nums whitespace-nowrap text-[#17635E]">
                   {formatCurrency(activeSuite ? activeSuite.monthlyAskUsd : monthly)}
                 </div>
               </div>
             </div>
 
             {/* Showroom & Office-Number Walking Directory inside District */}
-            <div className="rounded-xl border border-[#1D3566] bg-[#061126] p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1D3566] pb-3">
+            <div className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDCDAA] pb-3">
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D9B471]">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#765211]">
                     Walk-In Directory · District {districtLetter}
                   </div>
-                  <h3 className="font-editorial text-lg font-semibold text-white">
+                  <h3 className="font-editorial text-lg font-semibold text-[#352B20]">
                     Choose a Showroom, Office Number, or Lounge to Enter
                   </h3>
                 </div>
-                <div className="inline-flex flex-wrap gap-1 rounded-lg border border-[#1D3566] bg-[#050C1B] p-0.5">
+                <div className="inline-flex flex-wrap gap-1 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-0.5">
                   {(['All', 'Showroom', 'Office', 'Lounge'] as const).map((tab) => (
                     <button
                       key={tab}
@@ -632,8 +632,8 @@ export function DistrictExperienceModal({
                       onClick={() => setSuiteFilter(tab)}
                       className={`rounded px-2.5 py-1 font-mono text-[10px] transition-colors ${
                         suiteFilter === tab
-                          ? 'bg-[#D9B471] font-semibold text-[#050C1B]'
-                          : 'text-[#A7B9DC] hover:text-white'
+                          ? 'bg-[#D9B471] font-semibold text-[#352B20]'
+                          : 'text-[#5C4D3A] hover:text-[#352B20]'
                       }`}
                     >
                       {tab === 'All' ? 'All Suites' : `${tab}s`}
@@ -652,38 +652,38 @@ export function DistrictExperienceModal({
                       onClick={() => handleWalkIntoSuite(suite)}
                       className={`group flex flex-col justify-between rounded-xl border p-3 text-left transition-all ${
                         isActive
-                          ? 'border-[#3EECE7] bg-[#092138]'
-                          : 'border-[#1D3566] bg-[#08152F] hover:border-[#D9B471]/70'
+                          ? 'border-[#A17127] bg-[#FAF5EA]'
+                          : 'border-[#DDCDAA] bg-[#FAF5EA] hover:border-[#C19644]/70'
                       }`}
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-xs font-semibold text-[#F0D6A0]">
+                          <span className="font-mono text-xs font-semibold text-[#765211]">
                             {suite.officeNumber}
                           </span>
                           <span
                             className={`rounded px-1.5 py-0.5 font-mono text-[9px] uppercase ${
                               suite.kind === 'Showroom'
-                                ? 'bg-[#D9B471]/15 text-[#F0D6A0]'
+                                ? 'bg-[#D9B471]/15 text-[#765211]'
                                 : suite.kind === 'Lounge'
-                                  ? 'bg-[#3EECE7]/15 text-[#3EECE7]'
-                                  : 'bg-[#5CE0A8]/15 text-[#5CE0A8]'
+                                  ? 'bg-[#F1D18A]/15 text-[#17635E]'
+                                  : 'bg-[#BFE3D6]/15 text-[#17635E]'
                             }`}
                           >
                             {suite.kind}
                           </span>
                         </div>
-                        <div className="mt-1.5 text-xs font-semibold leading-snug text-white group-hover:text-[#F0D6A0]">
+                        <div className="mt-1.5 text-xs font-semibold leading-snug text-[#352B20] group-hover:text-[#765211]">
                           {suite.name}
                         </div>
-                        <div className="mt-0.5 font-mono text-[9.5px] text-[#8FA4CD]">
+                        <div className="mt-0.5 font-mono text-[9.5px] text-[#5C4D3A]">
                           {suite.floorLabel}
                         </div>
                       </div>
 
-                      <div className="mt-2.5 flex items-center justify-between border-t border-[#1D3566]/80 pt-2 font-mono text-[9.5px]">
-                        <span className="tabular-nums text-[#A7B9DC]">{formatSqFt(suite.sqFt)}</span>
-                        <span className={isActive ? 'text-[#3EECE7]' : 'text-[#D9B471]'}>
+                      <div className="mt-2.5 flex items-center justify-between border-t border-[#DDCDAA]/80 pt-2 font-mono text-[9.5px]">
+                        <span className="tabular-nums text-[#5C4D3A]">{formatSqFt(suite.sqFt)}</span>
+                        <span className={isActive ? 'text-[#17635E]' : 'text-[#765211]'}>
                           {isActive ? 'Inside ●' : 'Walk In →'}
                         </span>
                       </div>
@@ -694,32 +694,32 @@ export function DistrictExperienceModal({
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              <div className="rounded-xl border border-[#1D3566] bg-[#08152F] p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#F0D6A0]">
+              <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#765211]">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Glamour &amp; Hospitality</span>
                 </div>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-[#A7B9DC]">
+                <p className="mt-1.5 text-[11px] leading-relaxed text-[#5C4D3A]">
                   Double-height unbranded champagne-brass vitrines, private viewing salons, espresso
                   concierge, and poised international evening guests.
                 </p>
               </div>
-              <div className="rounded-xl border border-[#1D3566] bg-[#08152F] p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#3EECE7]">
+              <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#17635E]">
                   <Waves className="h-3.5 w-3.5" />
                   <span>Water &amp; Park Access</span>
                 </div>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-[#A7B9DC]">
+                <p className="mt-1.5 text-[11px] leading-relaxed text-[#5C4D3A]">
                   Frameless glass footbridges cross turquoise laminar channels connecting directly to
                   Aurelia Sanctuary Park’s lantern-lined trails.
                 </p>
               </div>
-              <div className="rounded-xl border border-[#1D3566] bg-[#08152F] p-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-white">
-                  <MapPin className="h-3.5 w-3.5 text-[#D9B471]" />
+              <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#352B20]">
+                  <MapPin className="h-3.5 w-3.5 text-[#765211]" />
                   <span>Arrival &amp; Coordinates</span>
                 </div>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-[#A7B9DC]">
+                <p className="mt-1.5 text-[11px] leading-relaxed text-[#5C4D3A]">
                   {districtUnit.blockCorridor} · {districtUnit.frontageFt} ft illuminated frontage
                   along the wet-stone valet lane.
                 </p>
@@ -727,12 +727,12 @@ export function DistrictExperienceModal({
             </div>
 
             {/* Footer Action Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1D3566] pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DDCDAA] pt-4">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => onOpen3D('walk')}
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#D9B471]/45 bg-[#050C1B] px-3 py-2 text-xs font-medium text-[#F0D6A0] hover:bg-[#D9B471]/10"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#C19644]/45 bg-[#FCFAF4] px-3 py-2 text-xs font-medium text-[#765211] hover:bg-[#D9B471]/10"
                 >
                   <Footprints className="h-3.5 w-3.5" />
                   <span>3D Walk</span>
@@ -740,7 +740,7 @@ export function DistrictExperienceModal({
                 <button
                   type="button"
                   onClick={() => onOpen3D('carpet')}
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#3EECE7]/55 bg-[#050C1B] px-3 py-2 text-xs font-medium text-[#3EECE7] hover:bg-[#3EECE7]/10"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#A17127]/55 bg-[#FCFAF4] px-3 py-2 text-xs font-medium text-[#17635E] hover:bg-[#F1D18A]/10"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Magic Carpet</span>
@@ -748,7 +748,7 @@ export function DistrictExperienceModal({
                 <button
                   type="button"
                   onClick={() => onOpen3D('ebike')}
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#5CE0A8]/50 bg-[#050C1B] px-3 py-2 text-xs font-medium text-[#5CE0A8] hover:bg-[#5CE0A8]/10"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#A17127]/50 bg-[#FCFAF4] px-3 py-2 text-xs font-medium text-[#17635E] hover:bg-[#BFE3D6]/10"
                 >
                   <Bike className="h-3.5 w-3.5" />
                   <span>E-Bike Ride</span>
@@ -757,9 +757,9 @@ export function DistrictExperienceModal({
                   <button
                     type="button"
                     onClick={onOpenMarketplace}
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#29447A] bg-[#050C1B] px-3 py-2 text-xs font-medium text-[#D5E1F5] hover:border-[#D9B471]/60"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs font-medium text-[#352B20] hover:border-[#C19644]/60"
                   >
-                    <Store className="h-3.5 w-3.5 text-[#D9B471]" />
+                    <Store className="h-3.5 w-3.5 text-[#765211]" />
                     <span>Listing</span>
                   </button>
                 )}
@@ -768,7 +768,7 @@ export function DistrictExperienceModal({
               <button
                 type="button"
                 onClick={() => onReserveDistrict(districtLetter, activeSuite?.officeNumber || null)}
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#D9B471] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-[#050C1B] hover:bg-[#F0D6A0]"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#D9B471] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-[#352B20] hover:bg-[#F0D6A0]"
               >
                 <Building2 className="h-3.5 w-3.5" />
                 <span>

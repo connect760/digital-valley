@@ -131,13 +131,13 @@ export function GrowthTechView({
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
-          <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5C451]">
+          <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#765211]">
             AI-Assisted Business Matching &amp; Institutional Stack
           </div>
-          <h1 className="mt-1 font-editorial text-2xl font-bold tracking-wide text-[#F4F6FB]">
+          <h1 className="mt-1 font-editorial text-2xl font-bold tracking-wide text-[#352B20]">
             SIO Growth Prompting &amp; Institutional Tech
           </h1>
-          <p className="mt-1 max-w-2xl text-xs text-[#94A3C4]">
+          <p className="mt-1 max-w-2xl text-xs text-[#5C4D3A]">
             Prompt your District SIO using only approved L1/L2 Genome facts to uncover luxury, investment banking &amp; global exchange partnerships, draft D-2 introductions, and deploy enterprise spatial &amp; FX technologies.
           </p>
         </div>
@@ -145,7 +145,7 @@ export function GrowthTechView({
         <div className="shrink-0">
           <label
             htmlFor="growth-sio-select"
-            className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#6C7C9E]"
+            className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#7A6A54]"
           >
             Prompting As Assigned SIO
           </label>
@@ -156,7 +156,7 @@ export function GrowthTechView({
               onSelectActiveSio(e.target.value);
               setResult(null);
             }}
-            className="mt-1 rounded-lg border border-[#304372] bg-[#0A1124] px-3 py-2 text-xs text-[#F4F6FB] focus:border-[#F5C451] focus:outline-none"
+            className="mt-1 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20] focus:border-[#C19644] focus:outline-none"
           >
             {sios.map((s) => (
               <option key={s.id} value={s.id}>
@@ -168,15 +168,15 @@ export function GrowthTechView({
       </div>
 
       {/* Prompting Console */}
-      <section className="rounded-xl border border-[#1E2B4D] bg-[#0A1124] p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E2B4D] pb-3">
+      <section className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDCDAA] pb-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-[#F5C451]" />
-            <h2 className="font-editorial text-sm font-semibold text-[#F4F6FB]">
+            <Sparkles className="h-4 w-4 text-[#765211]" />
+            <h2 className="font-editorial text-sm font-semibold text-[#352B20]">
               Digital Commerce Square Matching Studio ({activeSio.sioCode})
             </h2>
           </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-[#5CE0A8]">
+          <div className="flex items-center gap-1.5 text-[11px] text-[#17635E]">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>
               Privacy firewall: sharing {safeApprovedFacts.length} L1/L2 facts only (L0/L3/L4 withheld)
@@ -190,7 +190,7 @@ export function GrowthTechView({
               key={idx}
               type="button"
               onClick={() => setPromptInput(preset)}
-              className="rounded-lg border border-[#1E2B4D] bg-[#050914] px-3 py-1.5 text-left text-[11px] text-[#94A3C4] transition-colors hover:border-[#F5C451]/45 hover:text-[#F4F6FB]"
+              className="rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-1.5 text-left text-[11px] text-[#5C4D3A] transition-colors hover:border-[#C19644]/45 hover:text-[#352B20]"
             >
               {preset.slice(0, 68)}...
             </button>
@@ -203,11 +203,11 @@ export function GrowthTechView({
             value={promptInput}
             onChange={(e) => setPromptInput(e.target.value)}
             placeholder="Describe the luxury partnership, private banking co-investment, FX desk, or enterprise technology outcome you want your SIO to pursue..."
-            className="w-full rounded-xl border border-[#304372] bg-[#050914] p-3.5 text-xs leading-relaxed text-[#F4F6FB] placeholder:text-[#6C7C9E] focus:border-[#F5C451] focus:outline-none"
+            className="w-full rounded-xl border border-[#DDCDAA] bg-[#FFFEFA] p-3.5 text-xs leading-relaxed text-[#352B20] placeholder:text-[#7A6A54] focus:border-[#C19644] focus:outline-none"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-[11px] text-[#6C7C9E]">
+            <span className="text-[11px] text-[#7A6A54]">
               Outputs remain advisory until approved by {activeSio.ceoName}.
             </span>
 
@@ -215,7 +215,7 @@ export function GrowthTechView({
               type="button"
               disabled={isGenerating || !promptInput.trim()}
               onClick={() => void runPromptEngine()}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#F5C451] px-4 py-2 text-xs font-semibold text-[#050914] hover:bg-[#FFD875] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#F5C451] px-4 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#FFD875] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isGenerating ? (
                 <>
@@ -233,42 +233,42 @@ export function GrowthTechView({
         </div>
 
         {errorMessage && (
-          <div className="flex items-start gap-2.5 rounded-xl border border-[#FF8A7A]/40 bg-[#FF8A7A]/10 p-4 text-xs text-[#FF8A7A]">
+          <div className="flex items-start gap-2.5 rounded-xl border border-[#FF8A7A]/40 bg-[#FF8A7A]/10 p-4 text-xs text-[#A8341C]">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <div>
               <div className="font-semibold">Unable to complete SIO prompt</div>
-              <p className="mt-0.5 text-[#FFD4CE]">{errorMessage}</p>
+              <p className="mt-0.5 text-[#352B20]">{errorMessage}</p>
             </div>
           </div>
         )}
 
         {result && (
-          <div className="space-y-4 border-t border-[#1E2B4D] pt-4">
-            <div className="rounded-xl border border-[#1E2B4D] bg-[#050914] p-4">
-              <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#F5C451]">
+          <div className="space-y-4 border-t border-[#DDCDAA] pt-4">
+            <div className="rounded-xl border border-[#DDCDAA] bg-[#FFFEFA] p-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#765211]">
                 SIO Executive Growth Brief
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#F4F6FB]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#352B20]">
                 {result.executiveBrief}
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <div className="rounded-xl border border-[#1E2B4D] bg-[#050914] p-4 space-y-3">
-                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#5CE0A8]">
+              <div className="rounded-xl border border-[#DDCDAA] bg-[#FFFEFA] p-4 space-y-3">
+                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">
                   Matched SIP Network Peers
                 </div>
                 {result.topPartnerMatches.map((match, idx) => (
                   <div
                     key={idx}
-                    className="border-t border-[#1E2B4D] pt-2.5 first:border-t-0 first:pt-0"
+                    className="border-t border-[#DDCDAA] pt-2.5 first:border-t-0 first:pt-0"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div>
-                        <span className="font-mono text-[11px] text-[#F5C451]">
+                        <span className="font-mono text-[11px] text-[#765211]">
                           {match.sioCode}
                         </span>{' '}
-                        <span className="text-xs font-semibold text-[#F4F6FB]">
+                        <span className="text-xs font-semibold text-[#352B20]">
                           {match.companyName}
                         </span>
                       </div>
@@ -281,32 +281,32 @@ export function GrowthTechView({
                             'technology_collaboration',
                           )
                         }
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#F5C451] hover:text-[#FFD875]"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#765211] hover:text-[#765211]"
                       >
                         <span>Open Session</span>
                         <ArrowRight className="h-3 w-3" />
                       </button>
                     </div>
-                    <p className="mt-1 text-[11px] text-[#94A3C4]">{match.synergySummary}</p>
+                    <p className="mt-1 text-[11px] text-[#5C4D3A]">{match.synergySummary}</p>
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-xl border border-[#1E2B4D] bg-[#050914] p-4 space-y-3">
-                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#62C8FF]">
+              <div className="rounded-xl border border-[#DDCDAA] bg-[#FFFEFA] p-4 space-y-3">
+                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">
                   Recommended Growth Technologies
                 </div>
                 {result.recommendedTechnologies.map((tech, idx) => (
                   <div
                     key={idx}
-                    className="border-t border-[#1E2B4D] pt-2.5 first:border-t-0 first:pt-0"
+                    className="border-t border-[#DDCDAA] pt-2.5 first:border-t-0 first:pt-0"
                   >
-                    <div className="text-xs font-semibold text-[#F4F6FB]">
+                    <div className="text-xs font-semibold text-[#352B20]">
                       {tech.techName}{' '}
-                      <span className="font-normal text-[#6C7C9E]">· {tech.category}</span>
+                      <span className="font-normal text-[#7A6A54]">· {tech.category}</span>
                     </div>
-                    <p className="mt-0.5 text-[11px] text-[#94A3C4]">{tech.businessImpact}</p>
-                    <p className="mt-0.5 text-[10px] text-[#6C7C9E]">
+                    <p className="mt-0.5 text-[11px] text-[#5C4D3A]">{tech.businessImpact}</p>
+                    <p className="mt-0.5 text-[10px] text-[#7A6A54]">
                       Next: {tech.implementationStep}
                     </p>
                   </div>
@@ -315,19 +315,19 @@ export function GrowthTechView({
             </div>
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-              <div className="rounded-xl border border-[#1E2B4D] bg-[#050914] p-4 lg:col-span-7">
+              <div className="rounded-xl border border-[#DDCDAA] bg-[#FFFEFA] p-4 lg:col-span-7">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#F5C451]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#765211]">
                     D-2 Non-Binding SIO Introduction Draft
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyDraft}
-                    className="inline-flex items-center gap-1 text-[11px] text-[#94A3C4] hover:text-white"
+                    className="inline-flex items-center gap-1 text-[11px] text-[#5C4D3A] hover:text-[#352B20]"
                   >
                     {copiedDraft ? (
                       <>
-                        <Check className="h-3 w-3 text-[#5CE0A8]" />
+                        <Check className="h-3 w-3 text-[#17635E]" />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -338,19 +338,19 @@ export function GrowthTechView({
                     )}
                   </button>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[#F4F6FB]">
+                <p className="mt-2 text-xs leading-relaxed text-[#352B20]">
                   {result.nonBindingSioOutreachDraft}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#1E2B4D] bg-[#050914] p-4 lg:col-span-5">
-                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#F5C451]">
+              <div className="rounded-xl border border-[#DDCDAA] bg-[#FFFEFA] p-4 lg:col-span-5">
+                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#765211]">
                   CEO Human-Approval Checklist
                 </div>
-                <ul className="mt-2 space-y-1.5 text-[11px] text-[#94A3C4]">
+                <ul className="mt-2 space-y-1.5 text-[11px] text-[#5C4D3A]">
                   {result.humanApprovalChecklist.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <span className="font-mono text-[#F5C451]">0{idx + 1}</span>
+                      <span className="font-mono text-[#765211]">0{idx + 1}</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -365,44 +365,44 @@ export function GrowthTechView({
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="font-editorial text-base font-semibold text-[#F4F6FB]">
+            <h2 className="font-editorial text-base font-semibold text-[#352B20]">
               Flagship, Private Wealth &amp; Exchange Growth Technologies
             </h2>
-            <p className="text-xs text-[#94A3C4]">
+            <p className="text-xs text-[#5C4D3A]">
               Deploy enterprise retail, capital-markets &amp; global exchange infrastructure across Districts A–Z.
             </p>
           </div>
-          <Cpu className="h-4 w-4 text-[#F5C451]" />
+          <Cpu className="h-4 w-4 text-[#765211]" />
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {GROWTH_TECHNOLOGIES.map((tech) => (
             <article
               key={tech.id}
-              className="flex flex-col justify-between rounded-xl border border-[#1E2B4D] bg-[#0A1124] p-5"
+              className="flex flex-col justify-between rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-5"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="font-mono text-[#62C8FF]">{tech.tier}</span>
-                  <span className="text-[#6C7C9E]">{tech.providerNetworkTag}</span>
+                  <span className="font-mono text-[#17635E]">{tech.tier}</span>
+                  <span className="text-[#7A6A54]">{tech.providerNetworkTag}</span>
                 </div>
-                <h3 className="mt-2 font-display text-sm font-semibold text-[#F4F6FB]">
+                <h3 className="mt-2 font-display text-sm font-semibold text-[#352B20]">
                   {tech.name}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#94A3C4]">
+                <p className="mt-2 text-xs leading-relaxed text-[#5C4D3A]">
                   {tech.summary}
                 </p>
               </div>
 
-              <div className="mt-4 space-y-3 border-t border-[#1E2B4D] pt-3.5">
-                <div className="text-[11px] text-[#5CE0A8]">{tech.metricsImpact}</div>
+              <div className="mt-4 space-y-3 border-t border-[#DDCDAA] pt-3.5">
+                <div className="text-[11px] text-[#17635E]">{tech.metricsImpact}</div>
                 <button
                   type="button"
                   disabled={isGenerating}
                   onClick={() => handleTechPrompt(tech)}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#304372] bg-[#050914] px-3 py-2 text-xs font-medium text-[#F4F6FB] transition-colors hover:border-[#F5C451]/60 hover:text-[#F5C451] disabled:opacity-50"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 text-xs font-medium text-[#352B20] transition-colors hover:border-[#C19644]/60 hover:text-[#765211] disabled:opacity-50"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[#F5C451]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#765211]" />
                   <span>Prompt My SIO to Deploy</span>
                 </button>
               </div>

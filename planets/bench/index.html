@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Graphics lab · Milky Way · Digital Valley</title>
+<link rel="stylesheet" href="/lib/theme.css">
 <style>
-@font-face{font-family:Sora;src:url(../../fonts/sora-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:Inter;src:url(../../fonts/inter-latin-400-normal.woff2) format("woff2");font-display:swap}@font-face{font-family:Inter;src:url(../../fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{color-scheme:dark;--bg:#03050f;--glass:rgba(9,15,42,.8);--line:rgba(120,160,255,.22);--ink:#e9eeff;--mute:#9aa6cc;--blue:#3d8bff;--gold:#d9b45a;--ok:#5be3a4;--warn:#ffb86b}
-body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#0d1a4a,#03050f);color:var(--ink);font:14px/1.55 Inter,system-ui,sans-serif}
-main{max-width:1040px;margin:0 auto;padding:24px 16px 80px}h1,h2{font-family:Sora,Inter,sans-serif}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:34px 0 8px}
-p{color:var(--mute)}a{color:#8fbaff}.card{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
-.btn{font:600 13px Inter,sans-serif;color:var(--ink);background:rgba(61,139,255,.12);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+:root{color-scheme:dark;--bg:#fffefa;--glass:rgba(247,241,228,.93);--line:rgba(193,150,68,.22);--ink:#352b20;--mute:#5c4d3a;--blue:#765211;--gold:#765211;--ok:#17635e;--warn:#765211}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#efe4cb,#fffefa);color:var(--ink);font:14px/1.55 var(--dv-body)}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 80px}h1,h2{font-family:var(--dv-disp)}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:34px 0 8px}
+p{color:var(--mute)}a{color:#5c4d3a}.card{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.btn{font:600 13px var(--dv-body);color:var(--ink);background:rgba(128,82,14,.12);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}.btn.pri{background:var(--blue);border-color:var(--blue);color:#352b20}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
-.note{border-left:3px solid var(--warn);padding:8px 12px;background:rgba(255,184,107,.08);border-radius:6px;color:#f3dcc0;font-size:13px}
-iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;background:#000}
+.note{border-left:3px solid var(--warn);padding:8px 12px;background:rgba(255,184,107,.08);border-radius:6px;color:#352b20;font-size:13px}
+iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;background:#fffefa}
 .f{display:grid;grid-template-columns:220px 1fr 64px;gap:8px 12px;align-items:center}.f small{display:block;color:var(--mute);font-size:12px}input[type=range]{width:100%}
 .big{font:700 42px Sora,Inter;color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 @media(max-width:640px){.f{grid-template-columns:1fr 54px}.f label{grid-column:1/-1}}
@@ -30,7 +30,7 @@ iframe{width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:1
 <div class="card">
 <p style="margin-top:0">Q<sub>VQX</sub> = 100 × G<sup>0.16</sup> × M<sup>0.18</sup> × L<sup>0.20</sup> × T<sup>0.12</sup> × A<sup>0.08</sup> × C<sup>0.10</sup> × P<sup>0.06</sup> × R<sup>0.10</sup>. Each factor is a score from 0 to 1. Performance (P) can be filled from a measured run; the others are a reviewer's judgement, guided by the technical checklist under each one. This is a technical aid, not a substitute for the human approval of the three review pieces.</p>
 <div class="f" id="fac"></div>
-<div class="grid" style="margin-top:14px"><div><div style="color:var(--mute)">DV-VQX score</div><div class="big" id="q">–</div></div><div><div style="color:var(--mute)">Reviewer</div><input id="who" placeholder="Name" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:#0a1230;color:var(--ink)"></div>
+<div class="grid" style="margin-top:14px"><div><div style="color:var(--mute)">DV-VQX score</div><div class="big" id="q">–</div></div><div><div style="color:var(--mute)">Reviewer</div><input id="who" placeholder="Name" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:#f7f1e4;color:var(--ink)"></div>
 <div style="align-self:end"><button class="btn" id="save">Save report in this browser</button> <button class="btn" id="exp">Download JSON</button></div></div>
 <table style="margin-top:10px"><thead><tr><th>When</th><th>Reviewer</th><th>Score</th><th>Factors</th></tr></thead><tbody id="reps"></tbody></table>
 </div>

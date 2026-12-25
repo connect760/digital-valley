@@ -5,28 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planet America citizen brief</title>
 <meta name="claude:search" content="A citizen brief for Planet America on Digital Valley explaining the 100-acre virtual lease, how to form a low-cost Kentucky LLC, free export and small-business help, and six example business models. Styled like a farm-country prospectus with a drawn estate landscape, business model tables and a full disclaimer.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lib/theme.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#16201a,#e9efe9);--soft:light-dark(#4a5a50,#a9b8ae);--field:light-dark(#2f5d34,#7fb685);--wheat:light-dark(#f3e3b0,#3a3420);--barn:light-dark(#b23a2a,#ff8a72);--rule:light-dark(#dfe5df,#26332a);--panel:light-dark(#f6f8f4,#16221a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:var(--dv-paper);--ink:var(--dv-ink);--soft:var(--dv-ink2);--field:#80520e;--wheat:#fbf1da;--barn:#6b4a2b;--rule:var(--dv-line);--panel:var(--dv-ivory)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--dv-body);overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1180px;margin:0 auto}
-h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;line-height:1.1;margin:0 0 .5em}
-h1{font-size:clamp(32px,5vw,52px)}
+h1,h2,h3{font-family:var(--dv-disp);line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(36px,5vw,64px)}
 h2{font-size:clamp(26px,3.4vw,36px)}
 h3{font-size:20px}
 p,li{max-width:70ch}
 a{color:var(--field)}
 .draft{background:var(--barn);color:#fff;padding:10px max(5vw,16px);font-size:14px}
 .draft b{font-weight:700}
-.hero{background:var(--field);color:#fff}
+.hero{background:linear-gradient(110deg,var(--dv-paper),var(--dv-sand));border-bottom:1px solid var(--rule)}h1,h2,h3{font-weight:400;letter-spacing:-.035em}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
-.hero p{color:#e8f1e6;font-size:18px}
-.hero .by{font-size:14px;color:#cfe0cc}
+.hero p{color:#514535;font-size:18px}
+.hero .by{font-size:14px;color:var(--dv-gold)}
 .hero svg{width:100%;height:auto;display:block;border-radius:10px}
 @media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 .nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:14px;white-space:nowrap;background:var(--bg)}
@@ -34,7 +32,7 @@ a{color:var(--field)}
 .nav a:hover{color:var(--ink)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin-top:20px}
 .steps div{border-top:3px solid var(--field);padding-top:12px}
-.steps b{display:block;font-family:"Libre Caslon Text",serif;font-size:19px;margin-bottom:4px}
+.steps b{display:block;font-family:var(--dv-disp);font-size:19px;margin-bottom:4px}
 .ex{display:inline-block;background:var(--wheat);color:var(--ink);font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:99px;vertical-align:middle}
 .wheat{background:var(--wheat)}
 .scroll{overflow-x:auto}
@@ -55,10 +53,10 @@ tr.tot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
 .res b{display:block}
 .why{counter-reset:w;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
 .why li{max-width:none}
-.why b{font-family:"Libre Caslon Text",serif;font-size:18px;display:block;margin-bottom:4px}
+.why b{font-family:var(--dv-disp);font-size:18px;display:block;margin-bottom:4px}
 .disc{background:var(--panel);border-top:1px solid var(--rule)}
 .disc h3{margin-top:1.2em}
-.cta{background:var(--field);color:#fff}
+.cta{background:var(--dv-btn);color:#fff}
 .cta a{color:#fff}
 footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack td.n{text-align:start}}
@@ -66,6 +64,9 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft)}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<header class="dvbar"><a class="logo" href="/"><img src="/img/dv-s.webp" alt="" width="62" height="37"><span><b>Digital Valley</b><small>by Global Institute of People</small></span></a>
+<nav aria-label="Main"><a href="/academy">Academy</a><a href="/sciencelab">Science Lab</a><a href="/digitalbricksplatform/">Digital Bricks Studio</a><a href="/atlas">Planets</a><a href="/planet/america">Planet America</a></nav>
+<a class="join" href="/members.html">Join free</a><button class="menu" type="button" data-dv-menu>Menu</button></header>
 
 <div class="draft"><a href="/planets/?planet=america" style="color:#fff">← Back to Planet America</a> · Read the <a href="#disclaimer" style="color:#fff">disclaimer</a> before you act on this brief.</div>
 
@@ -236,5 +237,6 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--soft)}
 <footer>Issued by Digital Valley, Planet America Economic Initiative. Program facts checked December 2026.</footer>
 
 
+<script src="/lib/site.js" defer></script>
 </body>
 </html>

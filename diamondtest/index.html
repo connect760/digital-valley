@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Digital Valley Diamond Test (Copy)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lib/theme.css">
 <style>
 /* VOICE formal and institutional: an admissions office for a scientific alliance
    IDEA a scientific plate: the five-sided Diamond engraved as a figure with callouts
@@ -14,47 +12,50 @@
    COLOUR white ground, ink #10131a, prussian blue leads, carmine marks what matters
    TYPE Literata for display, Inter for working text and controls
    LAYOUT top bar with tabs; landing figure beside title; forms one calm column; admin dense tables */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8ebf0);--mut:light-dark(#596070,#9aa3b2);--line:light-dark(#d8dce3,#2a303a);--pan:light-dark(#f2f5f9,#161b23);--blue:light-dark(#0b4f8a,#76b4f0);--tint:light-dark(#e3edf7,#15304b);--red:light-dark(#c1121f,#ff6f78);--rtint:light-dark(#fbe7e8,#3a1418)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:var(--dv-paper);--ink:var(--dv-ink);--mut:var(--dv-ink2);--line:var(--dv-line);--pan:var(--dv-sand);--blue:#80520e;--tint:#fbf1da;--red:#17635e;--rtint:#e3f0ec}
+
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--dv-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--dv-disp);font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
 h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
 p{margin:0 0 1em;max-width:68ch}a{color:var(--blue)}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .mut{color:var(--mut)}.small{font-size:14px}.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
-.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:6px;border:1.5px solid var(--blue);background:var(--blue);color:var(--bg);cursor:pointer}
+.btn{font:600 15px var(--dv-body);min-height:44px;padding:10px 18px;border-radius:6px;border:1.5px solid var(--blue);background:var(--blue);color:var(--bg);cursor:pointer}
 .btn.ghost{background:transparent;color:var(--blue)}.btn.red{background:var(--red);border-color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.navq:focus-visible,.opt:focus-within{outline:3px solid var(--red);outline-offset:2px}
-input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;width:100%;min-height:44px}
+input,select,textarea{font:16px var(--dv-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;width:100%;min-height:44px}
 textarea{min-height:110px;resize:vertical}
 label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
 .fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,sans-serif}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:var(--dv-body)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}td.r,th.r{text-align:right}
 .pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--tint);color:var(--blue);white-space:nowrap}.pill.red{background:var(--rtint);color:var(--red)}.pill.grey{background:var(--pan);color:var(--mut)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:12px}}
+h1,h2,h3{font-weight:400!important;letter-spacing:-.035em}.btn{border-radius:50px}.gemUI input[type=range]{accent-color:#d9a94e}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"/lib/three/three.module.js","three/addons/":"/lib/three/addons/"}}</script>
 </head>
 <body>
 
 <style>
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px max(5vw,16px);border-bottom:3px solid var(--ink);background:var(--bg);position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:10px;font:600 18px Literata,serif;text-decoration:none;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font:600 18px var(--dv-disp);text-decoration:none;color:var(--ink)}
 .nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
 .nav a{padding:10px 14px;border-radius:6px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
 .nav a[aria-current=page]{background:var(--tint);color:var(--blue);font-weight:600}
 .note{padding:10px max(5vw,16px);background:var(--pan);font-size:14px;border-bottom:1px solid var(--line)}
 </style>
+<header class="dvbar"><a class="logo" href="/"><img src="/img/dv-s.webp" alt="" width="62" height="37"><span><b>Digital Valley</b><small>by Global Institute of People</small></span></a>
+<nav aria-label="Main"><a href="/academy">Academy</a><a href="/sciencelab">Science Lab</a><a href="/digitalbricksplatform/">Digital Bricks Studio</a><a href="/atlas">Planets</a><a href="/planet/america">Planet America</a></nav>
+<a class="join" href="/members.html">Join free</a><button class="menu" type="button" data-dv-menu>Menu</button></header>
 <header class="top">
-  <a class="brand" href="#apply"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><polygon points="14,2 26,11 21.5,25 6.5,25 2,11" fill="none" stroke="currentColor" stroke-width="2.4"/><polygon points="14,8 20,12.5 17.5,20 10.5,20 8,12.5" fill="#c1121f"/></svg>Digital Valley</a>
   <nav class="nav" id="nav">
-    <a href="#apply">Apply</a><a href="#exam">Diamond Test</a><a href="#paper">White paper</a><a href="#status">My application</a><a href="/">Digital Valley home</a><a href="#admin" id="navAdmin" hidden>Administration</a>
+    <a href="#apply">Apply</a><a href="#exam">Diamond Test</a><a href="#paper">White paper</a><a href="#status">My application</a><a href="#admin" id="navAdmin" hidden>Administration</a>
   </nav>
 </header>
 <div class="note" id="note">Connecting to the Digital Valley application service…</div>
@@ -65,24 +66,24 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 26px;border-top:1px solid var(--line);padding-top:16px}
-.facts b{display:block;font:600 clamp(28px,3.4vw,38px)/1 Literata,serif;color:var(--blue)}
+.facts b{display:block;font:600 clamp(28px,3.4vw,38px)/1 var(--dv-disp);color:var(--blue)}
 .facts span{font-size:14px;color:var(--mut)}
 #heroFig{min-height:430px}
-.gem{position:relative;min-height:480px;border-radius:14px;overflow:hidden;background:#02020a;color:#e8e6f0;box-shadow:inset 0 0 0 1px rgba(180,170,255,.18)}
+.gem{position:relative;min-height:480px;border-radius:14px;overflow:hidden;background:#0b0704;color:#e8e6f0;box-shadow:inset 0 0 0 1px rgba(217,169,78,.18)}
 .gem canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 .gemLoad{position:absolute;inset:0;display:grid;place-items:center;color:#b4b2a9;font-size:14px}
 .gemT{position:absolute;top:16px;left:18px;pointer-events:none;max-width:70%}
-.gemT b{display:block;font:500 20px/1.2 Literata,Georgia,serif;color:#f3f1ff}
+.gemT b{display:block;font:500 20px/1.2 var(--dv-disp);color:#f3f1ff}
 .gemT span{font-size:13px;color:#a9a6c0}
-.gemUI{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;padding:8px 10px;background:rgba(15,12,35,.72);border:1px solid rgba(180,170,255,.25);border-radius:12px}
-.gemUI button{font:500 13px Inter,sans-serif;min-height:40px;padding:7px 12px;background:transparent;color:#e8e6f0;border:1px solid rgba(200,190,255,.4);border-radius:8px;cursor:pointer}
-.gemUI button:hover{background:rgba(200,190,255,.12)}.gemUI button:focus-visible,.gemUI input:focus-visible{outline:2px solid #c9b8ff;outline-offset:2px}
+.gemUI{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;padding:8px 10px;background:rgba(30,20,10,.72);border:1px solid rgba(217,169,78,.25);border-radius:12px}
+.gemUI button{font:500 13px var(--dv-body);min-height:40px;padding:7px 12px;background:transparent;color:#e8e6f0;border:1px solid rgba(230,200,140,.4);border-radius:8px;cursor:pointer}
+.gemUI button:hover{background:rgba(230,200,140,.12)}.gemUI button:focus-visible,.gemUI input:focus-visible{outline:2px solid #f1d18a;outline-offset:2px}
 .gemUI label{font-size:13px;color:#a9a6c0;margin:0 0 0 6px;font-weight:500}
 .gemUI input[type=range]{width:120px;min-height:0;padding:0;border:0;background:transparent;accent-color:#b9a6ff}
 .gemUI output{font-size:13px;min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;counter-reset:s;border-top:3px solid var(--ink)}
 .steps li{list-style:none;padding:14px 16px 16px 0;border-bottom:1px solid var(--line)}
-.steps b{font:600 30px/1 Literata,serif;color:var(--red);display:block;margin-bottom:6px}
+.steps b{font:600 30px/1 var(--dv-disp);color:var(--red);display:block;margin-bottom:6px}
 .steps h3{font-size:17px;margin:0 0 4px}
 .sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
 .side{border-top:3px solid var(--blue);padding-top:12px}.side ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--mut)}
@@ -113,7 +114,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 
 <div class="band" style="padding-top:0"><div class="wrap">
   <h2>Your application goes through nine steps</h2>
-  <p class="mut">You complete steps 1 and 3 here. The Selection Committee carries out the rest and publishes your status on the <a href="#status">My application</a><a href="/">Digital Valley home</a> page.</p>
+  <p class="mut">You complete steps 1 and 3 here. The Selection Committee carries out the rest and publishes your status on the <a href="#status">My application</a> page.</p>
   <ol class="steps" id="journey"></ol>
 </div></div>
 
@@ -169,7 +170,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 </div></div>
 
 <style>
-.form{max-width:760px}.fs{border:0;padding:0;margin:0 0 30px}.fs legend{font:600 22px Literata,serif;margin-bottom:14px;padding:0}
+.form{max-width:760px}.fs{border:0;padding:0;margin:0 0 30px}.fs legend{font:600 22px var(--dv-disp);margin-bottom:14px;padding:0}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:16px}
 .hint{font-size:13px;color:var(--mut);margin-top:4px}.err{font-size:13px;color:var(--red);margin-top:4px;min-height:0}
 .contrib{border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px;background:var(--pan)}
@@ -235,17 +236,17 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .ex{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(18px,3vw,40px);align-items:start}
 .qcard{border-top:3px solid var(--ink);padding-top:16px}
 .qmeta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:10px}
-.qtext{font:500 clamp(20px,2.3vw,25px)/1.3 Literata,serif;margin:0 0 20px;max-width:none}
+.qtext{font:500 clamp(20px,2.3vw,25px)/1.3 var(--dv-disp);margin:0 0 20px;max-width:none}
 .opt{display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:10px;cursor:pointer;font-weight:400}
 .opt input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
 .opt .lt{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:600}
 .opt.on{border-color:var(--blue);background:var(--tint)}.opt.on .lt{background:var(--blue);border-color:var(--blue);color:var(--bg)}
 .qnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
 .side-panel{position:sticky;top:84px;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--pan)}
-.timer{font:600 40px/1 Literata,serif;font-variant-numeric:tabular-nums}.timer.low{color:var(--red)}
+.timer{font:600 40px/1 var(--dv-disp);font-variant-numeric:tabular-nums}.timer.low{color:var(--red)}
 .bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 16px}.bar i{display:block;height:100%;background:var(--blue)}
 .grid5{display:grid;grid-template-columns:80px repeat(5,minmax(0,1fr));gap:6px;align-items:center;font-size:13px}
-.navq{min-height:40px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;position:relative}
+.navq{min-height:40px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:600 14px var(--dv-body);cursor:pointer;position:relative}
 .navq.a{background:var(--blue);border-color:var(--blue);color:var(--bg)}.navq.cur{outline:2px solid var(--ink);outline-offset:1px}
 .navq.f::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--red)}
 .rules{max-width:760px}.rules li{margin-bottom:8px}
@@ -262,9 +263,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .track{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
 .track li{border-top:6px solid var(--line);padding-top:8px;font-size:13px;line-height:1.3}
 .track li.d{border-color:var(--blue)}.track li.now{border-color:var(--red)}
-.track b{display:block;font:600 18px Literata,serif}
+.track b{display:block;font:600 18px var(--dv-disp)}
 .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:28px}
-.big{font:600 clamp(56px,8vw,84px)/1 Literata,serif;color:var(--blue)}
+.big{font:600 clamp(56px,8vw,84px)/1 var(--dv-disp);color:var(--blue)}
 @media(max-width:760px){.track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.res{grid-template-columns:1fr}}
 </style>
 <div class="band"><div class="wrap" id="statusRoot"></div></div>
@@ -274,11 +275,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 <section id="v-admin" hidden>
 <style>
 .tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px}
-.tabs button{font:500 15px Inter,sans-serif;padding:12px 16px;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.tabs button{font:500 15px var(--dv-body);padding:12px 16px;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink);cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true]{border-color:var(--red);font-weight:600}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;border-top:3px solid var(--ink);margin-bottom:28px}
 .kpis div{padding:14px 14px 14px 0;border-bottom:1px solid var(--line)}
-.kpis b{display:block;font:600 clamp(30px,3.6vw,42px)/1 Literata,serif}.kpis span{font-size:14px;color:var(--mut)}
+.kpis b{display:block;font:600 clamp(30px,3.6vw,42px)/1 var(--dv-disp)}.kpis span{font-size:14px;color:var(--mut)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-bottom:28px}
 .panel{border:1px solid var(--line);border-radius:10px;padding:18px}
 .hb{display:grid;grid-template-columns:minmax(6em,11em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;margin-bottom:7px}
@@ -577,12 +578,12 @@ const wrap = document.getElementById("gem");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); } catch (e) { window.dvGemFallback && window.dvGemFallback(); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x02020a);
+scene.background = new THREE.Color(0x0b0704);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
 scene.environmentIntensity = 0.9;
@@ -621,7 +622,7 @@ const sky = new THREE.Group(); scene.add(sky);
   const N = 6000, p = [], col = [], c = new THREE.Color();
   for (let i = 0; i < N; i++) {
     const v = new THREE.Vector3().randomDirection().multiplyScalar(60 + Math.random() * 40);
-    p.push(v.x, v.y, v.z); c.setHSL(0.55 + Math.random() * 0.15, 0.4, 0.6 + Math.random() * 0.4); col.push(c.r, c.g, c.b);
+    p.push(v.x, v.y, v.z); c.setHSL(0.09 + Math.random() * 0.05, 0.4, 0.6 + Math.random() * 0.4); col.push(c.r, c.g, c.b);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
@@ -636,7 +637,7 @@ const sky = new THREE.Group(); scene.add(sky);
     const spread = 9 * gauss() * (0.6 + 0.4 * Math.cos(a * 2));
     p.push(Math.cos(a) * r, spread, Math.sin(a) * r);
     const core = Math.max(0, Math.cos(a - 0.8));
-    c.setHSL(0.08 + (1 - core) * 0.62 + Math.random() * 0.05, 0.6, 0.55 + Math.random() * 0.35); col.push(c.r, c.g, c.b);
+    c.setHSL(0.08 + Math.random() * 0.05, 0.6, 0.55 + Math.random() * 0.35); col.push(c.r, c.g, c.b);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
@@ -645,7 +646,7 @@ const sky = new THREE.Group(); scene.add(sky);
   band.rotation.set(0.5, 0, 0.35); sky.add(band);
 }
 // Completed from here: the upload ended inside this colour list.
-const nebulaCols = ["rgba(140,80,255,0.55)", "rgba(40,180,255,0.45)", "rgba(255,90,170,0.45)", "rgba(90,255,210,0.35)", "rgba(255,170,80,0.35)"];
+const nebulaCols = ["rgba(190,120,50,0.5)", "rgba(230,170,90,0.4)", "rgba(150,84,30,0.45)", "rgba(255,214,150,0.3)", "rgba(255,170,80,0.35)"];
 nebulaCols.forEach((col, i) => {
   const tex = radialTex([[0, col], [0.45, col.replace(/[\d.]+\)$/, "0.18)")], [1, "rgba(0,0,0,0)"]]);
   for (let k = 0; k < 2; k++) {
@@ -674,7 +675,7 @@ strip(C, G, false);   // upper girdle facets
 strip(P, G, true);    // lower girdle facets
 for (let i = 0; i < 16; i++) tri(culet, P[i], P[(i + 1) % 16]);                     // pavilion mains
 const pos = new Float32Array(tris.length * 3), colors = new Float32Array(tris.length * 3);
-const FIRE = [0xe48ac8, 0x8fe0c0, 0xa898f0, 0x8cc4f5, 0xf2d08c, 0xc89cf0, 0x86e6e0];
+const FIRE = [0xf2c07c, 0xfff0d0, 0xe8b468, 0xcfe4f2, 0xf2d08c, 0xffe0b0, 0xd9a94e];
 const fc = new THREE.Color();
 for (let f = 0; f < tris.length / 3; f++) {
   fc.setHex(FIRE[(f * 7 + (f >> 2)) % FIRE.length]).lerp(new THREE.Color(0xffffff), 0.15 + Math.random() * 0.25).multiplyScalar(0.55);
@@ -697,7 +698,7 @@ const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 1),
   new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false }));
 edges.renderOrder = 3; gem.add(edges);
 // sapphire halo behind the stone
-const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTex([[0, "rgba(110,150,255,0.35)"], [0.35, "rgba(60,90,255,0.12)"], [1, "rgba(0,0,0,0)"]]), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTex([[0, "rgba(255,196,110,0.32)"], [0.35, "rgba(190,120,40,0.12)"], [1, "rgba(0,0,0,0)"]]), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
 halo.scale.set(4.6, 4.0, 1); halo.renderOrder = 0; gem.add(halo);
 
 // ---------- The galaxy inside ----------
@@ -716,7 +717,7 @@ let galaxyMat;
     const y = (Math.random() - 0.5) * 0.16 * (1 - t) + (Math.random() - 0.5) * 0.03;
     // keep inside the pavilion: the stone narrows below the girdle
     p.push(x, y * (1 - t * 0.5), z);
-    c.setHSL(t < 0.18 ? 0.09 : 0.58 + Math.random() * 0.2, t < 0.18 ? 0.7 : 0.5, 0.78 - t * 0.2); col.push(c.r, c.g, c.b);
+    c.setHSL(t < 0.18 ? 0.09 : 0.08 + Math.random() * 0.05, t < 0.18 ? 0.7 : 0.5, 0.78 - t * 0.2); col.push(c.r, c.g, c.b);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
@@ -808,5 +809,6 @@ window.dvGemReady = true;
 <script>
 setTimeout(() => { if (!window.dvGemReady && window.dvGemFallback) window.dvGemFallback(); }, 12000);
 </script>
+<script src="/lib/site.js" defer></script>
 </body>
 </html>

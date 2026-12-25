@@ -1,0 +1,28 @@
+/* Digital Valley · the one look, taken from the Digital Science Lab: ivory paper, brown ink, gold, a touch of teal.
+   Every page loads this file. Colours, fonts, the top bar, the menu and the buttons live here; pages add only their layout. */
+@font-face{font-family:Gelasio;font-weight:400;font-display:swap;src:url(/fonts/gelasio-latin-400-normal.woff2) format('woff2')} /* same widths as Georgia, fetched only where Georgia is missing (Android) */
+@font-face{font-family:Gelasio;font-weight:400;font-style:italic;font-display:swap;src:url(/fonts/gelasio-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}
+:root{--dv-paper:#fffefa;--dv-ivory:#fcfaf4;--dv-sand:#f7f1e4;--dv-ink:#352b20;--dv-ink2:#5c4d3a;--dv-gold:#765211;--dv-bronze:#80520e;--dv-bronze2:#a17127;--dv-line:#e3d5b5;--dv-line2:#ccb58c;--dv-shine:#d9a94e;--dv-teal:#17635e;
+  --dv-btn:linear-gradient(125deg,#80520e,#a17127);--dv-disp:Georgia,Gelasio,serif;--dv-body:"Avenir Next",Inter,system-ui,sans-serif;--pad:clamp(20px,5vw,84px)}
+/* top bar, used as <header class="dvbar"> on every page */
+.dvbar,.dvbar *{box-sizing:border-box}
+.dvbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:22px;min-height:72px;padding:10px clamp(16px,2.4vw,36px);background:#fff;border-bottom:1px solid var(--dv-line);color:var(--dv-ink);font:400 14px/1.4 var(--dv-body)}
+.dvbar a{color:inherit;text-decoration:none}
+.dvbar .logo{display:flex;align-items:center;gap:12px;margin-right:auto}.dvbar .logo img{width:62px;height:37px;display:block}
+.dvbar .logo b{display:block;font:400 22px/1.1 var(--dv-disp);letter-spacing:-.02em;white-space:nowrap}.dvbar .logo small{display:block;font:400 10px/1.4 var(--dv-body);letter-spacing:.14em;text-transform:uppercase;color:var(--dv-gold);white-space:nowrap}
+.dvbar nav{display:flex;gap:6px}.dvbar nav a{padding:12px 11px;border-radius:40px;font-weight:600;white-space:nowrap}.dvbar nav a:hover{background:#fffaf0}.dvbar nav a[aria-current]{color:var(--dv-gold)}
+.dvbar .join,.dvbar .menu{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font:600 14px/1 var(--dv-body);border-radius:50px;cursor:pointer;white-space:nowrap}
+.dvbar .join{background:linear-gradient(112deg,#e0b459,#ffedba 42%,#f1d18a 66%,#dbab50);border:1px solid #c19644;color:#412800}.dvbar .menu{background:var(--dv-paper);border:1px solid var(--dv-line2);color:var(--dv-ink);border-radius:11px}
+.dvbar :focus-visible,.dvm :focus-visible{outline:3px solid var(--dv-bronze2);outline-offset:2px}
+@media(max-width:1120px){.dvbar nav{display:none}}@media(max-width:560px){.dvbar{min-height:60px;gap:10px;padding-block:7px}.dvbar .logo img{width:50px;height:30px}.dvbar .logo b{font-size:19px}.dvbar .join{display:none}}
+/* the full menu: every place, one list */
+dialog.dvm{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--dv-ivory);color:var(--dv-ink);font:400 15px/1.45 var(--dv-body);overflow:auto;overscroll-behavior:contain}
+dialog.dvm[open]{animation:dvm-in .28s ease-out}@keyframes dvm-in{from{opacity:0;transform:translateY(-14px)}}
+.dvm-top{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);position:sticky;top:0;background:#fff;border-bottom:1px solid var(--dv-line)}
+.dvm-top img{width:62px;height:37px}.dvm-top button{font:600 14px/1 var(--dv-body);min-height:44px;padding:0 18px;border-radius:11px;background:var(--dv-paper);color:var(--dv-ink);border:1px solid var(--dv-line2);cursor:pointer}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:36px 30px;padding:30px var(--pad) 70px}
+.places h3{font:400 25px/1.2 var(--dv-disp)!important;letter-spacing:-.02em;margin:0 0 8px;padding-bottom:12px;border-bottom:1px solid var(--dv-line2);color:var(--dv-gold)}
+.places a{display:block;text-decoration:none;color:var(--dv-ink);padding:9px 0}.places a b{display:block;font-weight:600}.places a span{color:var(--dv-ink2);font-size:14px}.places a:hover b{color:var(--dv-gold);text-decoration:underline;text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){dialog.dvm[open]{animation:none}}

@@ -248,31 +248,31 @@ export function OfferSpaceDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#020612]/78 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-[#FFFEFA]/95"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Guided Reserve and Offer Space Configurator"
     >
       <aside
-        className="flex h-full w-full max-w-xl flex-col border-l border-[#D9B471]/35 bg-[#08152F] shadow-2xl"
+        className="flex h-full w-full max-w-xl flex-col border-l border-[#C19644]/35 bg-[#FAF5EA] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="border-b border-[#1D3566] px-6 py-4">
+        <div className="border-b border-[#DDCDAA] px-6 py-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D9B471]">
+              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#765211]">
                 4-Step Concierge Allocation · Step {step} of 4
               </div>
-              <h2 className="mt-1 font-editorial text-2xl font-semibold text-white">
+              <h2 className="mt-1 font-editorial text-2xl font-semibold text-[#352B20]">
                 Reserve or Offer District Space
               </h2>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg p-1.5 text-[#8FA4CD] hover:bg-[#0B1B3A] hover:text-white"
+              className="rounded-lg p-1.5 text-[#5C4D3A] hover:bg-[#FAF5EA] hover:text-[#352B20]"
               aria-label="Close drawer"
             >
               <X className="h-4 w-4" />
@@ -295,12 +295,12 @@ export function OfferSpaceDrawer({
               >
                 <div
                   className={`h-1 rounded-full transition-colors ${
-                    step >= s.n ? 'bg-[#D9B471]' : 'bg-[#1D3566]'
+                    step >= s.n ? 'bg-[#D9B471]' : 'bg-[#F3E9D3]'
                   }`}
                 />
                 <div
                   className={`mt-1.5 font-mono text-[9.5px] uppercase tracking-[0.06em] ${
-                    step === s.n ? 'text-[#F0D6A0]' : 'text-[#6C82AE]'
+                    step === s.n ? 'text-[#765211]' : 'text-[#5C4D3A]'
                   }`}
                 >
                   0{s.n} {s.label}
@@ -314,7 +314,7 @@ export function OfferSpaceDrawer({
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
           {step === 1 && (
             <div className="space-y-4">
-              <p className="text-xs leading-relaxed text-[#A7B9DC]">
+              <p className="text-xs leading-relaxed text-[#5C4D3A]">
                 Select the allocation class. Footprint, Premise Type A–F, and baseline pricing update
                 automatically.
               </p>
@@ -330,22 +330,22 @@ export function OfferSpaceDrawer({
                       onClick={() => handleSelectSpaceType(preset.type)}
                       className={`flex w-full items-start justify-between gap-3 rounded-xl border p-4 text-left transition-colors ${
                         active
-                          ? 'border-[#D9B471] bg-[#102348]'
-                          : 'border-[#1D3566] bg-[#060F22] hover:border-[#29447A]'
+                          ? 'border-[#C19644] bg-[#F3E9D3]'
+                          : 'border-[#DDCDAA] bg-[#FCFAF4] hover:border-[#DDCDAA]'
                       }`}
                     >
                       <div className="flex items-start gap-3">
                         <Icon
                           className={`mt-0.5 h-4 w-4 shrink-0 ${
-                            active ? 'text-[#D9B471]' : 'text-[#6C82AE]'
+                            active ? 'text-[#765211]' : 'text-[#5C4D3A]'
                           }`}
                         />
                         <div>
-                          <div className="text-xs font-semibold text-white">{preset.type}</div>
-                          <div className="mt-0.5 text-[11px] text-[#A7B9DC]">{preset.shortDesc}</div>
+                          <div className="text-xs font-semibold text-[#352B20]">{preset.type}</div>
+                          <div className="mt-0.5 text-[11px] text-[#5C4D3A]">{preset.shortDesc}</div>
                         </div>
                       </div>
-                      <span className="shrink-0 font-mono text-[10px] tabular-nums text-[#D9B471]">
+                      <span className="shrink-0 font-mono text-[10px] tabular-nums text-[#765211]">
                         {preset.defaultSqFt.toLocaleString('en-US')} sf
                       </span>
                     </button>
@@ -353,7 +353,7 @@ export function OfferSpaceDrawer({
                 })}
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-[#1D3566]">
+              <div className="overflow-hidden rounded-xl border border-[#DDCDAA]">
                 <DistrictVisualCard
                   variant={inferVisualVariant(spaceType, activePreset.defaultCategory)}
                   code={`TYPE ${premiseType}`}
@@ -367,8 +367,8 @@ export function OfferSpaceDrawer({
           {step === 2 && (
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
-                  <MapPin className="h-3.5 w-3.5 text-[#D9B471]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#352B20]">
+                  <MapPin className="h-3.5 w-3.5 text-[#765211]" />
                   District &amp; Tower Lens Coordinates
                 </span>
                 <NonAdditiveTooltip label="Vertical lens only" />
@@ -382,8 +382,8 @@ export function OfferSpaceDrawer({
                     onClick={() => handleSwitchSide(side)}
                     className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
                       corridorSide === side
-                        ? 'border-[#D9B471] bg-[#102348] text-white'
-                        : 'border-[#1D3566] bg-[#060F22] text-[#A7B9DC]'
+                        ? 'border-[#C19644] bg-[#F3E9D3] text-[#352B20]'
+                        : 'border-[#DDCDAA] bg-[#FCFAF4] text-[#5C4D3A]'
                     }`}
                   >
                     {side === 'West' ? 'West Concourse (A–M)' : 'East Concourse (N–Z)'}
@@ -393,13 +393,13 @@ export function OfferSpaceDrawer({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-[#8FA4CD]">
+                  <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
                     District Letter
                   </label>
                   <select
                     value={districtLetter}
                     onChange={(e) => setDistrictLetter(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#1D3566] bg-[#050C1B] px-3 py-2 text-xs text-white focus:border-[#D9B471] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20] focus:border-[#C19644] focus:outline-none"
                   >
                     {letters.map((l) => (
                       <option key={l} value={l}>
@@ -409,7 +409,7 @@ export function OfferSpaceDrawer({
                   </select>
                 </div>
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-[#8FA4CD]">
+                  <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
                     Tower Lens ({corridorSide === 'West' ? 'T-L01–35' : 'T-R01–35'})
                   </label>
                   <input
@@ -418,19 +418,19 @@ export function OfferSpaceDrawer({
                     max={35}
                     value={towerNum}
                     onChange={(e) => setTowerNum(Math.min(35, Math.max(1, Number(e.target.value) || 1)))}
-                    className="mt-1 w-full rounded-lg border border-[#1D3566] bg-[#050C1B] px-3 py-2 font-mono text-xs tabular-nums text-white focus:border-[#D9B471] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 font-mono text-xs tabular-nums text-[#352B20] focus:border-[#C19644] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-mono text-[10px] uppercase text-[#8FA4CD]">
+                <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
                   Premise Type (A–F)
                 </label>
                 <select
                   value={premiseType}
                   onChange={(e) => setPremiseType(e.target.value as PremiseTypeCode)}
-                  className="mt-1 w-full rounded-lg border border-[#1D3566] bg-[#050C1B] px-3 py-2 text-xs text-white focus:border-[#D9B471] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20] focus:border-[#C19644] focus:outline-none"
                 >
                   {PREMISE_TYPES.map((p) => (
                     <option key={p.code} value={p.code}>
@@ -441,13 +441,13 @@ export function OfferSpaceDrawer({
               </div>
 
               <div>
-                <label className="block font-mono text-[10px] uppercase text-[#8FA4CD]">
+                <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
                   Sector Zone
                 </label>
                 <select
                   value={zone}
                   onChange={(e) => setZone(e.target.value as RetailZone)}
-                  className="mt-1 w-full rounded-lg border border-[#1D3566] bg-[#050C1B] px-3 py-2 text-xs text-white focus:border-[#D9B471] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20] focus:border-[#C19644] focus:outline-none"
                 >
                   {RETAIL_ZONES.map((z) => (
                     <option key={z} value={z}>
@@ -459,7 +459,7 @@ export function OfferSpaceDrawer({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-[#8FA4CD]">
+                  <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
                     Allocation (sq. ft.)
                   </label>
                   <input
@@ -468,11 +468,11 @@ export function OfferSpaceDrawer({
                     step={100}
                     value={sqFt}
                     onChange={(e) => setSqFt(Math.max(200, Number(e.target.value) || 200))}
-                    className="mt-1 w-full rounded-lg border border-[#1D3566] bg-[#050C1B] px-3 py-2 font-mono text-xs tabular-nums text-white focus:border-[#D9B471] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 font-mono text-xs tabular-nums text-[#352B20] focus:border-[#C19644] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-[#8FA4CD]">
+                  <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
                     Rate ($ / sq. ft. / yr)
                   </label>
                   <input
@@ -480,45 +480,45 @@ export function OfferSpaceDrawer({
                     min={50}
                     value={askingRate}
                     onChange={(e) => setAskingRate(Math.max(50, Number(e.target.value) || 50))}
-                    className="mt-1 w-full rounded-lg border border-[#1D3566] bg-[#050C1B] px-3 py-2 font-mono text-xs tabular-nums text-white focus:border-[#D9B471] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 font-mono text-xs tabular-nums text-[#352B20] focus:border-[#C19644] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-[#8FA4CD]">
+                  <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
                     Entity / Brand Name
                   </label>
                   <input
                     value={entityName}
                     onChange={(e) => setEntityName(e.target.value)}
                     placeholder="e.g. Maison Lumière"
-                    className="mt-1 w-full rounded-lg border border-[#1D3566] bg-[#050C1B] px-3 py-2 text-xs text-white focus:border-[#D9B471] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20] focus:border-[#C19644] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block font-mono text-[10px] uppercase text-[#8FA4CD]">
+                  <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
                     NAICS Code
                   </label>
                   <input
                     value={naicsCode}
                     onChange={(e) => setNaicsCode(e.target.value)}
                     placeholder="448120"
-                    className="mt-1 w-full rounded-lg border border-[#1D3566] bg-[#050C1B] px-3 py-2 font-mono text-xs tabular-nums text-white focus:border-[#D9B471] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 font-mono text-xs tabular-nums text-[#352B20] focus:border-[#C19644] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-mono text-[10px] uppercase text-[#8FA4CD]">
+                <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
                   Listing / Suite Title (Optional)
                 </label>
                 <input
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder={`${spaceType} · District ${districtLetter}`}
-                  className="mt-1 w-full rounded-lg border border-[#1D3566] bg-[#050C1B] px-3 py-2 text-xs text-white focus:border-[#D9B471] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20] focus:border-[#C19644] focus:outline-none"
                 />
               </div>
             </div>
@@ -526,16 +526,16 @@ export function OfferSpaceDrawer({
 
           {step === 3 && (
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-xs font-semibold text-white">
-                <Landmark className="h-4 w-4 text-[#D9B471]" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#352B20]">
+                <Landmark className="h-4 w-4 text-[#765211]" />
                 <span>Dual-Ledger Separation &amp; Commerce Integration</span>
               </div>
 
               <div className="space-y-2.5">
-                <label className="flex cursor-pointer items-start justify-between gap-3 rounded-xl border border-[#D9B471]/40 bg-[#0B1B3A] p-4">
+                <label className="flex cursor-pointer items-start justify-between gap-3 rounded-xl border border-[#C19644]/40 bg-[#FAF5EA] p-4">
                   <div>
-                    <div className="text-xs font-semibold text-[#F0D6A0]">Operator Ledger</div>
-                    <p className="mt-0.5 text-[11px] text-[#A7B9DC]">
+                    <div className="text-xs font-semibold text-[#765211]">Operator Ledger</div>
+                    <p className="mt-0.5 text-[11px] text-[#5C4D3A]">
                       Bills lease allocation, booth, and exhibition fees to the DCS platform.
                     </p>
                   </div>
@@ -543,16 +543,16 @@ export function OfferSpaceDrawer({
                     type="checkbox"
                     checked={operatorLedger}
                     onChange={(e) => setOperatorLedger(e.target.checked)}
-                    className="mt-1 h-4 w-4 accent-[#D9B471]"
+                    className="mt-1 h-4 w-4 accent-[#A17127]"
                   />
                 </label>
 
-                <label className="flex cursor-pointer items-start justify-between gap-3 rounded-xl border border-[#00B7B3]/40 bg-[#081931] p-4">
+                <label className="flex cursor-pointer items-start justify-between gap-3 rounded-xl border border-[#A17127]/40 bg-[#FAF5EA] p-4">
                   <div>
-                    <div className="text-xs font-semibold text-[#3EECE7]">
+                    <div className="text-xs font-semibold text-[#17635E]">
                       Participant / Merchant Ledger
                     </div>
-                    <p className="mt-0.5 text-[11px] text-[#A7B9DC]">
+                    <p className="mt-0.5 text-[11px] text-[#5C4D3A]">
                       Isolates gross trade, advisory retainers, and retail payouts to your entity.
                     </p>
                   </div>
@@ -560,13 +560,13 @@ export function OfferSpaceDrawer({
                     type="checkbox"
                     checked={merchantLedger}
                     onChange={(e) => setMerchantLedger(e.target.checked)}
-                    className="mt-1 h-4 w-4 accent-[#00B7B3]"
+                    className="mt-1 h-4 w-4 accent-[#A17127]"
                   />
                 </label>
               </div>
 
               <div>
-                <label className="block font-mono text-[10px] uppercase text-[#8FA4CD]">
+                <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
                   Commerce Integration Mode
                 </label>
                 <div className="mt-1.5 grid grid-cols-3 gap-2">
@@ -578,8 +578,8 @@ export function OfferSpaceDrawer({
                         onClick={() => setCheckoutMode(mode)}
                         className={`rounded-lg border px-2 py-2.5 text-[11px] font-medium transition-colors ${
                           checkoutMode === mode
-                            ? 'border-[#3EECE7] bg-[#0B2340] text-white'
-                            : 'border-[#1D3566] bg-[#060F22] text-[#A7B9DC]'
+                            ? 'border-[#A17127] bg-[#FAF5EA] text-[#352B20]'
+                            : 'border-[#DDCDAA] bg-[#FCFAF4] text-[#5C4D3A]'
                         }`}
                       >
                         {mode}
@@ -590,13 +590,13 @@ export function OfferSpaceDrawer({
               </div>
 
               <div>
-                <label className="block font-mono text-[10px] uppercase text-[#8FA4CD]">
+                <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
                   Verification Evidence Status
                 </label>
                 <select
                   value={evidenceStatus}
                   onChange={(e) => setEvidenceStatus(e.target.value as VerificationEvidenceStatus)}
-                  className="mt-1 w-full rounded-lg border border-[#1D3566] bg-[#050C1B] px-3 py-2 text-xs text-white focus:border-[#D9B471] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20] focus:border-[#C19644] focus:outline-none"
                 >
                   <option value="Evidence Needed">Evidence Needed (Pending upload)</option>
                   <option value="Evidence Submitted">Evidence Submitted (Queued for D-2 desk)</option>
@@ -608,13 +608,13 @@ export function OfferSpaceDrawer({
 
           {step === 4 && (
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-xs font-semibold text-white">
-                <ShieldCheck className="h-4 w-4 text-[#5CE0A8]" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#352B20]">
+                <ShieldCheck className="h-4 w-4 text-[#17635E]" />
                 <span>GIP SIO™ D-2 Governance Defaults</span>
               </div>
 
               <div>
-                <label className="block font-mono text-[10px] uppercase text-[#8FA4CD]">
+                <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
                   Selective Disclosure Preset (L0–L4)
                 </label>
                 <div className="mt-1.5 grid grid-cols-5 gap-1.5">
@@ -625,22 +625,22 @@ export function OfferSpaceDrawer({
                       onClick={() => setDisclosurePreset(lvl)}
                       className={`rounded-lg border py-2 font-mono text-xs font-semibold transition-colors ${
                         disclosurePreset === lvl
-                          ? 'border-[#D9B471] bg-[#D9B471] text-[#050C1B]'
-                          : 'border-[#1D3566] bg-[#060F22] text-[#A7B9DC] hover:text-white'
+                          ? 'border-[#C19644] bg-[#D9B471] text-[#352B20]'
+                          : 'border-[#DDCDAA] bg-[#FCFAF4] text-[#5C4D3A] hover:text-[#352B20]'
                       }`}
                     >
                       {lvl}
                     </button>
                   ))}
                 </div>
-                <p className="mt-1.5 text-[11px] text-[#8FA4CD]">
+                <p className="mt-1.5 text-[11px] text-[#5C4D3A]">
                   L0–L2 cover public &amp; capability facts. L3–L4 require explicit executive approval.
                   L5 competitor isolation is enforced automatically.
                 </p>
               </div>
 
               <div>
-                <label className="block font-mono text-[10px] uppercase text-[#8FA4CD]">
+                <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
                   Human-Approval Threshold (USD)
                 </label>
                 <input
@@ -649,7 +649,7 @@ export function OfferSpaceDrawer({
                   step={5000}
                   value={approvalThreshold}
                   onChange={(e) => setApprovalThreshold(Math.max(0, Number(e.target.value) || 0))}
-                  className="mt-1 w-full rounded-lg border border-[#1D3566] bg-[#050C1B] px-3 py-2 font-mono text-xs tabular-nums text-white focus:border-[#D9B471] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 font-mono text-xs tabular-nums text-[#352B20] focus:border-[#C19644] focus:outline-none"
                 />
               </div>
 
@@ -661,8 +661,8 @@ export function OfferSpaceDrawer({
                     onClick={() => setPublishMode(status)}
                     className={`rounded-lg border py-2 text-xs font-medium ${
                       publishMode === status
-                        ? 'border-[#5CE0A8] bg-[#0A2622] text-[#5CE0A8]'
-                        : 'border-[#1D3566] bg-[#060F22] text-[#A7B9DC]'
+                        ? 'border-[#A17127] bg-[#FCFAF4] text-[#17635E]'
+                        : 'border-[#DDCDAA] bg-[#FCFAF4] text-[#5C4D3A]'
                     }`}
                   >
                     {status === 'Offered' ? 'List as Offered' : 'Keep in Organizing'}
@@ -670,22 +670,22 @@ export function OfferSpaceDrawer({
                 ))}
               </div>
 
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#1D3566] bg-[#060F22] p-3 text-xs text-[#D5E1F5]">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3 text-xs text-[#352B20]">
                 <input
                   type="checkbox"
                   checked={createHoldApplication}
                   onChange={(e) => setCreateHoldApplication(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-[#3EECE7]"
+                  className="mt-0.5 h-4 w-4 accent-[#A17127]"
                 />
                 <span>Also queue a D-2 review dossier in Applications &amp; Leases</span>
               </label>
 
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#D9B471]/35 bg-[#0B1B3A] p-3 text-xs text-[#F0D6A0]">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#C19644]/35 bg-[#FAF5EA] p-3 text-xs text-[#765211]">
                 <input
                   type="checkbox"
                   checked={humanAttested}
                   onChange={(e) => setHumanAttested(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-[#D9B471]"
+                  className="mt-0.5 h-4 w-4 accent-[#A17127]"
                 />
                 <span>
                   I confirm this submission is non-binding under GIP SIO™ D-2 rules and requires
@@ -697,12 +697,12 @@ export function OfferSpaceDrawer({
         </div>
 
         {/* Sticky Footer Summary + Actions */}
-        <div className="border-t border-[#1D3566] bg-[#060F22] px-6 py-4">
+        <div className="border-t border-[#DDCDAA] bg-[#FCFAF4] px-6 py-4">
           <div className="mb-3 flex items-center justify-between text-xs">
-            <span className="text-[#8FA4CD]">
+            <span className="text-[#5C4D3A]">
               {corridorSide} · District {districtLetter} · {towerLensCode} · Type {premiseType}
             </span>
-            <span className="font-mono font-semibold tabular-nums whitespace-nowrap text-[#D9B471]">
+            <span className="font-mono font-semibold tabular-nums whitespace-nowrap text-[#765211]">
               {formatCurrency(monthlyEstimate)}/mo est.
             </span>
           </div>
@@ -712,7 +712,7 @@ export function OfferSpaceDrawer({
               type="button"
               disabled={step === 1}
               onClick={() => setStep((s) => Math.max(1, s - 1) as 1 | 2 | 3 | 4)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#1D3566] px-3.5 py-2 text-xs font-medium text-[#A7B9DC] hover:text-white disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDCDAA] px-3.5 py-2 text-xs font-medium text-[#5C4D3A] hover:text-[#352B20] disabled:opacity-40"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back</span>
@@ -722,7 +722,7 @@ export function OfferSpaceDrawer({
               <button
                 type="button"
                 onClick={() => setStep((s) => Math.min(4, s + 1) as 1 | 2 | 3 | 4)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#D9B471] px-4 py-2 text-xs font-semibold text-[#050C1B] hover:bg-[#F0D6A0]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#D9B471] px-4 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#F0D6A0]"
               >
                 <span>Continue</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -732,7 +732,7 @@ export function OfferSpaceDrawer({
                 type="button"
                 disabled={!humanAttested}
                 onClick={handleSubmit}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#5CE0A8] px-4 py-2 text-xs font-semibold text-[#050C1B] hover:bg-[#7CEBB8] disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#BFE3D6] px-4 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#BFE3D6] disabled:opacity-40"
               >
                 {createHoldApplication ? (
                   <CheckCircle2 className="h-3.5 w-3.5" />

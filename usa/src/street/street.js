@@ -34,10 +34,12 @@ const canvas = $("#stCanvas");
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !LOW, powerPreference: "high-performance" }); }
 catch (e) { $("#stFallback").hidden = false; status(""); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, LOW ? 1.25 : 1.75));
+const PX_MAX = Math.min(devicePixelRatio || 1, LOW ? 1 : 1.35); // the avenue is heavy to draw: resolution is what gives way first
+renderer.setPixelRatio(PX_MAX);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false; // shadows are refreshed a few times a second by keepSmooth(), not on every frame
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(62, 1, 0.3, 20000); camera.rotation.order = "YXZ"; // yaw then pitch, for fly and first-person views
 camera.rotation.order = "YXZ";
@@ -1468,9 +1470,22 @@ function updateCamera(dt, y) {
   camWant.y = Math.max(.4, camWant.y);
   camera.position.lerp(camWant, Math.min(1, dt * 8)); camera.lookAt(camTarget);
 }
+// Keeps walking smooth. Shadows refresh on a slower beat than the picture, and when frames run slow the street
+// is drawn at a lower resolution (and sharpened again when there is room).
+const smooth = { t: 0, n: 0, beat: 4, frame: 0 };
+function keepSmooth(ms) {
+  if (smooth.frame++ % smooth.beat === 0) renderer.shadowMap.needsUpdate = true;
+  smooth.t += ms; smooth.n++;
+  if (smooth.t < 1500) return;
+  const fps = smooth.n * 1000 / smooth.t, now = renderer.getPixelRatio(); smooth.t = smooth.n = 0;
+  const next = fps < 32 ? Math.max(.55, now * .8) : fps > 56 ? Math.min(PX_MAX, now * 1.1) : now;
+  if (Math.abs(next - now) > .03) renderer.setPixelRatio(next);
+  smooth.beat = fps < 24 ? 12 : fps < 40 ? 8 : 4;
+}
 function frame(now) {
   requestAnimationFrame(frame);
   if (!visible) return;
+  keepSmooth(now - last);
   const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt;
   let y = 0;
   if (cine) runCine(dt);
@@ -1503,10 +1518,12 @@ function frame(now) {
 // ---------- start ----------
 setTime(timeKey); setMode("walk"); placeVisitor(10.5, 112, -40, 150); CAM.pitch = .05; setView(wantView, false); // start on Fifth Avenue at 47th Street, facing the 2050 towers
 document.body.classList.add("intro");
-status("");
 { const m = location.hash.match(/^#tower-(aurum|lumora|spire)-(\d+)$/); if (m) { introOn = false; $("#stIntro").hidden = true; document.body.classList.remove("intro"); const t = TOWERS.find(x => x.id === m[1]); const d = towerDoor(t); placeVisitor(d.x, d.z, d.x, d.z - t.entrance.dir * 5); enterTower(t, Math.max(1, Math.min(t.floors, +m[2]))); } }
 { const m = (new URLSearchParams(location.search).get("office") || (location.hash.match(/^#office-(FS-\d{4})$/) || [])[1] || "").match(/^FS-\d{4}$/); if (m) { introOn = false; $("#stIntro").hidden = true; document.body.classList.remove("intro"); setTimeout(() => goToOffice(m[0]), 400); } }
 { const sid = new URLSearchParams(location.search).get("shop") || (location.hash.match(/^#shop-([a-z0-9-]{2,40})$/) || [])[1]; if (sid) { introOn = false; $("#stIntro").hidden = true; document.body.classList.remove("intro"); setTimeout(() => { if (!goToShop(sid)) note("That shop link is not valid."); }, 400); } }
 { const m = location.hash.match(/^#unit-(.+)$/); const u = m && street.units.find(x => x.id === decodeURIComponent(m[1])); if (u) { introOn = false; $("#stIntro").hidden = true; document.body.classList.remove("intro"); placeVisitor(doorOf(u).x - u.sx * 2, u.zc + 6, u.x, u.zc); if (u.kind !== "storefront") setTimeout(() => walkTo(doorOf(u), u), 600); else openUnit(u); } }
-requestAnimationFrame(t => { last = t; frame(t); });
+// Materials are prepared in the background first, so the page can be read and clicked while the avenue gets ready.
+status("Opening the avenue…");
+const begin = () => { status(""); requestAnimationFrame(t => { last = t; frame(t); }); };
+Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 12000))]).then(begin, begin);
 window.__street = { goToShop, openOffice, openOfficeDirectory, goToOffice, get crowd() { return crowd; }, get V() { return V; }, CAM, enterUnit, exitShop, goTo, walkTo, placeVisitor, street, openUnit, setTime, setMode, setView, closeIntro, openDirectory, toggleMap, openAsk, ask, setInteriorMode, get inside() { return inside; }, units: street.units, get interior() { return interior; }, towers, enterTower, openShowcase, setShowMode, openFloorDirectory, openDiamonds, openApply, enterSpire, openReception, flyTo, startTour, tourGo, openJoin, closeIntro };
