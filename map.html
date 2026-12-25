@@ -25,6 +25,7 @@
     <p id="said" class="gm-said" role="status"></p>
     <ul id="hits" class="gm-list" hidden></ul>
     <div id="lists" class="gm-lists">
+      <a class="go full gm-com" href="/atlas#communities">Choose a community</a>
       <h2>Start with</h2><div id="best" class="gm-chips"></div>
       <h2>Arms of the galaxy</h2><div id="arms"></div>
       <h2>Color shows temperature</h2><div class="gm-heat"><i></i><span>Cool</span><span>Hot</span></div>
@@ -38,11 +39,11 @@
     <button type="button" id="mode" aria-pressed="false" aria-label="Drag to move the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><button type="button" id="top" aria-pressed="false" aria-label="Look from above"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg></button>
     <button type="button" id="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
   </div>
-  <nav class="gm-dock" id="dock" aria-label="Quick jumps"><button type="button" data-go="home" class="c">Digital Valley</button><button type="button" data-go="sun">The Sun</button><button type="button" data-go="america">Planet America</button><button type="button" data-go="academy">Academy</button><button type="button" data-go="science-lab">Science Lab</button><button type="button" data-go="bricks-studio">Bricks Studio</button></nav>
+  <nav class="gm-dock" id="dock" aria-label="Quick jumps"><button type="button" data-go="home" class="c">Digital Valley</button><button type="button" class="p" data-dv-communities>Communities</button><button type="button" data-go="sun">The Sun</button><button type="button" data-go="america">Planet America</button><button type="button" data-go="academy">Academy</button><button type="button" data-go="science-lab">Science Lab</button><button type="button" data-go="bricks-studio">Bricks Studio</button></nav>
   <p class="gm-credit" id="names-by">Planet names: NASA Exoplanet Archive. Positions are an artist’s layout. <button type="button" id="credits">Credits</button></p>
   <dialog class="gm-about" id="about" aria-labelledby="about-t"><h2 id="about-t">Credits</h2>
     <h3>Planet names and facts</h3><p data-planet-credit>NASA’s TESS mission and the NASA Exoplanet Archive.</p>
-    <h3>Communities</h3><p>First draft. Where a community is named, the dedication is Digital Valley’s own, not an official name of the planet. Communities are invited to correct or decline their entry.</p>
+    <h3>Communities</h3><p>First draft. Where a community is named, the dedication is Digital Valley’s own, not an official name of the planet. Communities are invited to correct or decline their entry: <a href="mailto:connect@globalinstituteofpeople.org">connect@globalinstituteofpeople.org</a>.</p>
     <h3>The pictures</h3><p>The galaxy and the planets are artwork made for Digital Valley, not photographs. Positions on this map are an artist’s layout, not measured ones.</p>
     <h3>Inspiration</h3><p>Thank you to <a href="https://milkywaymap.com/">milkywaymap.com</a> by Adam Jesionkiewicz, which inspired this map, and to Ethan Kruse, whose orrery pictures inspired the planet colors. Neither is connected with Digital Valley, and none of their images or code is used here.</p>
     <button class="go full" type="button">Back to the map</button></dialog>

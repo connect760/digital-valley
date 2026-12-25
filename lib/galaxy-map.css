@@ -36,7 +36,9 @@
 .gm-about{border:1px solid var(--dv-line2);border-radius:18px;background:var(--dv-paper);color:var(--dv-ink);width:min(560px,calc(100vw - 32px));max-height:80dvh;padding:28px;font-size:15px;line-height:1.55}.gm-about::backdrop{background:rgba(5,3,2,.7)}.gm-about h2{font-size:32px}.gm-about h3{font-size:19px;letter-spacing:-.02em;margin:18px 0 4px}.gm-about .go{margin-top:22px}
 .gm-wait{position:absolute;inset:auto 0 45%;text-align:center;color:#f3e6c8;font:400 22px var(--dv-disp);pointer-events:none}.gm-wait a{color:inherit;pointer-events:auto}
 .gm button:focus-visible,.gm input:focus-visible{outline:3px solid var(--dv-bronze2);outline-offset:2px}
+.gm-dock .p{display:none}.gm-com{width:100%;justify-content:center;margin-top:12px}
 @media(max-width:820px){
+  .gm-dock .p{display:block}
   .gm-find{left:10px;right:10px;top:10px;width:auto;max-height:62%}.gm-head{display:none}.gm-search{padding:8px}.gm-search #browse{display:block}.gm-search button{padding:0 13px}.gm-find:not(.open) .gm-lists{display:none}
   .gm-card{left:10px;right:10px;top:auto;bottom:10px;width:auto;max-height:46%;padding:14px 16px 16px}.gm-card .art{float:left;width:84px;height:84px;margin:0 14px 6px 0}.gm-card h2{font-size:24px;padding-right:40px}.gm-card .ded{clear:both}.gm-card dl{clear:both;gap:4px 16px}.gm-card .go{margin-top:12px}
   .gm-tools{right:10px;top:78px}.gm.carded .gm-tools,.gm.carded .gm-dock{display:none}.gm-dock{left:10px;right:10px;bottom:12px;transform:none;max-width:none}
