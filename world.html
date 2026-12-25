@@ -2283,7 +2283,7 @@ async function applyPlayerAvatar(){
   catch(e){ console.warn('avatar load failed', e); toast('Your avatar could not load, so a simple placeholder is shown.'); }
 }
 const BOT_AV = ['business_female_01','business_male_05','medical_female_01','business_male_02'];
-async function dressBots(){ while(mode!=='play') await new Promise(r=>setTimeout(r,700)); // the other visitors' models are 3.4MB: fetch them once someone walks in
+async function dressBots(){ await whenInside();
   for(let i=0;i<bots.length;i++){ if(lowEnd && i>1) continue;
   try{ const av = await buildAvatar({id:BOT_AV[i], glasses:i===3?'rect':'none', badge:true}); bots[i].av = av; bots[i].root.addChild(av.holder); bots[i].vis.enabled = false; }catch(e){} } }
 const avatarPayload = () => avCfg ? {v:1, id:avCfg.id, glasses:avCfg.glasses, badge:!!avCfg.badge, name:avCfg.name||''} : null; // what the realtime server will broadcast
@@ -3344,7 +3344,7 @@ function syncRemotes(){
   for(const p of MP.peers){ if(p.isMe || p.kind!=='viewer') continue; const dv = p.presence && p.presence.dv; if(!dv || !dv.av || !AV_CAT.some(c=>c.id===dv.av.id)) continue;
     seen.add(p.peer); let r = MP.remotes.get(p.peer);
     if(!r){ r = {root:ent('remote', null, [dv.x||0,0,dv.z||0]), x:dv.x||0, z:dv.z||0, f:dv.f||0, av:null, avId:null, tag:Object.assign(document.createElement('div'),{className:'tag'})};
-      r.tag.style.color = '#ffd36b'; labelsEl.appendChild(r.tag); MP.remotes.set(p.peer, r); }
+      r.tag.style.color = '#765211'; labelsEl.appendChild(r.tag); MP.remotes.set(p.peer, r); }
     r.dv = dv; r.by = p.by;
     const want = dv.av.id + dv.av.g + dv.av.b;
     if(r.avId !== want){ r.avId = want; buildAvatar({id:dv.av.id, glasses:dv.av.g, badge:dv.av.b}).then(av=>{ if(r.avId!==want || !MP.remotes.has(p.peer)) return; if(r.av) r.av.holder.destroy(); r.av = av; r.root.addChild(av.holder); }).catch(()=>{}); }
@@ -4754,12 +4754,16 @@ function buildPoliceStation(parent, x, z, rot, label){
   return r;
 }
 const PATROL = [];
+// People models are several megabytes: they are fetched once the visitor walks in, not while the galaxy opens.
+let worldReady = false; // set once start-up has shown the galaxy
+async function whenInside(){ while(!worldReady || mode!=='play') await new Promise(r=>setTimeout(r,700)); }
 function makeOfficer(name, path, zone){ const o = makeAvatar('Officer_'+name, '#1b2a5a', '#3d7bff'); o.name = name; o.path = path; o.t = 0; o.zone = zone; o.x = path[0][0]; o.z = path[0][1]; o.target = 1; o.wait = 0; o.root.setPosition(o.x,0,o.z);
   const cap = ent('cap', o.root, [0,1.8,0]); prim('cylinder', cap, [0,0,0], [.3,.1,.3], mat({c:'#14204a', m:.5, g:.7})); prim('box', cap, [0,-.02,.14], [.24,.03,.12], mat({c:'#0e1630'}));
   const halo = ent('halo', o.root, [0,2.25,0]); ring(halo, .22, .03, em('#3d7bff',3), [0,0,0]); anim.push(t=>halo.setLocalEulerAngles(0, t*90, 0));
-  o.tag = Object.assign(document.createElement('div'),{className:'tag', textContent:`${name} · AI patrol officer`}); o.tag.style.color = '#9fc0ff'; labelsEl.appendChild(o.tag);
+  o.tag = Object.assign(document.createElement('div'),{className:'tag', textContent:`${name} · AI patrol officer`}); o.tag.style.color = '#765211'; labelsEl.appendChild(o.tag);
   interact.push({pos:()=>[o.x,o.z], zone, r:2.4, label:`Talk to ${name} (AI patrol officer)`, run:()=>openPolice('help')}); PATROL.push(o);
-  buildAvatar({id: PATROL.length%2 ? 'business_female_01' : 'business_male_02', glasses:'none', badge:true}).then(av=>{ o.av = av; o.root.addChild(av.holder); o.vis.enabled = false; }).catch(()=>{});
+  const id = PATROL.length%2 ? 'business_female_01' : 'business_male_02';
+  whenInside().then(()=>buildAvatar({id, glasses:'none', badge:true})).then(av=>{ o.av = av; o.root.addChild(av.holder); o.vis.enabled = false; }).catch(()=>{});
   return o; }
 function buildPatrols(){
   buildPoliceStation(null, -44, 46, -45, 'Digital Valley Police HQ');
@@ -5194,7 +5198,7 @@ async function boot(){
   if(!lowEnd){ try{ const cf = new pc.CameraFrame(app, cam.camera); cf.rendering.toneMapping = pc.TONEMAP_ACES; cf.rendering.samples = 4;
       cf.bloom.enabled = true; cf.bloom.intensity = .03; cf.bloom.blurLevel = 7; cf.vignette.enabled = true; cf.vignette.intensity = .45; cf.vignette.inner = .55; cf.vignette.outer = 1.3; cf.update(); window.__dvFrame = cf; }catch(e){ console.warn('Post-processing unavailable', e); } }
   cam.setPosition(0, 6, 40);
-  setGalaxyEnv(true); mode = 'intro';
+  setGalaxyEnv(true); mode = 'intro'; worldReady = true;
   // The site menu opens any place in the world directly: /world#go-mall, /world#go-trust and so on (the names are the NAV keys).
   { const g = location.hash.match(/^#go-([a-z]+)$/); if(g && g[1] !== 'galaxy' && Object.hasOwn(NAV, g[1])) setTimeout(()=>{ if(mode!=='play') enterWorld(true); setTimeout(()=>NAV[g[1]](), 350); }, 900); }
   $('#edRot').onclick = edRotate; $('#edDel').onclick = edDelete; $('#edZoomIn').onclick = ()=>{ ED.zoom = Math.max(.5, ED.zoom-.15); }; $('#edZoomOut').onclick = ()=>{ ED.zoom = Math.min(1.5, ED.zoom+.15); };
