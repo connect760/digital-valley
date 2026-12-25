@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="lib/theme.css">
 <style>
 #trustOvl .tq-ask,.tq-ask{position:fixed;inset:0;z-index:100000;background:rgba(252,250,244,.93);display:flex;align-items:center;justify-content:center}
-.tq-ask-box{background:#fff;color:#ffffff;max-width:440px;width:90%;padding:22px;border-radius:14px;border-top:4px solid #c19644;box-shadow:0 20px 60px rgba(90,60,20,.105)}
+.tq-ask-box{background:#fff;color:#352b20;max-width:440px;width:90%;padding:22px;border-radius:14px;border-top:4px solid #c19644;box-shadow:0 20px 60px rgba(90,60,20,.105)}
 .tq-ask-box p{white-space:pre-line;margin:0 0 14px;line-height:1.5}.tq-ask-box textarea{width:100%;box-sizing:border-box;margin-bottom:12px;padding:8px;border:1px solid #ccb58c;border-radius:8px;font:inherit}
 .tq-ask-box .tq-row{display:flex;gap:8px;justify-content:flex-end}
 </style>
@@ -41,7 +41,7 @@ button{cursor:pointer}
 #zone{font:400 12px/1.3 var(--dv-disp);margin-top:7px;color:var(--ink)}
 #online{font-size:12px;color:var(--mute)}
 #wallet{font:600 12px/1.3 var(--dv-body);color:var(--gold);margin-top:3px}
-button.chip{min-height:38px;color:var(--ink);font-weight:500}button.chip.on{background:var(--blue);border-color:var(--blue)}
+button.chip{min-height:38px;color:var(--ink);font-weight:500}button.chip.on{background:var(--dv-btn);border-color:var(--blue);color:#fff}
 #help{position:fixed;right:10px;bottom:10px;padding:10px 12px;font-size:12px;color:var(--mute);z-index:4;max-width:280px}
 #help kbd{font:600 11px Inter;background:rgba(128,82,14,.056);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink)}
 #prompt{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:10px 16px;z-index:4;display:none;align-items:center;gap:10px;font-weight:500;white-space:nowrap;max-width:calc(100vw - 20px)}
@@ -110,43 +110,43 @@ form.f textarea{min-height:90px;resize:vertical}
 .checks{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}.checks li{font-size:13.5px}.checks li.y::before{content:"✓ ";color:#17635e;font-weight:700}.checks li.n::before{content:"✗ ";color:#a8341c;font-weight:700}
 .rules{font-size:13px;color:#352b20;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.rules summary{cursor:pointer;font-weight:600}.rules ul{margin:6px 0 0;padding-left:18px}
 label.cb{display:flex!important;gap:8px;align-items:flex-start;color:#352b20!important;font-size:13px;margin:8px 0}label.cb input{width:20px;height:20px;flex:none;margin-top:1px}
-.seg{display:flex;flex-wrap:wrap;gap:6px}.segb{min-height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:rgba(128,82,14,.028);font-size:13px;font-weight:600}.segb.on{background:var(--blue);border-color:var(--blue);color:#352b20}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.segb{min-height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:rgba(128,82,14,.028);font-size:13px;font-weight:600}.segb.on{background:var(--dv-btn);color:#fff;border-color:var(--blue);color:#352b20}
 /* GSIP — deliberately different: light, paper-like research workspace */
-#gsip{position:fixed;inset:0;z-index:10;display:none;overflow-y:auto;background:#f5f6f8;color:#ffffff;font:15px/1.55 var(--dv-body)}
+#gsip{position:fixed;inset:0;z-index:10;display:none;overflow-y:auto;background:#f5f6f8;color:#352b20;font:15px/1.55 var(--dv-body)}
 body.in-gsip #top,body.in-gsip #hud,body.in-gsip #help,body.in-gsip #prompt,body.in-gsip #joy,body.in-gsip #labels,body.in-gsip #sheet{visibility:hidden}
 .g-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(3vw,14px);background:#fff;border-bottom:1px solid #ccb58c}
 .g-brand{display:flex;align-items:center;gap:10px}.g-brand b{font:400 17px/1 var(--dv-disp)}.g-brand small{display:block;color:#5c4d3a;font-size:12px}
 .g-mark{width:32px;height:32px;border-radius:8px;background:#efe4cb;color:#352b20;display:grid;place-items:center;font:400 17px var(--dv-disp)}
 .g-sp{flex:1}
-.g-btn{min-height:42px;padding:0 14px;border-radius:9px;border:1px solid #ccb58c;background:#fff;color:#ffffff;font-weight:600}.g-btn.pri{background:#efe4cb;border-color:#17635e;color:#352b20}.g-btn:disabled{opacity:.5;cursor:not-allowed}
+.g-btn{min-height:42px;padding:0 14px;border-radius:9px;border:1px solid #ccb58c;background:#fff;color:#352b20;font-weight:600}.g-btn.pri{background:#efe4cb;border-color:#17635e;color:#352b20}.g-btn:disabled{opacity:.5;cursor:not-allowed}
 .g-boundary{margin:14px max(3vw,14px) 0;padding:10px 14px;border-radius:10px;background:#e8f3f1;border:1px solid #ccb58c;font-size:14px}
 .g-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;padding:16px max(3vw,14px) 40px;max-width:1320px}
 .g-side{display:grid;gap:14px;align-content:start}
 .g-card{background:#fff;border:1px solid #ccb58c;border-radius:12px;padding:14px 16px}.g-card h3{margin:0 0 8px;font:400 14px var(--dv-disp)}.g-card p{margin:6px 0}
 .g-small{font-size:12.5px;color:#5c4d3a}
-.gb{display:inline-block;font:600 11.5px/1.3 var(--dv-body);padding:3px 8px;border-radius:6px;border:1px solid #ccb58c;background:#f3f4f7;color:#ffffff;margin:2px 4px 2px 0;white-space:nowrap}
-.gb-gsip{background:#efe4cb;border-color:#17635e;color:#352b20}.gb-gip{background:#e6f6ee;border-color:#17635e;color:#ffffff}.gb-prem{background:#efe9ff;border-color:#ccb58c;color:#765211}
-.gb-warn{background:#fff4e5;border-color:#c19644;color:#8a5200}.gb-ok{background:#e6f6ee;border-color:#17635e;color:#ffffff}.gb-bad{background:#fde8ea;border-color:#c19644;color:#a8341c}
+.gb{display:inline-block;font:600 11.5px/1.3 var(--dv-body);padding:3px 8px;border-radius:6px;border:1px solid #ccb58c;background:#f3f4f7;color:#352b20;margin:2px 4px 2px 0;white-space:nowrap}
+.gb-gsip{background:#efe4cb;border-color:#17635e;color:#352b20}.gb-gip{background:#e6f6ee;border-color:#17635e;color:#352b20}.gb-prem{background:#efe9ff;border-color:#ccb58c;color:#765211}
+.gb-warn{background:#fff4e5;border-color:#c19644;color:#8a5200}.gb-ok{background:#e6f6ee;border-color:#17635e;color:#352b20}.gb-bad{background:#fde8ea;border-color:#c19644;color:#a8341c}
 .g-thread{border:1px solid #17635e;border-radius:9px;padding:8px 10px;background:#f1f8f6}.g-thread small{display:block;color:#5c4d3a}
 .g-list{margin:0;padding-left:18px;font-size:13.5px}
 .g-demo{border:1px dashed #c19644;border-radius:9px;padding:8px 10px;background:#fffaf2;font-size:12.5px;color:#8a5200}.g-demo .row{margin-top:6px}
-.g-form{display:grid;gap:9px;margin-top:10px}.g-form label,.g-lbl{display:grid;gap:4px;font-size:13px;color:#ffffff;font-weight:500}
-.g-form input,.g-form select,.g-form textarea,.g-lbl textarea{font-size:16px;padding:9px 10px;border:1px solid #ccb58c;border-radius:8px;background:#fff;color:#ffffff}
+.g-form{display:grid;gap:9px;margin-top:10px}.g-form label,.g-lbl{display:grid;gap:4px;font-size:13px;color:#352b20;font-weight:500}
+.g-form input,.g-form select,.g-form textarea,.g-lbl textarea{font-size:16px;padding:9px 10px;border:1px solid #ccb58c;border-radius:8px;background:#fff;color:#352b20}
 .g-lbl textarea{min-height:84px;margin-bottom:10px;resize:vertical}.g-form textarea{min-height:80px}
 .g-err{display:none;color:#a8341c;font-size:13px;margin:0}
 .g-main{background:#fff;border:1px solid #ccb58c;border-radius:12px;padding:18px 20px}
 .g-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-end}.g-head h2{margin:2px 0 0;font:400 clamp(20px,2.6vw,28px)/1.15 var(--dv-disp)}.g-head small{color:#5c4d3a}
 .g-sum{text-align:right}.g-sum code{display:block;font-size:12.5px}
-.g-tabs{display:flex;gap:4px;overflow-x:auto;margin:16px 0 4px;border-bottom:1px solid #ccb58c}.g-tabs button{flex:none;border:0;background:none;padding:10px 12px;min-height:44px;font-weight:600;color:#5c4d3a;border-bottom:2px solid transparent}.g-tabs button.on{color:#ffffff;border-color:#17635e}
+.g-tabs{display:flex;gap:4px;overflow-x:auto;margin:16px 0 4px;border-bottom:1px solid #ccb58c}.g-tabs button{flex:none;border:0;background:none;padding:10px 12px;min-height:44px;font-weight:600;color:#5c4d3a;border-bottom:2px solid transparent}.g-tabs button.on{color:#352b20;border-color:#17635e}
 .g-sec h3{font:400 17px var(--dv-disp);margin:14px 0 10px}.g-sec h4{margin:6px 0;font:400 15px/1.35 var(--dv-disp)}
 .g-srcs,.g-runs{display:grid;gap:10px}
-.g-src{border:1px solid #ccb58c;border-radius:10px;padding:12px 14px}.g-src p{margin:4px 0}.g-src a{color:#ffffff;overflow-wrap:anywhere}
+.g-src{border:1px solid #ccb58c;border-radius:10px;padding:12px 14px}.g-src p{margin:4px 0}.g-src a{color:#352b20;overflow-wrap:anywhere}
 .g-hash code,.g-kv code{font-size:12px;overflow-wrap:anywhere}
 .g-kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 10px;font-size:13px;margin:8px 0}.g-kv dt{color:#5c4d3a}.g-kv dd{margin:0}
 .g-src pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f5f6f8;padding:10px;border-radius:8px}
 .g-lock{border:1px dashed #ccb58c;background:#f7f4ff;border-radius:10px;padding:12px 14px;color:#765211;font-size:14px}
 .g-tab{width:100%;border-collapse:collapse;font-size:13px}.g-tab th,.g-tab td{text-align:left;padding:7px 8px;border-bottom:1px solid #ccb58c;vertical-align:top}.g-tab th{color:#5c4d3a;font-weight:600}
-#gsip .seg .segb{background:#fff;border-color:#ccb58c;color:#ffffff}#gsip .seg .segb.on{background:#efe4cb;border-color:#17635e;color:#352b20}
+#gsip .seg .segb{background:#fff;border-color:#ccb58c;color:#352b20}#gsip .seg .segb.on{background:#efe4cb;border-color:#17635e;color:#352b20}
 #gsip .row{display:flex;gap:8px;flex-wrap:wrap}
 .g-scroll{overflow-x:auto}
 @media (max-width:860px){.g-grid{grid-template-columns:minmax(0,1fr)}.g-main{padding:14px}.g-sum{text-align:left}}
@@ -198,7 +198,7 @@ body.in-intro #waveBtn,body.in-gsip #waveBtn,body.in-intro #rideBtn,body.in-gsip
 #dvsBody h2{font:400 21px/1.2 var(--dv-disp);margin:0 0 8px;outline:none;color:#352b20}
 .dvs .dvs-s{font-size:12.5px;color:#5c4d3a;margin:6px 0 10px}
 .dvs .dvs-k{font:400 11px var(--dv-disp);letter-spacing:.26em;text-transform:uppercase;color:#765211;margin:0}
-.dvs-hero{padding:22px 0 16px}.dvs-title{font:400 38px/1.02 var(--dv-disp)!important;letter-spacing:.02em;margin:6px 0 12px!important;background:linear-gradient(100deg,#ffffff 10%,#80520e 50%,#ffffff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dvs-hero{padding:22px 0 16px}.dvs-title{font:400 38px/1.02 var(--dv-disp)!important;letter-spacing:.02em;margin:6px 0 12px!important;background:linear-gradient(100deg,#352b20 10%,#80520e 50%,#352b20 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dvs-lead{font:400 17px var(--dv-disp);margin:0 0 4px;color:#352b20}.dvs-hero p{color:#352b20}
 .dvs .btn{background:rgba(128,82,14,.042);border-color:#ddcdaa;color:#352b20}.dvs .btn:hover{background:rgba(128,82,14,.084);border-color:#ccb58c}
 .dvs .btn.pri{background:linear-gradient(180deg,#f7f8fb,#c7cfdc);border-color:#ccb58c;color:#ffffff;box-shadow:0 0 18px rgba(161,113,39,.1)}.dvs .btn.pri:hover{background:linear-gradient(180deg,#fff,#d7dee9)}.dvs .btn:disabled{opacity:.4}
@@ -207,7 +207,7 @@ body.in-intro #waveBtn,body.in-gsip #waveBtn,body.in-intro #rideBtn,body.in-gsip
 .dvs kbd,.dvs-view kbd{font:600 10.5px var(--dv-body);padding:1px 6px;border-radius:5px;border:1px solid #ddcdaa;background:rgba(128,82,14,.056);color:inherit}
 .dvs-start kbd{border-color:#ddcdaa;background:rgba(252,250,244,.08)}
 .dvs-danger{background:#b3243a!important;border-color:#b3243a!important;color:#352b20!important}
-.dvs .segb{background:rgba(128,82,14,.035);border-color:#ddcdaa;color:#352b20}.dvs .segb.on{background:#e9edf5;border-color:#ccb58c;color:#ffffff}
+.dvs .segb{background:rgba(128,82,14,.035);border-color:#ddcdaa;color:#352b20}.dvs .segb.on{background:#e9edf5;border-color:#ccb58c;color:#352b20}
 .dvs-big{display:grid;grid-template-columns:1fr 1fr}.dvs-big .segb{min-height:44px;font-size:14px}
 .dvs .cb{color:#352b20!important;font-size:13.5px}.dvs .cb i{display:block;font-style:normal;color:#5c4d3a;font-size:12px}.dvs .dvs-off{opacity:.6}
 .dvs-note,.dvs-warn{font-size:12.5px;line-height:1.5;border-radius:10px;padding:10px 12px;margin:12px 0;background:rgba(128,82,14,.08);border:1px solid #ddcdaa;color:#352b20}.dvs-warn{background:rgba(217,180,90,.08);border-color:rgba(193,150,68,.35)}
@@ -251,7 +251,7 @@ body.in-intro #waveBtn,body.in-gsip #waveBtn,body.in-intro #rideBtn,body.in-gsip
 .dvs-th{width:64px;height:80px;border-radius:9px;border:1px solid #ddcdaa;padding:0;overflow:hidden;background:#fcfaf4;color:#352b20;font:400 15px var(--dv-disp)}.dvs-th img{width:100%;height:100%;object-fit:cover;display:block}
 .dvs-pill{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px;background:#d9b45a;color:#ffffff;vertical-align:2px}.dvs-pill.off{background:rgba(128,82,14,.07);color:#5c4d3a}
 .dvs-view{pointer-events:auto;position:absolute;left:16px;right:452px;bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;padding:8px 10px;border-radius:14px;background:rgba(252,250,244,.93);border:1px solid #ddcdaa;box-shadow:0 10px 30px rgba(90,60,20,.12);color:#352b20}
-.dvs-view .segb{background:rgba(128,82,14,.042);border-color:#ddcdaa;color:#352b20;min-height:36px}.dvs-view .segb.on{background:#e9edf5;border-color:#ccb58c;color:#ffffff}
+.dvs-view .segb{background:rgba(128,82,14,.042);border-color:#ddcdaa;color:#352b20;min-height:36px}.dvs-view .segb.on{background:#e9edf5;border-color:#ccb58c;color:#352b20}
 .dvs-hint{font-size:11.5px;color:#5c4d3a}@media(max-width:1500px){.dvs-hint{display:none}}
 .dvs-flash{pointer-events:none;position:absolute;left:calc((100vw - 452px)/2);top:24%;transform:translate(-50%,0);text-align:center;opacity:0;padding:10px 18px;border-radius:12px;background:rgba(252,250,244,.93);border:1px solid rgba(193,150,68,.45);box-shadow:0 0 30px rgba(161,113,39,.1);color:#352b20}
 .dvs-flash b{display:block;font:400 18px var(--dv-disp);letter-spacing:.04em}.dvs-flash span{font-size:11.5px;color:#5c4d3a}
@@ -281,7 +281,7 @@ body.in-edit #top,body.in-edit #hud,body.in-edit #help,body.in-edit #prompt,body
 .ovl-body{max-width:1180px;margin:0 auto;padding:clamp(18px,4vw,48px)}
 .pt-hero{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center;min-height:52vh}
 .pt-kick{font:400 13px var(--dv-disp);color:var(--gold);letter-spacing:.04em;margin:0 0 8px;text-transform:uppercase}
-.pt-hero h1{font:400 clamp(40px,6.4vw,76px)/1 var(--dv-disp);margin:0;background:linear-gradient(100deg,#fff 20%,#ffd36b 70%,#d9b45a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pt-hero h1{font:400 clamp(40px,6.4vw,76px)/1 var(--dv-disp);margin:0;color:var(--dv-ink)}
 .pt-sub{font:400 clamp(18px,2.4vw,26px)/1.25 var(--dv-disp);margin:10px 0 14px;color:#352b20}.pt-hero p{color:#352b20;max-width:60ch}
 .pt-art{display:grid;place-items:center;filter:drop-shadow(0 0 40px rgba(161,113,39,.1))}
 .btn.big{min-height:50px;padding:0 22px;font-size:15.5px}.pt-small{font-size:12.5px;color:var(--mute);margin:10px 0 0}
@@ -380,35 +380,35 @@ body.in-padel #labels,body.in-padel #top,body.in-padel #hud,body.in-padel #help,
   #sheet{top:auto;left:6px;right:6px;bottom:6px;width:auto;height:72vh}
   #prompt{bottom:166px}
 }
-#trustOvl{position:fixed;inset:0;z-index:60;overflow:auto;background:#f6f4ee;color:#ffffff;font:15px/1.55 var(--dv-body)}
+#trustOvl{position:fixed;inset:0;z-index:60;overflow:auto;background:#f6f4ee;color:#352b20;font:15px/1.55 var(--dv-body)}
 #trustOvl .tq-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;padding:12px 22px;background:#f7f1e4;color:#352b20;border-bottom:3px solid #c19644;flex-wrap:wrap}
 .tq-brand{display:flex;gap:10px;align-items:center}.tq-brand b{display:block;font:700 18px Georgia,serif;color:#765211}.tq-brand small{color:#352b20;font-size:12px}
 .tq-gem{width:28px;height:28px;background:conic-gradient(#80520e,#80520e,#ff5ca8,#80520e,#17635e,#80520e);clip-path:polygon(50% 0,100% 38%,80% 100%,20% 100%,0 38%)}
-.tq-nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}.tq-nav button{background:transparent;color:#352b20;border:1px solid #ddcdaa;border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}.tq-nav button.on{background:#c9a227;color:#ffffff;border-color:#c19644}
+.tq-nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}.tq-nav button{background:transparent;color:#352b20;border:1px solid #ddcdaa;border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}.tq-nav button.on{background:#c9a227;color:#352b20;border-color:#c19644}
 .tq-x{background:transparent;border:0;color:#352b20;font-size:28px;cursor:pointer;line-height:1}
 .tq-main{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
-.tq-hero h1{font:700 44px Georgia,serif;margin:4px 0 10px;color:#ffffff}.tq-k{color:#8a6c14;letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:600;margin:0}.tq-lead{font-size:17px;max-width:760px}
+.tq-hero h1{font:400 44px var(--dv-disp),Georgia,serif;margin:4px 0 10px;color:#352b20}.tq-k{color:#8a6c14;letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:600;margin:0}.tq-lead{font-size:17px;max-width:760px}
 .tq-card{background:#fff;border:1px solid #ccb58c;border-radius:14px;padding:24px;margin:18px 0;box-shadow:0 2px 12px rgba(90,60,20,.018)}.tq-card.narrow{max-width:640px;margin:18px auto}
-.tq-card h2{font:700 26px Georgia,serif;color:#ffffff;margin:0 0 12px}.tq-card h3{font:700 18px Georgia,serif;margin:18px 0 8px}
-.tq-btn{font:600 14px var(--dv-body);padding:10px 18px;border-radius:10px;border:1px solid #ddcdaa;background:#fff;color:#ffffff;cursor:pointer}.tq-btn.pri{background:#f7f1e4;color:#352b20}.tq-btn:hover{filter:brightness(1.08)}
+.tq-card h2{font:700 26px Georgia,serif;color:#352b20;margin:0 0 12px}.tq-card h3{font:700 18px Georgia,serif;margin:18px 0 8px}
+.tq-btn{font:600 14px var(--dv-body);padding:10px 18px;border-radius:10px;border:1px solid #ddcdaa;background:#fff;color:#352b20;cursor:pointer}.tq-btn.pri{background:#f7f1e4;color:#352b20}.tq-btn:hover{filter:brightness(1.08)}
 .tq-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.tq-row.sm .tq-btn{padding:5px 10px;font-size:12px}
-.tq-pill{display:inline-block;padding:5px 14px;border-radius:999px;background:#e8ecf6;font-weight:700}.tq-pill.s3,.tq-pill.s6,.tq-pill.s7{background:#e3f4ea;color:#ffffff}.tq-pill.s4,.tq-pill.s8,.tq-pill.s9{background:#fdeaea;color:#a8341c}.tq-pill.s5{background:#fff3d6;color:#7a5a00}
+.tq-pill{display:inline-block;padding:5px 14px;border-radius:999px;background:#f7ecd3;font-weight:700}.tq-pill.s3,.tq-pill.s6,.tq-pill.s7{background:#e3f4ea;color:#352b20}.tq-pill.s4,.tq-pill.s8,.tq-pill.s9{background:#fdeaea;color:#a8341c}.tq-pill.s5{background:#fff3d6;color:#7a5a00}
 .tq-steps{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px}.tq-steps li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:9px;background:#f4f2ec}.tq-steps li.ok{background:#e9f5ee}.tq-steps li.ok b::before{content:"✓ ";color:#17635e}.tq-steps li.bad{background:#fbecec}.tq-steps span{color:#5c4d3a;text-align:right}
 .tq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}.tq-dim{background:#f7f1e4;color:#352b20;border-radius:12px;padding:14px}.tq-dim b{color:#765211;display:block;font:700 17px Georgia,serif}.tq-dim small{color:#352b20}.tq-dim p{font-size:13.5px;color:#352b20;margin:8px 0 0}
 .tq-dims{display:grid;gap:6px;margin:12px 0}.tq-dims div{display:grid;grid-template-columns:130px 1fr 50px;gap:10px;align-items:center}.tq-dims i{height:10px;background:#ece7d8;border-radius:6px;overflow:hidden}.tq-dims em{display:block;height:100%;background:linear-gradient(90deg,#c9a227,#f7f1e4)}
 .tq-note{color:#5c4d3a;font-size:13.5px}.tq-ok{background:#e9f5ee;padding:10px;border-radius:9px}.tq-cb{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:600}
 .tq-form{display:grid;gap:12px}.tq-form label{display:grid;gap:4px;font-weight:600;font-size:13.5px}.tq-form input,.tq-form select{padding:10px 12px;border:1px solid #c19644;border-radius:9px;font:inherit}.tq-form.inline{grid-template-columns:1fr auto}
-.tq-exam{background:#fff;border:1px solid #ccb58c;border-radius:14px;padding:24px;max-width:820px;margin:0 auto}.tq-ebar{display:flex;justify-content:space-between;font-weight:600;color:#5c4d3a}.tq-timer{font:700 20px ui-monospace,monospace;color:#ffffff}
+.tq-exam{background:#fff;border:1px solid #ccb58c;border-radius:14px;padding:24px;max-width:820px;margin:0 auto}.tq-ebar{display:flex;justify-content:space-between;font-weight:600;color:#5c4d3a}.tq-timer{font:700 20px ui-monospace,monospace;color:#352b20}
 .tq-prog{height:6px;background:#ece7d8;border-radius:4px;margin:10px 0 18px;overflow:hidden}.tq-prog i{display:block;height:100%;background:#c9a227}
-.tq-qt{font:600 20px Georgia,serif;color:#ffffff}.tq-hint{color:#8a6c14;font-size:13px;margin:0 0 10px}.tq-opts{display:grid;gap:8px}.tq-opt{display:flex;gap:10px;padding:12px 14px;border:1px solid #ccb58c;border-radius:10px;cursor:pointer}.tq-opt.on{border-color:#ddcdaa;background:#eef1f9}
+.tq-qt{font:600 20px Georgia,serif;color:#352b20}.tq-hint{color:#8a6c14;font-size:13px;margin:0 0 10px}.tq-opts{display:grid;gap:8px}.tq-opt{display:flex;gap:10px;padding:12px 14px;border:1px solid #ccb58c;border-radius:10px;cursor:pointer}.tq-opt.on{border-color:#ddcdaa;background:#fbf3df}
 .tq-map{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.tq-map button{width:36px;height:36px;border-radius:8px;border:1px solid #c19644;background:#fff;cursor:pointer;font-weight:600}.tq-map .a{background:#f7f1e4;color:#352b20}.tq-map .f{outline:3px solid #c19644}.tq-map .cur{box-shadow:0 0 0 3px rgba(161,113,39,.4)}
-.tq-score{display:flex;gap:14px;align-items:baseline;margin:6px 0 12px}.tq-score b{font:700 48px Georgia,serif;color:#ffffff}.tq-score span{font-size:22px;color:#8a6c14}
+.tq-score{display:flex;gap:14px;align-items:baseline;margin:6px 0 12px}.tq-score b{font:700 48px Georgia,serif;color:#352b20}.tq-score span{font-size:22px;color:#8a6c14}
 .tq-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}.tq-kv dt{color:#5c4d3a}.tq-kv dd{margin:0;font-weight:600}
 .tq-certbox img{width:100%;border-radius:6px;box-shadow:0 6px 24px rgba(90,60,20,.045)}.tq-vbox{margin-top:16px;padding:16px;border-radius:12px;border:2px solid #17635e;background:#e9f5ee}.tq-vbox.revoked{border-color:#b33;background:#fdeeee}
-.tq-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.tq-stats div{background:#f4f2ec;border-radius:10px;padding:12px}.tq-stats small{display:block;color:#5c4d3a}.tq-stats b{font:700 26px Georgia,serif;color:#ffffff}
+.tq-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.tq-stats div{background:#f4f2ec;border-radius:10px;padding:12px}.tq-stats small{display:block;color:#5c4d3a}.tq-stats b{font:700 26px Georgia,serif;color:#352b20}
 .tq-tbl{overflow:auto;margin-top:12px}.tq-tbl table{width:100%;border-collapse:collapse;font-size:13.5px}.tq-tbl th,.tq-tbl td{padding:8px;border-bottom:1px solid #ccb58c;text-align:left;vertical-align:top}.tq-tbl input{width:100%;padding:6px;border:1px solid #ccb58c;border-radius:6px}.bad{color:#a8341c}
-#trustOvl input,#trustOvl select,#trustOvl textarea{background:#fff;color:#ffffff;border:1px solid #c19644;border-radius:8px;padding:6px 8px;font:inherit}#trustOvl input[type=radio],#trustOvl input[type=checkbox]{width:auto;accent-color:#ffffff}
-.tq-bank li{margin-bottom:8px}.tq-refs li{margin-bottom:10px}.tq-refs a{color:#ffffff;font-weight:700}.tq-refs p{margin:4px 0 0;color:#444}
+#trustOvl input,#trustOvl select,#trustOvl textarea{background:#fff;color:#352b20;border:1px solid #c19644;border-radius:8px;padding:6px 8px;font:inherit}#trustOvl input[type=radio],#trustOvl input[type=checkbox]{width:auto;accent-color:#80520e}
+.tq-bank li{margin-bottom:8px}.tq-refs li{margin-bottom:10px}.tq-refs a{color:#352b20;font-weight:700}.tq-refs p{margin:4px 0 0;color:#444}
 @media (max-width:640px){.tq-hero h1{font-size:32px}.tq-dims div{grid-template-columns:100px 1fr 44px}.tq-form.inline{grid-template-columns:1fr}}
 #spireFab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;gap:10px;align-items:center;padding:10px 16px 10px 12px;border-radius:16px;border:1px solid #c19644;background:linear-gradient(135deg,rgba(247,241,228,.93),rgba(247,241,228,.93));color:#352b20;font:inherit;cursor:pointer;box-shadow:0 8px 30px rgba(90,60,20,.135),0 0 0 3px rgba(161,113,39,.06);text-align:left;}
 #spireFab .ic{font-size:26px}#spireFab b{display:block;font-size:15px;color:#765211}#spireFab small{display:block;font-size:12px;color:#5c4d3a}
@@ -437,6 +437,8 @@ body .ng-m button:hover,body .ng-m button.on{background:rgba(128,82,14,.18)}
 
 /* white and gold shared look */
 @media (max-width:760px){body.in-intro #spireFab{display:none}#intro{padding-bottom:40px}}
+body.paper{background:#fffefa}body.paper>canvas,body.paper #hud,body.paper #help,body.paper #waveBtn,body.paper #rideBtn,body.paper #joy,body.paper #intro,body.paper #spireFab,body.paper #labels,body.paper #prompt,body.paper #top nav,body.paper #dvLabel,body.paper #sunLabel{display:none!important}
+body.paper #sheet{left:50%;right:auto;top:96px;bottom:44px;width:min(860px,94vw);max-width:none;max-height:none;transform:translateX(-50%)!important;opacity:1}
 .btn.pri,.dvs .btn.pri,#prompt button,.g-btn.pri{background:var(--dv-btn)!important;border-color:#80520e!important;color:#fff!important;border-radius:50px}
 .btn,.acts button{border-radius:50px}.glass{box-shadow:0 10px 30px rgba(90,60,20,.14)}
 .ihead h1,.ihead p{color:#fff!important;-webkit-text-fill-color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6)}.ihead .kick{color:#f1d18a!important;-webkit-text-fill-color:#f1d18a}
@@ -447,7 +449,7 @@ body .ng-m button:hover,body .ng-m button.on{background:rgba(128,82,14,.18)}
 
 <div id="previewBar" hidden><span><b>Welcome to Digital Valley</b> — explore freely. <span id="previewMsg">Sign in or create a free account to meet other members live, apply, shop and book.</span></span><button id="previewIn" class="btn sm pri">Sign in</button><button id="previewX" class="btn sm" aria-label="Dismiss">Later</button></div>
 <header id="top" class="glass">
-  <div id="brand"><div class="mark" aria-hidden="true"></div><div><b>Digital Valley</b><small>Global Institute of People · <span id="dvVer">v12 Dec 2026</span></small></div></div>
+  <div id="brand"><div class="mark" aria-hidden="true"></div><div><b>Digital Valley</b><small>Global Institute of People<span id="dvVer"></span></small></div></div>
   <nav id="nav" aria-label="Main">
     <button data-n="home">Home</button>
     <button data-n="galaxy" class="on">Galaxy</button>
@@ -455,15 +457,15 @@ body .ng-m button:hover,body .ng-m button.on{background:rgba(128,82,14,.18)}
     <button data-n="trust" class="feat">💎 Gem of Trust<span class="fl"> Test</span></button>
     <div class="ng"><button class="ng-h" aria-haspopup="true" aria-expanded="false" data-g="visit">Visit <i aria-hidden="true">▾</i></button><div class="ng-m" role="menu" hidden><button data-n="gemgo" role="menuitem"><b>💎 Gem of Trust</b><small>Go to the gem in the arrival plaza</small></button><button data-n="atlas" role="menuitem"><b>Atlas of 1,000 planets</b><small>Search every planet</small></button><button data-n="commerce" role="menuitem"><b>Digital Commerce Square</b><small>The global commerce district</small></button><button data-n="explore" role="menuitem"><b>Explore the valley</b><small>Walk the lobby and districts</small></button><button data-n="mall" role="menuitem"><b>Grand Mall</b><small>Shops, brands and stores</small></button><button data-n="meet" role="menuitem"><b>Meeting Lounge</b><small>Meet people and hold meetings</small></button><button data-n="padel" role="menuitem"><b>Padel</b><small>Play a match</small></button><button data-n="events" role="menuitem"><b>Events</b><small>What is on and coming up</small></button><button data-n="brief" role="menuitem"><b>Planet America citizen brief</b><small>What citizens of Planet America can do</small></button></div></div>
     <div class="ng"><button class="ng-h" aria-haspopup="true" aria-expanded="false" data-g="science">Learn &amp; build <i aria-hidden="true">▾</i></button><div class="ng-m" role="menu" hidden><button data-n="academy" role="menuitem"><b>Academy</b><small>Grade 1 to 11 lessons</small></button><button data-n="sciencelab" role="menuitem"><b>Digital Science Lab</b><small>Run live experiments</small></button><button data-n="bricks" role="menuitem"><b>Digital Bricks Studio</b><small>Turn an idea into a working app</small></button><button data-n="exchange" role="menuitem"><b>Scientific Exchange</b><small>Share and trade research work</small></button><button data-n="research" role="menuitem"><b>GSIP Research</b><small>Institute research programmes</small></button><button data-n="projects" role="menuitem"><b>Projects</b><small>Join or start a project</small></button><button data-n="diamond" role="menuitem"><b>Diamond Test</b><small>Founding Scientist selection</small></button></div></div>
-    <div class="ng"><button class="ng-h" aria-haspopup="true" aria-expanded="false" data-g="people">Community <i aria-hidden="true">▾</i></button><div class="ng-m" role="menu" hidden><button data-n="meetlive" role="menuitem"><b>Meet people live</b><small>See who is here, chat and meet in real time</small></button><button data-n="community" role="menuitem"><b>Communities</b><small>Find and join communities</small></button><button data-n="messages" role="menuitem"><b>Messages</b><small>Your conversations</small></button><button data-n="host" role="menuitem"><b>Become a Host</b><small>Host a facility or space</small></button><button data-n="investors" role="menuitem"><b>Investors</b><small>Invest in Digital Valley</small></button></div></div>
-    <div class="ng"><button class="ng-h" aria-haspopup="true" aria-expanded="false" data-g="gov">Governance <i aria-hidden="true">▾</i></button><div class="ng-m" role="menu" hidden><button data-n="charter" role="menuitem"><b>Mission &amp; Charter</b><small>The Foundational Charter of GIP</small></button><button data-n="constitution" role="menuitem"><b>Constitution</b><small>The rules of Digital Valley</small></button><button data-n="police" role="menuitem"><b>Police & help</b><small>Report a problem, get help</small></button><button data-n="gip" role="menuitem"><b>GIP Console</b><small>Institute administration</small></button></div></div>
+    <div class="ng"><button class="ng-h" aria-haspopup="true" aria-expanded="false" data-g="people">Community <i aria-hidden="true">▾</i></button><div class="ng-m" role="menu" hidden><button data-n="meetlive" role="menuitem"><b>Meet people live</b><small>See who is here, chat and meet in real time</small></button><button data-n="community" role="menuitem"><b>Communities</b><small>Find and join communities</small></button><button data-n="host" role="menuitem"><b>Become a Host</b><small>Host a facility or space</small></button><button data-n="investors" role="menuitem"><b>Investors</b><small>Invest in Digital Valley</small></button></div></div>
+    <div class="ng"><button class="ng-h" aria-haspopup="true" aria-expanded="false" data-g="gov">Governance <i aria-hidden="true">▾</i></button><div class="ng-m" role="menu" hidden><button data-n="charter" role="menuitem"><b>Mission &amp; Charter</b><small>The Foundational Charter of GIP</small></button><button data-n="constitution" role="menuitem"><b>Constitution</b><small>The rules of Digital Valley</small></button><button data-n="police" role="menuitem"><b>Police & help</b><small>Report a problem, get help</small></button><button data-n="gip" role="menuitem" id="navGip" hidden><b>GIP Console</b><small>Institute administration</small></button></div></div>
     <button data-n="profile" class="ng-me">👤 My Profile</button>
   </nav>
   <button id="acctChip" hidden aria-label="Your account"><i id="acctAv">?</i><span id="acctName">Sign in</span></button>
 </header>
 <div id="auth" class="ovl" hidden role="dialog" aria-modal="true" aria-labelledby="auTitle"><div class="au-wrap"><div class="au-card" id="auCard"></div></div></div>
 
-<div id="hud" class="glass"><canvas id="mm" width="320" height="320" aria-label="Minimap"></canvas><div id="zone">Galaxy Gateway</div><div id="wallet"></div><div id="online">Real scientists online: 0 · multiplayer not connected yet</div></div>
+<div id="hud" class="glass"><canvas id="mm" width="320" height="320" aria-label="Minimap"></canvas><div id="zone">Galaxy Gateway</div><div id="wallet"></div><div id="online">Sign in to meet people live</div></div>
 <div id="help" class="glass"><kbd>W A S D</kbd> move · <kbd>Shift</kbd> run · drag to look · scroll to zoom · <kbd>E</kbd> interact · <kbd>B</kbd> e-bike · <kbd>G</kbd> wave · <kbd>Esc</kbd> close</div>
 <button id="waveBtn" class="glass" aria-label="Wave greeting">Wave</button>
 <button id="rideBtn" class="glass">Ride e-bike</button>
@@ -1515,16 +1517,11 @@ function openProfile(){
      : '<p class="note">None yet. Walk up to any stall pedestal and use Buy, License, Invest or Collaborate.</p>'}</div>
    <div class="sec"><h4>Inventor dashboards (demo owner view)</h4>
    ${byOwner.length ? `<div class="list">${byOwner.map(o=>`<div class="item"><b>${esc(o.s.name)}</b><small>Stall visits from this browser: ${o.v} · inquiries received: ${o.n}</small></div>`).join('')}</div>` : '<p class="note">Stall visits and inquiries will appear here.</p>'}</div>
-   ${recs.length ? '<div class="row" style="margin-top:12px"><button class="btn" id="clr">Clear my local records</button></div>' : ''}
-   <div class="sec"><h4>Build status</h4>${statusHTML()}</div>`);
+   ${recs.length ? '<div class="row" style="margin-top:12px"><button class="btn" id="clr">Clear my local records</button></div>' : ''}`);
   const c = $('#clr'); if(c) c.onclick = ()=>{ store.mem = {records:[], visits:{}}; store.save(); openProfile(); };
   bindProfile();
 
 }
-function statusHTML(){ return `
-  <ul class="st done"><li>Milky Way environment, Galaxy Gateway plaza and GIP monument</li><li>Scientific Exchange District with ten distinct stalls and rotating 3D exhibits</li><li>Stall profiles, directory search and walk-to navigation</li><li>Buy · License · Invest · Collaborate inquiry forms (stored locally)</li><li>Investor Arena space: stage, tiers, screen, negotiation rooms</li><li>Six portals with navigable world destinations and return portals</li><li>Avatar, third-person camera, keyboard, mouse and touch joystick</li><li>1,000 DV planet stations: listed, searchable, filterable and visitable</li><li>Temporary station hosting gated by GIP validation + $100/mo Premium; release and archive on lapse</li><li>Station sessions and 24 rooms per station: allocation, invitations, booking</li><li>GSIP research thread: briefing, provenance, hypotheses, SHA-256 run verification, review notes, versions</li></ul>
-  <ul class="st part" style="margin-top:8px"><li>Stall editor and GLB/glTF upload</li><li>Investor dashboard and pitch scheduling</li><li>Research District; world interiors</li><li>GIP administration dashboard</li><li>Real validation committee workflow and real billing</li></ul>
-  <ul class="st block" style="margin-top:8px"><li>Multiplayer, presence and messaging — needs the realtime server</li><li>GSIP data — needs GSIP API specification and credentials</li><li>Payments and escrow — needs a chosen provider</li><li>Shared ledger, stations and GSIP storage — need the server</li><li>NASA Exoplanet Archive query (hypothesis H2) — needs a connection</li></ul>`; }
 const NAV = {
   charter:()=>{ location.href='/charter'; },
   home:()=>{ location.href='/'; },
@@ -1620,7 +1617,7 @@ const RULES = ['Treat every participant with respect; no harassment or discrimin
 
 /* ---- account & station store ---- */
 const acct = { key:'dv_acct_v2', m:null,
-  fresh(){ return {actor:'me', me:{name:'You (test scientist)', validation:'unverified', submission:null, reviewNote:'', premium:'none', periodEnd:0}, ledger:[], stations:{}, slots:{}, events:[], archive:[]}; },
+  fresh(){ return {actor:'me', me:{name:'Guest', validation:'unverified', submission:null, reviewNote:'', premium:'none', periodEnd:0}, ledger:[], stations:{}, slots:{}, events:[], archive:[]}; },
   load(){ try{ const v = JSON.parse(localStorage.getItem(this.key)); this.m = v && v.me && v.stations ? v : this.fresh(); }catch(e){ this.m = this.fresh(); } },
   save(){ try{ localStorage.setItem(this.key, JSON.stringify(this.m)); }catch(e){} } };
 acct.load();
@@ -3059,7 +3056,7 @@ const isGipAdmin = () => MP.user ? MP.isAdmin : !!A().me.gipAdmin;
 const isLeader = () => !!(STORE.data.roles[myKey()] && STORE.data.roles[myKey()].leader);
 async function resolveNames(ids){ ids = [...new Set(ids)].filter(id=>id && !MP.names[id] && !sci(id) && !/^(me|guest|demo-)/.test(id) && !String(id).startsWith('Guest:')); if(!ids.length || !MP.user || !MP.user.profiles) return;
   try{ const ps = await MP.user.profiles(ids); for(const id of ids) MP.names[id] = (ps && ps[id] && ps[id].name) || ''; }catch(e){} }
-const whoK = id => { if(!id) return '—'; if(id===MP.myId || id==='me'){ const n = (A().me.name||'').replace(' (test scientist)','').trim(); return n && n!=='You' ? n+' (you)' : 'You'; }
+const whoK = id => { if(!id) return '—'; if(id===MP.myId || id==='me'){ const n = (A().me.name||'').replace(' (test scientist)','').trim(); return n && n!=='You' && n!=='Guest' ? n+' (you)' : 'You'; }
   const app = STORE.data.apps[id]; return MP.names[id] || (app && app.fullName) || who(id); };
 const loadScript = src => new Promise((res, rej)=>{ const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = ()=>rej(new Error('load '+src)); document.head.appendChild(s); });
 async function initPlatform(){
@@ -3068,7 +3065,7 @@ async function initPlatform(){
     try{ [MP.user, MP.db, MP.room, MP.assets] = await Promise.all([claude.use('user'), claude.use('db'), claude.use('room'), claude.use('assets')]); }catch(e){}
   } else if(STANDALONE){
     try{ await loadScript('lib/supabase.js'); await loadScript('lib/dv-backend.js'); const b = window.DVB && await DVB.start();
-      if(b){ MP.backend = 'supabase'; MP.email = b.email; [MP.user, MP.db, MP.room, MP.assets] = [b.user, b.db, b.room, b.assets]; if(!A().me.name || A().me.name.includes('(test')) { A().me.name = b.name || b.email.split('@')[0]; acct.save(); } }
+      if(b){ MP.backend = 'supabase'; MP.email = b.email; [MP.user, MP.db, MP.room, MP.assets] = [b.user, b.db, b.room, b.assets]; if(!A().me.name || A().me.name==='Guest' || A().me.name.includes('(test')) { A().me.name = b.name || b.email.split('@')[0]; acct.save(); } }
       else MP.backend = 'signed-out';
     }catch(e){ console.warn('backend', e); MP.backend = 'offline'; }
     accountUI(); if(window.DVB) DVB.auth.onRecovery(()=>openAccount('newpw'));
@@ -3467,7 +3464,7 @@ function planetInfoHTML(pi){
   const comms = Object.entries(STORE.data.communities).filter(([,c])=>c && (c.planets||[]).includes(pi));
   const identity = facs.length ? Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`${c} (${n})`).join(' · ') : 'No hosts yet — this planet is open for its first businesses and communities.';
   return `<div class="sec"><h4>Business & community identity</h4><p>${esc(identity)}</p></div>
-    <div class="sec"><h4>Districts &amp; facility availability</h4><div class="list">${DISTRICTS.map(D=>`<div class="item"><b style="color:${D.c}">${esc(D.n)}</b><small>${esc(D.ind)}</small>
+    <div class="sec"><h4>Districts &amp; facility availability</h4><div class="list">${DISTRICTS.map(D=>`<div class="item"><b style="border-left:4px solid ${D.c};padding-left:8px">${esc(D.n)}</b><small>${esc(D.ind)}</small>
       <small>${sqft(use[D.id])} allocated · ${sqft(Math.max(0, GIPCFG.districtCap - use[D.id]))} available of ${sqft(GIPCFG.districtCap)}</small></div>`).join('')}</div>
       <p class="note">Planet capacity: ${sqft(total)} of ${sqft(GIPCFG.planetCap)} allocated.</p><div class="row"><button class="btn pri" id="piApply">Apply to host on this planet</button></div></div>
     <div class="sec"><h4>Host directory</h4>${facs.length ? `<div class="list">${facs.map(f=>`<div class="item"><b>${esc(f.name||'Facility')}</b><small>${esc(f.category||'')} · ${esc(distOf(f.district).n)} · ${sqft(f.approvedArea)} · ${esc(({active:'Open',quoted:'Opening soon',suspended:'Suspended'})[f.status]||f.status)}</small><small>Host: ${esc(whoK(f.hostId))}</small></div>`).join('')}</div>` : '<p class="note">No approved hosts yet.</p>'}
@@ -3608,7 +3605,7 @@ function renderPortal(){
     el.innerHTML = `<section class="pt-hero"><div class="pt-copy"><p class="pt-kick">Global Institute of People · Digital Valley — Milky Way</p><h1>Become a Planet Host</h1><p class="pt-sub">Build your business in Digital Valley.</p>
         <p>Open a showroom, trading office, coworking campus, research centre or service business on Planet America, and invite customers, members and partners from across the Milky Way.</p>
         <div class="row"><button class="btn pri big" id="ptStart">${dft.fullName ? 'Continue your application' : 'Start your application'}</button><button class="btn big" id="ptCharter">Read the Planet Charter</button></div><p class="pt-small">Applying is free. You pay rent only after GIP approves your allocation and you accept the quotation.</p></div>
-      <div class="pt-art">${planetArt('dv-hero', 280)}</div></section>
+      <div class="pt-art"><img src="/img/planets/au-mic-b.webp" alt="" width="320" height="320" style="width:min(100%,340px);height:auto"></div></section>
       <section class="pt-sec"><h2>Who can apply</h2><div class="pt-grid">${HOST_CATEGORIES.map(c=>`<div class="pt-cat">${esc(c)}</div>`).join('')}</div></section>
       <section class="pt-sec"><h2>How it works</h2><ol class="pt-steps"><li><b>Apply</b><span>Tell GIP about your business, proposal and preferred planet. Save and continue any time.</span></li><li><b>Review</b><span>GIP reviews your credentials and may ask for more information.</span></li><li><b>Allocation &amp; quotation</b><span>GIP approves a planet, district and floor area and issues a monthly quotation.</span></li><li><b>Pay &amp; activate</b><span>After your first monthly payment, GIP activates your facility.</span></li><li><b>Build &amp; invite</b><span>Design your space in the Creation Studio and invite customers and members.</span></li></ol></section>
       <section class="pt-sec"><h2>Clear rental pricing</h2><div class="pt-price"><div><p class="pt-rate">${usd(GIPCFG.rate)}</p><p>per virtual sq ft per month</p></div>
@@ -3938,7 +3935,7 @@ function openConstitution(sec){
       <h4>Planet Hausa: founding economic development initiative</h4><p>Planet Hausa is the first demonstration of the Economic Council model. Its proposed mission is to mobilise 1,000 professionals on Niger’s economic development, with a credible roadmap towards 10% annual real GDP growth. The target is an ambition, not a guaranteed result, and Planet Hausa respects the sovereignty of the countries where Hausa communities live.</p>
       <p><a class="btn pri" href="/charter" target="_blank" rel="noopener">Read the full Foundational Charter</a></p>`;
     if(k==='principles') body2.innerHTML = `<ol class="co-list">${CONSTITUTION.map(([t,d],i)=>`<li><details${i<3?' open':''}><summary><b>Article ${i+1}.</b> ${esc(t)}</summary><p>${esc(d)}</p></details></li>`).join('')}</ol>`;
-    if(k==='gip') body2.innerHTML = `<p>GIP exercises its authority through six departments, each with defined responsibilities. No administrator holds unlimited powers: every action is logged.</p><div class="co-grid">${DEPTS.map(d=>`<div class="co-card" style="border-color:${d.c}66"><b style="color:${d.c}">${esc(d.n)}</b><ul>${d.does.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+    if(k==='gip') body2.innerHTML = `<p>GIP exercises its authority through six departments, each with defined responsibilities. No administrator holds unlimited powers: every action is logged.</p><div class="co-grid">${DEPTS.map(d=>`<div class="co-card" style="border-color:${d.c}66"><b style="border-left:4px solid ${d.c};padding-left:8px">${esc(d.n)}</b><ul>${d.does.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
     if(k==='planets') body2.innerHTML = `<p>Each planet is administered under authority delegated by GIP. A Governor manages local operations but does not own the planet or hold independent sovereignty.</p>
       <div class="co-grid">${PROLES.map(r=>`<div class="co-card"><b>${esc(r.n)}</b><p>${esc(r.does)}</p><small>Reports to: ${esc(deptOf(r.rep).n)}</small></div>`).join('')}</div>
       <h4>Planetary administrators can never</h4><ul>${PROLE_LIMITS.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="pt-small">GIP appoints and removes planetary administrators, and retains final authority.</p>`;
@@ -3984,7 +3981,7 @@ function execTabHTML(tab){
     const planetsWithHosts = new Set(facs.filter(facActive).map(d=>d.planet)).size, officials = Object.values(STORE.data.roles).reduce((a,r)=>a+((r&&r.planetRoles)||[]).length,0);
     return `<div class="crm-kpis"><div><b>${PLANETS.length.toLocaleString('en-US')}</b><span>Planets (${PLANETS.length-PLANET_BASE} created from the template)</span></div><div><b>${planetsWithHosts}</b><span>Planets with approved hosts</span></div><div><b>${act.length}</b><span>Active host facilities</span></div><div><b>${usd(act.reduce((a,d)=>a+rentState(d).monthly,0))}</b><span>Monthly GIP rent (simulated payments)</span></div>
       <div><b>${byStatus('submitted')+byStatus('info')}</b><span>Applications awaiting decision</span></div><div><b>${officials}</b><span>Planetary administrators</span></div><div><b>${reqs.length}</b><span>Planetary requests pending</span></div><div><b>${MP.room ? Math.max(1, MP.peers.filter(p=>p.kind==='viewer').length) : '—'}</b><span>People online now</span></div></div>
-      <h3>Departments</h3><div class="co-grid">${DEPTS.map(d=>{ const staff = Object.entries(STORE.data.roles).filter(([,r])=>r && (r.depts||[]).includes(d.id)); return `<div class="co-card" style="border-color:${d.c}66"><b style="color:${d.c}">${esc(d.n)}</b><small>${staff.length ? staff.map(([k])=>esc(whoK(k))).join(', ') : deptsConfigured() ? 'No staff assigned' : 'All GIP administrators (until the Executive is assigned)'}</small><ul>${d.does.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`; }).join('')}</div>
+      <h3>Departments</h3><div class="co-grid">${DEPTS.map(d=>{ const staff = Object.entries(STORE.data.roles).filter(([,r])=>r && (r.depts||[]).includes(d.id)); return `<div class="co-card" style="border-color:${d.c}66"><b style="border-left:4px solid ${d.c};padding-left:8px">${esc(d.n)}</b><small>${staff.length ? staff.map(([k])=>esc(whoK(k))).join(', ') : deptsConfigured() ? 'No staff assigned' : 'All GIP administrators (until the Executive is assigned)'}</small><ul>${d.does.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`; }).join('')}</div>
       <p class="crm-note">Membership analytics, marketplace, security incidents and infrastructure health arrive with the stages that create those records. Nothing here is estimated.</p>`; }
   if(tab==='planets'){ const custom = PLANETS.slice(PLANET_BASE);
     return `<div class="crm-cols"><div><h3>Create a planet from the standard template</h3><form class="f crm-form" id="npF" onsubmit="return false"><label>Planet name<input name="name" maxlength="40" placeholder="e.g. Al Noor Prime"></label><label>Host star<input name="star" maxlength="40" placeholder="Fictional or GIP-designated"></label><label>Accent colour<input name="accent" type="color" value="#4fd1ff"></label><label>Motto<input name="motto" maxlength="80"></label>
@@ -5054,7 +5051,7 @@ function sanctionCheck(dt){ sanT -= dt; if(sanT > 0) return; sanT = 2; if(!isRem
 /* ---- member accounts on the public website (Supabase) ---- */
 function accountUI(){ const chip = $('#acctChip'); if(!chip) return; chip.hidden = !STANDALONE || MP.backend==='offline';
   const nm = MP.db ? whoK(myKey()).replace(' (you)','') : '';
-  $('#acctName').textContent = MP.db ? nm : 'Sign in'; $('#acctAv').textContent = MP.db ? (nm.trim()[0]||'•').toUpperCase() : '→'; chip.classList.toggle('in', !!MP.db); chip.classList.toggle('gip', !!MP.isAdmin);
+  $('#acctName').textContent = MP.db ? nm : 'Sign in'; $('#acctAv').textContent = MP.db ? (nm.trim()[0]||'•').toUpperCase() : '→'; chip.classList.toggle('in', !!MP.db); chip.classList.toggle('gip', !!MP.isAdmin); $('#navGip').hidden = !isGipAdmin();
   chip.onclick = ()=>openAccount();
   const pi = $('#previewIn'); if(pi) pi.onclick = ()=>openAccount('in');
   if(MP.db){ $('#previewBar').hidden = true; } else if(MP.backend==='offline'){ const m = $('#previewMsg'); if(m) m.textContent = 'Member services are unreachable right now; you can still explore.'; const b = $('#previewIn'); if(b) b.hidden = true; }
@@ -5201,6 +5198,10 @@ async function boot(){
   const list = loadPlanets().catch(e=>console.warn('Planet list not loaded', e));
   try{ await Promise.race([Promise.all(['700 40px Sora','600 40px Sora','500 30px Inter','400 30px Inter'].map(f=>document.fonts.load(f))), new Promise(r=>setTimeout(r,2500))]); }catch(e){}
   await Promise.race([list, new Promise(r=>setTimeout(r,4000))]);
+  /* Pages to read or fill in open on plain paper, without building the 3D world, so they work on any computer. */
+  { const g = (location.hash.match(/^#go-([a-z]+)$/)||[])[1];
+    if(['trust','constitution','police','host','community','events'].includes(g)){ document.body.classList.add('paper'); document.body.classList.remove('in-intro'); initPlatform().catch(e=>console.warn(e)); bindOverlays(); NAV[g](); $('#loader').classList.add('gone');
+      const shut = ()=>!sheet.classList.contains('open') && ['trustOvl','auth','portal','shop','crm'].every(i=>$('#'+i).hidden); let n = 0; setInterval(()=>{ n = shut() ? n+1 : 0; if(n === 3) location.href = '/'; }, 250); return; } }
   const stages = [['Painting the Milky Way…',()=>{ sky = buildSky(); }],['Laying the arrival plaza…',buildGround],['Raising the GIP monument…',()=>{ buildMonument(); buildActivityBoard(); buildGemOfTrust(); }],
     ['Opening ten scientific stalls…',buildExchangeDistrict],['Building the Investor Arena…',buildInvestorArena],['Opening six world portals…',()=>{ buildPortals(); buildWorldIslands(); }],['Charting 1,000 planets…',()=>{ buildAtlas(); buildPlanetWorld(); updateWallet(); }],['Shaping the Milky Way…',buildGalaxy],['Preparing the avatar studio…',buildStudio],['Charging e-bikes…',buildDocks],['Opening the Star Gates…',()=>{ buildGates(); buildTunnel(); buildStationLab(); }],['Equipping the GSIP Research Lab…',buildResearchLab],['Raising GIP Headquarters…',buildHQ],['Opening the Grand Mall…',buildMall],['Setting up the Meeting Lounge…',buildLounge],['Cutting the Cosmic Diamond…',buildDiamondHall],['Opening the GIP Padel Centre…',buildPadelCentre],['Posting police patrols…',buildPatrols]];
   for(let i=0;i<stages.length;i++){ step(stages[i][0], 12+i*12); await new Promise(r=>setTimeout(r,16)); stages[i][1](); }
