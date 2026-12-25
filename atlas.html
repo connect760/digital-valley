@@ -33,7 +33,7 @@
 DVPlanets.load().then(all => {
   const f = document.getElementById('tools'), grid = document.getElementById('grid'), count = document.getElementById('count'), qs = new URLSearchParams(location.search);
   for(const k of ['q','status','look']) if(qs.get(k)) f.elements[k].value = qs.get(k);
-  let hits = [], shown = 0; const queue = [], px = PlanetArt.cost(360) > 14 ? 200 : 360; let busy = false;
+  let hits = [], shown = 0; const queue = [], px = 200; let busy = false;
   const paint = () => { if(busy) return; busy = true; const step = () => { const c = queue.shift(); if(!c){ busy = false; return; } if(c.isConnected){ const p = c._p; if(!PlanetArt.paint(c, p.name, {px, look:p.look})) c.hidden = true; } setTimeout(step, 12); }; step(); };
   const see = new IntersectionObserver(es => { for(const e of es) if(e.isIntersecting){ see.unobserve(e.target); queue.push(e.target); } paint(); }, {rootMargin:'300px'});
   const more = () => { for(const p of hits.slice(shown, shown + 60)){ const li = document.createElement('li'), a = document.createElement('a'); a.href = '/planet/' + p.slug; let art;
