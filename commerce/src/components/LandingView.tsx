@@ -29,7 +29,6 @@ import { DcsEmblem } from './DcsEmblem';
 
 interface LandingViewProps {
   reservedShopsCount: number;
-  seatsAllocatedCount: number;
   onReserveSpace: (preset?: SpaceTypeOption) => void;
   onEnterDistrict: (letter: string, officeNumber?: string | null) => void;
   onLaunch3DMode?: (mode: TransitMode) => void;
@@ -120,7 +119,6 @@ const REGULATED_SECTORS = [
 
 export function LandingView({
   reservedShopsCount,
-  seatsAllocatedCount,
   onReserveSpace,
   onEnterDistrict,
   onLaunch3DMode,
@@ -288,10 +286,12 @@ export function LandingView({
             </h1>
 
             <p className="mt-6 max-w-2xl text-sm leading-relaxed text-[#5C4D3A] sm:text-[15px]">
-              A sovereign 10,000,000 sq. ft. architectural district engineered for luxury houses,
-              family offices, regulated galleries, and institutional trade—anchored by the
-              4,000,000 sq. ft. Aurelia Sanctuary Great Park and governed by the human-approved{' '}
-              <span className="text-[#352B20]">GIP SIO™ D-2 protocol</span>.
+              A virtual shopping district planned for 1,000 brands, galleries and makers from every
+              country, set around a great park. It is Planet America&rsquo;s first retail project.{' '}
+              <span className="text-[#352B20]">
+                You are looking at a working demonstration: names, seats and prices are samples, and no
+                payment is taken.
+              </span>
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -426,10 +426,10 @@ export function LandingView({
               </div>
               <div className="flex items-center justify-between gap-3 border-t border-[#DDCDAA] px-4 py-3 text-[11px]">
                 <span className="font-mono uppercase tracking-[0.12em] text-[#765211]">
-                  Preview · Sample Allocation
+                  Demonstration
                 </span>
                 <span className="font-mono tabular-nums whitespace-nowrap text-[#17635E]">
-                  {seatsAllocatedCount} / 1,000 seats active
+                  1,000 seats planned
                 </span>
               </div>
             </div>
@@ -442,7 +442,7 @@ export function LandingView({
         <div className="mx-auto grid max-w-[1380px] grid-cols-2 gap-px bg-[#F3E9D3]/50 lg:grid-cols-4">
           <div className="bg-[#FCFAF4] px-5 py-6 sm:px-8">
             <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C4D3A]">
-              Commercial Baseline
+              Shopping space
             </div>
             <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#352B20]">
               10,000,000 sf
@@ -454,7 +454,7 @@ export function LandingView({
 
           <div className="bg-[#FCFAF4] px-5 py-6 sm:px-8">
             <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#765211]">
-              Capped Brand Registry
+              Places for brands
             </div>
             <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#765211]">
               1,000 Seats
@@ -467,9 +467,8 @@ export function LandingView({
           <div className="bg-[#FCFAF4] px-5 py-6 sm:px-8">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#17635E]">
-                Vertical Tower Lens
+                Towers
               </span>
-              <NonAdditiveTooltip label="Not 20M" />
             </div>
             <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#352B20]">
               70 Towers
@@ -487,7 +486,7 @@ export function LandingView({
               4,000,000 sf
             </div>
             <div className="mt-1 text-[11px] text-[#5C4D3A]">
-              2M free reserve · {reservedShopsCount}/100 village shops
+              100 village shops planned
             </div>
           </div>
         </div>

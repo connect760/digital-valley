@@ -1154,7 +1154,6 @@ export default function App() {
   };
 
   const isPublicView = PUBLIC_VIEWS.includes(activeView);
-  const seatsAllocatedCount = spaces.reduce((sum, u) => sum + (u.brandTarget || 1), 0);
 
   const authGateFallback = (
     <div className="mx-auto max-w-xl rounded-2xl border border-[#C19644]/40 bg-[#FAF5EA] p-8 text-center">
@@ -1226,7 +1225,6 @@ export default function App() {
       <>
         <LandingView
           reservedShopsCount={reservedShopCodes.length}
-          seatsAllocatedCount={Math.min(1000, seatsAllocatedCount)}
           onReserveSpace={(preset) => handleOpenOfferDrawer(preset)}
           onEnterDistrict={(letter, office) => {
             setInsideDistrictLetter(letter);

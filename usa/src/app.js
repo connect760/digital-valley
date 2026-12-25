@@ -1,5 +1,5 @@
 import { states, experiences } from "./data.js";
-import { rankExperiences, diversify, suitabilityScore } from "./acvd.js";
+import { rankExperiences, diversify } from "./acvd.js";
 import { escapeHtml, cardIndex } from "./ui.js";
 
 const $ = (s) => document.querySelector(s);
@@ -29,7 +29,7 @@ function render() {
     card.className = `story-card accent-${escapeHtml(item.accent)}`;
     card.innerHTML = `
       <div class="card-art"><span class="card-index">${cardIndex(index)}</span><span class="card-symbol" aria-hidden="true">${iconByCategory[item.category] || "✦"}</span><span class="card-art-label">${escapeHtml(item.category.toUpperCase())} / ${escapeHtml(stateCode.get(item.state) || item.state)}</span></div>
-      <div class="card-body"><div class="card-meta"><span>${escapeHtml(item.period)}</span><span class="score">ACVD ${Math.round(item.suitability)}</span></div>
+      <div class="card-body"><div class="card-meta"><span>${escapeHtml(item.period)}</span></div>
       <h4>${escapeHtml(item.title)}</h4><p>${escapeHtml(item.summary)}</p>
       <button class="discover-link" data-id="${escapeHtml(item.id)}">Explore story <span aria-hidden="true">↗</span></button></div>`;
     cards.append(card);
@@ -40,14 +40,13 @@ function render() {
 export function openStory(id) {
   const item = experiences.find(x => x.id === id);
   if (!item) return;
-  const suitability = suitabilityScore(item); // null when a publication gate is not cleared
   $("#dialogContent").innerHTML = `
     <div class="dialog-kicker">${escapeHtml(item.category)} / ${escapeHtml(item.state)} / ${escapeHtml(item.period)}</div>
     <h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.summary)}</p>
-    <div class="dialog-facts"><div><small>PLACE</small><b>${escapeHtml(item.place)}</b></div><div><small>ACAI-X SUITABILITY</small><b>${suitability === null ? "Not eligible for publication" : `${Math.round(suitability)} / 100`}</b></div></div>
-    <h3>Evidence trail</h3><ul>${item.sourceNames.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
+    <div class="dialog-facts"><div><small>PLACE</small><b>${escapeHtml(item.place)}</b></div></div>
+    <h3>Where to read more</h3><ul>${item.sourceNames.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
     <div class="dialog-actions">${atlas || !embed ? `<button class="text-btn" id="showOnGlobe">Show on the 3D atlas <span aria-hidden="true">◎</span></button>` : ""}</div>
-    <p class="demo-warning">Prototype record. Source references are indicative only and have not yet been linked to claim-level citations or independently audited by GIP.</p>`;
+    <p class="demo-warning">Sample story. Its sources have not been checked line by line yet.</p>`;
   const show = $("#showOnGlobe");
   if (show) show.addEventListener("click", () => { $("#storyDialog").close(); goToAtlas(); loadAtlas().then(a => a && a.focusStory(item.id)); });
   $("#storyDialog").showModal();
