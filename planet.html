@@ -42,8 +42,7 @@ DVPlanets.load().then(all => {
   if(p.image){ $('world').classList.add('pic'); const m = new Image(); m.src = p.hero || p.image; m.alt = p.name + ' seen from orbit'; $('art').append(m); }
   else { const c = document.createElement('canvas'); c.setAttribute('role','img'); c.setAttribute('aria-label', 'Artist’s impression of ' + p.name); $('art').append(c); const small = innerWidth < 820, px = small ? 520 : 900;
     if(!PlanetArt.paint(c, p.name, {px, look:p.look})) c.hidden = true;
-    /* turn slowly where the device can keep up, otherwise stay still */
-    else if(!matchMedia('(prefers-reduced-motion:reduce)').matches && PlanetArt.cost(520) < 7){ const spx = Math.min(px, 640); const t0 = performance.now(); let last = 0, slow = 0, n = 0; const turn = t => { if(document.hidden || scrollY > innerHeight){ requestAnimationFrame(turn); return; } if(t - last > 40){ const gap = t - last; if(++n > 3 && gap > 140 && ++slow > 4) return; last = t; PlanetArt.paint(c, p.name, {px:spx, look:p.look, spin:(t - t0) / 26000}); } requestAnimationFrame(turn); }; requestAnimationFrame(turn); } }
+  }
   if(p.slug === 'america') $('proj').hidden = false;
   /* the short community charter: place and value are filled only from a source or by the community (planets.json, details) */
   if(p.community){ $('charter').hidden = false; const src = p.charterSource ? ` <a href="${esc(p.charterSource[1])}">Source: ${esc(p.charterSource[0])}</a>` : '';
