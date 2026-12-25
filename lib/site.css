@@ -1,34 +1,19 @@
-/* Digital Valley · shared look for the front door, the planet atlas and the site menu.
-   Space is where you arrive; the institutions inside the valley are lit by daylight. */
-@font-face{font-family:Marcellus;font-weight:400;font-display:swap;src:url(/fonts/marcellus-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}
-:root{--night:#04060d;--night2:#0b1020;--star:#f2f0ea;--dim:#a9b0c3;--ivory:#fbf7ee;--ink:#2a2118;--ink2:#665844;--gold:#e2b765;--bronze:#855c15;--rule:rgba(255,255,255,.16);--pad:clamp(20px,5vw,84px);--disp:Marcellus,Georgia,serif}
+@import url(/lib/theme.css);
+/* Digital Valley · the front door, the planet atlas and the planet pages. Shared colours, fonts, bar and menu are in theme.css. */
+:root{--ink:var(--dv-ink);--ink2:var(--dv-ink2);--gold:var(--dv-gold);--rule:var(--dv-line);--disp:var(--dv-disp)}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body.dv{margin:0;background:var(--night);color:var(--star);font:400 17px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
-.dv h1,.dv h2,.dv h3{font-family:var(--disp);font-weight:400;margin:0;text-wrap:balance}
-.dv p{margin:0;text-wrap:pretty}.dv a{color:inherit}.dv img{display:block;max-width:100%}
-.dv :focus-visible,.dvm :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.dv .skip{position:absolute;left:-999px;top:0;z-index:50;background:#fff;color:#000;padding:12px}.dv .skip:focus{left:0}
-/* top bar */
-.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:26px;padding:14px var(--pad);transition:background .3s}
-.bar::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(rgba(4,6,13,.72),transparent);pointer-events:none}.bar.solid::before{display:none}.bar.solid{background:rgba(4,6,13,.9);backdrop-filter:blur(12px)}
-.bar .logo{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none;font:400 21px/1 var(--disp);white-space:nowrap}
-.bar .logo svg{width:28px;height:28px;color:var(--gold)}
-.bar nav{display:flex;gap:24px}.bar nav a{text-decoration:none;font-size:15px;padding:10px 0;white-space:nowrap;border-bottom:1px solid transparent}.bar nav a:hover,.bar nav a[aria-current]{border-color:var(--gold)}
-.bar .menu,.bar .join{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:4px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none}
-.bar .menu{background:none;color:inherit;border:1px solid rgba(255,255,255,.4)}.bar .join{background:var(--star);color:#14110c;border:0}
-@media(max-width:1080px){.bar nav{display:none}}@media(max-width:560px){.bar{gap:10px;padding-block:10px}.bar .logo{font-size:18px}.bar .join{display:none}}
-/* the full menu: every place, one list */
-dialog.dvm{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--night);color:var(--star);font:400 16px/1.45 Inter,system-ui,sans-serif;overflow:auto}
-.dvm-top{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);position:sticky;top:0;background:var(--night)}
-.dvm-top b{font:400 21px/1 var(--disp)}.dvm-top button{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:4px;background:none;color:inherit;border:1px solid rgba(255,255,255,.4);cursor:pointer}
-.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:40px 30px;padding:26px var(--pad) 70px}
-.places h3{font:400 24px/1.2 var(--disp);margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid var(--rule);color:var(--gold)}
-.places a{display:block;text-decoration:none;color:inherit;padding:9px 0}.places a b{display:block;font-weight:600}.places a span{color:var(--dim);font-size:14.5px}.places a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body.dv{margin:0;background:var(--dv-paper);color:var(--ink);font:400 17px/1.6 var(--dv-body);overflow-x:clip}
+.dv h1,.dv h2,.dv h3{font-family:var(--disp);font-weight:400;margin:0;letter-spacing:-.045em;text-wrap:balance}.dv h1 em,.dv h2 em{color:#8a6015;font-style:italic}
+.dv p{margin:0;text-wrap:pretty}.dv main a{color:inherit}.dv img{display:block;max-width:100%}
+.dv :focus-visible{outline:3px solid var(--dv-bronze2);outline-offset:3px}
+.dv .skip{position:absolute;left:-999px;top:0;z-index:99;background:#fff;color:#000;padding:12px}.dv .skip:focus{left:0}
 /* buttons */
-.go{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:4px;font:600 16px/1.2 Inter,sans-serif;text-decoration:none;border:1px solid currentColor;cursor:pointer;background:none;color:inherit}
-.go.full{background:var(--gold);border-color:var(--gold);color:#1c1406}.day .go.full{background:var(--ink);border-color:var(--ink);color:var(--ivory)}.go:hover{filter:brightness(1.1)}
-.foot{border-top:1px solid var(--rule);padding:34px var(--pad) 46px;color:var(--dim);font-size:14.5px;display:grid;gap:8px}.foot b{color:var(--gold);font-weight:600}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:50px;font:600 15.5px/1.2 var(--dv-body);text-decoration:none;border:1px solid var(--dv-line2);cursor:pointer;background:rgba(255,253,248,.93);color:#533c18!important;transition:box-shadow .25s,transform .25s}
+.go.full{background:var(--dv-btn);border-color:var(--dv-bronze);color:#fff!important;position:relative;overflow:hidden}
+.go.full::after{content:"";position:absolute;inset:0 auto 0 -40%;width:32%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.55),transparent);transform:translateX(0);transition:transform .7s}.go.full:hover::after{transform:translateX(560%)}
+.go:hover{box-shadow:0 8px 24px rgba(128,82,14,.18);transform:translateY(-1px)}
+.foot{border-top:1px solid var(--rule);background:var(--dv-sand);padding:34px var(--pad) 46px;color:var(--ink2);font-size:14.5px;display:grid;gap:8px}.foot b{color:var(--gold);font-weight:600}
+/* sections arrive as you scroll; the browser runs this off the main thread, and older browsers simply show them */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 5% entry 60%}@keyframes rise{from{opacity:0;transform:translateY(46px)}}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

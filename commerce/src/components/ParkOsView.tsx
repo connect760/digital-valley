@@ -281,17 +281,17 @@ export function ParkOsView({
   return (
     <div className="space-y-6">
       {/* Header Lockup */}
-      <section className="rounded-2xl border border-[#00B7B3]/40 bg-[#0B1B3A] p-6">
+      <section className="rounded-2xl border border-[#A17127]/40 bg-[#FAF5EA] p-6">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#3EECE7]">
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#17635E]">
               Unified Platform Division · Shared Digital Commerce Square Identity
             </div>
-            <h1 className="mt-1.5 font-editorial text-2xl font-bold tracking-wide text-white sm:text-3xl">
+            <h1 className="mt-1.5 font-editorial text-2xl font-bold tracking-wide text-[#352B20] sm:text-3xl">
               GREAT PARK DIGITAL OS &amp; 25-Category Service Marketplace
             </h1>
-            <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#A7B9DC]">
-              Eight interconnected operating modules uniting visitor relaxation, Digital Valley Virtual Airspace, education academies, 14 creator &amp; workforce tracks, events, merchant-autonomous settlements, and KPI governance under active identity <strong className="font-mono text-[#D9B471]">{memberIdentityLabel}</strong>.
+            <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[#5C4D3A]">
+              Eight interconnected operating modules uniting visitor relaxation, Digital Valley Virtual Airspace, education academies, 14 creator &amp; workforce tracks, events, merchant-autonomous settlements, and KPI governance under active identity <strong className="font-mono text-[#765211]">{memberIdentityLabel}</strong>.
             </p>
           </div>
 
@@ -299,7 +299,7 @@ export function ParkOsView({
             <button
               type="button"
               onClick={() => onNavigate('great-park')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D9B471]/45 bg-[#060F22] px-3.5 py-2 text-xs font-medium text-[#F0D6A0] hover:bg-[#122650]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#C19644]/45 bg-[#FCFAF4] px-3.5 py-2 text-xs font-medium text-[#765211] hover:bg-[#F3E9D3]"
             >
               <Layers className="h-3.5 w-3.5" />
               <span>Park Architecture &amp; 100 Shops</span>
@@ -307,7 +307,7 @@ export function ParkOsView({
             <button
               type="button"
               onClick={() => onNavigate('corridor-3d')}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#00B7B3] px-3.5 py-2 text-xs font-semibold text-[#060F22] hover:bg-[#3EECE7]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#F1D18A] px-3.5 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#F1D18A]"
             >
               <Compass className="h-3.5 w-3.5" />
               <span>Open 3D World</span>
@@ -326,11 +326,11 @@ export function ParkOsView({
                 onClick={() => setActiveModule(mod.id)}
                 className={`rounded-xl border p-2.5 text-left transition-colors ${
                   active
-                    ? 'border-[#D9B471] bg-[#163164] text-white'
-                    : 'border-[#1D3566] bg-[#060F22] text-[#A7B9DC] hover:border-[#00B7B3]/50 hover:text-white'
+                    ? 'border-[#C19644] bg-[#F3E9D3] text-[#352B20]'
+                    : 'border-[#DDCDAA] bg-[#FCFAF4] text-[#5C4D3A] hover:border-[#A17127]/50 hover:text-[#352B20]'
                 }`}
               >
-                <div className="font-mono text-[10px] text-[#00B7B3]">{mod.number}</div>
+                <div className="font-mono text-[10px] text-[#17635E]">{mod.number}</div>
                 <div className="mt-0.5 text-xs font-semibold leading-tight">{mod.name}</div>
               </button>
             );
@@ -338,21 +338,21 @@ export function ParkOsView({
         </div>
 
         {/* Quick-Access Strip for Payments & Revenue OS (M7) and Analytics OS (M8) */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1D3566] bg-[#060F22] px-4 py-3 text-xs">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] px-4 py-3 text-xs">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8FA4CD]">
-              Active Identity: <strong className="text-[#D9B471]">{memberIdentityLabel}</strong>
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5C4D3A]">
+              Active Identity: <strong className="text-[#765211]">{memberIdentityLabel}</strong>
             </span>
             <button
               type="button"
               onClick={() => setActiveModule('payments-os')}
               className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[10.5px] transition-colors ${
                 activeModule === 'payments-os'
-                  ? 'border-[#D9B471] bg-[#122650] text-[#F0D6A0]'
-                  : 'border-[#1D3566] text-[#D5E1F5] hover:border-[#D9B471]/60'
+                  ? 'border-[#C19644] bg-[#F3E9D3] text-[#765211]'
+                  : 'border-[#DDCDAA] text-[#352B20] hover:border-[#C19644]/60'
               }`}
             >
-              <CreditCard className="h-3 w-3 text-[#D9B471]" />
+              <CreditCard className="h-3 w-3 text-[#765211]" />
               <span>M7 · Payments &amp; Revenue OS</span>
             </button>
             <button
@@ -360,15 +360,15 @@ export function ParkOsView({
               onClick={() => setActiveModule('analytics-os')}
               className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[10.5px] transition-colors ${
                 activeModule === 'analytics-os'
-                  ? 'border-[#3EECE7] bg-[#0B2340] text-[#3EECE7]'
-                  : 'border-[#1D3566] text-[#D5E1F5] hover:border-[#3EECE7]/60'
+                  ? 'border-[#A17127] bg-[#FAF5EA] text-[#17635E]'
+                  : 'border-[#DDCDAA] text-[#352B20] hover:border-[#A17127]/60'
               }`}
             >
-              <BarChart3 className="h-3 w-3 text-[#3EECE7]" />
+              <BarChart3 className="h-3 w-3 text-[#17635E]" />
               <span>M8 · Analytics OS</span>
             </button>
           </div>
-          <span className="font-mono text-[10px] text-[#5CE0A8]">Dual-Ledger Ready</span>
+          <span className="font-mono text-[10px] text-[#17635E]">Dual-Ledger Ready</span>
         </div>
       </section>
 
@@ -377,25 +377,25 @@ export function ParkOsView({
          ============================================================ */}
       {activeModule === 'marketplace-os' && (
         <div className="space-y-6">
-          <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 space-y-4">
+          <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 space-y-4">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#D9B471]">
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em] text-[#765211]">
                   <Store className="h-3.5 w-3.5" />
                   <span>Module 01 · Marketplace OS</span>
                 </div>
-                <h2 className="mt-1 font-editorial text-lg font-semibold text-white">
+                <h2 className="mt-1 font-editorial text-lg font-semibold text-[#352B20]">
                   25 Digital Service &amp; Experience Categories across 5 Pillars
                 </h2>
               </div>
               <div className="relative w-full sm:w-72">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8FA4CD]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#5C4D3A]" />
                 <input
                   type="text"
                   value={serviceSearch}
                   onChange={(e) => setServiceSearch(e.target.value)}
                   placeholder="Search 25 categories or listings..."
-                  className="w-full rounded-lg border border-[#1D3566] bg-[#060F22] py-2 pl-9 pr-3 text-xs text-white placeholder:text-[#6C82AE]"
+                  className="w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] py-2 pl-9 pr-3 text-xs text-[#352B20] placeholder:text-[#5C4D3A]"
                 />
               </div>
             </div>
@@ -408,8 +408,8 @@ export function ParkOsView({
                   onClick={() => setPillarFilter(pillar)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                     pillarFilter === pillar
-                      ? 'bg-[#D9B471] text-[#060F22]'
-                      : 'bg-[#060F22] text-[#A7B9DC] hover:text-white'
+                      ? 'bg-[#D9B471] text-[#352B20]'
+                      : 'bg-[#FCFAF4] text-[#5C4D3A] hover:text-[#352B20]'
                   }`}
                 >
                   {pillar}
@@ -422,23 +422,23 @@ export function ParkOsView({
               {filteredCategories.map((cat) => (
                 <div
                   key={cat.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#1D3566] bg-[#060F22] p-3.5 space-y-2"
+                  className="flex flex-col justify-between rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-3.5 space-y-2"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
-                      <span className="text-[#00B7B3]">#{String(cat.id).padStart(2, '0')}</span>
-                      <span className="text-[#D9B471]">{cat.accessTier}</span>
+                      <span className="text-[#17635E]">#{String(cat.id).padStart(2, '0')}</span>
+                      <span className="text-[#765211]">{cat.accessTier}</span>
                     </div>
-                    <div className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.06em] text-[#6C82AE] truncate">
+                    <div className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.06em] text-[#5C4D3A] truncate">
                       {cat.pillar}
                     </div>
-                    <h3 className="mt-1 text-xs font-semibold text-white">{cat.name}</h3>
-                    <p className="mt-1 text-[11px] leading-relaxed text-[#8FA4CD]">
+                    <h3 className="mt-1 text-xs font-semibold text-[#352B20]">{cat.name}</h3>
+                    <p className="mt-1 text-[11px] leading-relaxed text-[#5C4D3A]">
                       {cat.description}
                     </p>
                   </div>
-                  <div className="border-t border-[#1D3566] pt-2 space-y-2">
-                    <div className="text-[10px] text-[#A7B9DC] truncate">{cat.providerType}</div>
+                  <div className="border-t border-[#DDCDAA] pt-2 space-y-2">
+                    <div className="text-[10px] text-[#5C4D3A] truncate">{cat.providerType}</div>
                     <button
                       type="button"
                       onClick={() => {
@@ -451,7 +451,7 @@ export function ParkOsView({
                           setActiveModule('creator-os');
                         }
                       }}
-                      className="w-full rounded border border-[#1D3566] bg-[#0B1B3A] px-2 py-1 font-mono text-[10px] font-medium text-[#F0D6A0] transition-colors hover:border-[#D9B471]"
+                      className="w-full rounded border border-[#DDCDAA] bg-[#FAF5EA] px-2 py-1 font-mono text-[10px] font-medium text-[#765211] transition-colors hover:border-[#C19644]"
                     >
                       {cat.id % 3 === 1
                         ? 'View Pricing'
@@ -466,8 +466,8 @@ export function ParkOsView({
           </section>
 
           {/* Active Service Listings with Saved Itinerary Action */}
-          <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 space-y-4">
-            <h3 className="font-editorial text-base font-semibold text-white">
+          <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 space-y-4">
+            <h3 className="font-editorial text-base font-semibold text-[#352B20]">
               Featured Services &amp; Virtual Airspace Catalog ({filteredListings.length})
             </h3>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -476,35 +476,35 @@ export function ParkOsView({
                 return (
                   <article
                     key={srv.id}
-                    className="flex flex-col justify-between rounded-xl border border-[#1D3566] bg-[#060F22] p-4 space-y-3"
+                    className="flex flex-col justify-between rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-4 space-y-3"
                   >
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono">
-                        <span className="text-[#3EECE7]">{srv.categoryName}</span>
+                        <span className="text-[#17635E]">{srv.categoryName}</span>
                         <div className="flex items-center gap-2">
                           {srv.isVirtualAirspace && (
-                            <span className="rounded bg-[#00B7B3]/20 px-2 py-0.5 text-[#3EECE7]">
+                            <span className="rounded bg-[#F1D18A]/20 px-2 py-0.5 text-[#17635E]">
                               Digital Valley Virtual Airspace
                             </span>
                           )}
                           {srv.isFreeCore && (
-                            <span className="rounded bg-[#5CE0A8]/15 px-2 py-0.5 text-[#5CE0A8]">
+                            <span className="rounded bg-[#BFE3D6]/15 px-2 py-0.5 text-[#17635E]">
                               Free Core
                             </span>
                           )}
                         </div>
                       </div>
-                      <h4 className="mt-1.5 font-display text-sm font-semibold text-white">
+                      <h4 className="mt-1.5 font-display text-sm font-semibold text-[#352B20]">
                         {srv.title}
                       </h4>
-                      <p className="mt-1 text-xs text-[#A7B9DC]">{srv.summary}</p>
+                      <p className="mt-1 text-xs text-[#5C4D3A]">{srv.summary}</p>
                     </div>
-                    <div className="flex items-center justify-between gap-2 border-t border-[#1D3566] pt-3 text-xs">
+                    <div className="flex items-center justify-between gap-2 border-t border-[#DDCDAA] pt-3 text-xs">
                       <div>
-                        <span className="font-mono font-semibold text-[#D9B471]">
+                        <span className="font-mono font-semibold text-[#765211]">
                           {srv.priceLabel}
                         </span>
-                        <span className="ml-2 text-[11px] text-[#8FA4CD]">
+                        <span className="ml-2 text-[11px] text-[#5C4D3A]">
                           · {srv.durationOrFormat}
                         </span>
                       </div>
@@ -513,8 +513,8 @@ export function ParkOsView({
                         onClick={() => onToggleSaveService(srv.id)}
                         className={`rounded-lg px-3 py-1.5 text-[11px] font-semibold transition-colors ${
                           isSaved
-                            ? 'border border-[#5CE0A8]/50 bg-[#0B1B3A] text-[#5CE0A8]'
-                            : 'bg-[#D9B471] text-[#060F22] hover:bg-[#F0D6A0]'
+                            ? 'border border-[#A17127]/50 bg-[#FAF5EA] text-[#17635E]'
+                            : 'bg-[#D9B471] text-[#352B20] hover:bg-[#F0D6A0]'
                         }`}
                       >
                         {isSaved ? 'Saved in Itinerary ✓' : 'Add to Itinerary'}
@@ -532,21 +532,21 @@ export function ParkOsView({
           MODULE 2: BOOKING OS
          ============================================================ */}
       {activeModule === 'booking-os' && (
-        <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 space-y-5">
-          <div className="flex flex-col justify-between gap-3 border-b border-[#1D3566] pb-3 sm:flex-row sm:items-center">
+        <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 space-y-5">
+          <div className="flex flex-col justify-between gap-3 border-b border-[#DDCDAA] pb-3 sm:flex-row sm:items-center">
             <div>
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#D9B471]">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#765211]">
                 <Ticket className="h-3.5 w-3.5" />
                 <span>Module 02 · Booking OS</span>
               </div>
-              <h2 className="mt-1 font-editorial text-lg font-semibold text-white">
+              <h2 className="mt-1 font-editorial text-lg font-semibold text-[#352B20]">
                 Capacity-Managed Reservations &amp; Weather-Linked Advisories
               </h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('great-park')}
-              className="rounded-lg bg-[#D9B471] px-3.5 py-2 text-xs font-semibold text-[#060F22] hover:bg-[#F0D6A0]"
+              className="rounded-lg bg-[#D9B471] px-3.5 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#F0D6A0]"
             >
               Book Kestrelith / Virtual Airspace Slot →
             </button>
@@ -555,8 +555,8 @@ export function ParkOsView({
           <div
             className={`rounded-xl border p-4 text-xs ${
               skyWeatherAlertActive
-                ? 'border-[#FF8A7A]/50 bg-[#FF8A7A]/10 text-[#FFD4CE]'
-                : 'border-[#5CE0A8]/40 bg-[#060F22] text-[#D5E1F5]'
+                ? 'border-[#FF8A7A]/50 bg-[#FF8A7A]/10 text-[#352B20]'
+                : 'border-[#A17127]/40 bg-[#FCFAF4] text-[#352B20]'
             }`}
           >
             <strong>Live Meteorology Interlock:</strong>{' '}
@@ -567,15 +567,15 @@ export function ParkOsView({
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {skyBookings.map((b) => (
-              <div key={b.id} className="rounded-xl border border-[#1D3566] bg-[#060F22] p-4 space-y-1.5">
+              <div key={b.id} className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-4 space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-white">{b.attractionName}</span>
-                  <span className="font-mono text-[10px] text-[#5CE0A8]">{b.status}</span>
+                  <span className="font-semibold text-[#352B20]">{b.attractionName}</span>
+                  <span className="font-mono text-[10px] text-[#17635E]">{b.status}</span>
                 </div>
-                <div className="text-[11px] text-[#A7B9DC]">
-                  Visitor: <strong className="text-white">{b.guestName}</strong> · Party {b.partySize} · {b.slotLabel}
+                <div className="text-[11px] text-[#5C4D3A]">
+                  Visitor: <strong className="text-[#352B20]">{b.guestName}</strong> · Party {b.partySize} · {b.slotLabel}
                 </div>
-                <div className="font-mono text-[10px] text-[#3EECE7]">{b.environmentType}</div>
+                <div className="font-mono text-[10px] text-[#17635E]">{b.environmentType}</div>
               </div>
             ))}
           </div>
@@ -587,21 +587,21 @@ export function ParkOsView({
          ============================================================ */}
       {activeModule === 'experience-os' && (
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-          <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 xl:col-span-7 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#1D3566] pb-3">
+          <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 xl:col-span-7 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#DDCDAA] pb-3">
               <div>
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#00B7B3]">
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#17635E]">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Module 03 · Experience OS · AI Personal Park Guide</span>
                 </div>
-                <h2 className="mt-1 font-editorial text-lg font-semibold text-white">
+                <h2 className="mt-1 font-editorial text-lg font-semibold text-[#352B20]">
                   AI Park Concierge &amp; Virtual Airspace Orientation
                 </h2>
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#00B7B3]/35 bg-[#060F22] p-3.5 text-xs text-[#D5E1F5]">
-              <strong className="text-[#3EECE7]">Always-Free Botanical Core &amp; Aviation Clarity:</strong>{' '}
+            <div className="rounded-lg border border-[#A17127]/35 bg-[#FCFAF4] p-3.5 text-xs text-[#352B20]">
+              <strong className="text-[#17635E]">Always-Free Botanical Core &amp; Aviation Clarity:</strong>{' '}
               Outdoor gardens, waterfalls, and Faunora Sanctuary paths are permanently free. Digital Valley Virtual Airspace simulations are strictly separated from licensed real-world flight operations.
             </div>
 
@@ -610,17 +610,17 @@ export function ParkOsView({
                 rows={3}
                 value={guideQuestion}
                 onChange={(e) => setGuideQuestion(e.target.value)}
-                className="w-full rounded-xl border border-[#1D3566] bg-[#060F22] p-3 text-xs text-white"
+                className="w-full rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-3 text-xs text-[#352B20]"
                 placeholder="Ask about accessible trails, Auralith Falls, quiet meditation zones, or Virtual Airspace..."
               />
               <div className="flex items-center justify-between gap-3">
-                <span className="text-[11px] text-[#8FA4CD]">
+                <span className="text-[11px] text-[#5C4D3A]">
                   Respects active accessibility &amp; quietude preferences
                 </span>
                 <button
                   type="submit"
                   disabled={guideLoading}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#D9B471] px-4 py-2 text-xs font-semibold text-[#060F22] hover:bg-[#F0D6A0]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#D9B471] px-4 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#F0D6A0]"
                 >
                   {guideLoading ? (
                     <>
@@ -638,73 +638,73 @@ export function ParkOsView({
             </form>
 
             {guideReply && (
-              <div className="rounded-xl border border-[#D9B471]/40 bg-[#060F22] p-4 space-y-1.5">
-                <div className="flex items-center justify-between font-mono text-[10px] text-[#D9B471]">
+              <div className="rounded-xl border border-[#C19644]/40 bg-[#FCFAF4] p-4 space-y-1.5">
+                <div className="flex items-center justify-between font-mono text-[10px] text-[#765211]">
                   <span>AURELIA PARK GUIDE RESPONSE ({guideSourceLabel})</span>
                   <span>Child-Safe &amp; Verified</span>
                 </div>
-                <p className="text-xs leading-relaxed text-white">{guideReply}</p>
+                <p className="text-xs leading-relaxed text-[#352B20]">{guideReply}</p>
               </div>
             )}
           </section>
 
-          <aside className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 xl:col-span-5 space-y-4">
-            <div className="flex items-center gap-2 border-b border-[#1D3566] pb-3">
-              <Accessibility className="h-4 w-4 text-[#5CE0A8]" />
-              <h3 className="font-editorial text-base font-semibold text-white">
+          <aside className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 xl:col-span-5 space-y-4">
+            <div className="flex items-center gap-2 border-b border-[#DDCDAA] pb-3">
+              <Accessibility className="h-4 w-4 text-[#17635E]" />
+              <h3 className="font-editorial text-base font-semibold text-[#352B20]">
                 Accessibility &amp; Saved Visitor Itinerary ({savedServiceIds.length})
               </h3>
             </div>
 
             <div className="space-y-2.5 text-xs">
-              <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#1D3566] bg-[#060F22] p-3">
-                <span className="text-[#D5E1F5]">Step-Free Routes Only (≤5% Grade &amp; Lifts)</span>
+              <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3">
+                <span className="text-[#352B20]">Step-Free Routes Only (≤5% Grade &amp; Lifts)</span>
                 <input
                   type="checkbox"
                   checked={accessibilityStepFree}
                   onChange={(e) => setAccessibilityStepFree(e.target.checked)}
-                  className="h-4 w-4 accent-[#00B7B3]"
+                  className="h-4 w-4 accent-[#A17127]"
                 />
               </label>
-              <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#1D3566] bg-[#060F22] p-3">
-                <span className="text-[#D5E1F5]">Audio-Described Botanical &amp; Art Plaques</span>
+              <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3">
+                <span className="text-[#352B20]">Audio-Described Botanical &amp; Art Plaques</span>
                 <input
                   type="checkbox"
                   checked={accessibilityAudioDesc}
                   onChange={(e) => setAccessibilityAudioDesc(e.target.checked)}
-                  className="h-4 w-4 accent-[#00B7B3]"
+                  className="h-4 w-4 accent-[#A17127]"
                 />
               </label>
-              <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#1D3566] bg-[#060F22] p-3">
-                <span className="text-[#D5E1F5]">Sensory Quiet Mode (&lt;45 dBA Sanctuary)</span>
+              <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3">
+                <span className="text-[#352B20]">Sensory Quiet Mode (&lt;45 dBA Sanctuary)</span>
                 <input
                   type="checkbox"
                   checked={accessibilityQuietZone}
                   onChange={(e) => setAccessibilityQuietZone(e.target.checked)}
-                  className="h-4 w-4 accent-[#00B7B3]"
+                  className="h-4 w-4 accent-[#A17127]"
                 />
               </label>
             </div>
 
-            <div className="border-t border-[#1D3566] pt-3 space-y-2">
-              <div className="font-mono text-[10px] uppercase text-[#8FA4CD]">
+            <div className="border-t border-[#DDCDAA] pt-3 space-y-2">
+              <div className="font-mono text-[10px] uppercase text-[#5C4D3A]">
                 Your Saved Park Experiences
               </div>
               {savedServiceIds.length === 0 ? (
-                <p className="text-xs text-[#8FA4CD]">
+                <p className="text-xs text-[#5C4D3A]">
                   No items saved yet—add walks, virtual flights, or academy workshops from Marketplace OS.
                 </p>
               ) : (
                 DIGITAL_SERVICE_LISTINGS.filter((s) => savedSet.has(s.id)).map((s) => (
                   <div
                     key={s.id}
-                    className="flex items-center justify-between rounded-lg border border-[#1D3566] bg-[#060F22] px-3 py-2 text-xs"
+                    className="flex items-center justify-between rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs"
                   >
-                    <span className="font-medium text-white">{s.title}</span>
+                    <span className="font-medium text-[#352B20]">{s.title}</span>
                     <button
                       type="button"
                       onClick={() => onToggleSaveService(s.id)}
-                      className="text-[11px] text-[#FF8A7A] hover:underline"
+                      className="text-[11px] text-[#A8341C] hover:underline"
                     >
                       Remove
                     </button>
@@ -720,13 +720,13 @@ export function ParkOsView({
           MODULE 4: EDUCATION OS
          ============================================================ */}
       {activeModule === 'education-os' && (
-        <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 space-y-4">
-          <div className="border-b border-[#1D3566] pb-3">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#00B7B3]">
+        <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 space-y-4">
+          <div className="border-b border-[#DDCDAA] pb-3">
+            <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#17635E]">
               <GraduationCap className="h-3.5 w-3.5" />
               <span>Module 04 · Education OS</span>
             </div>
-            <h2 className="mt-1 font-editorial text-lg font-semibold text-white">
+            <h2 className="mt-1 font-editorial text-lg font-semibold text-[#352B20]">
               Botanical, Wildlife, Arts &amp; Aviation STEM Academies
             </h2>
           </div>
@@ -736,15 +736,15 @@ export function ParkOsView({
               (edu) => (
                 <article
                   key={edu.id}
-                  className="rounded-xl border border-[#1D3566] bg-[#060F22] p-4 space-y-2"
+                  className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-4 space-y-2"
                 >
                   <div className="flex items-center justify-between font-mono text-[10px]">
-                    <span className="text-[#D9B471]">ACADEMY TRACK #{edu.id}</span>
-                    <span className="text-[#3EECE7]">{edu.accessTier}</span>
+                    <span className="text-[#765211]">ACADEMY TRACK #{edu.id}</span>
+                    <span className="text-[#17635E]">{edu.accessTier}</span>
                   </div>
-                  <h3 className="font-display text-sm font-semibold text-white">{edu.name}</h3>
-                  <p className="text-xs leading-relaxed text-[#A7B9DC]">{edu.description}</p>
-                  <div className="border-t border-[#1D3566] pt-2 text-[11px] text-[#8FA4CD]">
+                  <h3 className="font-display text-sm font-semibold text-[#352B20]">{edu.name}</h3>
+                  <p className="text-xs leading-relaxed text-[#5C4D3A]">{edu.description}</p>
+                  <div className="border-t border-[#DDCDAA] pt-2 text-[11px] text-[#5C4D3A]">
                     Faculty: {edu.providerType}
                   </div>
                 </article>
@@ -760,35 +760,35 @@ export function ParkOsView({
       {activeModule === 'creator-os' && (
         <div className="space-y-6">
           {/* 25 -> 100 -> 500 -> 1,000 Planning Stages */}
-          <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 space-y-4">
-            <div className="flex flex-col justify-between gap-2 border-b border-[#1D3566] pb-3 sm:flex-row sm:items-end">
+          <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 space-y-4">
+            <div className="flex flex-col justify-between gap-2 border-b border-[#DDCDAA] pb-3 sm:flex-row sm:items-end">
               <div>
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#D9B471]">
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#765211]">
                   <Users className="h-3.5 w-3.5" />
                   <span>Module 05 · Creator OS &amp; Employment OS</span>
                 </div>
-                <h2 className="mt-1 font-editorial text-lg font-semibold text-white">
+                <h2 className="mt-1 font-editorial text-lg font-semibold text-[#352B20]">
                   Phased Workforce Planning Model (25 → 100 → 500 → 1,000 Contributors)
                 </h2>
               </div>
-              <span className="font-mono text-[10px] text-[#FF8A7A]">
+              <span className="font-mono text-[10px] text-[#A8341C]">
                 Planning assumptions only · Zero guaranteed income or employment promises
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {WORKFORCE_PLANNING_STAGES.map((st) => (
-                <div key={st.stage} className="rounded-xl border border-[#1D3566] bg-[#060F22] p-4 space-y-2">
-                  <div className="font-mono text-[10px] text-[#00B7B3]">{st.planningTimeline}</div>
-                  <div className="text-xs font-semibold text-white">{st.stage}</div>
-                  <div className="font-mono text-2xl font-bold tabular-nums text-[#D9B471]">
+                <div key={st.stage} className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-4 space-y-2">
+                  <div className="font-mono text-[10px] text-[#17635E]">{st.planningTimeline}</div>
+                  <div className="text-xs font-semibold text-[#352B20]">{st.stage}</div>
+                  <div className="font-mono text-2xl font-bold tabular-nums text-[#765211]">
                     {st.activePeople.toLocaleString('en-US')} people
                   </div>
-                  <div className="font-mono text-[11px] text-[#5CE0A8]">
+                  <div className="font-mono text-[11px] text-[#17635E]">
                     Est. Monthly Ecosystem Pool: {formatCurrency(st.monthlyPayrollOrPayoutEstimateUsd)}
                   </div>
-                  <p className="text-[11px] text-[#A7B9DC]">{st.primaryRoleMix}</p>
-                  <p className="border-t border-[#1D3566] pt-2 text-[10px] text-[#8FA4CD]">{st.caveat}</p>
+                  <p className="text-[11px] text-[#5C4D3A]">{st.primaryRoleMix}</p>
+                  <p className="border-t border-[#DDCDAA] pt-2 text-[10px] text-[#5C4D3A]">{st.caveat}</p>
                 </div>
               ))}
             </div>
@@ -796,8 +796,8 @@ export function ParkOsView({
 
           {/* 14 Employment Categories Explorer + Application Form */}
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-            <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 xl:col-span-7 space-y-4">
-              <h3 className="border-b border-[#1D3566] pb-3 font-editorial text-base font-semibold text-white">
+            <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 xl:col-span-7 space-y-4">
+              <h3 className="border-b border-[#DDCDAA] pb-3 font-editorial text-base font-semibold text-[#352B20]">
                 14 Employment &amp; Opportunity Categories
               </h3>
 
@@ -809,57 +809,57 @@ export function ParkOsView({
                     onClick={() => setSelectedEmpId(cat.id)}
                     className={`rounded-lg border px-2.5 py-1.5 text-left text-[11px] transition-colors ${
                       selectedEmpId === cat.id
-                        ? 'border-[#D9B471] bg-[#163164] text-[#F0D6A0]'
-                        : 'border-[#1D3566] bg-[#060F22] text-[#A7B9DC] hover:text-white'
+                        ? 'border-[#C19644] bg-[#F3E9D3] text-[#765211]'
+                        : 'border-[#DDCDAA] bg-[#FCFAF4] text-[#5C4D3A] hover:text-[#352B20]'
                     }`}
                   >
-                    <span className="font-mono text-[#00B7B3]">{cat.number}</span> · {cat.title}
+                    <span className="font-mono text-[#17635E]">{cat.number}</span> · {cat.title}
                   </button>
                 ))}
               </div>
 
-              <div className="rounded-xl border border-[#1D3566] bg-[#060F22] p-4 space-y-3 text-xs">
-                <div className="flex items-center justify-between gap-2 border-b border-[#1D3566] pb-2">
-                  <span className="font-editorial text-base font-bold text-white">
+              <div className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-4 space-y-3 text-xs">
+                <div className="flex items-center justify-between gap-2 border-b border-[#DDCDAA] pb-2">
+                  <span className="font-editorial text-base font-bold text-[#352B20]">
                     {selectedEmployment.number} · {selectedEmployment.title}
                   </span>
-                  <span className="font-mono text-[10px] text-[#D9B471]">
+                  <span className="font-mono text-[10px] text-[#765211]">
                     {selectedEmployment.workModel}
                   </span>
                 </div>
-                <p className="text-[#D5E1F5]">{selectedEmployment.rolePurpose}</p>
+                <p className="text-[#352B20]">{selectedEmployment.rolePurpose}</p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <div className="font-mono text-[10px] uppercase text-[#00B7B3]">Core Tasks</div>
-                    <ul className="mt-1 space-y-1 text-[11px] text-[#A7B9DC]">
+                    <div className="font-mono text-[10px] uppercase text-[#17635E]">Core Tasks</div>
+                    <ul className="mt-1 space-y-1 text-[11px] text-[#5C4D3A]">
                       {selectedEmployment.coreTasks.map((t) => (
                         <li key={t}>• {t}</li>
                       ))}
                     </ul>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] uppercase text-[#00B7B3]">Skills &amp; Qualifications</div>
-                    <p className="mt-1 text-[11px] text-[#A7B9DC]">
+                    <div className="font-mono text-[10px] uppercase text-[#17635E]">Skills &amp; Qualifications</div>
+                    <p className="mt-1 text-[11px] text-[#5C4D3A]">
                       {selectedEmployment.requiredSkills.join(', ')} — {selectedEmployment.entryQualifications}
                     </p>
                   </div>
                 </div>
-                <div className="grid grid-cols-1 gap-2 border-t border-[#1D3566] pt-3 text-[11px] sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 border-t border-[#DDCDAA] pt-3 text-[11px] sm:grid-cols-2">
                   <div>
-                    <strong className="text-[#D9B471]">Income Model:</strong>{' '}
-                    <span className="text-[#D5E1F5]">{selectedEmployment.incomeMechanism}</span>
+                    <strong className="text-[#765211]">Income Model:</strong>{' '}
+                    <span className="text-[#352B20]">{selectedEmployment.incomeMechanism}</span>
                   </div>
                   <div>
-                    <strong className="text-[#5CE0A8]">Pay Benchmark:</strong>{' '}
-                    <span className="text-[#D5E1F5]">{selectedEmployment.suggestedPayStructure}</span>
+                    <strong className="text-[#17635E]">Pay Benchmark:</strong>{' '}
+                    <span className="text-[#352B20]">{selectedEmployment.suggestedPayStructure}</span>
                   </div>
                   <div>
-                    <strong className="text-[#3EECE7]">Growth Path:</strong>{' '}
-                    <span className="text-[#A7B9DC]">{selectedEmployment.growthPath}</span>
+                    <strong className="text-[#17635E]">Growth Path:</strong>{' '}
+                    <span className="text-[#5C4D3A]">{selectedEmployment.growthPath}</span>
                   </div>
                   <div>
-                    <strong className="text-[#FF8A7A]">Safeguards:</strong>{' '}
-                    <span className="text-[#A7B9DC]">{selectedEmployment.complianceSafeguards}</span>
+                    <strong className="text-[#A8341C]">Safeguards:</strong>{' '}
+                    <span className="text-[#5C4D3A]">{selectedEmployment.complianceSafeguards}</span>
                   </div>
                 </div>
               </div>
@@ -869,9 +869,9 @@ export function ParkOsView({
             <aside className="space-y-4 xl:col-span-5">
               <form
                 onSubmit={handleJobSubmit}
-                className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 space-y-3"
+                className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 space-y-3"
               >
-                <h3 className="font-editorial text-sm font-semibold text-white">
+                <h3 className="font-editorial text-sm font-semibold text-[#352B20]">
                   Apply for: {selectedEmployment.title}
                 </h3>
                 <input
@@ -880,7 +880,7 @@ export function ParkOsView({
                   value={applicantName}
                   onChange={(e) => setApplicantName(e.target.value)}
                   placeholder="Full Name"
-                  className="w-full rounded-lg border border-[#1D3566] bg-[#060F22] px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20]"
                 />
                 <input
                   type="email"
@@ -888,18 +888,18 @@ export function ParkOsView({
                   value={applicantEmail}
                   onChange={(e) => setApplicantEmail(e.target.value)}
                   placeholder="Contact Email"
-                  className="w-full rounded-lg border border-[#1D3566] bg-[#060F22] px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20]"
                 />
                 <textarea
                   rows={2}
                   value={applicantNote}
                   onChange={(e) => setApplicantNote(e.target.value)}
                   placeholder="Credentials, certifications, or portfolio URL..."
-                  className="w-full rounded-lg border border-[#1D3566] bg-[#060F22] px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20]"
                 />
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-[#D9B471] px-4 py-2 text-xs font-semibold text-[#060F22] hover:bg-[#F0D6A0]"
+                  className="w-full rounded-lg bg-[#D9B471] px-4 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#F0D6A0]"
                 >
                   Submit Opportunity Application ({jobApplications.length} queued)
                 </button>
@@ -907,10 +907,10 @@ export function ParkOsView({
 
               <form
                 onSubmit={handleCreatorSubmit}
-                className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 space-y-3"
+                className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 space-y-3"
               >
-                <div className="flex items-center gap-2 font-editorial text-sm font-semibold text-white">
-                  <Palette className="h-4 w-4 text-[#00B7B3]" />
+                <div className="flex items-center gap-2 font-editorial text-sm font-semibold text-[#352B20]">
+                  <Palette className="h-4 w-4 text-[#17635E]" />
                   <span>Submit Original Creator Experience ({creatorSubmissions.length})</span>
                 </div>
                 <input
@@ -919,7 +919,7 @@ export function ParkOsView({
                   value={creatorName}
                   onChange={(e) => setCreatorName(e.target.value)}
                   placeholder="Creator or Studio Name"
-                  className="w-full rounded-lg border border-[#1D3566] bg-[#060F22] px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20]"
                 />
                 <input
                   type="text"
@@ -927,12 +927,12 @@ export function ParkOsView({
                   value={creatorTitle}
                   onChange={(e) => setCreatorTitle(e.target.value)}
                   placeholder="Original Sculpture, Course, or Digital Experience Title"
-                  className="w-full rounded-lg border border-[#1D3566] bg-[#060F22] px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20]"
                 />
                 <select
                   value={creatorCategory}
                   onChange={(e) => setCreatorCategory(e.target.value)}
-                  className="w-full rounded-lg border border-[#1D3566] bg-[#060F22] px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20]"
                 >
                   {DIGITAL_SERVICE_CATEGORIES_25.map((c) => (
                     <option key={c.id} value={c.name}>
@@ -940,12 +940,12 @@ export function ParkOsView({
                     </option>
                   ))}
                 </select>
-                <label className="flex cursor-pointer items-start gap-2 text-[11px] text-[#A7B9DC]">
+                <label className="flex cursor-pointer items-start gap-2 text-[11px] text-[#5C4D3A]">
                   <input
                     type="checkbox"
                     checked={creatorIpConfirmed}
                     onChange={(e) => setCreatorIpConfirmed(e.target.checked)}
-                    className="mt-0.5 accent-[#00B7B3]"
+                    className="mt-0.5 accent-[#A17127]"
                   />
                   <span>
                     I attest this work is 100% original and uses zero unauthorized third-party brand marks, park names, or copyrighted landmarks.
@@ -954,7 +954,7 @@ export function ParkOsView({
                 <button
                   type="submit"
                   disabled={!creatorIpConfirmed}
-                  className="w-full rounded-lg bg-[#00B7B3] px-4 py-2 text-xs font-semibold text-[#060F22] hover:bg-[#3EECE7] disabled:opacity-45"
+                  className="w-full rounded-lg bg-[#F1D18A] px-4 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#F1D18A] disabled:opacity-45"
                 >
                   Submit to Creator OS Review
                 </button>
@@ -970,13 +970,13 @@ export function ParkOsView({
       {activeModule === 'events-os' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-            <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 xl:col-span-8 space-y-4">
-              <div className="border-b border-[#1D3566] pb-3">
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#D9B471]">
+            <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 xl:col-span-8 space-y-4">
+              <div className="border-b border-[#DDCDAA] pb-3">
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#765211]">
                   <Calendar className="h-3.5 w-3.5" />
                   <span>Module 06 · Events OS · Annual Programme Calendar</span>
                 </div>
-                <h2 className="mt-1 font-editorial text-lg font-semibold text-white">
+                <h2 className="mt-1 font-editorial text-lg font-semibold text-[#352B20]">
                   Daily, Weekly, Monthly, Seasonal &amp; International Programming
                 </h2>
               </div>
@@ -985,27 +985,27 @@ export function ParkOsView({
                 {ANNUAL_PROGRAMME_CALENDAR.map((ev) => (
                   <div
                     key={ev.id}
-                    className="rounded-xl border border-[#1D3566] bg-[#060F22] p-3.5"
+                    className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-3.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="font-mono font-semibold text-[#D9B471]">
+                      <span className="font-mono font-semibold text-[#765211]">
                         {ev.cadence} · {ev.window}
                       </span>
-                      <span className="font-mono text-[10px] text-[#5CE0A8]">{ev.accessModel}</span>
+                      <span className="font-mono text-[10px] text-[#17635E]">{ev.accessModel}</span>
                     </div>
-                    <div className="mt-1 font-display text-sm font-semibold text-white">{ev.title}</div>
-                    <div className="mt-0.5 text-[11px] text-[#00B7B3]">
+                    <div className="mt-1 font-display text-sm font-semibold text-[#352B20]">{ev.title}</div>
+                    <div className="mt-0.5 text-[11px] text-[#17635E]">
                       {ev.division} · {ev.zoneOrVenue}
                     </div>
-                    <p className="mt-1 text-xs text-[#A7B9DC]">{ev.description}</p>
+                    <p className="mt-1 text-xs text-[#5C4D3A]">{ev.description}</p>
                   </div>
                 ))}
               </div>
             </section>
 
             {/* Independent Event Organizer Submission */}
-            <aside className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 xl:col-span-4 space-y-4">
-              <h3 className="border-b border-[#1D3566] pb-3 font-editorial text-base font-semibold text-white">
+            <aside className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 xl:col-span-4 space-y-4">
+              <h3 className="border-b border-[#DDCDAA] pb-3 font-editorial text-base font-semibold text-[#352B20]">
                 Independent Organizer Event Submission ({eventSubmissions.length})
               </h3>
               <form onSubmit={handleEventSubmit} className="space-y-3">
@@ -1015,7 +1015,7 @@ export function ParkOsView({
                   value={organizerName}
                   onChange={(e) => setOrganizerName(e.target.value)}
                   placeholder="Organizer / Cultural Collective Name"
-                  className="w-full rounded-lg border border-[#1D3566] bg-[#060F22] px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20]"
                 />
                 <input
                   type="text"
@@ -1023,12 +1023,12 @@ export function ParkOsView({
                   value={eventTitle}
                   onChange={(e) => setEventTitle(e.target.value)}
                   placeholder="Proposed Event or Festival Title"
-                  className="w-full rounded-lg border border-[#1D3566] bg-[#060F22] px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20]"
                 />
                 <select
                   value={eventDivision}
                   onChange={(e) => setEventDivision(e.target.value)}
-                  className="w-full rounded-lg border border-[#1D3566] bg-[#060F22] px-3 py-2 text-xs text-white"
+                  className="w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-xs text-[#352B20]"
                 >
                   {ENTERTAINMENT_DIVISIONS_12.map((d) => (
                     <option key={d.id} value={d.name}>
@@ -1040,7 +1040,7 @@ export function ParkOsView({
                   <select
                     value={eventCadence}
                     onChange={(e) => setEventCadence(e.target.value)}
-                    className="rounded-lg border border-[#1D3566] bg-[#060F22] px-2.5 py-2 text-xs text-white"
+                    className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-2.5 py-2 text-xs text-[#352B20]"
                   >
                     <option value="Weekly">Weekly</option>
                     <option value="Monthly">Monthly</option>
@@ -1050,7 +1050,7 @@ export function ParkOsView({
                   <select
                     value={eventAccess}
                     onChange={(e) => setEventAccess(e.target.value as ParkEventSubmission['accessType'])}
-                    className="rounded-lg border border-[#1D3566] bg-[#060F22] px-2.5 py-2 text-xs text-white"
+                    className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-2.5 py-2 text-xs text-[#352B20]"
                   >
                     <option value="Free Community">Free Community</option>
                     <option value="Ticketed">Ticketed</option>
@@ -1059,18 +1059,18 @@ export function ParkOsView({
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#D9B471] px-4 py-2 text-xs font-semibold text-[#060F22] hover:bg-[#F0D6A0]"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#D9B471] px-4 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#F0D6A0]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Submit Event Proposal</span>
                 </button>
               </form>
 
-              <div className="space-y-1.5 border-t border-[#1D3566] pt-3">
+              <div className="space-y-1.5 border-t border-[#DDCDAA] pt-3">
                 {eventSubmissions.map((sub) => (
-                  <div key={sub.id} className="rounded-lg border border-[#1D3566] bg-[#060F22] px-3 py-2 text-[11px]">
-                    <div className="font-semibold text-white">{sub.eventTitle}</div>
-                    <div className="text-[#8FA4CD]">
+                  <div key={sub.id} className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 text-[11px]">
+                    <div className="font-semibold text-[#352B20]">{sub.eventTitle}</div>
+                    <div className="text-[#5C4D3A]">
                       {sub.organizerName} · {sub.preferredCadence} · {sub.accessType}
                     </div>
                   </div>
@@ -1080,24 +1080,24 @@ export function ParkOsView({
           </div>
 
           {/* 12 Entertainment Divisions */}
-          <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 space-y-4">
-            <h3 className="font-editorial text-base font-semibold text-white">
+          <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 space-y-4">
+            <h3 className="font-editorial text-base font-semibold text-[#352B20]">
               12 Park Entertainment Divisions (Free + Premium Commercial Architecture)
             </h3>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
               {ENTERTAINMENT_DIVISIONS_12.map((div) => (
                 <article
                   key={div.id}
-                  className="rounded-xl border border-[#1D3566] bg-[#060F22] p-4 space-y-2 text-xs"
+                  className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-4 space-y-2 text-xs"
                 >
-                  <div className="font-mono text-[11px] font-semibold text-[#D9B471]">
+                  <div className="font-mono text-[11px] font-semibold text-[#765211]">
                     {div.number} · {div.name}
                   </div>
-                  <p className="text-[#D5E1F5]">{div.purpose}</p>
-                  <div className="space-y-1 border-t border-[#1D3566] pt-2 text-[11px]">
-                    <div><strong className="text-[#5CE0A8]">Free:</strong> <span className="text-[#A7B9DC]">{div.freeExperiences}</span></div>
-                    <div><strong className="text-[#3EECE7]">Paid:</strong> <span className="text-[#A7B9DC]">{div.paidExperiences}</span></div>
-                    <div><strong className="text-[#FF8A7A]">Safety:</strong> <span className="text-[#8FA4CD]">{div.safetyModeration}</span></div>
+                  <p className="text-[#352B20]">{div.purpose}</p>
+                  <div className="space-y-1 border-t border-[#DDCDAA] pt-2 text-[11px]">
+                    <div><strong className="text-[#17635E]">Free:</strong> <span className="text-[#5C4D3A]">{div.freeExperiences}</span></div>
+                    <div><strong className="text-[#17635E]">Paid:</strong> <span className="text-[#5C4D3A]">{div.paidExperiences}</span></div>
+                    <div><strong className="text-[#A8341C]">Safety:</strong> <span className="text-[#5C4D3A]">{div.safetyModeration}</span></div>
                   </div>
                 </article>
               ))}
@@ -1111,53 +1111,53 @@ export function ParkOsView({
          ============================================================ */}
       {activeModule === 'payments-os' && (
         <div className="space-y-6">
-          <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 space-y-4">
-            <div className="border-b border-[#1D3566] pb-3">
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#D9B471]">
+          <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 space-y-4">
+            <div className="border-b border-[#DDCDAA] pb-3">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#765211]">
                 <CreditCard className="h-3.5 w-3.5" />
                 <span>Module 07 · Payments and Revenue OS</span>
               </div>
-              <h2 className="mt-1 font-editorial text-lg font-semibold text-white">
+              <h2 className="mt-1 font-editorial text-lg font-semibold text-[#352B20]">
                 Financial Scenarios (Conservative / Base / Ambitious) &amp; Merchant Checkout Control
               </h2>
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {PARK_FINANCIAL_SCENARIOS.map((sc) => (
-                <div key={sc.scenario} className="rounded-xl border border-[#1D3566] bg-[#060F22] p-4 space-y-2.5">
+                <div key={sc.scenario} className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-4 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-editorial text-base font-bold text-[#F0D6A0]">
+                    <span className="font-editorial text-base font-bold text-[#765211]">
                       {sc.scenario}
                     </span>
-                    <span className="font-mono text-xs text-[#5CE0A8]">
+                    <span className="font-mono text-xs text-[#17635E]">
                       {sc.projectedNetOperatingMarginPct}% Margin
                     </span>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div>
-                      <div className="text-[10px] text-[#8FA4CD]">Annual Platform GMV</div>
-                      <div className="font-mono font-semibold text-white">
+                      <div className="text-[10px] text-[#5C4D3A]">Annual Platform GMV</div>
+                      <div className="font-mono font-semibold text-[#352B20]">
                         {formatCurrency(sc.annualGrossPlatformVolumeUsd)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#8FA4CD]">Operator Net Rev</div>
-                      <div className="font-mono font-semibold text-[#D9B471]">
+                      <div className="text-[10px] text-[#5C4D3A]">Operator Net Rev</div>
+                      <div className="font-mono font-semibold text-[#765211]">
                         {formatCurrency(sc.annualOperatorNetRevenueUsd)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#8FA4CD]">Monthly Visitors</div>
-                      <div className="font-mono text-[#A7B9DC]">
+                      <div className="text-[10px] text-[#5C4D3A]">Monthly Visitors</div>
+                      <div className="font-mono text-[#5C4D3A]">
                         {sc.monthlyVisitors.toLocaleString('en-US')}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[10px] text-[#8FA4CD]">Village Occupancy</div>
-                      <div className="font-mono text-[#3EECE7]">{sc.villageOccupancyPct}%</div>
+                      <div className="text-[10px] text-[#5C4D3A]">Village Occupancy</div>
+                      <div className="font-mono text-[#17635E]">{sc.villageOccupancyPct}%</div>
                     </div>
                   </div>
-                  <p className="border-t border-[#1D3566] pt-2 text-[11px] text-[#8FA4CD]">
+                  <p className="border-t border-[#DDCDAA] pt-2 text-[11px] text-[#5C4D3A]">
                     {sc.assumptionsNote}
                   </p>
                 </div>
@@ -1165,19 +1165,19 @@ export function ParkOsView({
             </div>
           </section>
 
-          <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 space-y-4">
-            <h3 className="font-editorial text-base font-semibold text-white">
+          <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 space-y-4">
+            <h3 className="font-editorial text-base font-semibold text-[#352B20]">
               12 Park Commercial Revenue Streams &amp; Risk Safeguards
             </h3>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
               {COMMERCIAL_REVENUE_STREAMS_12.map((rev) => (
-                <div key={rev.id} className="rounded-xl border border-[#1D3566] bg-[#060F22] p-3.5 text-xs space-y-1.5">
-                  <div className="font-mono text-[10px] text-[#00B7B3]">
+                <div key={rev.id} className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-3.5 text-xs space-y-1.5">
+                  <div className="font-mono text-[10px] text-[#17635E]">
                     STREAM {rev.number} · {rev.payer}
                   </div>
-                  <div className="font-semibold text-white">{rev.name}</div>
-                  <div className="text-[11px] text-[#D9B471]">{rev.pricingMechanism}</div>
-                  <div className="text-[11px] text-[#8FA4CD]">{rev.riskAndSafeguard}</div>
+                  <div className="font-semibold text-[#352B20]">{rev.name}</div>
+                  <div className="text-[11px] text-[#765211]">{rev.pricingMechanism}</div>
+                  <div className="text-[11px] text-[#5C4D3A]">{rev.riskAndSafeguard}</div>
                 </div>
               ))}
             </div>
@@ -1191,40 +1191,40 @@ export function ParkOsView({
       {activeModule === 'analytics-os' && (
         <div className="space-y-6">
           {/* 16 Standardized KPI Definitions */}
-          <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 space-y-4">
-            <div className="border-b border-[#1D3566] pb-3">
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#00B7B3]">
+          <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 space-y-4">
+            <div className="border-b border-[#DDCDAA] pb-3">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#17635E]">
                 <BarChart3 className="h-3.5 w-3.5" />
                 <span>Module 08 · Analytics OS · 16 Standardized KPI Definitions</span>
               </div>
-              <h2 className="mt-1 font-editorial text-lg font-semibold text-white">
+              <h2 className="mt-1 font-editorial text-lg font-semibold text-[#352B20]">
                 Operational, Commercial, Workforce &amp; Safety Measurement Formulas
               </h2>
             </div>
 
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
               {ANALYTICS_KPI_16.map((kpi) => (
-                <div key={kpi.code} className="rounded-xl border border-[#1D3566] bg-[#060F22] p-3.5 space-y-1">
+                <div key={kpi.code} className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-3.5 space-y-1">
                   <div className="flex items-center justify-between font-mono text-[10px]">
-                    <span className="text-[#D9B471]">{kpi.code}</span>
-                    <span className="text-[#3EECE7]">{kpi.pillar}</span>
+                    <span className="text-[#765211]">{kpi.code}</span>
+                    <span className="text-[#17635E]">{kpi.pillar}</span>
                   </div>
-                  <div className="text-xs font-semibold text-white">{kpi.name}</div>
-                  <div className="text-[11px] text-[#8FA4CD]">{kpi.formula}</div>
+                  <div className="text-xs font-semibold text-[#352B20]">{kpi.name}</div>
+                  <div className="text-[11px] text-[#5C4D3A]">{kpi.formula}</div>
                 </div>
               ))}
             </div>
           </section>
 
           {/* Comparative International Botanical Research (Published Facts vs Estimates) */}
-          <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 space-y-4">
-            <div className="flex flex-col justify-between gap-2 border-b border-[#1D3566] pb-3 sm:flex-row sm:items-end">
+          <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 space-y-4">
+            <div className="flex flex-col justify-between gap-2 border-b border-[#DDCDAA] pb-3 sm:flex-row sm:items-end">
               <div>
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#D9B471]">
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase text-[#765211]">
                   <BookOpen className="h-3.5 w-3.5" />
                   <span>External Institutional Benchmark Studies (Citations &amp; Fiscal Dates)</span>
                 </div>
-                <h3 className="mt-1 font-editorial text-base font-semibold text-white">
+                <h3 className="mt-1 font-editorial text-base font-semibold text-[#352B20]">
                   Comparative Global Park Research (Inspiration Only — Zero Layout/Brand Copying)
                 </h3>
               </div>
@@ -1233,7 +1233,7 @@ export function ParkOsView({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#1D3566] font-mono text-[10px] uppercase text-[#8FA4CD]">
+                  <tr className="border-b border-[#DDCDAA] font-mono text-[10px] uppercase text-[#5C4D3A]">
                     <th className="py-2 pr-3">Institution (External Reference)</th>
                     <th className="py-2 px-2">Operating Structure</th>
                     <th className="py-2 px-2">Published Historical Fact</th>
@@ -1241,19 +1241,19 @@ export function ParkOsView({
                     <th className="py-2 pl-2">Adaptation for Aurelia Sanctuary Park</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#13254B]">
+                <tbody className="divide-y divide-[#DDCDAA]">
                   {COMPARATIVE_PARK_BENCHMARKS.map((bm) => (
                     <tr key={bm.institution}>
                       <td className="py-3 pr-3">
-                        <div className="font-semibold text-white">{bm.institution}</div>
-                        <div className="text-[10px] text-[#00B7B3]">
+                        <div className="font-semibold text-[#352B20]">{bm.institution}</div>
+                        <div className="text-[10px] text-[#17635E]">
                           {bm.country} · {bm.benchmarkCategory}
                         </div>
                       </td>
-                      <td className="py-3 px-2 text-[11px] text-[#A7B9DC]">{bm.operatingStructure}</td>
-                      <td className="py-3 px-2 text-[11px] text-[#D5E1F5]">{bm.publishedFactAndFigure}</td>
-                      <td className="py-3 px-2 font-mono text-[10px] text-[#D9B471]">{bm.sourceAndFiscalDate}</td>
-                      <td className="py-3 pl-2 text-[11px] text-[#5CE0A8]">{bm.adaptationLessonForDcs}</td>
+                      <td className="py-3 px-2 text-[11px] text-[#5C4D3A]">{bm.operatingStructure}</td>
+                      <td className="py-3 px-2 text-[11px] text-[#352B20]">{bm.publishedFactAndFigure}</td>
+                      <td className="py-3 px-2 font-mono text-[10px] text-[#765211]">{bm.sourceAndFiscalDate}</td>
+                      <td className="py-3 pl-2 text-[11px] text-[#17635E]">{bm.adaptationLessonForDcs}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1263,41 +1263,41 @@ export function ParkOsView({
 
           {/* Governance Charter + Browser-Native Technical MVP Stack */}
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-            <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 xl:col-span-6 space-y-3">
-              <div className="flex items-center gap-2 border-b border-[#1D3566] pb-3">
-                <ShieldCheck className="h-4 w-4 text-[#5CE0A8]" />
-                <h3 className="font-editorial text-base font-semibold text-white">
+            <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 xl:col-span-6 space-y-3">
+              <div className="flex items-center gap-2 border-b border-[#DDCDAA] pb-3">
+                <ShieldCheck className="h-4 w-4 text-[#17635E]" />
+                <h3 className="font-editorial text-base font-semibold text-[#352B20]">
                   Governance, Child Safety &amp; Zero-Dark-Pattern Charter
                 </h3>
               </div>
               <div className="space-y-2.5">
                 {GOVERNANCE_SAFETY_CHARTER.map((g) => (
-                  <div key={g.pillar} className="rounded-lg border border-[#1D3566] bg-[#060F22] p-3">
-                    <div className="text-xs font-semibold text-[#F0D6A0]">{g.pillar}</div>
-                    <p className="mt-1 text-[11px] text-[#A7B9DC]">{g.rule}</p>
+                  <div key={g.pillar} className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3">
+                    <div className="text-xs font-semibold text-[#765211]">{g.pillar}</div>
+                    <p className="mt-1 text-[11px] text-[#5C4D3A]">{g.rule}</p>
                   </div>
                 ))}
               </div>
             </section>
 
-            <section className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-5 xl:col-span-6 space-y-3">
-              <div className="flex items-center gap-2 border-b border-[#1D3566] pb-3">
-                <Lock className="h-4 w-4 text-[#00B7B3]" />
-                <h3 className="font-editorial text-base font-semibold text-white">
+            <section className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-5 xl:col-span-6 space-y-3">
+              <div className="flex items-center gap-2 border-b border-[#DDCDAA] pb-3">
+                <Lock className="h-4 w-4 text-[#17635E]" />
+                <h3 className="font-editorial text-base font-semibold text-[#352B20]">
                   Practical MVP Technical Blueprint (No Heavy VR Hardware Required)
                 </h3>
               </div>
-              <div className="text-xs text-[#3EECE7] font-mono">
+              <div className="text-xs text-[#17635E] font-mono">
                 {TECHNICAL_MVP_BLUEPRINT.stackSummary}
               </div>
               <div className="space-y-2.5">
                 {TECHNICAL_MVP_BLUEPRINT.layers.map((l) => (
-                  <div key={l.layer} className="rounded-lg border border-[#1D3566] bg-[#060F22] p-3">
+                  <div key={l.layer} className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] p-3">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-white">{l.layer}</span>
-                      <span className="font-mono text-[10px] text-[#D9B471]">{l.tech}</span>
+                      <span className="font-semibold text-[#352B20]">{l.layer}</span>
+                      <span className="font-mono text-[10px] text-[#765211]">{l.tech}</span>
                     </div>
-                    <p className="mt-1 text-[11px] text-[#A7B9DC]">{l.note}</p>
+                    <p className="mt-1 text-[11px] text-[#5C4D3A]">{l.note}</p>
                   </div>
                 ))}
               </div>

@@ -149,10 +149,10 @@ export function DashboardShell({
           >
             <DcsEmblem className="h-9 w-9 shrink-0" />
             <div>
-              <div className="font-editorial text-[14px] font-semibold leading-none tracking-[0.06em] text-white">
-                DIGITAL <span className="text-[#D9B471]">SQUARE</span>
+              <div className="font-editorial text-[14px] font-semibold leading-none tracking-[0.06em] text-[#352B20]">
+                DIGITAL <span className="text-[#765211]">SQUARE</span>
               </div>
-              <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#00B7B3]">
+              <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#17635E]">
                 Of Planet America · DCS
               </div>
             </div>
@@ -160,7 +160,7 @@ export function DashboardShell({
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
-            className="rounded-md p-1 text-[#A7B9DC] hover:bg-[#0B1B3A] hover:text-white lg:hidden"
+            className="rounded-md p-1 text-[#5C4D3A] hover:bg-[#FAF5EA] hover:text-[#352B20] lg:hidden"
             aria-label="Close navigation"
           >
             <X className="h-4 w-4" />
@@ -168,8 +168,8 @@ export function DashboardShell({
         </div>
 
         <a
-          href="/planets/?planet=america"
-          className="block rounded-lg border border-[#1D3566] px-3 py-2 text-xs font-medium text-[#A7B9DC] transition-colors hover:border-[#D9B471]/60 hover:text-white"
+          href="/planet/america"
+          className="block rounded-lg border border-[#DDCDAA] px-3 py-2 text-xs font-medium text-[#5C4D3A] transition-colors hover:border-[#C19644]/60 hover:text-[#352B20]"
         >
           ← Back to Planet America
         </a>
@@ -177,11 +177,11 @@ export function DashboardShell({
         {/* Grouped Rail Navigation */}
         <nav
           aria-label="Primary dashboard navigation"
-          className="space-y-3 rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-2"
+          className="space-y-3 rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-2"
         >
           {NAV_GROUPS.map((group) => (
             <div key={group.heading}>
-              <div className="px-2 pb-1 pt-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#6C82AE]">
+              <div className="px-2 pb-1 pt-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#5C4D3A]">
                 {group.heading}
               </div>
               <ul className="space-y-0.5">
@@ -195,27 +195,27 @@ export function DashboardShell({
                         onClick={() => handleNavClick(item.id)}
                         className={`flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-[11.5px] font-medium transition-colors ${
                           isActive
-                            ? 'border border-[#D9B471]/45 bg-[#122650] text-white'
-                            : 'border border-transparent text-[#A7B9DC] hover:bg-[#08152F] hover:text-white'
+                            ? 'border border-[#C19644]/45 bg-[#F3E9D3] text-[#352B20]'
+                            : 'border border-transparent text-[#5C4D3A] hover:bg-[#FAF5EA] hover:text-[#352B20]'
                         }`}
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           <Icon
                             className={`h-3.5 w-3.5 shrink-0 ${
-                              isActive ? 'text-[#D9B471]' : 'text-[#6C82AE]'
+                              isActive ? 'text-[#765211]' : 'text-[#5C4D3A]'
                             }`}
                           />
                           <span className="truncate">{item.label}</span>
                         </span>
                         <span className="ml-1.5 flex shrink-0 items-center gap-1.5">
                           {item.id === 'applications' && pendingApplicationsCount > 0 && (
-                            <span className="font-mono text-[10px] font-semibold tabular-nums text-[#D9B471]">
+                            <span className="font-mono text-[10px] font-semibold tabular-nums text-[#765211]">
                               {pendingApplicationsCount}
                             </span>
                           )}
                           <span
                             className={`font-mono text-[9.5px] tabular-nums ${
-                              isActive ? 'text-[#3EECE7]' : 'text-[#5A709E]'
+                              isActive ? 'text-[#17635E]' : 'text-[#7A6A54]'
                             }`}
                           >
                             {item.num}
@@ -231,32 +231,32 @@ export function DashboardShell({
         </nav>
 
         {/* Compact Portfolio Summary Block (no wrapping) */}
-        <div className="rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-3.5">
-          <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#D9B471]">
+        <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-3.5">
+          <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#765211]">
             Commerce Square &amp; Park
           </div>
           <div className="mt-2.5 space-y-2">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[11px] text-[#A7B9DC]">Inventory</span>
-              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-white">
+              <span className="text-[11px] text-[#5C4D3A]">Inventory</span>
+              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#352B20]">
                 {formatSqFt(totalSqFt)}
               </span>
             </div>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[11px] text-[#A7B9DC]">Open Pool</span>
-              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#D9B471]">
+              <span className="text-[11px] text-[#5C4D3A]">Open Pool</span>
+              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#765211]">
                 {formatSqFt(offeredSqFt)}
               </span>
             </div>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[11px] text-[#A7B9DC]">Park</span>
-              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#3EECE7]">
+              <span className="text-[11px] text-[#5C4D3A]">Park</span>
+              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#17635E]">
                 4,000,000 sf
               </span>
             </div>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[11px] text-[#A7B9DC]">Active SIOs</span>
-              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#5CE0A8]">
+              <span className="text-[11px] text-[#5C4D3A]">Active SIOs</span>
+              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#17635E]">
                 {activeSioCount} active
               </span>
             </div>
@@ -265,9 +265,9 @@ export function DashboardShell({
       </div>
 
       {/* Bottom Ownership Notice */}
-      <div className="mt-4 rounded-xl border border-[#1D3566] bg-[#0B1B3A] p-3 text-[10.5px] leading-relaxed text-[#8FA4CD]">
-        <p className="text-[#D5E1F5]">
-          <strong className="text-[#D9B471]">Global Institute of People LLC</strong> · USA
+      <div className="mt-4 rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-3 text-[10.5px] leading-relaxed text-[#5C4D3A]">
+        <p className="text-[#352B20]">
+          <strong className="text-[#765211]">Global Institute of People LLC</strong> · USA
         </p>
         <p className="mt-1 text-[10px]">
           100% original virtual destination · Human-approved contracts only.
@@ -277,9 +277,9 @@ export function DashboardShell({
   );
 
   return (
-    <div className="flex min-h-screen bg-[#050C1B] text-white">
+    <div className="flex min-h-screen bg-[#FCFAF4] text-[#352B20]">
       {/* Desktop Fixed Sidebar */}
-      <aside className="hidden w-68 shrink-0 border-r border-[#1D3566] bg-[#050C1B] lg:block">
+      <aside className="hidden w-68 shrink-0 border-r border-[#DDCDAA] bg-[#FCFAF4] lg:block">
         <div className="sticky top-0 h-screen overflow-y-auto">{sidebarContent}</div>
       </aside>
 
@@ -287,10 +287,10 @@ export function DashboardShell({
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#352B20]/60"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative z-10 w-68 max-w-[85vw] border-r border-[#1D3566] bg-[#050C1B] overflow-y-auto">
+          <aside className="relative z-10 w-68 max-w-[85vw] border-r border-[#DDCDAA] bg-[#FCFAF4] overflow-y-auto">
             {sidebarContent}
           </aside>
         </div>
@@ -299,29 +299,29 @@ export function DashboardShell({
       {/* Main Workspace */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Context Header */}
-        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#1D3566] bg-[#050C1B]/95 px-4 backdrop-blur-sm sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#DDCDAA] bg-[#FCFAF4]/95 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="rounded-lg border border-[#1D3566] bg-[#0B1B3A] p-2 text-[#A7B9DC] hover:border-[#D9B471]/55 hover:text-white lg:hidden"
+              className="rounded-lg border border-[#DDCDAA] bg-[#FAF5EA] p-2 text-[#5C4D3A] hover:border-[#C19644]/55 hover:text-[#352B20] lg:hidden"
               aria-label="Open navigation menu"
             >
               <Menu className="h-4 w-4" />
             </button>
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-xs text-[#8FA4CD]">
-                <span className="hidden text-[#D9B471] sm:inline">Digital Valley</span>
-                <span className="hidden text-[#29447A] sm:inline">/</span>
-                <span className="truncate font-medium text-white">
+              <div className="flex items-center gap-2 text-xs text-[#5C4D3A]">
+                <span className="hidden text-[#765211] sm:inline">Digital Valley</span>
+                <span className="hidden text-[#7A6A54] sm:inline">/</span>
+                <span className="truncate font-medium text-[#352B20]">
                   {VIEW_TITLES[activeView]}
                 </span>
               </div>
-              <div className="mt-0.5 flex items-center gap-2 text-[11px] text-[#8FA4CD]">
-                <span className="font-mono tabular-nums whitespace-nowrap text-[#D9B471]">
+              <div className="mt-0.5 flex items-center gap-2 text-[11px] text-[#5C4D3A]">
+                <span className="font-mono tabular-nums whitespace-nowrap text-[#765211]">
                   {formatSqFt(totalSqFt)} Square
                 </span>
-                <span className="hidden text-[#29447A] sm:inline">·</span>
+                <span className="hidden text-[#7A6A54] sm:inline">·</span>
                 <span className="hidden truncate sm:inline">
                   26 Districts · 70 Towers (non-additive) · 4M sf Park
                 </span>
@@ -334,7 +334,7 @@ export function DashboardShell({
               <button
                 type="button"
                 onClick={() => onOpenDistrictTour('C')}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#3EECE7]/55 bg-[#072133] px-3 py-2 text-xs font-semibold text-[#3EECE7] transition-colors hover:bg-[#3EECE7] hover:text-[#050C1B]"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#A17127]/55 bg-[#FAF5EA] px-3 py-2 text-xs font-semibold text-[#17635E] transition-colors hover:bg-[#F1D18A] hover:text-[#352B20]"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Step Inside A&ndash;Z</span>
@@ -343,27 +343,27 @@ export function DashboardShell({
 
             {/* Organization / Role Switcher when signed in */}
             {session ? (
-              <div className="hidden items-center gap-1.5 rounded-lg border border-[#1D3566] bg-[#0B1B3A] px-2 py-1 xl:flex">
+              <div className="hidden items-center gap-1.5 rounded-lg border border-[#DDCDAA] bg-[#FAF5EA] px-2 py-1 xl:flex">
                 <select
                   aria-label="Switch preview role"
                   value={session.role}
                   onChange={(e) => onSwitchRole(e.target.value as UserRole)}
-                  className="bg-transparent font-mono text-[10px] text-[#D5E1F5] focus:outline-none"
+                  className="bg-transparent font-mono text-[10px] text-[#352B20] focus:outline-none"
                 >
-                  <option className="bg-[#08152F]" value="brand_principal">
+                  <option className="bg-[#FAF5EA]" value="brand_principal">
                     Brand Principal · {session.seatCode}
                   </option>
-                  <option className="bg-[#08152F]" value="d2_reviewer">
+                  <option className="bg-[#FAF5EA]" value="d2_reviewer">
                     D-2 Reviewer · Desk 07
                   </option>
-                  <option className="bg-[#08152F]" value="super_admin">
+                  <option className="bg-[#FAF5EA]" value="super_admin">
                     Super Admin · Root-01
                   </option>
                 </select>
                 <button
                   type="button"
                   onClick={onSignOut}
-                  className="rounded p-1 text-[#8FA4CD] hover:text-white"
+                  className="rounded p-1 text-[#5C4D3A] hover:text-[#352B20]"
                   title="Sign out"
                   aria-label="Sign out"
                 >
@@ -374,7 +374,7 @@ export function DashboardShell({
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#D9B471]/45 bg-[#0B1B3A] px-3 py-2 text-xs font-medium text-[#F0D6A0] hover:bg-[#D9B471]/10"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#C19644]/45 bg-[#FAF5EA] px-3 py-2 text-xs font-medium text-[#765211] hover:bg-[#D9B471]/10"
               >
                 <KeyRound className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Sign In</span>
@@ -384,7 +384,7 @@ export function DashboardShell({
             <button
               type="button"
               onClick={onResetDemo}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1D3566] bg-[#0B1B3A] px-2.5 py-2 text-xs font-medium text-[#A7B9DC] transition-colors hover:border-[#00B7B3]/60 hover:text-white"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#DDCDAA] bg-[#FAF5EA] px-2.5 py-2 text-xs font-medium text-[#5C4D3A] transition-colors hover:border-[#A17127]/60 hover:text-[#352B20]"
               title="Restore initial Digital Commerce Square & Great Park masterplan state"
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -394,7 +394,7 @@ export function DashboardShell({
             <button
               type="button"
               onClick={onOpenOfferDrawer}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#D9B471] px-3.5 py-2 text-xs font-semibold text-[#050C1B] transition-colors hover:bg-[#F0D6A0]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#D9B471] px-3.5 py-2 text-xs font-semibold text-[#352B20] transition-colors hover:bg-[#F0D6A0]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Offer Space</span>
@@ -408,7 +408,7 @@ export function DashboardShell({
         </main>
 
         {/* Grounded Footer (deduplicated — White Paper & Legal live in left rail) */}
-        <footer className="border-t border-[#1D3566] px-4 py-4 text-[11px] text-[#8FA4CD] sm:px-6 lg:px-8">
+        <footer className="border-t border-[#DDCDAA] px-4 py-4 text-[11px] text-[#5C4D3A] sm:px-6 lg:px-8">
           <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-2 sm:flex-row sm:items-center">
             <span>
               Global Institute of People LLC, USA · Digital Valley Ecosystem — Digital Commerce Square of Planet America

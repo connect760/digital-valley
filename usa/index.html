@@ -3,23 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111d">
+  <meta name="theme-color" content="#fffefa">
   <meta name="description" content="Digital Valley USA — a living cultural discovery experience by Global Institute of People.">
   <title>Digital Valley USA | ACAI-X</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/lib/theme.css">
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
   <script src="src/embed.js"></script>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Digital Valley home">
-      <span class="brand-mark">DV</span><span><b>DIGITAL VALLEY</b><small>UNITED STATES · GIP</small></span>
-    </a>
-    <nav><a class="active" href="#atlas">3D Atlas</a><a href="#explore">Explore</a><a href="#mission">Our mission</a><a href="#method">ACAI-X</a></nav>
-    <div class="top-right"><span class="live-dot"></span><span>FOUNDATION EDITION</span><button id="aboutBtn" class="icon-btn" aria-label="About this experience">i</button></div>
-  </header>
+  <header class="dvbar"><a class="logo" href="/"><img src="/img/dv-s.webp" alt="" width="62" height="37"><span><b>Digital Valley</b><small>United States atlas</small></span></a>
+<nav aria-label="Main"><a href="/academy">Academy</a><a href="/sciencelab">Science Lab</a><a href="/digitalbricksplatform/">Digital Bricks Studio</a><a href="/atlas">Planets</a><a href="/planet/america" aria-current=page>Planet America</a></nav>
+<a class="join" href="/members.html">Join free</a><button class="menu" type="button" data-dv-menu>Menu</button></header>
 
+  <nav class="subnav" aria-label="On this page"><a href="#atlas">3D atlas</a><a href="#explore">Explore</a><a href="#mission">Our mission</a><a href="#method">ACAI-X</a><button id="aboutBtn" type="button">About this atlas</button></nav>
   <main>
     <section class="hero">
       <div class="hero-copy">
@@ -29,9 +27,9 @@
         <div class="hero-actions"><a class="primary-btn" href="#atlas">Begin exploring <span aria-hidden="true">↗</span></a><a class="text-btn" href="#mission">Discover the vision <span>↓</span></a></div>
         <div class="hero-meta"><div><b>50</b><span>STATES TO DISCOVER</span></div><i></i><div><b>01</b><span>SHARED DIGITAL ATLAS</span></div><i></i><div><b>∞</b><span>STORIES TO EXPLORE</span></div></div>
       </div>
-      <div class="hero-visual" aria-label="Abstract glowing digital globe">
+      <div class="hero-visual" aria-label="Planet America">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="globe"><div class="globe-grid"></div><div class="continent continent-one"></div><div class="continent continent-two"></div><div class="globe-glow"></div></div>
+        <img class="planet" src="/img/planet-america.webp" alt="" width="900" height="900">
         <div class="orbit-node node-one"><span>01</span><b>HERITAGE</b></div>
         <div class="orbit-node node-two"><span>02</span><b>INNOVATION</b></div>
         <div class="orbit-node node-three"><span>03</span><b>COMMUNITY</b></div>
@@ -108,5 +106,6 @@
   <dialog id="storyDialog" class="story-dialog"><button class="dialog-close" id="closeDialog" aria-label="Close">×</button><div id="dialogContent"></div></dialog>
   <dialog id="aboutDialog" class="story-dialog"><button class="dialog-close" id="closeAbout" aria-label="Close">×</button><div class="dialog-kicker">DIGITAL VALLEY USA / FOUNDATION EDITION</div><h2>A cultural atlas in progress.</h2><p>This is an early visual product prototype from Global Institute of People. The included stories are sample records for demonstrating the interface and ACAI-X ranking logic. They are not a complete or independently audited national collection.</p><p>Before public launch, GIP must attach authoritative sources, verify asset rights, document community permissions where relevant and complete editorial review.</p><div class="dialog-foot">ACAI-X v0.3 · CLIENT-SIDE DEMONSTRATION · STORY PIN LOCATIONS ARE APPROXIMATE</div></dialog>
   <script type="module" src="src/app.js"></script>
+<script src="/lib/site.js" defer></script>
 </body>
 </html>

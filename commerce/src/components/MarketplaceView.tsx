@@ -99,38 +99,38 @@ export function MarketplaceView({
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5C451]">
+          <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#765211]">
             10,000,000 Sq. Ft. Masterplan · Districts A–Z &amp; 70 Towers
           </div>
-          <h1 className="mt-1 font-editorial text-2xl font-bold tracking-wide text-[#F4F6FB]">
+          <h1 className="mt-1 font-editorial text-2xl font-bold tracking-wide text-[#352B20]">
             Luxury, Investment Banking &amp; Exchange Marketplace
           </h1>
-          <p className="mt-1 text-xs text-[#94A3C4]">
+          <p className="mt-1 text-xs text-[#5C4D3A]">
             Browse multi-level luxury flagships, private wealth suites, and global currency exchange podiums offered across Districts A–Z.
           </p>
         </div>
 
         <div className="text-right text-xs">
-          <div className="font-mono text-lg font-semibold tabular-nums text-[#F5C451]">
+          <div className="font-mono text-lg font-semibold tabular-nums text-[#765211]">
             {formatSqFt(totalDisplayedSqFt)}
           </div>
-          <div className="text-[11px] text-[#6C7C9E]">
+          <div className="text-[11px] text-[#7A6A54]">
             {marketplaceSpaces.length} Digital Commerce Square allocations matching filters
           </div>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="rounded-xl border border-[#1E2B4D] bg-[#0A1124] p-4">
+      <div className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] p-4">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <div className="relative md:col-span-5">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6C7C9E]" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7A6A54]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search District A–Z, street span, banking or luxury house..."
-              className="w-full rounded-lg border border-[#1E2B4D] bg-[#050914] py-2 pl-9 pr-3 text-xs text-[#F4F6FB] placeholder:text-[#6C7C9E] focus:border-[#F5C451] focus:outline-none"
+              className="w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] py-2 pl-9 pr-3 text-xs text-[#352B20] placeholder:text-[#7A6A54] focus:border-[#C19644] focus:outline-none"
             />
           </div>
 
@@ -138,7 +138,7 @@ export function MarketplaceView({
             <select
               value={zoneFilter}
               onChange={(e) => setZoneFilter(e.target.value as 'All' | RetailZone)}
-              className="w-full rounded-lg border border-[#1E2B4D] bg-[#050914] px-3 py-2 text-xs text-[#F4F6FB] focus:border-[#F5C451] focus:outline-none"
+              className="w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 text-xs text-[#352B20] focus:border-[#C19644] focus:outline-none"
             >
               <option value="All">All Corridor Segments</option>
               {RETAIL_ZONES.map((z) => (
@@ -153,7 +153,7 @@ export function MarketplaceView({
             <select
               value={sizeBracket}
               onChange={(e) => setSizeBracket(e.target.value as SizeBracket)}
-              className="w-full rounded-lg border border-[#1E2B4D] bg-[#050914] px-3 py-2 text-xs text-[#F4F6FB] focus:border-[#F5C451] focus:outline-none"
+              className="w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 text-xs text-[#352B20] focus:border-[#C19644] focus:outline-none"
             >
               <option value="all">Any Size</option>
               <option value="under200">Under 200k sq. ft.</option>
@@ -162,12 +162,12 @@ export function MarketplaceView({
             </select>
           </div>
 
-          <label className="flex items-center justify-start md:justify-end gap-2 text-xs text-[#94A3C4] md:col-span-2 cursor-pointer">
+          <label className="flex items-center justify-start md:justify-end gap-2 text-xs text-[#5C4D3A] md:col-span-2 cursor-pointer">
             <input
               type="checkbox"
               checked={includeReserved}
               onChange={(e) => setIncludeReserved(e.target.checked)}
-              className="h-3.5 w-3.5 accent-[#F5C451]"
+              className="h-3.5 w-3.5 accent-[#A17127]"
             />
             <span>Show Holds</span>
           </label>
@@ -176,11 +176,11 @@ export function MarketplaceView({
 
       {/* Marketplace Cards */}
       {marketplaceSpaces.length === 0 ? (
-        <div className="rounded-xl border border-[#1E2B4D] bg-[#0A1124] px-6 py-14 text-center">
-          <p className="font-editorial text-base font-semibold text-[#F4F6FB]">
+        <div className="rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] px-6 py-14 text-center">
+          <p className="font-editorial text-base font-semibold text-[#352B20]">
             No offered District lots match these filters
           </p>
-          <p className="mt-1 text-xs text-[#94A3C4]">
+          <p className="mt-1 text-xs text-[#5C4D3A]">
             Widen your size bracket or segment filter to inspect available luxury flagships, investment banks, and exchange podiums.
           </p>
           <button
@@ -191,7 +191,7 @@ export function MarketplaceView({
               setSizeBracket('all');
               setIncludeReserved(true);
             }}
-            className="mt-4 rounded-lg border border-[#304372] bg-[#0E1730] px-4 py-2 text-xs font-medium text-[#F4F6FB] hover:border-[#F5C451]/60"
+            className="mt-4 rounded-lg border border-[#DDCDAA] bg-[#FAF5EA] px-4 py-2 text-xs font-medium text-[#352B20] hover:border-[#C19644]/60"
           >
             Reset Marketplace Filters
           </button>
@@ -203,10 +203,10 @@ export function MarketplaceView({
             return (
               <article
                 key={unit.id}
-                className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#1E2B4D] bg-[#0A1124] transition-colors hover:border-[#F5C451]/45"
+                className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#DDCDAA] bg-[#FCFAF4] transition-colors hover:border-[#C19644]/45"
               >
                 <div>
-                  <div className="relative h-44 overflow-hidden border-b border-[#1E2B4D]">
+                  <div className="relative h-44 overflow-hidden border-b border-[#DDCDAA]">
                     <DistrictVisualCard
                       variant={inferVisualVariant(unit.imageUrl, unit.retailCategory)}
                       code={unit.unitCode}
@@ -218,60 +218,60 @@ export function MarketplaceView({
                         <button
                           type="button"
                           onClick={() => onEnterDistrict(unit.districtLetter)}
-                          className="rounded-md border border-[#D9B471]/60 bg-[#050C1B]/88 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#F0D6A0] backdrop-blur-xs transition-colors hover:bg-[#D9B471] hover:text-[#050C1B]"
+                          className="rounded-md border border-[#C19644]/60 bg-[#FCFAF4]/95 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#765211] transition-colors hover:bg-[#D9B471] hover:text-[#352B20]"
                         >
                           Step Inside →
                         </button>
                       )}
                     </div>
-                    <div className="absolute right-3 top-3 rounded-md bg-[#060F22]/85 px-2 py-1 backdrop-blur-xs">
+                    <div className="absolute right-3 top-3 rounded-md bg-[#FCFAF4]/95 px-2 py-1">
                       <SpaceStatusLabel status={unit.status} />
                     </div>
                   </div>
 
                   <div className="p-5">
-                    <h2 className="font-display text-base font-semibold text-[#F4F6FB]">
+                    <h2 className="font-display text-base font-semibold text-[#352B20]">
                       {unit.title}
                     </h2>
-                    <p className="mt-1 text-xs text-[#94A3C4]">
+                    <p className="mt-1 text-xs text-[#5C4D3A]">
                       {unit.blockCorridor} · {unit.retailCategory}
                     </p>
 
-                    <div className="mt-4 grid grid-cols-3 gap-3 border-y border-[#1E2B4D] py-3 text-xs">
+                    <div className="mt-4 grid grid-cols-3 gap-3 border-y border-[#DDCDAA] py-3 text-xs">
                       <div>
-                        <div className="text-[10px] text-[#6C7C9E]">Floor Area</div>
-                        <div className="mt-0.5 font-mono font-semibold tabular-nums text-[#F4F6FB]">
+                        <div className="text-[10px] text-[#7A6A54]">Floor Area</div>
+                        <div className="mt-0.5 font-mono font-semibold tabular-nums text-[#352B20]">
                           {unit.sqFt.toLocaleString('en-US')} sf
                         </div>
                       </div>
                       <div>
-                        <div className="text-[10px] text-[#6C7C9E]">Frontage</div>
-                        <div className="mt-0.5 font-mono tabular-nums text-[#94A3C4]">
+                        <div className="text-[10px] text-[#7A6A54]">Frontage</div>
+                        <div className="mt-0.5 font-mono tabular-nums text-[#5C4D3A]">
                           {unit.frontageFt} ft
                         </div>
                       </div>
                       <div>
-                        <div className="text-[10px] text-[#6C7C9E]">Annual Rate</div>
-                        <div className="mt-0.5 font-mono tabular-nums text-[#94A3C4]">
+                        <div className="text-[10px] text-[#7A6A54]">Annual Rate</div>
+                        <div className="mt-0.5 font-mono tabular-nums text-[#5C4D3A]">
                           ${unit.askingRatePerSqFtYr}/sf
                         </div>
                       </div>
                     </div>
 
-                    <p className="mt-3 text-[11px] leading-relaxed text-[#6C7C9E]">
+                    <p className="mt-3 text-[11px] leading-relaxed text-[#7A6A54]">
                       {unit.brandTarget ? `Target: ${unit.brandTarget} brands · ` : ''}
                       {unit.amenities.join(' · ')}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 border-t border-[#1E2B4D] bg-[#050914] px-5 py-3.5">
+                <div className="flex items-center justify-between gap-3 border-t border-[#DDCDAA] bg-[#FFFEFA] px-5 py-3.5">
                   <div>
-                    <div className="font-mono text-sm font-semibold tabular-nums text-[#F4F6FB]">
+                    <div className="font-mono text-sm font-semibold tabular-nums text-[#352B20]">
                       {formatCurrency(monthly)}
-                      <span className="text-[11px] font-normal text-[#6C7C9E]">/mo</span>
+                      <span className="text-[11px] font-normal text-[#7A6A54]">/mo</span>
                     </div>
-                    <div className="text-[10px] text-[#6C7C9E]">
+                    <div className="text-[10px] text-[#7A6A54]">
                       Host: {unit.memberHost} · Min {unit.minTermMonths} mo
                     </div>
                   </div>
@@ -279,7 +279,7 @@ export function MarketplaceView({
                   <button
                     type="button"
                     onClick={() => openUnitModal(unit)}
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#F5C451] px-3.5 py-2 text-xs font-semibold text-[#050914] transition-colors hover:bg-[#FFD875]"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#F5C451] px-3.5 py-2 text-xs font-semibold text-[#352B20] transition-colors hover:bg-[#FFD875]"
                   >
                     <span>Request Allocation</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -293,22 +293,22 @@ export function MarketplaceView({
 
       {/* Rental Application Modal */}
       {selectedUnit && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#352B20]/60 p-4">
           <form
             onSubmit={handleApplicationSubmit}
             role="dialog"
             aria-modal="true"
             aria-labelledby="request-rental-title"
-            className="w-full max-w-xl rounded-2xl border border-[#F5C451]/40 bg-[#0A1124] shadow-2xl"
+            className="w-full max-w-xl rounded-2xl border border-[#C19644]/40 bg-[#FCFAF4] shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#1E2B4D] px-6 py-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#DDCDAA] px-6 py-4">
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#F5C451]">
+                <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#765211]">
                   Lease Inquiry · District {selectedUnit.districtLetter} ({selectedUnit.unitCode})
                 </div>
                 <h2
                   id="request-rental-title"
-                  className="mt-1 font-editorial text-lg font-semibold text-[#F4F6FB]"
+                  className="mt-1 font-editorial text-lg font-semibold text-[#352B20]"
                 >
                   {selectedUnit.title}
                 </h2>
@@ -316,7 +316,7 @@ export function MarketplaceView({
               <button
                 type="button"
                 onClick={() => setSelectedUnit(null)}
-                className="rounded-lg p-1.5 text-[#94A3C4] hover:bg-[#0E1730] hover:text-white"
+                className="rounded-lg p-1.5 text-[#5C4D3A] hover:bg-[#FAF5EA] hover:text-[#352B20]"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -324,18 +324,18 @@ export function MarketplaceView({
             </div>
 
             <div className="max-h-[70vh] space-y-4 overflow-y-auto p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1E2B4D] bg-[#050914] px-4 py-3 text-xs">
-                <span className="text-[#94A3C4]">
-                  Available: <strong className="font-mono text-[#F4F6FB]">{formatSqFt(selectedUnit.sqFt)}</strong> · ${selectedUnit.askingRatePerSqFtYr}/sq.ft./yr
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDCDAA] bg-[#FFFEFA] px-4 py-3 text-xs">
+                <span className="text-[#5C4D3A]">
+                  Available: <strong className="font-mono text-[#352B20]">{formatSqFt(selectedUnit.sqFt)}</strong> · ${selectedUnit.askingRatePerSqFtYr}/sq.ft./yr
                 </span>
-                <span className="font-mono font-semibold text-[#F5C451]">
+                <span className="font-mono font-semibold text-[#765211]">
                   Est. {formatCurrency(getMonthlyRent(requestedSqFt || selectedUnit.sqFt, selectedUnit.askingRatePerSqFtYr))}/mo
                 </span>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3C4]">
+                  <label className="block text-xs font-medium text-[#5C4D3A]">
                     Member Contact Name
                   </label>
                   <input
@@ -344,11 +344,11 @@ export function MarketplaceView({
                     placeholder="e.g. Jordan Mercer"
                     value={applicantName}
                     onChange={(e) => setApplicantName(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#304372] bg-[#050914] px-3 py-2 text-xs text-[#F4F6FB] focus:border-[#F5C451] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 text-xs text-[#352B20] focus:border-[#C19644] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3C4]">
+                  <label className="block text-xs font-medium text-[#5C4D3A]">
                     Institution, Brand or Exchange House
                   </label>
                   <input
@@ -357,11 +357,11 @@ export function MarketplaceView({
                     placeholder="e.g. Sterling Meridian Capital / Maison Mercer"
                     value={applicantBrand}
                     onChange={(e) => setApplicantBrand(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#304372] bg-[#050914] px-3 py-2 text-xs text-[#F4F6FB] focus:border-[#F5C451] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 text-xs text-[#352B20] focus:border-[#C19644] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3C4]">
+                  <label className="block text-xs font-medium text-[#5C4D3A]">
                     Planet America State District
                   </label>
                   <input
@@ -369,11 +369,11 @@ export function MarketplaceView({
                     required
                     value={applicantDistrict}
                     onChange={(e) => setApplicantDistrict(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#304372] bg-[#050914] px-3 py-2 text-xs text-[#F4F6FB] focus:border-[#F5C451] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 text-xs text-[#352B20] focus:border-[#C19644] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3C4]">
+                  <label className="block text-xs font-medium text-[#5C4D3A]">
                     Requested Sq. Ft. (10,000 – {selectedUnit.sqFt.toLocaleString('en-US')})
                   </label>
                   <input
@@ -384,11 +384,11 @@ export function MarketplaceView({
                     required
                     value={requestedSqFt}
                     onChange={(e) => setRequestedSqFt(Number(e.target.value))}
-                    className="mt-1.5 w-full rounded-lg border border-[#304372] bg-[#050914] px-3 py-2 font-mono text-xs tabular-nums text-[#F4F6FB] focus:border-[#F5C451] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 font-mono text-xs tabular-nums text-[#352B20] focus:border-[#C19644] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3C4]">
+                  <label className="block text-xs font-medium text-[#5C4D3A]">
                     Lease Term (Min {selectedUnit.minTermMonths} mo)
                   </label>
                   <input
@@ -398,11 +398,11 @@ export function MarketplaceView({
                     required
                     value={termMonths}
                     onChange={(e) => setTermMonths(Number(e.target.value))}
-                    className="mt-1.5 w-full rounded-lg border border-[#304372] bg-[#050914] px-3 py-2 font-mono text-xs tabular-nums text-[#F4F6FB] focus:border-[#F5C451] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 font-mono text-xs tabular-nums text-[#352B20] focus:border-[#C19644] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#94A3C4]">
+                  <label className="block text-xs font-medium text-[#5C4D3A]">
                     Proposed Luxury, Banking or Exchange Use
                   </label>
                   <input
@@ -410,30 +410,30 @@ export function MarketplaceView({
                     required
                     value={proposedUse}
                     onChange={(e) => setProposedUse(e.target.value)}
-                    className="mt-1.5 w-full rounded-lg border border-[#304372] bg-[#050914] px-3 py-2 text-xs text-[#F4F6FB] focus:border-[#F5C451] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 text-xs text-[#352B20] focus:border-[#C19644] focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 rounded-lg border border-[#1E2B4D] bg-[#050914] p-3 text-[11px] text-[#94A3C4]">
-                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#5CE0A8]" />
+              <div className="flex items-start gap-2.5 rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] p-3 text-[11px] text-[#5C4D3A]">
+                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#17635E]" />
                 <span>
                   {selectedUnit.sioMandateNote} Submitting this request routes to the member host for approval—no automatic lease commitment is executed without sign-off.
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 border-t border-[#1E2B4D] px-6 py-4">
+            <div className="flex items-center justify-end gap-2.5 border-t border-[#DDCDAA] px-6 py-4">
               <button
                 type="button"
                 onClick={() => setSelectedUnit(null)}
-                className="rounded-lg border border-[#304372] bg-[#050914] px-4 py-2 text-xs font-medium text-[#94A3C4] hover:text-white"
+                className="rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-4 py-2 text-xs font-medium text-[#5C4D3A] hover:text-[#352B20]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#F5C451] px-4 py-2 text-xs font-semibold text-[#050914] hover:bg-[#FFD875]"
+                className="rounded-lg bg-[#F5C451] px-4 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#FFD875]"
               >
                 Submit Allocation Application
               </button>

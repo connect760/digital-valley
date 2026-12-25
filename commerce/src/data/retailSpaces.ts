@@ -18,15 +18,15 @@ export const ZONE_SHORT_LABELS: Record<RetailZone, string> = {
 
 export const ZONE_IMAGE_MAP: Record<RetailZone, string> = {
   'South Entrance Sector · Districts A–C & N–P (Sectors 01–03)':
-    '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
   'Exchange & Innovation Row · Districts D–F & Q–S (Sectors 04–06)':
-    '/src/assets/images/commerce_square_exchange_hall_1797321124515.jpg',
+    '/src/assets/images/commerce_square_exchange_hall_1797321124515.webp',
   'Sovereign Central Concourse · Districts G–I & T–V (Sectors 07–09)':
-    '/src/assets/images/commerce_square_dining_dome_1797321125393.jpg',
+    '/src/assets/images/commerce_square_dining_dome_1797321125393.webp',
   'Couture & Exhibition Row · Districts J–K & W–X (Sectors 10–11)':
-    '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
   'North Lagoon Sector · Districts L–M & Y–Z (Sectors 12–13)':
-    '/src/assets/images/commerce_square_dining_dome_1797321125393.jpg',
+    '/src/assets/images/commerce_square_dining_dome_1797321125393.webp',
 };
 
 /**
@@ -62,7 +62,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['Digital Commerce Square Promenade', '88 Brand Space Capacity', 'Private Couture & Runway Concourse'],
     brandTarget: 88,
     sioMandateNote: 'District A (384,616 sq. ft. · 88 brand spaces) · Global Luxury Fashion & Couture District anchoring the Digital Commerce Square West wing.',
-    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
     updatedAt: '2026-12-14',
   },
   {
@@ -86,7 +86,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['40 Brand Space Capacity', 'Longevity & Wellness Pavilions', 'Orbital Fountain Lagoon View'],
     brandTarget: 40,
     sioMandateNote: 'District N (384,616 sq. ft. · 40 brand spaces) · Health, Wellness & Personal Care District anchoring the Digital Commerce Square East wing.',
-    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
     updatedAt: '2026-12-14',
   },
 
@@ -112,7 +112,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['70 Brand Space Capacity', 'Encrypted Collector Vaults', 'Private Horology Viewing Salons'],
     brandTarget: 70,
     sioMandateNote: 'District B (384,615 sq. ft. · 70 brand spaces) · International Jewellery, Diamonds & Watches District.',
-    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
     updatedAt: '2026-12-14',
   },
   {
@@ -136,7 +136,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['28 Brand Space Capacity', 'Expedition Simulation Atrium', 'Waterfront Terrace Galleries'],
     brandTarget: 28,
     sioMandateNote: 'District O (384,615 sq. ft. · 28 brand spaces) · Outdoor, Adventure & Camping District.',
-    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.jpg',
+    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.webp',
     updatedAt: '2026-12-14',
   },
 
@@ -162,7 +162,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['55 Brand Space Capacity', 'Athletic Performance Labs', 'Sky-Bridge Exhibition Terrace'],
     brandTarget: 55,
     sioMandateNote: 'District C (384,616 sq. ft. · 55 brand spaces) · Global Sports & Fitness District.',
-    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
     updatedAt: '2026-12-14',
   },
   {
@@ -186,7 +186,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['45 Brand Space Capacity', 'Limited Release Collector Vaults', 'Interactive Drop Pavilion'],
     brandTarget: 45,
     sioMandateNote: 'District P (384,616 sq. ft. · 45 brand spaces) · Global Footwear & Sneakers District.',
-    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
     updatedAt: '2026-12-13',
   },
 
@@ -212,7 +212,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['55 Brand Space Capacity', 'Bespoke Skincare Suites', 'Virtual Mirror Discovery Labs'],
     brandTarget: 55,
     sioMandateNote: 'District D (384,615 sq. ft. · 55 brand spaces) · Beauty, Cosmetics & Skincare District.',
-    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
     updatedAt: '2026-12-13',
   },
   {
@@ -236,7 +236,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['40 Brand Space Capacity', 'Artisanal Craftsmanship Salons', 'Client Private Portal'],
     brandTarget: 40,
     sioMandateNote: 'District Q (384,615 sq. ft. · 40 brand spaces) · Handbags, Luggage & Accessories District.',
-    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
     updatedAt: '2026-12-14',
   },
 
@@ -262,7 +262,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['55 Brand Space Capacity', 'Institutional FX & Fintech Grid', 'Direct Promenade Concourse'],
     brandTarget: 55,
     sioMandateNote: 'District E (384,616 sq. ft. · 55 brand spaces) · Technology & Electronics District housing Sterling Cross-Border Exchange & Settlement.',
-    imageUrl: '/src/assets/images/commerce_square_exchange_hall_1797321124515.jpg',
+    imageUrl: '/src/assets/images/commerce_square_exchange_hall_1797321124515.webp',
     updatedAt: '2026-12-12',
   },
   {
@@ -286,7 +286,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['22 Brand Space Capacity', 'Precision Optical Galleries', 'Encrypted Advisory Suites'],
     brandTarget: 22,
     sioMandateNote: 'District R (384,616 sq. ft. · 22 brand spaces) · Eyewear & Optical District.',
-    imageUrl: '/src/assets/images/commerce_square_exchange_hall_1797321124515.jpg',
+    imageUrl: '/src/assets/images/commerce_square_exchange_hall_1797321124515.webp',
     updatedAt: '2026-12-14',
   },
 
@@ -312,7 +312,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['33 Brand Space Capacity', 'EV & Hypercar Rotunda', 'Double-Height Exhibition Showcase'],
     brandTarget: 33,
     sioMandateNote: 'District F (384,615 sq. ft. · 33 brand spaces) · Automotive & Mobility District.',
-    imageUrl: '/src/assets/images/commerce_square_exchange_hall_1797321124515.jpg',
+    imageUrl: '/src/assets/images/commerce_square_exchange_hall_1797321124515.webp',
     updatedAt: '2026-12-14',
   },
   {
@@ -336,7 +336,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['17 Brand Space Capacity', 'Anchor Multi-Brand Flagship Atrium', '250 ft Canal Frontage'],
     brandTarget: 17,
     sioMandateNote: 'District S (384,615 sq. ft. · 17 brand spaces) · Department Stores & Luxury Retail District.',
-    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
     updatedAt: '2026-12-14',
   },
 
@@ -362,7 +362,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['45 Brand Space Capacity', 'Central Concourse Frontage', 'Private Architectural Galleries'],
     brandTarget: 45,
     sioMandateNote: 'District G (384,616 sq. ft. · 45 brand spaces) · Home, Furniture & Interior Design District anchored by Lone Star Collective.',
-    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
     updatedAt: '2026-12-14',
   },
   {
@@ -386,7 +386,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['35 Brand Space Capacity', 'Bespoke Tailoring & Private Club', 'Executive Concierge Floors'],
     brandTarget: 35,
     sioMandateNote: "District T (384,616 sq. ft. · 35 brand spaces) · Men's Fashion & Grooming District.",
-    imageUrl: '/src/assets/images/commerce_square_exchange_hall_1797321124515.jpg',
+    imageUrl: '/src/assets/images/commerce_square_exchange_hall_1797321124515.webp',
     updatedAt: '2026-12-14',
   },
 
@@ -412,7 +412,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['65 Brand Space Capacity', 'Waterfront Culinary Domes', 'Private Executive Dining Wing'],
     brandTarget: 65,
     sioMandateNote: 'District H (384,615 sq. ft. · 65 brand spaces) · International Restaurants & Fine Dining District.',
-    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.jpg',
+    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.webp',
     updatedAt: '2026-12-14',
   },
   {
@@ -436,7 +436,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['40 Brand Space Capacity', 'VIP Styling Conservatory', 'Architectural Gold Colonnade'],
     brandTarget: 40,
     sioMandateNote: "District U (384,615 sq. ft. · 40 brand spaces) · Women's Fashion & Lifestyle District.",
-    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
     updatedAt: '2026-12-14',
   },
 
@@ -462,7 +462,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['33 Brand Space Capacity', 'Artisanal Chocolatier Atriums', 'Canal Terrace Tasting Lounges'],
     brandTarget: 33,
     sioMandateNote: 'District I (384,616 sq. ft. · 33 brand spaces) · Cafés, Chocolate & Confectionery District.',
-    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.jpg',
+    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.webp',
     updatedAt: '2026-12-13',
   },
   {
@@ -486,7 +486,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['33 Brand Space Capacity', '18 Private Client Suites', 'VIP Flagship & Wealth Gallery'],
     brandTarget: 33,
     sioMandateNote: 'District V (384,616 sq. ft. · 33 brand spaces) · Streetwear & Denim District anchored by Vanguard Sovereign Exchange House.',
-    imageUrl: '/src/assets/images/commerce_square_exchange_hall_1797321124515.jpg',
+    imageUrl: '/src/assets/images/commerce_square_exchange_hall_1797321124515.webp',
     updatedAt: '2026-12-12',
   },
 
@@ -512,7 +512,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['22 Brand Space Capacity', 'Global Aviation & Tourism Lounges', 'Clienteling Intelligence Hub'],
     brandTarget: 22,
     sioMandateNote: 'District J (384,615 sq. ft. · 22 brand spaces) · Travel, Airlines & Hospitality District.',
-    imageUrl: '/src/assets/images/commerce_square_exchange_hall_1797321124515.jpg',
+    imageUrl: '/src/assets/images/commerce_square_exchange_hall_1797321124515.webp',
     updatedAt: '2026-12-14',
   },
   {
@@ -536,7 +536,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['22 Brand Space Capacity', 'Biophilic Glass Atrium', 'Traceable Materials Exhibition'],
     brandTarget: 22,
     sioMandateNote: 'District W (384,615 sq. ft. · 22 brand spaces) · Sustainable & Ethical Brands District.',
-    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.jpg',
+    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.webp',
     updatedAt: '2026-12-14',
   },
 
@@ -562,7 +562,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['40 Brand Space Capacity', 'Immersive Broadcast & Event Suites', 'Dedicated VIP Concierge'],
     brandTarget: 40,
     sioMandateNote: 'District K (384,615 sq. ft. · 40 brand spaces) · Entertainment, Gaming & Media District.',
-    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
     updatedAt: '2026-12-10',
   },
   {
@@ -586,7 +586,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['11 Brand Space Capacity', 'Luxury Pet Wellness Sanctuary', 'Private Courtyard Gardens'],
     brandTarget: 11,
     sioMandateNote: 'District X (384,615 sq. ft. · 11 brand spaces) · Pets & Animal Lifestyle District.',
-    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.jpg',
+    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.webp',
     updatedAt: '2026-12-14',
   },
 
@@ -612,7 +612,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['33 Brand Space Capacity', 'Museum-Grade Digital Galleries', 'Private Collector Vaults'],
     brandTarget: 33,
     sioMandateNote: 'District L (384,615 sq. ft. · 33 brand spaces) · Art, Culture & Collectibles District.',
-    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
     updatedAt: '2026-12-14',
   },
   {
@@ -636,7 +636,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['22 Brand Space Capacity', 'Rare Book & Fine Writing Galleries', 'Executive Reading Atrium'],
     brandTarget: 22,
     sioMandateNote: 'District Y (384,615 sq. ft. · 22 brand spaces) · Education, Books & Stationery District.',
-    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.jpg',
+    imageUrl: '/src/assets/images/commerce_square_luxury_pavilion_1797321124623.webp',
     updatedAt: '2026-12-14',
   },
 
@@ -662,7 +662,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['28 Brand Space Capacity', 'Starlight Biosphere Lagoon View', 'Interactive Family Experiential Hall'],
     brandTarget: 28,
     sioMandateNote: 'District M (384,615 sq. ft. · 28 brand spaces) · Kids, Toys & Family District overlooking the Starlight Biosphere.',
-    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.jpg',
+    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.webp',
     updatedAt: '2026-12-14',
   },
   {
@@ -686,7 +686,7 @@ export const INITIAL_RETAIL_SPACES: RetailSpaceUnit[] = [
     amenities: ['23 Brand Space Capacity', 'Starlight Lagoon Corner', '28 ft Panoramic Glazing'],
     brandTarget: 23,
     sioMandateNote: 'District Z (384,615 sq. ft. · 23 brand spaces) · Global Lifestyle & Specialty Retail District overlooking the Starlight Biosphere.',
-    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.jpg',
+    imageUrl: '/src/assets/images/commerce_square_dining_dome_1797321125393.webp',
     updatedAt: '2026-12-14',
   },
 ];

@@ -13,14 +13,14 @@ import {
   Sun,
   Sunrise,
 } from 'lucide-react';
-import aerialTwilightImg from '../assets/images/dcs_aerial_twilight_1797837773871.jpg';
-import couturePromenadeImg from '../assets/images/dcs_couture_promenade_clean_1797837849990.jpg';
-import coutureSalonImg from '../assets/images/dcs_couture_salon_interior_1797838030066.jpg';
-import districtCVipEsplanadeImg from '../assets/images/district_c_vip_esplanade_1797838466781.jpg';
-import grandSovereignPromenadeImg from '../assets/images/grand_sovereign_promenade_1797838170107.jpg';
-import horologyLoungeImg from '../assets/images/dcs_horology_lounge_interior_1797838030632.jpg';
-import luxuryArrivalImg from '../assets/images/dcs_luxury_arrival_1797837832760.jpg';
-import promenadeWaterfallsImg from '../assets/images/dcs_promenade_waterfalls_1797837775502.jpg';
+import aerialTwilightImg from '../assets/images/dcs_aerial_twilight_1797837773871.webp';
+import couturePromenadeImg from '../assets/images/dcs_couture_promenade_clean_1797837849990.webp';
+import coutureSalonImg from '../assets/images/dcs_couture_salon_interior_1797838030066.webp';
+import districtCVipEsplanadeImg from '../assets/images/district_c_vip_esplanade_1797838466781.webp';
+import grandSovereignPromenadeImg from '../assets/images/grand_sovereign_promenade_1797838170107.webp';
+import horologyLoungeImg from '../assets/images/dcs_horology_lounge_interior_1797838030632.webp';
+import luxuryArrivalImg from '../assets/images/dcs_luxury_arrival_1797837832760.webp';
+import promenadeWaterfallsImg from '../assets/images/dcs_promenade_waterfalls_1797837775502.webp';
 import type { ParkTimeOfDay, TransitMode } from '../types';
 
 interface Hotspot {
@@ -312,14 +312,14 @@ export function PhotorealisticCinemaTour({
 
   const gradeOverlay =
     timeOfDay === 'night'
-      ? 'bg-[#040B20]/42 mix-blend-multiply'
+      ? 'bg-[#FCFAF4]/42 mix-blend-multiply'
       : timeOfDay === 'sunset'
         ? 'bg-[#B86A28]/14 mix-blend-soft-light'
         : 'bg-transparent';
 
   return (
     <div
-      className="relative h-full w-full overflow-hidden bg-[#050C1B] select-none"
+      className="relative h-full w-full overflow-hidden bg-[#FCFAF4] select-none"
       onPointerMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -329,7 +329,7 @@ export function PhotorealisticCinemaTour({
       onPointerLeave={() => setPointerOffset({ x: 0, y: 0 })}
     >
       {/* Full-Bleed Photorealistic Editorial Plate */}
-      <img
+      <img loading="lazy" decoding="async"
         key={activeScene.id}
         src={activeScene.src}
         alt={activeScene.alt}
@@ -342,7 +342,7 @@ export function PhotorealisticCinemaTour({
 
       {/* Film Color Grading Overlay */}
       <div className={`pointer-events-none absolute inset-0 transition-colors duration-500 ${gradeOverlay}`} />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050C1B]/82 via-transparent to-[#050C1B]/45" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FCFAF4]/95 via-transparent to-[#FCFAF4]/45" />
 
       {/* Live Ambient Waterfall Mist & Golden Twilight Bokeh Canvas */}
       <canvas
@@ -361,10 +361,10 @@ export function PhotorealisticCinemaTour({
               if (typeof hs.targetSceneIndex === 'number') setSceneIdx(hs.targetSceneIndex);
               else if (hs.enterDistrictLetter) onEnterDistrict?.(hs.enterDistrictLetter);
             }}
-            className="group absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 rounded-full border border-[#D9B471]/65 bg-[#050C1B]/72 px-2.5 py-1 font-mono text-[10px] font-medium text-[#F5E0B0] shadow-lg backdrop-blur-xs transition-all hover:scale-105 hover:border-[#3EECE7] hover:bg-[#050C1B]/92 hover:text-[#3EECE7]"
+            className="group absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 rounded-full border border-[#C19644]/65 bg-[#FCFAF4]/95 px-2.5 py-1 font-mono text-[10px] font-medium text-[#765211] shadow-lg transition-all hover:scale-105 hover:border-[#A17127] hover:bg-[#FCFAF4]/95 hover:text-[#17635E]"
             style={{ left: `${hs.xPct}%`, top: `${hs.yPct}%` }}
           >
-            <span className="h-2 w-2 rounded-full bg-[#3EECE7] shadow-[0_0_8px_#3EECE7]" />
+            <span className="h-2 w-2 rounded-full bg-[#F1D18A] shadow-[0_0_8px_rgba(161,113,39,.4)]" />
             <span>{hs.label}</span>
           </button>
         ))}
@@ -372,10 +372,10 @@ export function PhotorealisticCinemaTour({
 
       {/* Minimal Top Bar: View Toggle, Ride Mode & 35mm Lighting */}
       <div className="absolute inset-x-4 top-4 z-10 flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-1 rounded-lg border border-[#D9B471]/40 bg-[#050C1B]/78 p-1 backdrop-blur-md">
+        <div className="inline-flex items-center gap-1 rounded-lg border border-[#C19644]/40 bg-[#FCFAF4]/95 p-1">
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#D9B471] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#050C1B]"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#D9B471] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#352B20]"
           >
             <Sparkles className="h-3 w-3" />
             <span>Photorealistic</span>
@@ -383,7 +383,7 @@ export function PhotorealisticCinemaTour({
           <button
             type="button"
             onClick={onSwitchTo3DMap}
-            className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[10px] font-medium text-[#D5E1F5] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-[10px] font-medium text-[#352B20] hover:text-[#352B20]"
           >
             <Layers className="h-3 w-3" />
             <span>3D Massing Map</span>
@@ -392,7 +392,7 @@ export function PhotorealisticCinemaTour({
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Ride Mode Pills */}
-          <div className="inline-flex items-center gap-0.5 rounded-lg border border-[#1D3566]/90 bg-[#050C1B]/78 p-0.5 backdrop-blur-md">
+          <div className="inline-flex items-center gap-0.5 rounded-lg border border-[#DDCDAA]/90 bg-[#FCFAF4]/95 p-0.5">
             {(
               [
                 { id: 'walk', label: 'Walk', icon: Footprints },
@@ -410,9 +410,9 @@ export function PhotorealisticCinemaTour({
                   className={`inline-flex items-center gap-1 rounded px-2 py-1 font-mono text-[10px] transition-colors ${
                     active
                       ? m.id === 'carpet'
-                        ? 'bg-[#3EECE7] font-semibold text-[#050C1B]'
-                        : 'bg-[#D9B471] font-semibold text-[#050C1B]'
-                      : 'text-[#C4D2EC] hover:text-white'
+                        ? 'bg-[#F1D18A] font-semibold text-[#352B20]'
+                        : 'bg-[#D9B471] font-semibold text-[#352B20]'
+                      : 'text-[#5C4D3A] hover:text-[#352B20]'
                   }`}
                 >
                   <Icon className="h-3 w-3" />
@@ -423,7 +423,7 @@ export function PhotorealisticCinemaTour({
           </div>
 
           {/* 35mm Lighting Mood */}
-          <div className="inline-flex items-center gap-0.5 rounded-lg border border-[#1D3566]/90 bg-[#050C1B]/78 p-0.5 backdrop-blur-md">
+          <div className="inline-flex items-center gap-0.5 rounded-lg border border-[#DDCDAA]/90 bg-[#FCFAF4]/95 p-0.5">
             {(
               [
                 { id: 'day', icon: Sun, title: 'Golden Hour' },
@@ -440,8 +440,8 @@ export function PhotorealisticCinemaTour({
                   onClick={() => onTimeOfDayChange(l.id)}
                   className={`rounded p-1.5 transition-colors ${
                     timeOfDay === l.id
-                      ? 'bg-[#3EECE7] text-[#050C1B]'
-                      : 'text-[#A7B9DC] hover:text-white'
+                      ? 'bg-[#F1D18A] text-[#352B20]'
+                      : 'text-[#5C4D3A] hover:text-[#352B20]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -455,18 +455,18 @@ export function PhotorealisticCinemaTour({
       {/* Unobtrusive Bottom Caption, Waypoint Strip & Actions */}
       <div className="absolute inset-x-4 bottom-4 z-10 flex flex-col gap-2.5 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-lg">
-          <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#3EECE7]">
+          <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#17635E]">
             {activeScene.shortLabel} · {effectiveMode === 'walk' ? '4.5 km/h Stroll' : effectiveMode === 'carpet' ? `Magic Carpet · ${carpetAlt}m Alt` : '22 km/h E-Bike'}
           </div>
-          <h2 className="mt-0.5 font-editorial text-xl font-semibold text-white sm:text-2xl">
+          <h2 className="mt-0.5 font-editorial text-xl font-semibold text-[#352B20] sm:text-2xl">
             {activeScene.title}
           </h2>
-          <p className="text-[11px] leading-snug text-[#D5E1F5]">{activeScene.subtitle}</p>
+          <p className="text-[11px] leading-snug text-[#352B20]">{activeScene.subtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
           {effectiveMode === 'carpet' && (
-            <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#3EECE7]/45 bg-[#050C1B]/82 px-2.5 py-1.5 font-mono text-[10px] text-[#3EECE7] backdrop-blur-md">
+            <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#A17127]/45 bg-[#FCFAF4]/95 px-2.5 py-1.5 font-mono text-[10px] text-[#17635E]">
               <span>Alt</span>
               <input
                 type="range"
@@ -474,7 +474,7 @@ export function PhotorealisticCinemaTour({
                 max={42}
                 value={carpetAlt}
                 onChange={(e) => setCarpetAlt(Number(e.target.value))}
-                className="h-1 w-14 accent-[#3EECE7]"
+                className="h-1 w-14 accent-[#A17127]"
                 aria-label="Magic carpet altitude"
               />
             </label>
@@ -483,7 +483,7 @@ export function PhotorealisticCinemaTour({
           <button
             type="button"
             onClick={() => setSceneIdx((i) => (i + WAYPOINTS.length - 1) % WAYPOINTS.length)}
-            className="rounded-lg border border-[#1D3566] bg-[#050C1B]/82 p-1.5 text-[#D5E1F5] backdrop-blur-md hover:border-[#D9B471] hover:text-white"
+            className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4]/95 p-1.5 text-[#352B20] hover:border-[#C19644] hover:text-[#352B20]"
             aria-label="Previous scene"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -492,7 +492,7 @@ export function PhotorealisticCinemaTour({
           <button
             type="button"
             onClick={() => setAutoTour((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-lg border border-[#1D3566] bg-[#050C1B]/82 px-2.5 py-1.5 font-mono text-[10px] text-[#F0D6A0] backdrop-blur-md hover:border-[#D9B471]"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4]/95 px-2.5 py-1.5 font-mono text-[10px] text-[#765211] hover:border-[#C19644]"
           >
             {autoTour ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
             <span>{autoTour ? 'Pause' : 'Tour'}</span>
@@ -501,7 +501,7 @@ export function PhotorealisticCinemaTour({
           <button
             type="button"
             onClick={() => setSceneIdx((i) => (i + 1) % WAYPOINTS.length)}
-            className="rounded-lg border border-[#1D3566] bg-[#050C1B]/82 p-1.5 text-[#D5E1F5] backdrop-blur-md hover:border-[#D9B471] hover:text-white"
+            className="rounded-lg border border-[#DDCDAA] bg-[#FCFAF4]/95 p-1.5 text-[#352B20] hover:border-[#C19644] hover:text-[#352B20]"
             aria-label="Next scene"
           >
             <ArrowRight className="h-3.5 w-3.5" />
@@ -511,7 +511,7 @@ export function PhotorealisticCinemaTour({
             <button
               type="button"
               onClick={() => onEnterDistrict(activeScene.districtLetter)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#D9B471] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#050C1B] hover:bg-[#F0D6A0]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#D9B471] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[#352B20] hover:bg-[#F0D6A0]"
             >
               <Compass className="h-3 w-3" />
               <span>District {activeScene.districtLetter} Suites</span>
@@ -530,7 +530,7 @@ export function PhotorealisticCinemaTour({
             title={wp.shortLabel}
             aria-label={`Jump to ${wp.title}`}
             className={`h-1.5 rounded-full transition-all ${
-              idx === sceneIdx ? 'w-6 bg-[#D9B471]' : 'w-1.5 bg-white/40 hover:bg-white/80'
+              idx === sceneIdx ? 'w-6 bg-[#D9B471]' : 'w-1.5 bg-[#A17127]/10 hover:bg-[#A17127]/10'
             }`}
           />
         ))}

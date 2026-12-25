@@ -49,45 +49,45 @@ export function DistrictVisualCard({
     { skyTop: string; skyBot: string; accent: string; secondary: string; label: string }
   > = {
     'luxury-pavilion': {
-      skyTop: '#07122B',
-      skyBot: '#132854',
-      accent: '#D9B471',
-      secondary: '#00B7B3',
+      skyTop: '#FCFAF4',
+      skyBot: '#F3E9D3',
+      accent: '#A17127',
+      secondary: '#17635E',
       label: 'Flagship Pavilion',
     },
     'exchange-hall': {
-      skyTop: '#061329',
-      skyBot: '#0E2952',
-      accent: '#00B7B3',
-      secondary: '#D9B471',
+      skyTop: '#FCFAF4',
+      skyBot: '#F3E9D3',
+      accent: '#17635E',
+      secondary: '#A17127',
       label: 'Exchange Hall',
     },
     'dining-dome': {
-      skyTop: '#131630',
-      skyBot: '#292241',
-      accent: '#F0D6A0',
-      secondary: '#D9B471',
+      skyTop: '#FAF5EA',
+      skyBot: '#F3E9D3',
+      accent: '#C19644',
+      secondary: '#A17127',
       label: 'Observation Dome',
     },
     conservatory: {
-      skyTop: '#051A24',
-      skyBot: '#0C363C',
-      accent: '#5CE0A8',
-      secondary: '#3EECE7',
+      skyTop: '#FCFAF4',
+      skyBot: '#FAF5EA',
+      accent: '#17635E',
+      secondary: '#17635E',
       label: 'Glass Conservatory',
     },
     'sculpture-garden': {
-      skyTop: '#071429',
-      skyBot: '#172E56',
-      accent: '#3EECE7',
-      secondary: '#D9B471',
+      skyTop: '#FCFAF4',
+      skyBot: '#F3E9D3',
+      accent: '#17635E',
+      secondary: '#A17127',
       label: 'Sky Sculpture Deck',
     },
     'village-shop': {
-      skyTop: '#091830',
-      skyBot: '#152F57',
-      accent: '#D9B471',
-      secondary: '#5CE0A8',
+      skyTop: '#FAF5EA',
+      skyBot: '#F3E9D3',
+      accent: '#A17127',
+      secondary: '#17635E',
       label: 'Village Arcade',
     },
   };
@@ -96,7 +96,7 @@ export function DistrictVisualCard({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#060F22] ${className}`}
+      className={`relative overflow-hidden bg-[#FCFAF4] ${className}`}
       role="img"
       aria-label={subtitle ? `${p.label} architectural schematic — ${subtitle}` : `${p.label} architectural schematic`}
     >
@@ -119,7 +119,7 @@ export function DistrictVisualCard({
         {/* Sky & Subtle Architectural Grid */}
         <rect width="400" height="200" fill={`url(#${gradId})`} />
         <rect width="400" height="200" fill={`url(#${glowId})`} />
-        <g stroke="#29447A" strokeOpacity="0.26" strokeWidth="0.7">
+        <g stroke="#DDCDAA" strokeOpacity="0.26" strokeWidth="0.7">
           {[40, 80, 120, 160].map((y) => (
             <line key={y} x1="0" y1={y} x2="400" y2={y} />
           ))}
@@ -131,7 +131,7 @@ export function DistrictVisualCard({
         {/* Distant Skyline Silhouette */}
         <path
           d="M0 165 L0 120 L28 120 L28 100 L52 100 L52 135 L85 135 L85 88 L112 88 L112 128 L290 128 L290 92 L318 92 L318 130 L345 130 L345 106 L376 106 L376 125 L400 125 L400 165 Z"
-          fill="#060F22"
+          fill="#FCFAF4"
           fillOpacity="0.55"
         />
 
@@ -139,8 +139,8 @@ export function DistrictVisualCard({
         {variant === 'luxury-pavilion' && (
           <g>
             {/* Central Grand Podium */}
-            <rect x="92" y="72" width="216" height="90" fill="#0B1B3A" stroke={p.accent} strokeWidth="1.2" />
-            <rect x="112" y="42" width="176" height="30" fill="#0E2249" stroke={p.accent} strokeWidth="1" />
+            <rect x="92" y="72" width="216" height="90" fill="#FAF5EA" stroke={p.accent} strokeWidth="1.2" />
+            <rect x="112" y="42" width="176" height="30" fill="#F3E9D3" stroke={p.accent} strokeWidth="1" />
             {/* Crown Arch */}
             <path d="M136 42 Q200 14 264 42" fill="none" stroke={p.accent} strokeWidth="1.6" />
             {/* Vertical Colonnade */}
@@ -167,11 +167,11 @@ export function DistrictVisualCard({
         {variant === 'exchange-hall' && (
           <g>
             {/* Flank Towers */}
-            <rect x="74" y="46" width="46" height="116" fill="#0B1B3A" stroke={p.accent} strokeWidth="1.1" />
-            <rect x="280" y="46" width="46" height="116" fill="#0B1B3A" stroke={p.accent} strokeWidth="1.1" />
+            <rect x="74" y="46" width="46" height="116" fill="#FAF5EA" stroke={p.accent} strokeWidth="1.1" />
+            <rect x="280" y="46" width="46" height="116" fill="#FAF5EA" stroke={p.accent} strokeWidth="1.1" />
             {/* Vaulted Exchange Bridge */}
-            <rect x="120" y="76" width="160" height="86" fill="#091731" stroke={p.secondary} strokeWidth="1.2" />
-            <path d="M120 76 L200 32 L280 76 Z" fill="#0E254D" stroke={p.accent} strokeWidth="1.2" />
+            <rect x="120" y="76" width="160" height="86" fill="#FAF5EA" stroke={p.secondary} strokeWidth="1.2" />
+            <path d="M120 76 L200 32 L280 76 Z" fill="#F3E9D3" stroke={p.accent} strokeWidth="1.2" />
             {/* Data Ribbon Bars */}
             {[94, 108, 122, 136].map((y, idx) => (
               <line
@@ -188,7 +188,7 @@ export function DistrictVisualCard({
             ))}
             {/* Tower Mullions */}
             {[86, 97, 108, 292, 303, 314].map((x) => (
-              <line key={x} x1={x} y1="50" x2={x} y2="158" stroke="#3EECE7" strokeOpacity="0.3" strokeWidth="0.9" />
+              <line key={x} x1={x} y1="50" x2={x} y2="158" stroke="#A17127" strokeOpacity="0.3" strokeWidth="0.9" />
             ))}
           </g>
         )}
@@ -196,9 +196,9 @@ export function DistrictVisualCard({
         {variant === 'dining-dome' && (
           <g>
             {/* Stepped Terrace Plinth */}
-            <rect x="64" y="138" width="272" height="24" fill="#0B1B3A" stroke={p.accent} strokeWidth="1" />
+            <rect x="64" y="138" width="272" height="24" fill="#FAF5EA" stroke={p.accent} strokeWidth="1" />
             {/* Geodesic Dome */}
-            <path d="M108 138 A92 86 0 0 1 292 138 Z" fill="#18203F" stroke={p.accent} strokeWidth="1.5" />
+            <path d="M108 138 A92 86 0 0 1 292 138 Z" fill="#F3E9D3" stroke={p.accent} strokeWidth="1.5" />
             <ellipse cx="200" cy="138" rx="92" ry="12" fill="none" stroke={p.accent} strokeOpacity="0.5" />
             <path d="M148 138 A52 82 0 0 1 200 52 A52 82 0 0 1 252 138" fill="none" stroke={p.secondary} strokeOpacity="0.55" strokeWidth="1" />
             <path d="M174 138 A26 84 0 0 1 200 52 A26 84 0 0 1 226 138" fill="none" stroke={p.secondary} strokeOpacity="0.4" strokeWidth="0.9" />
@@ -212,39 +212,39 @@ export function DistrictVisualCard({
         {variant === 'conservatory' && (
           <g>
             {/* Botanical Glass Domes */}
-            <path d="M62 152 A74 68 0 0 1 210 152 Z" fill="#0E3B42" fillOpacity="0.7" stroke={p.secondary} strokeWidth="1.2" />
-            <path d="M168 152 A86 84 0 0 1 340 152 Z" fill="#0A3336" fillOpacity="0.82" stroke={p.accent} strokeWidth="1.4" />
+            <path d="M62 152 A74 68 0 0 1 210 152 Z" fill="#FAF5EA" fillOpacity="0.7" stroke={p.secondary} strokeWidth="1.2" />
+            <path d="M168 152 A86 84 0 0 1 340 152 Z" fill="#FAF5EA" fillOpacity="0.82" stroke={p.accent} strokeWidth="1.4" />
             {/* Ribs */}
             {[204, 232, 254, 276, 304].map((x) => (
               <path key={x} d={`M${x} 152 Q254 88 254 68`} fill="none" stroke={p.accent} strokeOpacity="0.42" strokeWidth="0.9" />
             ))}
             {/* Canopy Foliage Inside */}
-            <circle cx="222" cy="136" r="18" fill="#5CE0A8" fillOpacity="0.24" />
-            <circle cx="256" cy="126" r="24" fill="#3EECE7" fillOpacity="0.2" />
-            <circle cx="288" cy="138" r="16" fill="#5CE0A8" fillOpacity="0.22" />
-            <circle cx="136" cy="138" r="20" fill="#5CE0A8" fillOpacity="0.18" />
+            <circle cx="222" cy="136" r="18" fill="#BFE3D6" fillOpacity="0.24" />
+            <circle cx="256" cy="126" r="24" fill="#F1D18A" fillOpacity="0.2" />
+            <circle cx="288" cy="138" r="16" fill="#BFE3D6" fillOpacity="0.22" />
+            <circle cx="136" cy="138" r="20" fill="#BFE3D6" fillOpacity="0.18" />
           </g>
         )}
 
         {variant === 'sculpture-garden' && (
           <g>
             {/* Floating Cantilevered Decks */}
-            <rect x="64" y="130" width="272" height="10" rx="2" fill="#0B1B3A" stroke={p.accent} strokeWidth="1.1" />
-            <rect x="108" y="96" width="184" height="8" rx="2" fill="#0B1B3A" stroke={p.secondary} strokeWidth="1.1" />
+            <rect x="64" y="130" width="272" height="10" rx="2" fill="#FAF5EA" stroke={p.accent} strokeWidth="1.1" />
+            <rect x="108" y="96" width="184" height="8" rx="2" fill="#FAF5EA" stroke={p.secondary} strokeWidth="1.1" />
             {/* Central Helix Sculpture */}
             <path d="M200 32 C176 58 224 80 200 108 C176 132 224 148 200 162" fill="none" stroke={p.secondary} strokeWidth="2.2" />
             <path d="M200 32 C224 58 176 80 200 108 C224 132 176 148 200 162" fill="none" stroke={p.accent} strokeWidth="1.6" strokeOpacity="0.85" />
             {/* Support Struts */}
-            <line x1="128" y1="104" x2="108" y2="160" stroke="#A7B9DC" strokeOpacity="0.35" strokeWidth="1" />
-            <line x1="272" y1="104" x2="292" y2="160" stroke="#A7B9DC" strokeOpacity="0.35" strokeWidth="1" />
+            <line x1="128" y1="104" x2="108" y2="160" stroke="#CCB58C" strokeOpacity="0.35" strokeWidth="1" />
+            <line x1="272" y1="104" x2="292" y2="160" stroke="#CCB58C" strokeOpacity="0.35" strokeWidth="1" />
           </g>
         )}
 
         {variant === 'village-shop' && (
           <g>
             {/* Boutique Arcade */}
-            <rect x="52" y="86" width="296" height="76" fill="#0B1B3A" stroke={p.accent} strokeWidth="1.1" />
-            <path d="M44 86 L200 54 L356 86 Z" fill="#0F254E" stroke={p.accent} strokeWidth="1.1" />
+            <rect x="52" y="86" width="296" height="76" fill="#FAF5EA" stroke={p.accent} strokeWidth="1.1" />
+            <path d="M44 86 L200 54 L356 86 Z" fill="#F3E9D3" stroke={p.accent} strokeWidth="1.1" />
             {[82, 134, 186, 238, 290].map((x) => (
               <g key={x}>
                 <path
@@ -262,7 +262,7 @@ export function DistrictVisualCard({
         )}
 
         {/* Horizon Water Reflection Plane */}
-        <rect x="0" y="162" width="400" height="38" fill="#050C1C" />
+        <rect x="0" y="162" width="400" height="38" fill="#FCFAF4" />
         <line x1="0" y1="162" x2="400" y2="162" stroke={p.accent} strokeOpacity="0.65" strokeWidth="1" />
         <g stroke={p.secondary} strokeOpacity="0.22" strokeWidth="1">
           <line x1="76" y1="171" x2="324" y2="171" />
@@ -272,12 +272,12 @@ export function DistrictVisualCard({
       </svg>
 
       {/* Subtle Label Overlay */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-[#060F22]/95 via-[#060F22]/45 to-transparent px-3 py-2">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-[#FCFAF4]/95 via-[#FCFAF4]/45 to-transparent px-3 py-2">
         <span className="font-mono text-[10px] uppercase tracking-[0.1em]" style={{ color: p.accent }}>
           {code ? `${code} · ${p.label}` : p.label}
         </span>
         {subtitle && (
-          <span className="truncate text-[10px] text-[#A7B9DC]">{subtitle}</span>
+          <span className="truncate text-[10px] text-[#5C4D3A]">{subtitle}</span>
         )}
       </div>
     </div>
@@ -381,7 +381,7 @@ export function ParkAtmosphereVisual({
   ];
 
   return (
-    <div className="relative h-full min-h-[260px] w-full overflow-hidden rounded-xl border border-[#1D3566] bg-[#060F22]">
+    <div className="relative h-full min-h-[260px] w-full overflow-hidden rounded-xl border border-[#DDCDAA] bg-[#FCFAF4]">
       <svg
         viewBox="0 0 800 320"
         preserveAspectRatio="xMidYMid slice"
@@ -511,14 +511,14 @@ export function ParkAtmosphereVisual({
       {/* Top Mode Bar */}
       <div className="absolute left-3 right-3 top-3 flex flex-wrap items-center justify-between gap-2">
         <span
-          className="rounded-md border border-[#1D3566]/80 bg-[#060F22]/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] backdrop-blur-xs"
+          className="rounded-md border border-[#DDCDAA]/80 bg-[#FCFAF4]/95 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em]"
           style={{ color: t.badgeColor }}
         >
           {t.badge}
         </span>
 
         {onSelectTime && (
-          <div className="inline-flex rounded-md border border-[#1D3566] bg-[#060F22]/85 p-0.5 backdrop-blur-xs">
+          <div className="inline-flex rounded-md border border-[#DDCDAA] bg-[#FCFAF4]/95 p-0.5">
             {(['day', 'sunset', 'night'] as ParkTimeOfDay[]).map((mode) => (
               <button
                 key={mode}
@@ -526,8 +526,8 @@ export function ParkAtmosphereVisual({
                 onClick={() => onSelectTime(mode)}
                 className={`rounded px-2 py-0.5 font-mono text-[10px] capitalize transition-colors ${
                   timeOfDay === mode
-                    ? 'bg-[#D9B471] font-semibold text-[#060F22]'
-                    : 'text-[#A7B9DC] hover:text-white'
+                    ? 'bg-[#D9B471] font-semibold text-[#352B20]'
+                    : 'text-[#5C4D3A] hover:text-[#352B20]'
                 }`}
               >
                 {mode === 'day' ? 'Daytime' : mode === 'sunset' ? 'Sunset' : 'Nighttime'}
@@ -538,9 +538,9 @@ export function ParkAtmosphereVisual({
       </div>
 
       {/* Bottom Narrative Caption */}
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060F22] via-[#060F22]/75 to-transparent p-4">
-        <h3 className="font-editorial text-sm font-semibold text-white">{title}</h3>
-        <p className="mt-0.5 text-[11px] leading-relaxed text-[#A7B9DC]">{subtitle}</p>
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#FCFAF4] via-[#FCFAF4]/95 to-transparent p-4">
+        <h3 className="font-editorial text-sm font-semibold text-[#352B20]">{title}</h3>
+        <p className="mt-0.5 text-[11px] leading-relaxed text-[#5C4D3A]">{subtitle}</p>
       </div>
     </div>
   );
@@ -594,9 +594,9 @@ export function MasterplanSchematic({
   };
 
   return (
-    <div className="flex h-full flex-col justify-between bg-[#060F22]">
+    <div className="flex h-full flex-col justify-between bg-[#FCFAF4]">
       {/* Filter Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1D3566] px-3.5 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDCDAA] px-3.5 py-2">
         <div className="flex items-center gap-1">
           {(
             [
@@ -612,15 +612,15 @@ export function MasterplanSchematic({
               onClick={() => setFilter(tab.id)}
               className={`whitespace-nowrap rounded px-2 py-1 font-mono text-[10px] font-medium transition-colors ${
                 filter === tab.id
-                  ? 'bg-[#D9B471] text-[#060F22]'
-                  : 'text-[#A7B9DC] hover:bg-[#0B1B3A] hover:text-white'
+                  ? 'bg-[#D9B471] text-[#352B20]'
+                  : 'text-[#5C4D3A] hover:bg-[#FAF5EA] hover:text-[#352B20]'
               }`}
             >
               {tab.label}
             </button>
           ))}
         </div>
-        <span className="font-mono text-[10px] tabular-nums text-[#3EECE7] whitespace-nowrap">
+        <span className="font-mono text-[10px] tabular-nums text-[#17635E] whitespace-nowrap">
           10M sf · +4M Park
         </span>
       </div>
@@ -631,7 +631,7 @@ export function MasterplanSchematic({
           {/* Background CAD Grid */}
           <defs>
             <pattern id="dcs-cad-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-              <path d="M20 0 L0 0 0 20" fill="none" stroke="#162B54" strokeWidth="0.6" />
+              <path d="M20 0 L0 0 0 20" fill="none" stroke="#DDCDAA" strokeWidth="0.6" />
             </pattern>
           </defs>
           <rect width="460" height="220" fill="url(#dcs-cad-grid)" />
@@ -652,31 +652,31 @@ export function MasterplanSchematic({
               cy="34"
               rx="145"
               ry="24"
-              fill="#0A3336"
+              fill="#FAF5EA"
               fillOpacity={filter === 'all' ? 0.92 : 0.45}
-              stroke="#3EECE7"
+              stroke="#A17127"
               strokeWidth={selected.kind === 'park' ? 1.8 : 1}
             />
-            <ellipse cx="230" cy="34" rx="52" ry="11" fill="#10596A" fillOpacity="0.65" />
+            <ellipse cx="230" cy="34" rx="52" ry="11" fill="#F3E9D3" fillOpacity="0.65" />
             <text
               x="230"
               y="37"
               textAnchor="middle"
-              className="fill-[#E5FFFD] font-mono text-[8.5px] font-semibold"
+              className="fill-[#352B20] font-mono text-[8.5px] font-semibold"
             >
               AURELIA GREAT PARK · 4M SF
             </text>
           </g>
 
           {/* Central Sovereign Commerce Promenade */}
-          <rect x="208" y="62" width="44" height="128" fill="#0B1B3A" stroke="#D9B471" strokeOpacity="0.45" strokeDasharray="3 2" />
-          <line x1="230" y1="62" x2="230" y2="190" stroke="#00B7B3" strokeOpacity="0.55" strokeWidth="1" />
+          <rect x="208" y="62" width="44" height="128" fill="#FAF5EA" stroke="#C19644" strokeOpacity="0.45" strokeDasharray="3 2" />
+          <line x1="230" y1="62" x2="230" y2="190" stroke="#A17127" strokeOpacity="0.55" strokeWidth="1" />
           <text
             x="230"
             y="128"
             textAnchor="middle"
             transform="rotate(-90 230 128)"
-            className="fill-[#8FA4CD] font-mono text-[7px] tracking-[0.14em]"
+            className="fill-[#5C4D3A] font-mono text-[7px] tracking-[0.14em]"
           >
             SOVEREIGN PROMENADE
           </text>
@@ -702,8 +702,8 @@ export function MasterplanSchematic({
                   width="38"
                   height="14"
                   rx="2.5"
-                  fill={active ? '#D9B471' : '#0E2249'}
-                  stroke={active ? '#FFF3D1' : '#D9B471'}
+                  fill={active ? '#D9B471' : '#F3E9D3'}
+                  stroke={active ? '#CCB58C' : '#C19644'}
                   strokeOpacity={active ? 1 : 0.6}
                   strokeWidth={active ? 1.4 : 0.8}
                 />
@@ -711,7 +711,7 @@ export function MasterplanSchematic({
                   x={x + 19}
                   y={y + 9.8}
                   textAnchor="middle"
-                  className={`font-mono text-[8px] font-semibold ${active ? 'fill-[#060F22]' : 'fill-white'}`}
+                  className={`font-mono text-[8px] font-semibold ${active ? 'fill-[#352B20]' : 'fill-[#352B20]'}`}
                 >
                   {letter}
                 </text>
@@ -740,8 +740,8 @@ export function MasterplanSchematic({
                   width="38"
                   height="14"
                   rx="2.5"
-                  fill={active ? '#00B7B3' : '#0B2340'}
-                  stroke={active ? '#C9FFFD' : '#00B7B3'}
+                  fill={active ? '#F1D18A' : '#FAF5EA'}
+                  stroke={active ? '#CCB58C' : '#A17127'}
                   strokeOpacity={active ? 1 : 0.65}
                   strokeWidth={active ? 1.4 : 0.8}
                 />
@@ -749,7 +749,7 @@ export function MasterplanSchematic({
                   x={x + 19}
                   y={y + 9.8}
                   textAnchor="middle"
-                  className={`font-mono text-[8px] font-semibold ${active ? 'fill-[#060F22]' : 'fill-[#D5F8F6]'}`}
+                  className={`font-mono text-[8px] font-semibold ${active ? 'fill-[#352B20]' : 'fill-[#352B20]'}`}
                 >
                   {letter}
                 </text>
@@ -777,8 +777,8 @@ export function MasterplanSchematic({
                   rx="2"
                   className="cursor-pointer"
                   opacity={dimmed ? 0.2 : highlight ? 1 : 0.55}
-                  fill={highlight ? '#62C8FF' : '#183462'}
-                  stroke="#62C8FF"
+                  fill={highlight ? '#F1D18A' : '#F3E9D3'}
+                  stroke="#A17127"
                   strokeWidth="0.6"
                   onClick={() => handleTowerClick('West', idx)}
                 />
@@ -790,8 +790,8 @@ export function MasterplanSchematic({
                   rx="2"
                   className="cursor-pointer"
                   opacity={dimmed ? 0.2 : highlight ? 1 : 0.55}
-                  fill={highlight ? '#62C8FF' : '#183462'}
-                  stroke="#62C8FF"
+                  fill={highlight ? '#F1D18A' : '#F3E9D3'}
+                  stroke="#A17127"
                   strokeWidth="0.6"
                   onClick={() => handleTowerClick('East', idx)}
                 />
@@ -800,32 +800,32 @@ export function MasterplanSchematic({
           })}
 
           {/* Wing Labels */}
-          <text x="64" y="61" textAnchor="middle" className="fill-[#62C8FF] font-mono text-[7px]">
+          <text x="64" y="61" textAnchor="middle" className="fill-[#17635E] font-mono text-[7px]">
             T-L01–35
           </text>
-          <text x="399" y="61" textAnchor="middle" className="fill-[#62C8FF] font-mono text-[7px]">
+          <text x="399" y="61" textAnchor="middle" className="fill-[#17635E] font-mono text-[7px]">
             T-R01–35
           </text>
 
           {/* Digital Commerce Square (South Gate) */}
-          <rect x="160" y="196" width="140" height="16" rx="3" fill="#0B1B3A" stroke="#D9B471" strokeWidth="1" />
-          <text x="230" y="207" textAnchor="middle" className="fill-[#D9B471] font-mono text-[7px] font-semibold">
+          <rect x="160" y="196" width="140" height="16" rx="3" fill="#FAF5EA" stroke="#C19644" strokeWidth="1" />
+          <text x="230" y="207" textAnchor="middle" className="fill-[#765211] font-mono text-[7px] font-semibold">
             DIGITAL COMMERCE SQUARE
           </text>
         </svg>
       </div>
 
       {/* Live Inspection Readout */}
-      <div className="border-t border-[#1D3566] bg-[#08152F] px-3.5 py-2.5">
+      <div className="border-t border-[#DDCDAA] bg-[#FAF5EA] px-3.5 py-2.5">
         <div className="flex flex-wrap items-center justify-between gap-1.5">
-          <span className="font-mono text-[11px] font-semibold text-[#D9B471]">
+          <span className="font-mono text-[11px] font-semibold text-[#765211]">
             {selected.label}
           </span>
           {selected.kind === 'tower' && (
-            <span className="font-mono text-[10px] text-[#62C8FF]">Non-additive lens</span>
+            <span className="font-mono text-[10px] text-[#17635E]">Non-additive lens</span>
           )}
         </div>
-        <p className="mt-0.5 text-[11px] leading-snug text-[#A7B9DC]">{selected.detail}</p>
+        <p className="mt-0.5 text-[11px] leading-snug text-[#5C4D3A]">{selected.detail}</p>
       </div>
     </div>
   );
@@ -865,7 +865,7 @@ export function NonAdditiveTooltip({
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
         aria-label="Non-additive inventory guardrail"
-        className="inline-flex items-center gap-1 whitespace-nowrap rounded border border-[#62C8FF]/40 bg-[#060F22] px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-[#62C8FF] transition-colors hover:border-[#62C8FF] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#62C8FF]"
+        className="inline-flex items-center gap-1 whitespace-nowrap rounded border border-[#A17127]/40 bg-[#FCFAF4] px-1.5 py-0.5 font-mono text-[9.5px] font-medium text-[#17635E] transition-colors hover:border-[#A17127] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#A17127]"
       >
         <Info className="h-2.5 w-2.5 shrink-0" />
         <span>{label}</span>
@@ -873,24 +873,24 @@ export function NonAdditiveTooltip({
       {open && (
         <div
           role="tooltip"
-          className="absolute bottom-full left-1/2 z-40 mb-2 w-72 -translate-x-1/2 rounded-lg border border-[#62C8FF]/45 bg-[#060F22] p-3 text-left text-[11px] leading-relaxed text-[#D5E1F5] shadow-2xl"
+          className="absolute bottom-full left-1/2 z-40 mb-2 w-72 -translate-x-1/2 rounded-lg border border-[#A17127]/45 bg-[#FCFAF4] p-3 text-left text-[11px] leading-relaxed text-[#352B20] shadow-2xl"
         >
           <div className="mb-1 flex items-center justify-between gap-2">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#62C8FF]">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#17635E]">
               Single-Baseline Rule
             </span>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="text-[#8FA4CD] hover:text-white"
+              className="text-[#5C4D3A] hover:text-[#352B20]"
               aria-label="Close tooltip"
             >
               <X className="h-3 w-3" />
             </button>
           </div>
           <p>
-            The <strong className="text-white">70 Towers (~142,857 sq. ft. avg)</strong> express the vertical lens of the exact same{' '}
-            <strong className="text-[#D9B471]">10,000,000 sq. ft.</strong> 26-District baseline. Never sum them as 20,000,000 sq. ft.
+            The <strong className="text-[#352B20]">70 Towers (~142,857 sq. ft. avg)</strong> express the vertical lens of the exact same{' '}
+            <strong className="text-[#765211]">10,000,000 sq. ft.</strong> 26-District baseline. Never sum them as 20,000,000 sq. ft.
           </p>
         </div>
       )}

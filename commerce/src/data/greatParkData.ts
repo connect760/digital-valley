@@ -128,7 +128,7 @@ export const SEVEN_PARK_EXPERIENCES: ParkExperienceZone[] = [
     virtualInnovation:
       'Dynamic seasonal phenology transforms spring cherry blossoms, summer emerald shade, autumn amber maples, and winter frosted evergreens across the entire 3D world.',
     accessibilityNote: 'Step-free crushed travertine & boardwalk loops with rest alcoves every 60m.',
-    imageUrl: '/src/assets/images/great_park_aerial_day_1797321421465.jpg',
+    imageUrl: '/src/assets/images/great_park_aerial_day_1797321421465.webp',
     cameraPosition: [98, 66, 108],
     cameraTarget: [0, 6, -8],
     accentHex: '#2E9E6B',
@@ -150,7 +150,7 @@ export const SEVEN_PARK_EXPERIENCES: ParkExperienceZone[] = [
     virtualInnovation:
       'Interactive acoustic hydro-ribbons respond subtly to pedestrian flow and shift from crisp sunlit turquoise by day to amber mirror sheen at sunset and bioluminescent teal at night.',
     accessibilityNote: 'Flush waterside promenades with tactile edge coping and shaded pergola seating.',
-    imageUrl: '/src/assets/images/great_park_sunset_promenade_1797321424919.jpg',
+    imageUrl: '/src/assets/images/great_park_sunset_promenade_1797321424919.webp',
     cameraPosition: [0, 28, 154],
     cameraTarget: [0, 4, 48],
     accentHex: '#00B7B3',
@@ -172,7 +172,7 @@ export const SEVEN_PARK_EXPERIENCES: ParkExperienceZone[] = [
     virtualInnovation:
       'International Floral Exhibition festivals rotate seasonal heritage blooms curated by global horticultural partners in dedicated District showcase beds.',
     accessibilityNote: 'Raised waist-height planter edges enabling seated tactile & scent exploration.',
-    imageUrl: '/src/assets/images/great_park_aerial_day_1797321421465.jpg',
+    imageUrl: '/src/assets/images/great_park_aerial_day_1797321421465.webp',
     cameraPosition: [-36, 26, 132],
     cameraTarget: [-14, 2, 92],
     accentHex: '#E07AA8',
@@ -194,7 +194,7 @@ export const SEVEN_PARK_EXPERIENCES: ParkExperienceZone[] = [
     virtualInnovation:
       'Visitors virtually enter cross-continental microclimates with real-time digital ecological telemetry, species conservation portals, and guided audio expeditions.',
     accessibilityNote: 'Gentle 5% gradient helical ramps reach every aerial canopy deck without stairs.',
-    imageUrl: '/src/assets/images/great_park_conservatory_floral_1797321425141.jpg',
+    imageUrl: '/src/assets/images/great_park_conservatory_floral_1797321425141.webp',
     cameraPosition: [34, 34, -76],
     cameraTarget: [0, 10, -142],
     accentHex: '#D9B471',
@@ -216,7 +216,7 @@ export const SEVEN_PARK_EXPERIENCES: ParkExperienceZone[] = [
     virtualInnovation:
       'Subtle harmonic light-and-chime installations synchronize sculpture motion with twilight transitions while preserving daytime sculptural clarity.',
     accessibilityNote: 'Audio-described art plaques and step-free amphitheater companion bays.',
-    imageUrl: '/src/assets/images/great_park_sculpture_sky_garden_1797321427155.jpg',
+    imageUrl: '/src/assets/images/great_park_sculpture_sky_garden_1797321427155.webp',
     cameraPosition: [-46, 22, -32],
     cameraTarget: [-34, 6, -54],
     accentHex: '#F0D6A0',
@@ -238,7 +238,7 @@ export const SEVEN_PARK_EXPERIENCES: ParkExperienceZone[] = [
     virtualInnovation:
       'Sky-level micro-gardens adjust shade louvers and misting cool zones dynamically, creating elevated quiet lookouts over the 70 towers.',
     accessibilityNote: 'Integrated glass lifts inside every district podium link promenade directly to Sky Gardens.',
-    imageUrl: '/src/assets/images/great_park_sunset_promenade_1797321424919.jpg',
+    imageUrl: '/src/assets/images/great_park_sunset_promenade_1797321424919.webp',
     cameraPosition: [26, 24, 18],
     cameraTarget: [0, 8, -8],
     accentHex: '#5CE0A8',
@@ -260,7 +260,7 @@ export const SEVEN_PARK_EXPERIENCES: ParkExperienceZone[] = [
     virtualInnovation:
       'Celestial water-mirror light sculptures emerge softly over Starlight Lagoon after dusk without disturbing dark-sky calm.',
     accessibilityNote: 'Quiet sensory zoning with cushioned stone seating and gentle shoreline boardwalks.',
-    imageUrl: '/src/assets/images/great_park_night_sanctuary_1797321434574.jpg',
+    imageUrl: '/src/assets/images/great_park_night_sanctuary_1797321434574.webp',
     cameraPosition: [-42, 24, -106],
     cameraTarget: [0, 4, -148],
     accentHex: '#62C8FF',
@@ -276,7 +276,7 @@ export const PARK_TIME_EXPERIENCES: ParkTimeExperience[] = [
     headline: 'Bright Morning Light, Clear Biosphere Lattices & Living Taxonomy',
     narrative:
       'Crisp morning sunlight illuminates the emerald arboretum canopy, clear turquoise water channels, multi-season Floral Kingdom parterres, and sunlit Sculpture Terraces—ideal for botanical discovery, outdoor learning, and open-air strolling.',
-    imageUrl: '/src/assets/images/great_park_aerial_day_1797321421465.jpg',
+    imageUrl: '/src/assets/images/great_park_aerial_day_1797321421465.webp',
     highlights: [
       'High-clarity sunlight reveals botanical diversity & geodesic crystal interiors',
       'Pedestrian amphitheaters host cultural talks & conservatory expeditions',
@@ -291,7 +291,7 @@ export const PARK_TIME_EXPERIENCES: ParkTimeExperience[] = [
     headline: 'Warm Amber Reflections across Grand Water Gardens & Sky-Bridges',
     narrative:
       'Low golden rays glance across stepped cascading water weirs and Champagne Gold facade louvers while arched Sky-Bridges frame panoramic vistas down Sovereign Commerce Promenade.',
-    imageUrl: '/src/assets/images/great_park_sunset_promenade_1797321424919.jpg',
+    imageUrl: '/src/assets/images/great_park_sunset_promenade_1797321424919.webp',
     highlights: [
       'Mirror reflection pools double the warm sunset sky along the central spine',
       'Sky-Bridge promenades become prime golden-hour gathering balconies',
@@ -306,7 +306,7 @@ export const PARK_TIME_EXPERIENCES: ParkTimeExperience[] = [
     headline: 'Bioluminescent Teal Waters, Glowing Domes & Celestial Reflections',
     narrative:
       'Under a dark-sky compliant Midnight Navy vault, The Living Planet Conservatories glow softly in Champagne Gold and Teal while celestial water sculptures shimmer gently across The Sanctuary lagoon.',
-    imageUrl: '/src/assets/images/great_park_night_sanctuary_1797321434574.jpg',
+    imageUrl: '/src/assets/images/great_park_night_sanctuary_1797321434574.webp',
     highlights: [
       'Shielded low-path lighting preserves Milky Way visibility over The Sanctuary',
       'Geodesic Conservatory domes act as warm crystalline beacons on the horizon',
