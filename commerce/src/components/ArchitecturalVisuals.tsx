@@ -711,7 +711,7 @@ export function MasterplanSchematic({
                   x={x + 19}
                   y={y + 9.8}
                   textAnchor="middle"
-                  className={`font-mono text-[8px] font-semibold ${active ? 'fill-[#352B20]' : 'fill-white'}`}
+                  className={`font-mono text-[8px] font-semibold ${active ? 'fill-[#352B20]' : 'fill-[#352B20]'}`}
                 >
                   {letter}
                 </text>

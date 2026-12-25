@@ -79,7 +79,7 @@ h1,h2,h3{font-weight:400!important;letter-spacing:-.035em}.btn{border-radius:50p
 .gemUI button{font:500 13px var(--dv-body);min-height:40px;padding:7px 12px;background:transparent;color:#e8e6f0;border:1px solid rgba(230,200,140,.4);border-radius:8px;cursor:pointer}
 .gemUI button:hover{background:rgba(230,200,140,.12)}.gemUI button:focus-visible,.gemUI input:focus-visible{outline:2px solid #f1d18a;outline-offset:2px}
 .gemUI label{font-size:13px;color:#a9a6c0;margin:0 0 0 6px;font-weight:500}
-.gemUI input[type=range]{width:120px;min-height:0;padding:0;border:0;background:transparent;accent-color:#b9a6ff}
+.gemUI input[type=range]{width:120px;min-height:0;padding:0;border:0;background:transparent;accent-color:#d9a94e}
 .gemUI output{font-size:13px;min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;counter-reset:s;border-top:3px solid var(--ink)}
 .steps li{list-style:none;padding:14px 16px 16px 0;border-bottom:1px solid var(--line)}
@@ -557,7 +557,7 @@ addEventListener("hashchange",route);
 async function boot(){const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);const[db,user]=await Promise.all([use("db"),use("user")]);st.db=db;st.user=user;
   try{if(db&&user){st.uid=await user.id();st.admin=!!(await user.canEdit())}}catch(e){}
   if(db&&st.uid){st.mode="live";st.rid=st.uid;$("#note").textContent=st.admin?"Signed in as a Selection Committee administrator.":"Your application is private to you and the Digital Valley Selection Committee."}
-  else{st.db=null;st.mode="local";st.uid="local-candidate";st.rid="local-reviewer";let la=false;try{la=localStorage.getItem("dvdt-admin")==="1"}catch(e){}st.admin=la;$("#note").textContent="Preview mode: nothing is sent to Digital Valley. Open this page while signed in to Claude to apply.";$("#localSw").innerHTML=` · <label class="chk" style="display:inline-flex;font-weight:400"><input type="checkbox" id="lsw"${la?" checked":""}> Preview the administrator console</label>`;$("#lsw").onchange=e=>{try{localStorage.setItem("dvdt-admin",e.target.checked?"1":"0")}catch(x){}st.admin=e.target.checked;$("#navAdmin").hidden=!st.admin;route()}}
+  else{st.db=null;st.mode="local";st.uid="local-candidate";st.rid="local-reviewer";let la=false;try{la=localStorage.getItem("dvdt-admin")==="1"}catch(e){}st.admin=la;$("#note").textContent="Preview mode: nothing is sent to Digital Valley. Applications open soon.";$("#localSw").innerHTML=` · <label class="chk" style="display:inline-flex;font-weight:400"><input type="checkbox" id="lsw"${la?" checked":""}> Preview the administrator console</label>`;$("#lsw").onchange=e=>{try{localStorage.setItem("dvdt-admin",e.target.checked?"1":"0")}catch(x){}st.admin=e.target.checked;$("#navAdmin").hidden=!st.admin;route()}}
   $("#navAdmin").hidden=!st.admin;
   try{const s=await store.get("settings/main");if(s)st.settings={...st.settings,...s};st.me=await store.get("applicants/"+st.uid);st.result=await store.get("results/"+st.uid)}catch(e){$("#note").textContent="The application service can't be reached right now. Try again shortly."}
   route()}
