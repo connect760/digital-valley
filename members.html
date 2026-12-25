@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Members · Digital Valley</title>
-<meta name="description" content="Your Digital Valley membership: your profession, Digital Bricks Studio, your office in The Fifth Spire, and the needs board.">
+<meta name="description" content="Your Digital Valley membership: your profession, Digital Bricks Studio, your office on Planet America, and the needs board.">
 <script src="lib/supabase.js"></script>
 <script src="lib/dv-members.js" defer></script>
 <link rel="stylesheet" href="/lib/theme.css">
@@ -55,7 +55,7 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.045em;font-w
 
   <section class="card" id="signedOut">
     <h1>Your Digital Valley membership</h1>
-    <p class="muted">One free Digital Valley account opens Digital Bricks Studio with a 7-day free trial, your own office in The Fifth Spire, and the needs board, where members post what they need and professionals offer help.</p>
+    <p class="muted">One free Digital Valley account opens Digital Bricks Studio with a 7-day free trial, your own office page on Planet America, and the needs board, where members post what they need and professionals offer help.</p>
     <p id="invite" class="hidden"></p>
     <div class="row" role="tablist"><button class="btn pri" id="tabUp" role="tab">Join Digital Valley free</button><button class="btn" id="tabIn" role="tab">Sign in</button></div>
     <form id="auth" class="grid2" style="margin-top:12px" novalidate>
@@ -90,9 +90,9 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.045em;font-w
     </section>
 
     <section class="card" id="offSec">
-      <h2>3 · Your office in The Fifth Spire</h2>
+      <h2>3 · Your office on Planet America</h2>
       <div id="offNone">
-        <p class="muted small">Open your office at 350 Fifth Avenue, Planet America. Visitors find it by its address or link, read about your work and book a meeting. Offices are free while Digital Valley is in beta; the paid membership ($99 a month, office included) starts only once payments are switched on, and you will be told before anything is charged.</p>
+        <p class="muted small">Open your office on Planet America. It is a public page with its own link, where people read about your work and find out how to reach you. Offices are free while Digital Valley is in beta; the paid membership ($99 a month, office included) starts only once payments are switched on, and you will be told before anything is charged.</p>
         <div class="row"><input id="offName" maxlength="80" placeholder="Your business or professional name"><button class="btn pri" id="offOpen">Open my office</button></div>
       </div>
       <div id="offMine" class="hidden">
@@ -101,7 +101,7 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.045em;font-w
         <div class="grid2">
           <label>Name<input id="oName" maxlength="80"></label>
           <label>Tagline<input id="oTag" maxlength="160"></label>
-          <label>Places you serve<input id="oServes" maxlength="200" placeholder="for example New York and online"></label>
+          <label>Places you serve<input id="oServes" maxlength="200" placeholder="for example Nairobi and online"></label>
           <label>Work remotely too<select id="oRemote"><option value="true">Yes</option><option value="false">In person only</option></select></label>
           <label>Public email for clients<input id="oEmail" maxlength="120"></label>
           <label>Website<input id="oWeb" maxlength="200" placeholder="https://"></label>
@@ -162,8 +162,8 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.045em;font-w
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const say = (el, m, ok) => { el.textContent = m || ''; el.className = (el.className.replace(/\b(err|okmsg)\b/g,'').trim() + ' ' + (ok ? 'okmsg' : 'err')).trim(); };
   const fail = e => (e && (e.message || e.error_description)) || 'Something went wrong. Please try again.';
-  const addr = id => `Office ${String(id).slice(5)}, Floor ${+String(id).slice(3,5)}, The Fifth Spire, 350 Fifth Avenue`;
-  const officeUrl = id => `${location.origin}/usa/street.html?office=${encodeURIComponent(id)}`;
+  const addr = id => `Office ${String(id).slice(5)}, Floor ${+String(id).slice(3,5)}, Planet America`;
+  const officeUrl = id => `${location.origin}/office.html?id=${encodeURIComponent(id)}`;
   const partnerStored = () => { try { const v = JSON.parse(localStorage.getItem('dv_partner') || 'null'); return v && Date.now() - v.t < 30*864e5 ? v.c : null; } catch(e) { return null; } };
   // Same origin as the studio, so Genie's guest routes answer here.
   const genie = (path, init) => fetch('/digitalbricksplatform/api/genie/' + path, init).then(r => r.ok ? r.json() : Promise.reject(new Error('Genie is not reachable right now.')));
@@ -348,7 +348,7 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.045em;font-w
     else $('leads').innerHTML = `<p class="muted">${data[0].asked_this_week} member${data[0].asked_this_week===1?'':'s'} asked for ${esc(data[0].profession_title)} this week.</p>` + data.map(l => `<div class="item">
       <p>${l.category_only ? `<i>A member needs ${esc(l.profession_title)}.</i> <span class="muted small">Details stay private for health and legal needs.</span>` : esc(l.summary)}</p>
       <p class="small muted">${esc({remote:'Remote', in_person:'In person', either:'Remote or in person'}[l.mode])}${l.place ? ' · ' + esc(l.place) : ''}${l.by_when ? ' · by ' + esc(l.by_when) : ''} · ${l.offers} of ${l.max_offers} offers</p>
-      ${l.my_offer ? `<span class="badge${l.my_offer==='picked'?' ok':''}">Your offer: ${esc(l.my_offer)}</span>` : l.offers < l.max_offers ? `<label>Your offer<textarea data-msg="${l.need_id}" maxlength="1000" placeholder="How you can help"></textarea></label><label>Times you're free<input data-times="${l.need_id}" maxlength="300" placeholder="for example Mon to Wed, 10:00 to 16:00 New York time"></label><button class="btn sm pri" data-offer="${l.need_id}">Send offer</button>` : ''}</div>`).join('');
+      ${l.my_offer ? `<span class="badge${l.my_offer==='picked'?' ok':''}">Your offer: ${esc(l.my_offer)}</span>` : l.offers < l.max_offers ? `<label>Your offer<textarea data-msg="${l.need_id}" maxlength="1000" placeholder="How you can help"></textarea></label><label>Times you're free<input data-times="${l.need_id}" maxlength="300" placeholder="for example Mon to Wed, 10:00 to 16:00 Nairobi time"></label><button class="btn sm pri" data-offer="${l.need_id}">Send offer</button>` : ''}</div>`).join('');
     $('leads').querySelectorAll('[data-offer]').forEach(b => b.onclick = async () => {
       const id = b.dataset.offer, msg = document.querySelector(`[data-msg="${id}"]`).value.trim(), times = document.querySelector(`[data-times="${id}"]`).value.trim();
       if(msg.length < 5) return alert('Write a short offer first.');

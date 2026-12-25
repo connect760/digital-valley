@@ -451,7 +451,7 @@ body .ng-m button:hover,body .ng-m button.on{background:rgba(128,82,14,.18)}
   <nav id="nav" aria-label="Main">
     <button data-n="home">Home</button>
     <button data-n="galaxy" class="on">Galaxy</button>
-    <button data-n="usa" class="feat">🗽 Planet America<span class="fl"> · The Fifth Spire</span></button>
+    <button data-n="usa" class="feat">Planet America<span class="fl"> · Commerce Square</span></button>
     <button data-n="trust" class="feat">💎 Gem of Trust<span class="fl"> Test</span></button>
     <div class="ng"><button class="ng-h" aria-haspopup="true" aria-expanded="false" data-g="visit">Visit <i aria-hidden="true">▾</i></button><div class="ng-m" role="menu" hidden><button data-n="gemgo" role="menuitem"><b>💎 Gem of Trust</b><small>Go to the gem in the arrival plaza</small></button><button data-n="atlas" role="menuitem"><b>Atlas of 1,000 planets</b><small>Search every planet</small></button><button data-n="commerce" role="menuitem"><b>Digital Commerce Square</b><small>The global commerce district</small></button><button data-n="explore" role="menuitem"><b>Explore the valley</b><small>Walk the lobby and districts</small></button><button data-n="mall" role="menuitem"><b>Grand Mall</b><small>Shops, brands and stores</small></button><button data-n="meet" role="menuitem"><b>Meeting Lounge</b><small>Meet people and hold meetings</small></button><button data-n="padel" role="menuitem"><b>Padel</b><small>Play a match</small></button><button data-n="events" role="menuitem"><b>Events</b><small>What is on and coming up</small></button><button data-n="brief" role="menuitem"><b>Planet America citizen brief</b><small>What citizens of Planet America can do</small></button></div></div>
     <div class="ng"><button class="ng-h" aria-haspopup="true" aria-expanded="false" data-g="science">Learn &amp; build <i aria-hidden="true">▾</i></button><div class="ng-m" role="menu" hidden><button data-n="academy" role="menuitem"><b>Academy</b><small>Grade 1 to 11 lessons</small></button><button data-n="sciencelab" role="menuitem"><b>Digital Science Lab</b><small>Run live experiments</small></button><button data-n="bricks" role="menuitem"><b>Digital Bricks Studio</b><small>Turn an idea into a working app</small></button><button data-n="exchange" role="menuitem"><b>Scientific Exchange</b><small>Share and trade research work</small></button><button data-n="research" role="menuitem"><b>GSIP Research</b><small>Institute research programmes</small></button><button data-n="projects" role="menuitem"><b>Projects</b><small>Join or start a project</small></button><button data-n="diamond" role="menuitem"><b>Diamond Test</b><small>Founding Scientist selection</small></button></div></div>
@@ -504,7 +504,7 @@ body .ng-m button:hover,body .ng-m button.on{background:rgba(128,82,14,.18)}
     <div class="row"><button class="btn" id="edRot">Rotate (R)</button><button class="btn" id="edDel">Remove</button><button class="btn" id="edZoomIn">Zoom +</button><button class="btn" id="edZoomOut">Zoom −</button><button class="btn" id="edReset">GIP template</button><button class="btn" id="edCancel">Cancel</button><button class="btn pri" id="edSave">Save design</button></div>
     <p id="edMsg" class="ed-msg"></p></div>
 </div>
-<button id="spireFab" type="button" aria-label="Open Planet America: The Fifth Spire on Fifth Avenue, New York"><span class="ic" aria-hidden="true">🗽</span><span><b>Planet America</b><small>Fifth Avenue 2050, New York · drag to move</small></span><span class="grip" aria-hidden="true">⋮⋮</span></button>
+<button id="spireFab" type="button" aria-label="Open Planet America"><span class="ic" aria-hidden="true">🌎</span><span><b>Planet America</b><small>Home of the Commerce Square · drag to move</small></span><span class="grip" aria-hidden="true">⋮⋮</span></button>
 <div id="trustOvl" hidden role="dialog" aria-label="Gem of Trust Test"></div>
 <div id="usaOvl" hidden role="dialog" aria-label="Planet America 3D atlas"><iframe id="usaFrame" title="Planet America — 3D atlas of America" allow="fullscreen"></iframe></div>
 <div id="portal" class="ovl" hidden role="dialog" aria-label="Become a Planet Host"><header class="ovl-head"><div><b>Digital Valley</b><span id="portalSub">Planet Host Programme · GIP</span></div><button id="portalClose" class="btn">Close</button></header><div id="portalBody" class="ovl-body"></div></div>
@@ -1535,8 +1535,8 @@ const NAV = {
   commerce:()=>{ location.href='/digitalcommercesquare'; },
   brief:()=>{ location.href='/planets/america/brief/'; },
   galaxy:()=>showGalaxy(),
-  planets:()=>openUSAAtlas('street'),
-  usa:()=>openUSAAtlas('street'),
+  planets:()=>openAmerica(),
+  usa:()=>openAmerica(),
   trust:()=>trustOpen('home'),
   explore:()=>openDirectory(),
   exchange:()=>travel('main',0,-32,0,'Scientific Exchange District'),
@@ -1610,7 +1610,7 @@ async function loadPlanets(){ // fills the places above; start-up waits for it b
 PLANETS.push({i:PLANETS.length, no:PLANETS.length+1, n:'Planet America', st:'Planet America', star:'Digital Valley America', sys:'GIP digital planet', prov:'GIP digital planet', usa:true});
 const USA_PI = PLANETS.length-1, isUSA = pi => !!(PLANETS[pi] && PLANETS[pi].usa);
 STALLS.forEach((s,i)=>{ s.planet = i; });
-const provNote = p => p.usa ? 'GIP digital planet — a cultural atlas of the United States with New York’s Fifth Avenue at street level, not a real exoplanet. Boundaries: U.S. Census Bureau (2017) via us-atlas; land: Natural Earth.' : 'Name, host star and size class: NASA Exoplanet Archive, planets confirmed from the TESS mission.';
+const provNote = p => p.usa ? 'GIP digital planet — a cultural atlas of the United States, not a real exoplanet. Boundaries: U.S. Census Bureau (2017) via us-atlas; land: Natural Earth.' : 'Name, host star and size class: NASA Exoplanet Archive, planets confirmed from the TESS mission.';
 const NONOWN = 'DV stations are temporary digital gathering and hosting spaces inside Digital Valley — not real-world property, celestial ownership or an astronomical claim.';
 const DVC_START = 0, fmtC = n => Math.round(n).toLocaleString('en-US')+' DVC';
 const DAY = 864e5, fmtD = t => new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
@@ -1676,9 +1676,9 @@ function buildAtlas(){
       g.fillStyle = i<10 ? '#ffd36b' : `rgba(${120+R()*80|0},${170+R()*60|0},255,.9)`; g.beginPath(); g.arc(W/2+Math.cos(ang)*rad, H/2+Math.sin(ang)*rad, i<10?9:3.2, 0, 7); g.fill(); } });
   const disc = prim('cylinder', r, [0,1.7,0], [4.8,.02,4.8], mat({unlit:true, emap:tex, omap:tex, ei:1.8, add:true, cull:pc.CULLFACE_NONE, noCache:true}), null, false);
   anim.push(()=>disc.rotateLocal(0,.12,0));
-  sign(r, 5, 1.25, 1024, (g,W,H)=>{ card(g,W,H,'#d9b45a'); g.textAlign='center'; g.fillStyle='#fff'; g.font='700 60px Sora, sans-serif'; g.fillText('Planet America',W/2,100); g.fillStyle='#c5d0f2'; g.font='500 30px Inter, sans-serif'; g.fillText('The Fifth Spire · Fifth Avenue · walk up and press E',W/2,170); }, [0,3.6,0], -34, 1.4);
+  sign(r, 5, 1.25, 1024, (g,W,H)=>{ card(g,W,H,'#d9b45a'); g.textAlign='center'; g.fillStyle='#fff'; g.font='700 60px Sora, sans-serif'; g.fillText('Planet America',W/2,100); g.fillStyle='#c5d0f2'; g.font='500 30px Inter, sans-serif'; g.fillText('Home of the Digital Commerce Square · press E',W/2,170); }, [0,3.6,0], -34, 1.4);
   colliders.push({t:'c', x, z, r:2.7});
-  interact.push({x, z, r:4.4, label:'Open Planet America — The Fifth Spire', run:()=>openUSAAtlas('street')});
+  interact.push({x, z, r:4.4, label:'Open Planet America', run:()=>openAmerica()});
   mapMarks.push({k:'atlas', x, z});
 }
 
@@ -1721,7 +1721,7 @@ function drawStationMain(pi){
     g.fillStyle='#fff'; g.font='600 31px Inter, sans-serif'; g.fillText(p.usa ? 'Welcome to Planet America' : host ? `Station host: ${who(host)}` : 'Station open — no active host',40,252);
     g.fillStyle='#c5d0f2'; g.font='400 27px Inter, sans-serif';
     g.fillText(p.usa ? 'Press E at the globe to explore every state in 3D' : host ? (next ? `Next session: ${next.title} · ${new Date(next.at).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}` : 'No sessions scheduled') : 'A validated Premium scientist can claim it',40,294);
-    g.fillText(p.usa ? 'Fifth Avenue 2050: two towers, diamond showrooms, shops to rent' : host && sci(host) ? `Showcasing: ${sci(host).inv.t}` : '',40,336);
+    g.fillText(p.usa ? 'First retail project: the Digital Commerce Square' : host && sci(host) ? `Showcasing: ${sci(host).inv.t}` : '',40,336);
     g.fillStyle='#ffb86b'; g.font='500 20px Inter, sans-serif'; wrap(g,'Venue only — not property, celestial ownership or an astronomical claim. Scientific claims live in GSIP.',40,H-58,W-80,25,2); });
 }
 function refreshSlot(pi,k){
@@ -1759,8 +1759,10 @@ function enterPlanet(i){ if(!PW) return; closeSheet(); if(mode!=='play'){ toast(
 const errBox = '<p id="perr" class="note" style="display:none;border-color:#ff6f7d;color:#765211"></p>';
 const showErr = t => { const e = $('#perr'); if(e){ e.textContent = t; e.style.display = 'block'; } };
 const rulesHTML = `<details class="rules"><summary>DV community conduct rules</summary><ul>${RULES.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details>`;
-function openUSAAtlas(page, office, shop){ closeSheet(); const o = $('#usaOvl'), f = $('#usaFrame');
-  const want = page==='street' ? 'usa/street.html?embed=planet-america' + (office ? '&office=' + encodeURIComponent(office) : '') + (shop ? '&shop=' + encodeURIComponent(shop) : '') : 'usa/index.html?embed=planet-america';
+/* Planet America's page: the Digital Commerce Square is its first retail project */
+function openAmerica(){ location.href = '/planet/america'; }
+function openUSAAtlas(page){ closeSheet(); const o = $('#usaOvl'), f = $('#usaFrame');
+  const want = 'usa/index.html?embed=planet-america';
   if(page || !f.getAttribute('src')) f.src = want;
   o.hidden = false; document.body.classList.add('in-portal'); for(const k in keys) keys[k] = false; setTimeout(()=>{ try{ f.focus(); }catch(e){} }, 50); }
 function closeUSAAtlas(){ const o = $('#usaOvl'); if(o.hidden) return; o.hidden = true; document.body.classList.remove('in-portal'); try{ app.renderNextFrame = true; }catch(e){} }
@@ -1774,18 +1776,18 @@ function closeUSAAtlas(){ const o = $('#usaOvl'); if(o.hidden) return; o.hidden 
   fab.addEventListener('pointermove', e=>{ if(!st) return; const dx = e.clientX - st.x, dy = e.clientY - st.y; if(!moved && Math.hypot(dx, dy) < 8) return; moved = true; fab.classList.add('dragging'); place(st.ox + dx, st.oy + dy); e.preventDefault(); });
   const end = e=>{ if(!st) return; fab.classList.remove('dragging'); if(moved){ const r = fab.getBoundingClientRect(); try{ localStorage.setItem(KEY, JSON.stringify({fx: r.left/innerWidth, fy: r.top/innerHeight})); }catch(_){} } st = null; };
   fab.addEventListener('pointerup', end); fab.addEventListener('pointercancel', end);
-  fab.addEventListener('click', e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; return; } openUSAAtlas('street'); });
+  fab.addEventListener('click', e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; return; } openAmerica(); });
   addEventListener('resize', ()=>{ if(fab.style.left){ const r = fab.getBoundingClientRect(); place(r.left, r.top); } });
 }
-if(/^#(planet-america|fifth-spire|fifth-avenue)$/.test(location.hash)) setTimeout(()=>openUSAAtlas('street'), 600);
-{ const om = location.hash.match(/^#office-(FS-\d{4})$/); if(om) setTimeout(()=>openUSAAtlas('street', om[1]), 600);
-  const sm = location.hash.match(/^#shop-([a-z0-9-]{2,40})$/); if(sm) setTimeout(()=>openUSAAtlas('street', null, sm[1]), 600); }
+/* old links to the retired street, its shops and offices */
+if(/^#(planet-america|fifth-spire|fifth-avenue|shop-[a-z0-9-]{2,40})$/.test(location.hash)) location.replace('/planet/america');
+{ const om = location.hash.match(/^#office-(FS-\d{4})$/); if(om) location.replace('/office.html?id=' + om[1]); }
 addEventListener('message', e=>{ const f = $('#usaFrame'); if(f && e.source===f.contentWindow && e.data && e.data.type==='dv-usa-close') closeUSAAtlas(); });
 function goUSA(){ if(state.zone==='planet' && state.planet===USA_PI) return openUSAAtlas();
   if(mode==='play' && PW) return enterPlanet(USA_PI);
   openUSAAtlas(); }
 const ONLY_AMERICA = true; // only Planet America is open to visitors for now; the other stations stay in the data, hidden
-function openPlanets(){ if(ONLY_AMERICA) return openUSAAtlas('street');
+function openPlanets(){ if(ONLY_AMERICA) return openAmerica();
   openSheet('DV Planet Stations', `<p class="dvnote"><span class="badge dv">DV Temporary Station · Non-ownership</span><br>${esc(NONOWN)}</p>
     <input id="q" type="search" placeholder="Search planets, host stars, surveys or hosts" aria-label="Search planets">
     <div class="chips" id="pfl" style="margin-bottom:10px">${[['all','All'],['active','Active stations'],['fac','With host facilities'],['rock','Rocky and super-Earths'],['gas','Gas giants']].map(([k,l])=>`<button class="chip fbtn${k==='all'?' on':''}" data-f="${k}">${l}</button>`).join('')}</div>
@@ -1798,13 +1800,13 @@ function openPlanets(){ if(ONLY_AMERICA) return openUSAAtlas('street');
       const ok = f==='all' || (f==='active'&&st) || (f==='fac'&&planetFacilities(p.i).some(x=>x.status==='active')) || (f==='rock'&&(p.sys==='Rocky planet'||p.sys==='Super-Earth')) || (f==='gas'&&p.sys==='Gas giant');
       return ok && (!t || (p.st+' '+p.star+' '+p.sys+' '+(st?who(st.host):'')).toLowerCase().includes(t)); });
     $('#pcount').textContent = `${hits.length.toLocaleString('en-US')} of ${PLANETS.length.toLocaleString('en-US')} stations` + (hits.length>lim ? ` · showing ${lim}` : '');
-    $('#plist').innerHTML = hits.slice(0,lim).map(p=>{ const st = stationOf(p.i); return p.usa ? `<div class="item" style="border-color:#c19644"><b>Planet America</b> <small style="display:inline">GIP digital planet</small><small>Interactive 3D globe of America · every state, D.C. and the territories · New York's Fifth Avenue at street level, with shop units to rent</small>
-      <div class="row"><button class="btn pri" data-go="${p.i}">Travel to Planet America</button><button class="btn" data-usa="1">Open the 3D atlas</button><button class="btn" data-usa="street">Enter The Fifth Spire · Fifth Avenue 2050</button></div></div>` : `<div class="item"><b>${esc(p.st)}</b> <small style="display:inline">#${String(p.no).padStart(4,'0')}</small>
+    $('#plist').innerHTML = hits.slice(0,lim).map(p=>{ const st = stationOf(p.i); return p.usa ? `<div class="item" style="border-color:#c19644"><b>Planet America</b> <small style="display:inline">GIP digital planet</small><small>Interactive 3D globe of America · every state, D.C. and the territories · first retail project: the Digital Commerce Square</small>
+      <div class="row"><button class="btn pri" data-go="${p.i}">Travel to Planet America</button><button class="btn" data-usa="1">Open the 3D atlas</button><button class="btn" data-usa="square">Enter the Digital Commerce Square</button></div></div>` : `<div class="item"><b>${esc(p.st)}</b> <small style="display:inline">#${String(p.no).padStart(4,'0')}</small>
       <small>Host star ${esc(p.star)} · ${esc(p.sys)}</small><small>${st ? 'Demonstration host '+esc(who(st.host)) : 'GIP planet'} · ${planetFacilities(p.i).length} approved host facilit${planetFacilities(p.i).length===1?'y':'ies'}</small>
       <div class="row"><button class="btn pri" data-go="${p.i}">Travel to station</button><button class="btn" data-info="${p.i}">Planet information</button></div></div>`; }).join('') || '<p class="note">No stations match.</p>';
     $('#pmore').style.display = hits.length>lim ? '' : 'none';
     $('#plist').querySelectorAll('[data-go]').forEach(b=>b.onclick = ()=>enterPlanet(+b.dataset.go));
-    $('#plist').querySelectorAll('[data-info]').forEach(b=>b.onclick = ()=>openPlanet(+b.dataset.info)); $('#plist').querySelectorAll('[data-usa]').forEach(b=>b.onclick = ()=>openUSAAtlas(b.dataset.usa==='street' ? 'street' : 'atlas')); };
+    $('#plist').querySelectorAll('[data-info]').forEach(b=>b.onclick = ()=>openPlanet(+b.dataset.info)); $('#plist').querySelectorAll('[data-usa]').forEach(b=>b.onclick = ()=>{ if(b.dataset.usa==='square') location.href='/digitalcommercesquare'; else openUSAAtlas('atlas'); }); };
   $('#q').oninput = ()=>{ lim = 40; render(); };
   $('#pmore').onclick = ()=>{ lim += 40; render(); };
   document.querySelectorAll('#pfl .fbtn').forEach(b=>b.onclick = ()=>{ f = b.dataset.f; lim = 40; document.querySelectorAll('#pfl .fbtn').forEach(x=>x.classList.toggle('on', x===b)); render(); });
@@ -1827,12 +1829,12 @@ function openPlanet(pi, msg){
   if(isHost && a==='me') h += `<div class="sec"><h4>Your hosting</h4><p>Active while you stay validated and Premium. Ends ${fmtD(stationUntil(st))} unless renewed.</p><div class="row"><button class="btn" id="relSt">Release station now</button></div></div>`;
   if(past.length) h += `<div class="sec"><h4>Archive</h4><div class="list">${past.map(x=>`<div class="item"><b>${esc(who(x.host))}</b><small>${fmtD(x.from)} – ${fmtD(x.to)} · ${x.events} sessions · ${x.slots} rooms · ${esc(x.reason)}</small></div>`).join('')}</div></div>`;
   h += `<div class="row" style="margin-top:14px">${here ? '' : `<button class="btn pri" id="pgo">Travel to station</button>`}</div>`;
-  if(p.usa) h = `<div class="sec"><h4>3D atlas of America</h4><p>Spin the globe, fly to any of the 50 states, D.C. or the five territories, and open the cultural stories pinned on the map. Street level is open for New York: Fifth Avenue 2050, with The Fifth Spire (1,000 offices for global business) at 350 Fifth Avenue, Vaelorin Tower and Thessalune Spire in the Diamond District, a guided presentation for realtors, diamond and watch showrooms, and shop units to rent.</p><div class="row"><button class="btn pri" id="usaStreet">Enter The Fifth Spire · Fifth Avenue 2050</button><button class="btn" id="usaOpen">Open the 3D atlas</button></div></div>` + h;
+  if(p.usa) h = `<div class="sec"><h4>3D atlas of America</h4><p>Spin the globe, fly to any of the 50 states, D.C. or the five territories, and open the cultural stories pinned on the map. The first retail project on the planet is the Digital Commerce Square.</p><div class="row"><button class="btn pri" id="usaStreet">Enter the Digital Commerce Square</button><button class="btn" id="usaOpen">Open the 3D atlas</button></div></div>` + h;
   h = h.replace('<!--PLANETINFO-->', '');
   h += planetInfoHTML(pi);
   openSheet('Planet information', h); bindPlanetInfo(pi);
   const on = (id,fn) => { const e = $('#'+id); if(e) e.onclick = fn; };
-  on('pgo', ()=>enterPlanet(pi)); on('usaOpen', ()=>openUSAAtlas('atlas')); on('usaStreet', ()=>openUSAAtlas('street')); on('phost', ()=>openStall(sci(st.host)));
+  on('pgo', ()=>enterPlanet(pi)); on('usaOpen', ()=>openUSAAtlas('atlas')); on('usaStreet', ()=>{ location.href='/digitalcommercesquare'; }); on('phost', ()=>openStall(sci(st.host)));
   on('addEv', ()=>{ const fd = Object.fromEntries(new FormData($('#evf'))); const at = Date.parse(fd.at);
     if(!fd.title.trim()) return showErr('Add a session title.'); if(!at || at<Date.now()-6e4) return showErr('Pick a future start time.');
     if(a==='me' && at>stationUntil(st)) return showErr('Sessions must fall within your hosting period.');
@@ -2804,9 +2806,9 @@ function openGateDial(G){
   const home = G.zone!=='main';
   openSheet('Star Gate · choose a destination', `<p class="dvnote">Every DV planet station has its own Star Gate. Dial one, wait for the nine chevrons to lock, then walk through the event horizon.</p>
     ${home ? `<div class="list" style="margin-bottom:12px"><div class="item"><b>Galaxy Gateway</b><small>Digital Valley home · Galactic Bulge</small><div class="row"><button class="btn pri" data-dial="home">Dial home</button></div></div></div>` : ''}
-    ${ONLY_AMERICA ? `<div class="list"><div class="item" style="border-color:#c19644"><b>Planet America</b><small>The Fifth Spire · Fifth Avenue, New York</small><div class="row"><button class="btn pri" data-usago="1">Go to Planet America</button></div></div></div>` : ''}<div ${ONLY_AMERICA ? 'hidden' : ''}><div class="st-l" style="margin:4px 0 6px">Popular stations</div><div class="chips" style="margin-bottom:12px">${GATE_PICKS.map(n=>{ const p = PLANETS.find(x=>x.n===n); return p ? `<button class="chip" data-dial="${p.i}">${esc(p.st)}</button>` : ''; }).join('')}</div>
+    ${ONLY_AMERICA ? `<div class="list"><div class="item" style="border-color:#c19644"><b>Planet America</b><small>Home of the Digital Commerce Square</small><div class="row"><button class="btn pri" data-usago="1">Go to Planet America</button></div></div></div>` : ''}<div ${ONLY_AMERICA ? 'hidden' : ''}><div class="st-l" style="margin:4px 0 6px">Popular stations</div><div class="chips" style="margin-bottom:12px">${GATE_PICKS.map(n=>{ const p = PLANETS.find(x=>x.n===n); return p ? `<button class="chip" data-dial="${p.i}">${esc(p.st)}</button>` : ''; }).join('')}</div>
     <input id="gq" type="search" placeholder="Search all 1,000 stations" aria-label="Search stations"><div class="list" id="gl"></div></div>`);
-  const ug = document.querySelector('[data-usago]'); if(ug) ug.onclick = ()=>openUSAAtlas('street');
+  const ug = document.querySelector('[data-usago]'); if(ug) ug.onclick = ()=>openAmerica();
   const render = ()=>{ const t = $('#gq').value.trim().toLowerCase(); const hits = PLANETS.filter(p=>!t || (p.st+' '+p.star+' '+p.sys).toLowerCase().includes(t)).slice(0,30);
     $('#gl').innerHTML = hits.map(p=>`<div class="item"><b>${esc(p.st)}</b><small>Host star ${esc(p.star)} · ${esc(p.sys)} · ${stationOf(p.i) ? 'active station' : 'open station'}</small><div class="row"><button class="btn" data-dial="${p.i}">Dial</button></div></div>`).join('');
     body.querySelectorAll('[data-dial]').forEach(b=>b.onclick = ()=>dialGate(G, b.dataset.dial==='home' ? {type:'home'} : {type:'planet', pi:+b.dataset.dial})); };
@@ -3135,10 +3137,10 @@ function openMeetLive(){
   $('#mlLounge').onclick = ()=>openMeetings();
 }
 $('#online').style.cursor = 'pointer'; $('#online').setAttribute('role','button'); $('#online').title = 'Meet people live'; $('#online').onclick = openMeetLive;
-/* ---- Offices in The Fifth Spire: shared store for office pages and meeting bookings (used by Planet America) ---- */
+/* ---- Offices on Planet America: shared store for office pages and meeting bookings (used by Planet America) ---- */
 const DEMO_OFFICE = { id:'FS-2007', floor:20, demo:true, status:'active', name:'Lumenvale Advisory', tagline:'Company set-up, market entry and cross-border strategy',
-  about:'A demonstration business that shows how an office in The Fifth Spire works: visitors find the office by its address or link, read about the business and book a meeting in a free slot. Lumenvale Advisory is an invented company.',
-  hours:{days:[1,2,3,4,5], from:'09:00', to:'17:00', len:30}, contact:{email:'hello@lumenvale.example', phone:'+1 212 555 0170', web:''}, color:'#c9a227' };
+  about:'A demonstration business that shows how an office on Planet America works: visitors find the office by its address or link, read about the business and book a meeting in a free slot. Lumenvale Advisory is an invented company.',
+  hours:{days:[1,2,3,4,5], from:'09:00', to:'17:00', len:30}, contact:{email:'hello@lumenvale.example', phone:'', web:''}, color:'#c9a227' };
 const offRaw = () => { const o = {...(STORE.data.offices||{})}; o[DEMO_OFFICE.id] = {...DEMO_OFFICE, ...(o[DEMO_OFFICE.id]||{})}; return o; };
 function offMerged(){ const out = {}, profs = STORE.data.officeprofiles||{};
   for(const [id, d] of Object.entries(offRaw())){ if(!d) continue; const p = d.member && profs[d.member] && profs[d.member].office===id ? profs[d.member] : null;

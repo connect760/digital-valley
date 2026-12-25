@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Office · Planet America · Digital Valley</title>
+<meta name="description" content="A member's office page on Planet America in Digital Valley.">
+<meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/lib/theme.css"><link rel="stylesheet" href="/lib/site.css">
+<style>
+.off{max-width:900px;padding:clamp(50px,10vh,120px) var(--pad);min-height:60vh}.off h1{font-size:clamp(40px,5.4vw,80px);line-height:1.02}.off .k{color:var(--gold);font-weight:600;margin-bottom:14px}.off .tag{font-size:21px;margin-top:18px}.off .abt{color:var(--ink2);margin-top:18px;font-size:18px;white-space:pre-line}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:28px 0 0}dt{color:var(--ink2)}dd{margin:0;overflow-wrap:anywhere}.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+</style></head><body class="dv">
+<a class="skip" href="#main">Skip to content</a>
+<header class="dvbar"><a class="logo" href="/"><img src="/img/dv-s.webp" alt="" width="62" height="37"><span><b>Digital Valley</b><small>by Global Institute of People</small></span></a>
+<nav aria-label="Main"><a href="/academy">Academy</a><a href="/sciencelab">Science Lab</a><a href="/digitalbricksplatform/">Digital Bricks Studio</a><a href="/atlas">Planets</a><a href="/planet/america">Planet America</a></nav>
+<a class="join" href="/members.html">Join free</a><button class="menu" type="button" data-dv-menu>Menu</button></header>
+<main id="main"><section class="off" id="off" aria-live="polite"><h1>Opening the office…</h1></section></main>
+<footer class="foot"><p><b>Beta, version 1.0.</b> Digital Valley and Digital Bricks Studio are in testing until 30 January 2027. Please don’t depend on them for critical work yet.</p><p>A science and research project of Global Institute of People LLC, Kentucky. Digital Valley is a virtual world: its planets are not property, celestial ownership or astronomical claims, and its pictures are computer renderings.</p></footer>
+<script src="/lib/site.js" defer></script>
+<script>
+(async () => {
+  const el = document.getElementById('off'), esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const id = new URLSearchParams(location.search).get('id') || '';
+  const none = (h, t) => { el.innerHTML = `<h1>${h}</h1><p class="tag">${t}</p><div class="row"><a class="go full" href="/members.html">Open an office of your own</a><a class="go" href="/planet/america">About Planet America</a></div>`; };
+  if(!/^FS-\d{4}$/.test(id)) return none('No office at this address', 'Check the link with the person who sent it to you.');
+  try{
+    /* public read of one row; the key is the site's publishable one */
+    const r = await fetch(`https://gpvobpwqqyvnpunbokvd.supabase.co/rest/v1/dvm_offices?select=id,name,tagline,about,serves,remote,contact,profession_title&status=eq.active&id=eq.${id}`, {headers:{apikey:'sb_publishable_vUbTYqatYuQfe_uWD3GfIA_jRJkWvYd'}});
+    if(!r.ok) throw Error(r.status); const o = (await r.json())[0]; if(!o) return none('No office at this address', 'It may have closed, or the link may be mistyped.');
+    document.title = o.name + ' · Planet America · Digital Valley';
+    const c = o.contact || {}, mail = /^[^\s@<>"]+@[^\s@<>"]+$/.test(c.email || '') ? c.email : '', web = /^https?:\/\//i.test(c.web || '') ? c.web : '';
+    el.innerHTML = `<p class="k">Office ${esc(o.id.slice(5))}, Floor ${+o.id.slice(3,5)}, Planet America</p><h1>${esc(o.name)}</h1><p class="tag">${esc(o.tagline || o.profession_title)}</p>${o.about ? `<p class="abt">${esc(o.about)}</p>` : ''}
+      <dl><dt>Profession</dt><dd>${esc(o.profession_title)}</dd>${o.serves ? `<dt>Serves</dt><dd>${esc(o.serves)}</dd>` : ''}<dt>Works</dt><dd>${o.remote ? 'Remotely too' : 'In person'}</dd></dl>
+      ${mail || web ? `<div class="row">${mail ? `<a class="go full" href="mailto:${esc(encodeURIComponent(mail).replace('%40','@'))}">Write an email</a>` : ''}${web ? `<a class="go" rel="nofollow noopener" target="_blank" href="${esc(web)}">Visit their website</a>` : ''}</div>` : '<p class="abt">This office has not added contact details yet.</p>'}
+      <p class="abt">Members write their own office pages. Digital Valley does not check qualifications, so please confirm them yourself.</p>`;
+  }catch(e){ none('The office could not load', 'Please check your connection and try again.'); }
+})();
+</script></body></html>

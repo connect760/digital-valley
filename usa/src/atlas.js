@@ -143,8 +143,6 @@ export async function mountAtlas({ root, experiences, onSelectState = () => {}, 
     if (f) for (const p of polygonsOf(f.geometry)) for (const ring of p) pts.push(...ringPoints(ring, R * 1.0025));
     selLine.geometry = new THREE.BufferGeometry(); selLine.geometry.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
   }
-  const STREETS = { NY: { blurb: "Fifth Avenue from 49th Street to Central Park: walk the avenue, see the landmarks and view shop units to rent.", cta: "Walk Fifth Avenue in 3D" } };
-  function streetHref() { const m = new URLSearchParams(location.search).get("embed"); return "street.html" + (m ? "?embed=" + encodeURIComponent(m) : ""); }
   function renderPanel() {
     const f = selected;
     if (!f) {
@@ -152,12 +150,11 @@ export async function mountAtlas({ root, experiences, onSelectState = () => {}, 
         <p>${features.filter(x => x.kind === "State").length} states, the District of Columbia and ${features.filter(x => x.kind === "Territory").length} territories, drawn from US Census Bureau boundaries.</p>
         <p class="atlas-hint">Drag to turn the globe · scroll or pinch to zoom · click a state to fly there · glowing pins are ACAI-X stories.</p>
         <div class="atlas-legend">${Object.entries(REGION_COLOURS).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join("")}</div>
-        <div class="atlas-row"><a class="atlas-btn street" href="${streetHref()}">Walk Fifth Avenue, New York in 3D</a><button class="atlas-btn" data-act="tour">Start the grand tour</button></div>`;
+        <div class="atlas-row"><a class="atlas-btn street" href="/digitalcommercesquare" target="_top">Visit the Digital Commerce Square</a><button class="atlas-btn" data-act="tour">Start the grand tour</button></div>`;
     } else {
       const stories = experiences.filter(e => e.state === f.name);
       panel.innerHTML = `<p class="atlas-kick">${escapeHtml(f.kind.toUpperCase())} · ${escapeHtml(f.code)}${f.region && f.kind !== "Territory" ? " · " + escapeHtml(f.region.toUpperCase()) : ""}</p><h3>${escapeHtml(f.name)}</h3>
         <dl class="atlas-facts"><dt>Area (approx.)</dt><dd>${formatArea(f.area)}</dd><dt>Centre (approx.)</dt><dd>${f.label[1].toFixed(2)}°, ${f.label[0].toFixed(2)}°</dd></dl>
-        ${STREETS[f.code] ? `<div class="atlas-street"><h4>Street level</h4><p>${escapeHtml(STREETS[f.code].blurb)}</p><a class="atlas-btn street" href="${streetHref()}">${escapeHtml(STREETS[f.code].cta)}</a></div>` : `<p class="atlas-empty">Street-level 3D for ${escapeHtml(f.name)} is planned; New York's Fifth Avenue is the first street open.</p>`}
         <h4>ACAI-X stories here</h4>
         ${stories.length ? `<ul class="atlas-stories">${stories.map(s => `<li><button data-story="${escapeHtml(s.id)}"><i style="background:${CAT_COLOURS[s.category] || "#fff"}"></i><span>${escapeHtml(s.title)}<small>${escapeHtml(s.category)} · ${escapeHtml(s.place)}</small></span></button></li>`).join("")}</ul>`
           : `<p class="atlas-empty">No stories have been published for ${escapeHtml(f.name)} yet. The foundation dataset holds ${experiences.length} seed stories.</p>`}
