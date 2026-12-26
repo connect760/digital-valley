@@ -27,6 +27,7 @@ import {
   Sun,
   Sunrise,
   Trees,
+  Gem,
   SlidersHorizontal,
   Maximize2,
   Minimize2,
@@ -83,6 +84,7 @@ import {
   type TransitRigHandles,
 } from './transitModels3D';
 import { buildVisitorAvatar } from './realisticPeople3D';
+import { BOUTIQUES, GALLERY_ENTRANCE_VIEW, GALLERY_ORIGIN, buildLuxuryGallery, type BoutiqueId } from './luxuryGallery3D';
 
 interface CommerceSquare3DViewProps {
   spaces: RetailSpaceUnit[];
@@ -173,6 +175,8 @@ export function CommerceSquare3DView({
     pos: [number, number, number];
     target: [number, number, number];
     active: boolean;
+    /** Move there at once (used to step between the Square and the Grand Gallery). */
+    jump?: boolean;
   }>({
     pos: CAMERA_PRESETS[0].position,
     target: CAMERA_PRESETS[0].target,
@@ -196,6 +200,9 @@ export function CommerceSquare3DView({
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(false);
   // Visitors see the 3D world first; the detailed panels open only when asked for.
   const [panelsOpen, setPanelsOpen] = useState<boolean>(false);
+  const [inGallery, setInGallery] = useState<boolean>(false);
+  const inGalleryRef = useRef<boolean>(false);
+  const [activeBoutique, setActiveBoutique] = useState<BoutiqueId | null>(null);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const stageRef = useRef<HTMLElement | null>(null);
   const [show2DPlanRef, setShow2DPlanRef] = useState<boolean>(false);
@@ -256,7 +263,39 @@ export function CommerceSquare3DView({
     if (presetId) setActivePresetId(presetId);
   };
 
+  const enterGallery = () => {
+    inGalleryRef.current = true;
+    setInGallery(true);
+    setActiveBoutique(null);
+    setInsideShowroom(false);
+    flyToCoordinates(GALLERY_ENTRANCE_VIEW.camera, GALLERY_ENTRANCE_VIEW.target);
+    flyTargetRef.current.jump = true;
+  };
+
+  const goToBoutique = (id: BoutiqueId) => {
+    const b = BOUTIQUES.find((x) => x.id === id);
+    if (!b) return;
+    if (!inGalleryRef.current) {
+      enterGallery();
+    }
+    setActiveBoutique(id);
+    flyToCoordinates(b.camera, b.target);
+  };
+
+  const leaveGallery = () => {
+    inGalleryRef.current = false;
+    setInGallery(false);
+    setActiveBoutique(null);
+    flyToCoordinates(CAMERA_PRESETS[0].position, CAMERA_PRESETS[0].target, CAMERA_PRESETS[0].id);
+    flyTargetRef.current.jump = true;
+  };
+
   const handleSelectTransitMode = (mode: TransitMode) => {
+    if (mode !== 'orbit' && inGalleryRef.current) {
+      inGalleryRef.current = false;
+      setInGallery(false);
+      setActiveBoutique(null);
+    }
     setTransitMode(mode);
     transitModeRef.current = mode;
     onTransitModeChange?.(mode);
@@ -575,6 +614,12 @@ export function CommerceSquare3DView({
     visitorAvatar.object.rotation.y = Math.PI; // faces the direction of travel, like the rig it replaces
     transitRig.walker.add(visitorAvatar.object);
     let visitorAvatarReady = false;
+    // The Grand Gallery of sample showrooms, built once and shown only when the visitor is there.
+    const compactGallery = window.innerWidth < 768 || (navigator.hardwareConcurrency || 8) <= 4;
+    const gallery = buildLuxuryGallery({ compact: compactGallery, isSoftwareGl });
+    gallery.group.visible = false;
+    scene.add(gallery.group);
+    let galleryCameraMode = false;
     visitorAvatar.ready.then((ok) => {
       if (ok) {
         visitorAvatarReady = true;
@@ -802,6 +847,24 @@ export function CommerceSquare3DView({
         activeRig.carpet.visible = mode === 'carpet';
         activeRig.ebike.visible = mode === 'ebike';
       }
+
+      // Grand Gallery: step there at once, keep the camera close, and only draw what is near.
+      if (flyTargetRef.current.jump) {
+        flyTargetRef.current.jump = false;
+        camera.position.set(...flyTargetRef.current.pos);
+        controls.target.set(...flyTargetRef.current.target);
+      }
+      const wantGallery = inGalleryRef.current;
+      if (wantGallery !== galleryCameraMode) {
+        galleryCameraMode = wantGallery;
+        gallery.group.visible = wantGallery;
+        camera.far = wantGallery ? 90 : 1150;
+        camera.near = wantGallery ? 0.05 : 0.25;
+        camera.updateProjectionMatrix();
+        controls.minDistance = wantGallery ? 0.35 : 2.6;
+        controls.maxDistance = wantGallery ? 16 : 360;
+      }
+      if (wantGallery) gallery.update(delta, elapsed);
 
       if (mode === 'orbit') {
         if (flyTargetRef.current.active) {
@@ -1070,6 +1133,7 @@ export function CommerceSquare3DView({
       controls.removeEventListener('start', onControlsStart);
       controls.dispose();
       visitorAvatar.dispose();
+      gallery.dispose();
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
@@ -1302,8 +1366,8 @@ export function CommerceSquare3DView({
           </>
         )}
         {/* Compact visitor bar: keeps the 3D view clear. The full panel opens on request. */}
-        {!panelsOpen && (
-        <div className="pointer-events-auto absolute left-3 top-3 z-20 flex max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-full border border-white/25 bg-[#14110c]/55 p-1 text-white shadow-lg backdrop-blur-md">
+        {!panelsOpen && !inGallery && (
+        <div className="pointer-events-auto absolute left-3 top-3 z-20 flex max-w-[calc(100%-1.5rem)] items-center gap-1 overflow-x-auto rounded-full border border-white/25 bg-[#14110c]/55 p-1 text-white shadow-lg backdrop-blur-md">
           <span className="hidden pl-1.5 pr-1 sm:inline-flex"><DcsEmblem className="h-5 w-5" /></span>
           {(
             [
@@ -1322,7 +1386,7 @@ export function CommerceSquare3DView({
                 onClick={() => handleSelectTransitMode(m.id)}
                 aria-pressed={active}
                 title={m.label}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
+                className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
                   active ? 'bg-[#E3C27F] text-[#241c10]' : 'text-white/85 hover:bg-white/15'
                 }`}
               >
@@ -1331,12 +1395,21 @@ export function CommerceSquare3DView({
               </button>
             );
           })}
-          <span className="mx-0.5 h-5 w-px bg-white/25" />
+          <span className="mx-0.5 h-5 w-px shrink-0 bg-white/25" />
+          <button
+            type="button"
+            onClick={enterGallery}
+            title="Showrooms: watches, jewellery, perfume and cars"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/10 px-2.5 py-1.5 text-[11px] font-semibold text-[#F3DDA8] hover:bg-white/20"
+          >
+            <Gem className="h-3.5 w-3.5" />
+            <span>Showrooms</span>
+          </button>
           <button
             type="button"
             onClick={() => setPanelsOpen(true)}
             title="More options (H)"
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-white/85 hover:bg-white/15"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-white/85 hover:bg-white/15"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Options</span>
@@ -1346,11 +1419,71 @@ export function CommerceSquare3DView({
             onClick={toggleFullscreen}
             title={isFullscreen ? 'Exit full screen' : 'Full screen'}
             aria-label={isFullscreen ? 'Exit full screen' : 'Full screen'}
-            className="inline-flex items-center rounded-full px-2 py-1.5 text-white/85 hover:bg-white/15"
+            className="inline-flex shrink-0 items-center rounded-full px-2 py-1.5 text-white/85 hover:bg-white/15"
           >
             {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
           </button>
         </div>
+        )}
+
+        {/* Grand Gallery bar: move between the sample showrooms, reserve one, or go back outside. */}
+        {inGallery && (
+          <>
+            <div className="pointer-events-auto absolute left-3 top-3 z-20 flex max-w-[calc(100%-1.5rem)] items-center gap-1 overflow-x-auto rounded-full border border-white/25 bg-[#14110c]/60 p-1 text-white shadow-lg backdrop-blur-md">
+              <button
+                type="button"
+                onClick={leaveGallery}
+                title="Back to the Square"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-white/85 hover:bg-white/15"
+              >
+                <Landmark className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Square</span>
+              </button>
+              <span className="mx-0.5 h-5 w-px shrink-0 bg-white/25" />
+              {BOUTIQUES.map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => goToBoutique(b.id)}
+                  aria-pressed={activeBoutique === b.id}
+                  className={`shrink-0 rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
+                    activeBoutique === b.id ? 'bg-[#E3C27F] text-[#241c10]' : 'text-white/85 hover:bg-white/15'
+                  }`}
+                >
+                  {b.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                title={isFullscreen ? 'Exit full screen' : 'Full screen'}
+                aria-label={isFullscreen ? 'Exit full screen' : 'Full screen'}
+                className="inline-flex shrink-0 items-center rounded-full px-2 py-1.5 text-white/85 hover:bg-white/15"
+              >
+                {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+              </button>
+            </div>
+            <div className="pointer-events-auto absolute bottom-3 left-3 right-3 z-20 flex flex-wrap items-end justify-between gap-2 sm:right-auto">
+              <div className="rounded-2xl border border-white/20 bg-[#14110c]/60 px-4 py-2.5 text-white shadow-lg backdrop-blur-md">
+                <div className="font-serif text-[15px] tracking-[0.18em] text-[#F3DDA8]">
+                  {activeBoutique ? BOUTIQUES.find((b) => b.id === activeBoutique)?.brand : 'THE GRAND GALLERY'}
+                </div>
+                <div className="mt-0.5 text-[11px] text-white/75">
+                  {activeBoutique
+                    ? `${BOUTIQUES.find((b) => b.id === activeBoutique)?.craft} · sample showroom, invented brand`
+                    : 'Watches, jewellery, perfume and cars · sample showrooms, invented brands'}
+                </div>
+                <div className="mt-0.5 text-[10.5px] text-white/55">Drag to look around · pinch or scroll to come closer</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('offer')}
+                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#F1D18A] to-[#C9A465] px-4 py-2.5 text-[12px] font-bold tracking-wide text-[#241c10] shadow-lg hover:brightness-105"
+              >
+                Reserve a showroom
+              </button>
+            </div>
+          </>
         )}
 
         {/* Live Transit HUD Badge when Visiting Inside (Walk / Magic Carpet / E-Bike) */}
