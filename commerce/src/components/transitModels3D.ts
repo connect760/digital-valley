@@ -619,42 +619,9 @@ export function buildPromenadeLife(
     });
   };
 
-  /* ---------------- 1. Distant Background Boulevard Strollers (North of VIP Demo Court, z < 48) ---------------- */
-  // The foreground VIP Arrival & Demonstration Boulevard (z = 48..88) is now populated exclusively by
-  // real textured GLB characters (Michelle.glb + readyplayer.me.glb) & detailed CarConcept.glb vehicles!
-  addHuman({ archetype: 'camelCoat', x: -8.9, z: 42.0, yaw: Math.PI * 0.25, mode: 'idle', detail: 'crowd', phase: 1.7 });
-  addHuman({ archetype: 'valetNavy', x: -8.85, z: 32.0, yaw: -Math.PI * 0.5, mode: 'idle', detail: 'crowd', phase: 0.9 });
-
-  /* ---------------- 3. 24 Strolling Articulated 3D Executives & Global Buyers ---------------- */
-  const strollArchetypes: HumanArchetype[] = [
-    'creamSuit',
-    'emeraldJumpsuit',
-    'navyBlazer',
-    'camelCoat',
-    'burgundyGown',
-    'charcoalSuit',
-  ];
-  for (let i = 0; i < 16; i++) {
-    const lane = i % 4;
-    const x = lane === 0 ? -0.95 : lane === 1 ? 0.95 : lane === 2 ? -8.85 : 8.85;
-    const z = -80 + ((i * 7.8) % 120); // strictly north of VIP demo court (z <= 44)
-    const dir: 1 | -1 = i % 3 === 0 ? 1 : -1;
-    const speed = 1.2 + (i % 4) * 0.2;
-    const archetype = strollArchetypes[i % strollArchetypes.length];
-    addHuman({
-      archetype,
-      x,
-      z,
-      yaw: dir === 1 ? 0 : Math.PI,
-      mode: 'walk',
-      detail: 'crowd',
-      dir,
-      speed,
-      phase: i * 1.15,
-      minZ: -84,
-      maxZ: 44,
-    });
-  }
+  /* People on the promenade are now the realistic motion-captured cast in realisticPeople3D.ts,
+   * loaded by externalAssetsLoader.ts. The procedural figures below are kept only as a helper. */
+  void addHuman;
 
   /* ---------------- 4. Bespoke Ultra-Luxury Arrival Motorcade (100% Solid Granite Lanes) ---------------- */
   const makeCarPaint = (color: number, roughness = 0.2, metalness = 0.82) =>

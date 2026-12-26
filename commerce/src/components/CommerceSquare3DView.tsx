@@ -27,6 +27,10 @@ import {
   Sun,
   Sunrise,
   Trees,
+  SlidersHorizontal,
+  Maximize2,
+  Minimize2,
+  X,
 } from 'lucide-react';
 import {
   CAMERA_PRESETS,
@@ -78,6 +82,7 @@ import {
   type PromenadeLifeHandles,
   type TransitRigHandles,
 } from './transitModels3D';
+import { buildVisitorAvatar } from './realisticPeople3D';
 
 interface CommerceSquare3DViewProps {
   spaces: RetailSpaceUnit[];
@@ -189,13 +194,18 @@ export function CommerceSquare3DView({
   const [selectedFurnitureId, setSelectedFurnitureId] = useState<string>('sofa_02');
   const [studioSaveNote, setStudioSaveNote] = useState<string | null>(null);
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(false);
+  // Visitors see the 3D world first; the detailed panels open only when asked for.
+  const [panelsOpen, setPanelsOpen] = useState<boolean>(false);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const stageRef = useRef<HTMLElement | null>(null);
   const [show2DPlanRef, setShow2DPlanRef] = useState<boolean>(false);
   const [layers, setLayers] = useState({
     districts: true,
     towers: true,
     park: true,
-    transectLabels: true,
-    sioLinks: true,
+    // Floating labels and network arcs stay off for visitors; they can be turned on in Options.
+    transectLabels: false,
+    sioLinks: false,
   });
   const [webglError, setWebglError] = useState<string | null>(null);
   const [selectedItem, setSelectedItem] = useState<SelectableMapItem | null>(() => {
@@ -368,11 +378,30 @@ export function CommerceSquare3DView({
   }, [autoCruise]);
 
   useEffect(() => {
+    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFs);
+    return () => document.removeEventListener('fullscreenchange', onFs);
+  }, []);
+
+  const toggleFullscreen = () => {
+    const el = stageRef.current;
+    if (!el) return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen?.();
+    } else if (el.requestFullscreen) {
+      void el.requestFullscreen().catch(() => setIsFullscreen((v) => !v));
+    } else {
+      // Phones without the Fullscreen API (iPhone Safari): fill the window instead.
+      setIsFullscreen((v) => !v);
+    }
+  };
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === 'h' || e.key === 'H') {
-        setDockCollapsed((prev) => !prev);
+        setPanelsOpen((prev) => !prev);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -541,6 +570,17 @@ export function CommerceSquare3DView({
 
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
     const transitRig = buildTransitRigs(maxAniso, timeOfDay);
+    // Realistic visitor figure for Walk mode; the simple figure stays until it has loaded.
+    const visitorAvatar = buildVisitorAvatar('business_male_02');
+    visitorAvatar.object.rotation.y = Math.PI; // faces the direction of travel, like the rig it replaces
+    transitRig.walker.add(visitorAvatar.object);
+    let visitorAvatarReady = false;
+    visitorAvatar.ready.then((ok) => {
+      if (ok) {
+        visitorAvatarReady = true;
+        transitRig.walkerRig.root.visible = false;
+      }
+    });
     scene.add(transitRig.root);
     transitRigRef.current = transitRig;
 
@@ -892,7 +932,9 @@ export function CommerceSquare3DView({
 
           if (mode === 'walk') {
             rs.stridePhase += Math.abs(rs.speed) * delta * 2.1;
-            if (Math.abs(rs.speed) > 0.2) {
+            if (visitorAvatarReady) {
+              visitorAvatar.update(delta, rs.speed);
+            } else if (Math.abs(rs.speed) > 0.2) {
               animateHumanWalk(activeRig.walkerRig, rs.stridePhase, 1.0);
             } else {
               animateHumanIdle(activeRig.walkerRig, elapsed, 0);
@@ -1027,6 +1069,7 @@ export function CommerceSquare3DView({
       resizeObserver.disconnect();
       controls.removeEventListener('start', onControlsStart);
       controls.dispose();
+      visitorAvatar.dispose();
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
@@ -1119,7 +1162,14 @@ export function CommerceSquare3DView({
   return (
     <div className="space-y-6">
       {/* Interactive Photorealistic Cinema Tour (Default) or 3D Spatial Massing Map */}
-      <section className="relative h-[620px] lg:h-[680px] w-full overflow-hidden rounded-2xl border border-[#DDCDAA] bg-[#FCFAF4]">
+      <section
+        ref={stageRef}
+        className={
+          isFullscreen
+            ? 'fixed inset-0 z-[60] h-[100dvh] w-screen overflow-hidden bg-[#0d0b08]'
+            : 'relative h-[min(680px,78svh)] min-h-[420px] w-full overflow-hidden rounded-2xl border border-[#DDCDAA] bg-[#FCFAF4]'
+        }
+      >
         {viewEngine === 'cinema' ? (
           <PhotorealisticCinemaTour
             transitMode={transitMode}
@@ -1151,8 +1201,10 @@ export function CommerceSquare3DView({
           </div>
         )}
 
+        {panelsOpen && (
+          <>
         {/* Top-Left Brand & Masterplan Badge (solid midnight navy, zero) */}
-        <div className="pointer-events-auto absolute left-4 top-4 z-10 max-w-md rounded-xl border border-[#C19644]/40 bg-[#FAF5EA]/95 px-4 py-3">
+        <div className="pointer-events-auto absolute left-3 top-3 z-20 max-w-[calc(100%-1.5rem)] sm:max-w-md rounded-xl border border-[#C19644]/40 bg-[#FAF5EA]/95 px-4 py-3">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <DcsEmblem className="h-7 w-7 shrink-0" />
@@ -1191,6 +1243,15 @@ export function CommerceSquare3DView({
                 className="rounded border border-[#C19644]/45 bg-[#FCFAF4] px-2 py-0.5 font-mono text-[10px] text-[#765211] hover:bg-[#D9B471] hover:text-[#352B20]"
               >
                 {show2DPlanRef ? 'Hide Ref' : 'Masterplan'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPanelsOpen(false)}
+                aria-label="Close panel"
+                title="Close panel (H)"
+                className="ml-0.5 rounded-full p-1 text-[#5C4D3A] hover:bg-[#F1D18A] hover:text-[#352B20]"
+              >
+                <X className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
@@ -1238,25 +1299,77 @@ export function CommerceSquare3DView({
             {transitMode === 'ebike' && 'E-Bike Cruiser · Smooth promenade ride · WASD / Arrows to steer'}
           </div>
         </div>
+          </>
+        )}
+        {/* Compact visitor bar: keeps the 3D view clear. The full panel opens on request. */}
+        {!panelsOpen && (
+        <div className="pointer-events-auto absolute left-3 top-3 z-20 flex max-w-[calc(100%-1.5rem)] items-center gap-1 rounded-full border border-white/25 bg-[#14110c]/55 p-1 text-white shadow-lg backdrop-blur-md">
+          <span className="hidden pl-1.5 pr-1 sm:inline-flex"><DcsEmblem className="h-5 w-5" /></span>
+          {(
+            [
+              { id: 'walk', label: 'Walk', icon: Footprints },
+              { id: 'carpet', label: 'Carpet', icon: Sparkles },
+              { id: 'ebike', label: 'E-Bike', icon: Bike },
+              { id: 'orbit', label: 'Orbit', icon: Compass },
+            ] as const
+          ).map((m) => {
+            const Icon = m.icon;
+            const active = transitMode === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => handleSelectTransitMode(m.id)}
+                aria-pressed={active}
+                title={m.label}
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
+                  active ? 'bg-[#E3C27F] text-[#241c10]' : 'text-white/85 hover:bg-white/15'
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{m.label}</span>
+              </button>
+            );
+          })}
+          <span className="mx-0.5 h-5 w-px bg-white/25" />
+          <button
+            type="button"
+            onClick={() => setPanelsOpen(true)}
+            title="More options (H)"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-white/85 hover:bg-white/15"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Options</span>
+          </button>
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            title={isFullscreen ? 'Exit full screen' : 'Full screen'}
+            aria-label={isFullscreen ? 'Exit full screen' : 'Full screen'}
+            className="inline-flex items-center rounded-full px-2 py-1.5 text-white/85 hover:bg-white/15"
+          >
+            {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+          </button>
+        </div>
+        )}
 
         {/* Live Transit HUD Badge when Visiting Inside (Walk / Magic Carpet / E-Bike) */}
         {transitMode !== 'orbit' && (
-          <div className="absolute right-4 top-4 z-10 flex items-center gap-2.5 rounded-xl border border-[#C19644]/45 bg-[#FCFAF4]/95 px-3.5 py-2.5 shadow-2xl">
-            <div className="text-right">
-              <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#17635E]">
+          <div className="pointer-events-auto absolute bottom-3 right-3 z-20 flex items-center gap-1.5 rounded-full lg:bottom-auto lg:top-3 border border-white/25 bg-[#14110c]/55 p-1 text-white shadow-lg backdrop-blur-md">
+            <div className="hidden px-2 text-right lg:block">
+              <div className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/70">
                 {transitMode === 'walk' ? 'Walking Pace' : transitMode === 'carpet' ? 'Carpet Altitude' : 'E-Bike Speed'}
               </div>
-              <div className="font-mono text-sm font-semibold tabular-nums whitespace-nowrap text-[#352B20]">
+              <div className="font-mono text-xs font-semibold tabular-nums whitespace-nowrap text-white">
                 {transitMode === 'carpet'
                   ? `${rideTelemetry.speedKmh} km/h · ${rideTelemetry.altitudeM} m`
                   : `${rideTelemetry.speedKmh} km/h`}
               </div>
             </div>
-            <div className="h-7 w-px bg-[#F3E9D3]" />
             <button
               type="button"
               onClick={() => setAutoCruise((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#DDCDAA] bg-[#FAF5EA] px-2.5 py-1.5 text-[11px] font-medium text-[#765211] hover:border-[#C19644]"
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-white/90 hover:bg-white/15"
               title={autoCruise ? 'Pause guided tour' : 'Resume guided tour'}
             >
               {autoCruise ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -1265,7 +1378,7 @@ export function CommerceSquare3DView({
             <button
               type="button"
               onClick={handleResetRide}
-              className="rounded-lg border border-[#DDCDAA] bg-[#FAF5EA] px-2.5 py-1.5 text-[11px] text-[#5C4D3A] hover:text-[#352B20]"
+              className="rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-white/80 hover:bg-white/15"
             >
               Reset
             </button>
@@ -1360,7 +1473,8 @@ export function CommerceSquare3DView({
           </div>
         )}
 
-        {/* Collapsible Bottom-Center Control Dock */}
+        {/* Collapsible Bottom-Center Control Dock (only with the options panel open) */}
+        {panelsOpen && (
         <div
           className={`absolute bottom-4 left-1/2 z-10 -translate-x-1/2 w-[min(980px,calc(100%-2rem))] transition-transform duration-200 ${
             dockCollapsed ? 'translate-y-[calc(100%-2.25rem)]' : 'translate-y-0'
@@ -1522,6 +1636,7 @@ export function CommerceSquare3DView({
             </div>
           </div>
         </div>
+        )}
         </>
         )}
       </section>
