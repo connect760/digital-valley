@@ -4,6 +4,8 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 import type { ParkTimeOfDay } from '../types';
 import { loadStorefrontConfigs } from '../data/assetCatalog';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { buildRealisticPeople, PEOPLE_CAST, type PersonPlacement, type RealisticPeopleHandles } from './realisticPeople3D';
 
 /** Files in public/ are served under the app's mount path (/digitalcommercesquare/), not the domain root. */
 const publicUrl = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
@@ -58,6 +60,7 @@ export function loadHdriEnvironmentMap(
 }
 
 const gltfLoader = new GLTFLoader();
+gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 const staticModelCache = new Map<string, Promise<THREE.Group>>();
 const rawGlbCache = new Map<string, Promise<THREE.Group>>();
 
@@ -403,6 +406,7 @@ export function buildDemonstrationBoulevardAssets(
 ): BoulevardAssetsHandles {
   const group = new THREE.Group();
   const riggedActors: RiggedHumanActor[] = [];
+  const peopleHandles: RealisticPeopleHandles[] = [];
   const movingCars: Array<{ obj: THREE.Object3D; x: number; z: number; dir: 1 | -1; speed: number; minZ: number; maxZ: number }> = [];
   const editableItems = new Map<string, THREE.Object3D>();
   const savedDistC = loadStorefrontConfigs()['DIST-C']?.furnitureOverrides || {};
@@ -794,108 +798,56 @@ export function buildDemonstrationBoulevardAssets(
     .catch(() => markFailed('CarConcept.glb'));
 
   /* =====================================================================
-   * 4. REAL TEXTURED 3D HUMAN CHARACTERS (NO Xbot mannequins, NO giants!)
-   *    6 female executives (Michelle.glb) + 4 male executives/valets (readyplayer.me.glb)
+   * 4. REALISTIC PEOPLE (Microsoft Rocketbox avatars, MIT, motion-captured walk and stance)
+   *    Shoppers and professionals of many backgrounds along the boulevard and the arrival court.
    * ===================================================================== */
-  const femalePlacements: Array<{
-    x: number;
-    z: number;
-    yaw: number;
-    mode: 'walk' | 'idle' | 'converse';
-    dir: 1 | -1;
-    speed: number;
-    phase: number;
-    tint: number;
-  }> = [
-    // Featured female executives conversing right beside the parked Navy/Emerald/Crimson CarConcept vehicles
-    { x: -0.35, z: 67.2, yaw: 0.15, mode: 'converse', dir: -1, speed: 0, phase: 0.0, tint: 0xf4eee2 },
-    { x: -0.65, z: 68.35, yaw: Math.PI - 0.15, mode: 'converse', dir: -1, speed: 0, phase: 1.4, tint: 0xc8a472 },
-    // Female executive walking toward the camera right along the sunny travertine promenade
-    { x: 0.92, z: 73.2, yaw: Math.PI, mode: 'walk', dir: -1, speed: 1.18, phase: 0.2, tint: 0x0f765a },
-    // Female executive strolling north toward District C/D
-    { x: -1.12, z: 75.8, yaw: 0, mode: 'walk', dir: 1, speed: 1.12, phase: 1.9, tint: 0x7c1f35 },
-    // Storefront VIP shoppers outside West District C & East District O
-    { x: -8.65, z: 65.8, yaw: Math.PI * 0.3, mode: 'converse', dir: -1, speed: 0, phase: 0.7, tint: 0x1e3a68 },
-    { x: 8.65, z: 67.4, yaw: -Math.PI * 0.35, mode: 'walk', dir: -1, speed: 1.14, phase: 2.8, tint: 0xd4b686 },
+  const compact = typeof window !== 'undefined' && (window.innerWidth < 768 || (navigator.hardwareConcurrency || 8) <= 4);
+  const C = PEOPLE_CAST;
+  const peoplePlacements: PersonPlacement[] = [
+    // Arrival court beside the parked cars: people standing in conversation
+    { person: 'business_female_01', x: -0.4, z: 67.2, yaw: 0.35, mode: 'idle', phase: 0.1 },
+    { person: 'business_male_02', x: -0.55, z: 68.5, yaw: Math.PI - 0.3, mode: 'idle', phase: 0.55 },
+    { person: 'emirati_male_kandura', x: 1.55, z: 70.2, yaw: -Math.PI * 0.5, mode: 'idle', phase: 0.3 },
+    { person: 'emirati_female_abaya', x: 1.2, z: 71.1, yaw: -Math.PI * 0.65, mode: 'idle', phase: 0.8 },
+    { person: 'business_female_02', x: -8.6, z: 65.6, yaw: Math.PI * 0.35, mode: 'idle', phase: 0.2 },
+    { person: 'male_adult_08', x: 8.5, z: 62.9, yaw: -Math.PI * 0.55, mode: 'idle', phase: 0.65 },
+    // Walking along the travertine promenade and the storefront esplanades
+    { person: 'female_adult_07', x: 0.95, z: 80, mode: 'walk', dir: -1, phase: 0.2, pace: 1.0, minZ: -84, maxZ: 88 },
+    { person: 'business_male_05', x: -1.0, z: 58, mode: 'walk', dir: 1, phase: 0.6, pace: 0.96, minZ: -84, maxZ: 88 },
+    { person: 'female_adult_06', x: -8.4, z: 74, mode: 'walk', dir: -1, phase: 0.45, pace: 0.94, minZ: -84, maxZ: 88 },
+    { person: 'male_adult_12', x: 8.4, z: 52, mode: 'walk', dir: 1, phase: 0.1, pace: 1.04, minZ: -84, maxZ: 88 },
   ];
-
-  loadGltfRaw('/assets/3d/characters/Michelle.glb')
-    .then((rawMichelle) => {
-      if (disposed) return;
-      for (const pl of femalePlacements) {
-        const actor = buildRiggedHumanActor(rawMichelle, {
-          kind: 'female_michelle',
-          // Michelle.glb raw vertex height = 1.665m (baked 0.01 scale on Character root) -> exact 1.72m!
-          scale: 1.03,
-          x: pl.x,
-          y: walkY,
-          z: pl.z,
-          yaw: pl.yaw,
-          mode: pl.mode,
-          dir: pl.dir,
-          speed: pl.speed,
-          phase: pl.phase,
-          minZ: 50,
-          maxZ: 88,
-          garmentTint: pl.tint,
-        });
-        riggedActors.push(actor);
-        group.add(actor.root);
-        report.counts.realHumans++;
-      }
-      markLoaded('Michelle.glb');
+  // Further strollers north of the arrival court; fewer on phones and slower computers.
+  const strollers = compact ? 6 : 16;
+  for (let i = 0; i < strollers; i++) {
+    const lane = i % 4;
+    const x = lane === 0 ? -0.95 : lane === 1 ? 0.95 : lane === 2 ? -8.6 : 8.6;
+    peoplePlacements.push({
+      person: C[(i * 3 + 1) % C.length],
+      x,
+      z: -80 + ((i * 7.8) % 124),
+      mode: 'walk',
+      dir: i % 3 === 0 ? 1 : -1,
+      phase: (i * 0.29) % 1,
+      pace: 0.92 + (i % 4) * 0.05,
+      minZ: -84,
+      maxZ: 88,
+    });
+  }
+  const people = buildRealisticPeople(compact ? peoplePlacements.slice(0, 6).concat(peoplePlacements.slice(10)) : peoplePlacements, walkY);
+  group.add(people.group);
+  peopleHandles.push(people);
+  people.ready
+    .then((n) => {
+      report.counts.realHumans += n;
+      if (n > 0) markLoaded('Rocketbox people');
+      else markFailed('Rocketbox people');
     })
-    .catch(() => markFailed('Michelle.glb'));
-
-  const malePlacements: Array<{
-    x: number;
-    z: number;
-    yaw: number;
-    mode: 'walk' | 'idle' | 'converse';
-    dir: 1 | -1;
-    speed: number;
-    phase: number;
-    tint: number;
-  }> = [
-    // Valets & executives beside the parked CarConcept fleet
-    { x: -1.68, z: 70.6, yaw: -Math.PI * 0.45, mode: 'idle', dir: -1, speed: 0, phase: 0.5, tint: 0x15233d },
-    { x: 1.68, z: 66.8, yaw: Math.PI * 0.45, mode: 'idle', dir: 1, speed: 0, phase: 1.8, tint: 0x1f2b42 },
-    // Executive strolling south on the West travertine esplanade sidewalk
-    { x: -8.35, z: 71.2, yaw: 0, mode: 'walk', dir: 1, speed: 1.24, phase: 0.9, tint: 0x3b4454 },
-    // Buyer conversing beside District C / O facade
-    { x: 8.55, z: 62.8, yaw: -Math.PI * 0.55, mode: 'converse', dir: -1, speed: 0, phase: 2.3, tint: 0x5c4b37 },
-  ];
-
-  loadGltfRaw('/assets/3d/characters/readyplayer.me.glb')
-    .then((rawRpm) => {
-      if (disposed) return;
-      for (const pl of malePlacements) {
-        const actor = buildRiggedHumanActor(rawRpm, {
-          kind: 'male_rpm',
-          // readyplayer.me.glb raw vertex height = 1.873m (scale 1.0) -> exact 1.80m!
-          scale: 0.96,
-          x: pl.x,
-          y: walkY,
-          z: pl.z,
-          yaw: pl.yaw,
-          mode: pl.mode,
-          dir: pl.dir,
-          speed: pl.speed,
-          phase: pl.phase,
-          minZ: 50,
-          maxZ: 88,
-          garmentTint: pl.tint,
-        });
-        riggedActors.push(actor);
-        group.add(actor.root);
-        report.counts.realHumans++;
-      }
-      markLoaded('readyplayer.me.glb');
-    })
-    .catch(() => markFailed('readyplayer.me.glb'));
+    .catch(() => markFailed('Rocketbox people'));
 
   const update = (delta: number) => {
     elapsed += delta;
+    for (const ph of peopleHandles) ph.update(delta);
     for (let i = 0; i < riggedActors.length; i++) {
       const a = riggedActors[i];
       if (a.mode === 'walk') {
@@ -918,6 +870,7 @@ export function buildDemonstrationBoulevardAssets(
 
   const dispose = () => {
     disposed = true;
+    for (const ph of peopleHandles) ph.dispose();
     group.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
       if (mesh.isMesh && mesh.material) {

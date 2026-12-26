@@ -776,7 +776,7 @@ function buildParametricSkyBridge(params: {
   canopyShell.position.set(0, 7.55, 0);
   const canopyWire = new THREE.Mesh(
     new THREE.SphereGeometry(5.68, 12, 7, 0, Math.PI * 2, 0, Math.PI * 0.44),
-    new THREE.MeshBasicMaterial({ color: 0x62f2ff, wireframe: true, transparent: true, opacity: 0.78 }),
+    new THREE.MeshBasicMaterial({ color: 0xd9be86, wireframe: true, transparent: true, opacity: 0.32 }),
   );
   canopyWire.scale.set(2.2, 0.85, 0.92);
   canopyWire.position.set(0, 7.55, 0);
@@ -834,7 +834,7 @@ function buildFuturisticTowerMesh(params: {
     crownCap.position.y = 4.8 + h * 0.92 + 4.25;
     const diagGlow = new THREE.Mesh(
       new THREE.CylinderGeometry(r * 0.94, r * 0.8, h * 0.14 + 0.4, 6),
-      new THREE.MeshBasicMaterial({ color: 0x5df2ff, wireframe: true, transparent: true, opacity: 0.75 }),
+      new THREE.MeshBasicMaterial({ color: 0xd9be86, wireframe: true, transparent: true, opacity: 0.3 }),
     );
     diagGlow.position.copy(midNeck.position);
     crownTopY = 4.8 + h * 0.92 + 8.5;
@@ -1517,7 +1517,7 @@ export function applyParkTimeOfDayAtmosphere(params: {
     groups.podiumFacadeMat.emissiveIntensity = 0.03;
     groups.heliosShaftMat.emissiveIntensity = 0.03;
     groups.crystalShaftMat.emissiveIntensity = 0.04;
-    groups.neonCyanMat.emissiveIntensity = 0.14;
+    groups.neonCyanMat.emissiveIntensity = 0.06;
     groups.goldTrimMat.emissiveIntensity = 0.01;
     groups.signageMats.forEach((m) => {
       m.emissiveIntensity = 0.02;
@@ -1549,7 +1549,7 @@ export function applyParkTimeOfDayAtmosphere(params: {
     groups.podiumFacadeMat.emissiveIntensity = 0.22;
     groups.heliosShaftMat.emissiveIntensity = 0.18;
     groups.crystalShaftMat.emissiveIntensity = 0.2;
-    groups.neonCyanMat.emissiveIntensity = 0.52;
+    groups.neonCyanMat.emissiveIntensity = 0.32;
     groups.goldTrimMat.emissiveIntensity = 0.04;
     groups.signageMats.forEach((m) => {
       m.emissiveIntensity = 0.14;
@@ -1582,7 +1582,7 @@ export function applyParkTimeOfDayAtmosphere(params: {
     groups.podiumFacadeMat.emissiveIntensity = 0.34;
     groups.heliosShaftMat.emissiveIntensity = 0.3;
     groups.crystalShaftMat.emissiveIntensity = 0.32;
-    groups.neonCyanMat.emissiveIntensity = 0.72;
+    groups.neonCyanMat.emissiveIntensity = 0.45;
     groups.goldTrimMat.emissiveIntensity = 0.04;
     groups.signageMats.forEach((m) => {
       m.emissiveIntensity = 0.18;
@@ -1741,12 +1741,14 @@ export function buildCommerceSquareScene(params: {
     anisotropy: 0.85,
     envMapIntensity: 1.45,
   });
+  // Accent trim: warm champagne brass instead of bright cyan, for a restrained, high-end look.
+  // (The name is kept so every existing use picks up the new finish.)
   const neonCyanMat = new THREE.MeshStandardMaterial({
-    color: 0x38d8ea,
-    emissive: 0x18b8d4,
-    emissiveIntensity: 0.24,
-    roughness: 0.18,
-    metalness: 0.35,
+    color: 0xc9a46a,
+    emissive: 0x7a5524,
+    emissiveIntensity: 0.12,
+    roughness: 0.3,
+    metalness: 0.88,
   });
   const travertineDeckMat = new THREE.MeshStandardMaterial({
     map: travertinePbr.map,
