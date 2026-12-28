@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cultural exhibition · Digital Valley</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf1;color:#361f16;font:17px/1.6 system-ui;overflow-wrap:anywhere}
+select{font:inherit;padding:8px;background:white;color:inherit}a{color:#784311;text-underline-offset:4px}nav,section,article,footer{width:min(92%,1100px);margin:auto}
+nav,.wings{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{padding:16px 0;font-size:15px}header{text-align:center;background:#311d14;color:#fff7e9;padding-top:28px}
+h1,h2,h3,blockquote{font:normal 2.5rem/1.12 Georgia,serif;margin:.5em 0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,76px);margin:10px 0 24px}h3{font-size:1.5rem}
+small,summary{font-weight:bold}small{letter-spacing:.13em;text-transform:uppercase;font-size:12px}
+header img{display:block;width:100%;max-height:70vh;object-fit:cover;object-position:center 64%}
+section,article,footer{padding:40px 0;border-bottom:1px solid #cfa974}
+.wings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));align-items:stretch}
+button,.action{background:#fffdf7;border:1px solid #bb925f;border-radius:8px;color:inherit;padding:14px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button[aria-pressed=true],.action,button:hover{background:#492a1b;color:white}
+#booth{padding:24px;background:#f7ead5;margin:18px 0;border-radius:10px}
+figure{margin:1em 0}figure img,video,audio{width:100%;max-height:65vh;object-fit:contain}
+summary{cursor:pointer;padding:14px 0}details{border-top:1px solid #d8bd98}
+.shift{padding:18px;border-left:3px solid #d5ad78;margin:14px 0}.shift[aria-current]{background:#f7ead5;border-color:#774011}
+article{max-width:780px}article h3{margin-top:32px;color:#754011}li{margin-bottom:10px}
+blockquote,footer,.seal{text-align:center}blockquote{font-size:1.65rem;line-height:1.35;font-style:italic;margin:42px auto 24px}
+
+header{position:relative;padding:0;isolation:isolate}
+header img{max-height:none;height:clamp(420px,68vh,880px)}
+.identity{position:absolute;inset:0;display:flex;align-items:end;justify-content:center;gap:24px;padding:0 16px 3vw;background:linear-gradient(transparent 45%,#20100477 70%,#180d05ef);text-shadow:0 2px 14px #251300}
+.identity small,.seal small{letter-spacing:.21em}
+.identity small{color:#ffe2a2}
+#orb{width:clamp(72px,8vw,138px);height:auto;border-radius:50%;outline:1px solid #eec781;outline-offset:5px;box-shadow:0 0 40px #ffcf753d;margin-bottom:18px}
+h1{margin:8px 0 14px}
+section>small,.shift small,.seal small{color:#85511c}
+.wings{counter-reset:gallery}
+.wings button{display:flex;align-items:center;gap:14px;text-align:left;font:21px Georgia;min-height:78px;transition:background .2s}
+.wings button:before{counter-increment:gallery;content:counter(gallery,decimal-leading-zero);font:italic 18px Georgia;color:#a26929;border-right:1px solid #be965f;padding:8px 12px 8px 0}
+.wings button:is(:hover,[aria-pressed=true]):before{color:#ffdca0}
+#booth{background:radial-gradient(ellipse at top right,#efd5a1,transparent 65%),#f7ead5}
+#shifts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.shift{margin:0;background:#fffdf8}
+.shift div:last-child{font-size:14px;margin-top:14px;color:#79491c}
+#charter{margin:50px auto;padding:clamp(20px,5vw,68px);max-width:920px;border:4px double #bc9151;background:#fffdf7;box-shadow:0 16px 65px #59361410}
+.seal:before{content:"✦";display:block;color:#a16b24;font-size:30px;margin:16px}
+@media(max-width:720px){.identity{align-items:center;flex-direction:column;justify-content:end;padding-bottom:18px;background:linear-gradient(transparent 22%,#160900ed)}#orb{margin:0}#shifts{grid-template-columns:1fr}nav{gap:9px;font-size:14px}nav a:first-child{width:100%}h2{font-size:32px}}
+@media print{nav,header,section,footer,.action{display:none}article{padding:0}body{font-size:11pt}h3{break-after:avoid}}
+</style>
+<nav><a id="back" href="/atlas">← Atlas</a><a href="#galleries">Galleries</a><a href="#plaza">Plaza</a><a href="#programme">Programme</a><a href="#charter">Charter</a></nav>
+<header><div class="identity"><canvas id="orb" width="180" height="180" aria-hidden="true"></canvas><div><small id="planet">Digital Valley</small><h1>Cultural Exhibition Hall</h1></div></div>
+<img src="/img/exhibition-hall.webp" alt="Illustration of a sunlit exhibition hall overlooking a river valley, with craft displays and a globe in the atrium"></header>
+<main>
+<section id="galleries">
+<small>Digital Valley · Open galleries</small>
+<h2 id="welcome">Explore the hall</h2>
+<p><strong>Exhibition preview.</strong> Explore the galleries and charter. We welcome enquiries by email. Submissions are closed while we confirm participation terms, withdrawal procedures and AI training safeguards. Please do not send files.</p>
+<p id="status" role="status">Finding this Planet…</p>
+<p><label><input type="checkbox" id="stories" checked> Stories Only</label> · Uncheck to see participating creators’ shops and delivery options. Orders and payments go directly to the merchant.</p>
+<div class="wings" id="categories"></div>
+<div id="booth" aria-live="polite" hidden></div>
+<details><summary>How to exhibit your work</summary>
+<p>Start with a short description. Share only work you own. Credit everyone involved and obtain consent from anyone shown or heard. Include captions, a transcript or a short context note. Clearly label AI-assisted work.</p>
+<p>Keep closed or sacred rites private. Hate speech, stolen work and advertising spam are prohibited. Please wait for participation terms before sending any files.</p>
+</details>
+</section>
+<section id="plaza">
+<small>Central plaza</small><h2>Community districts</h2>
+<p>Browse published stalls across Planets. Communities choose their district.</p>
+<label>District <select id="district"></select></label>
+<p id="directory" aria-live="polite"></p>
+<button id="more" hidden>More stalls</button>
+</section>
+<section id="programme">
+<small>Daily programme · Planning guide</small><h2>A day in the atrium</h2>
+<p>These are proposed hosting shifts across 20 districts, not confirmed sessions. The highlighted shift follows your clock. Published exhibits remain available between sessions, subject to platform availability.</p>
+<div id="shifts"></div>
+<details><summary>Host handoff checklist and weekly sign-up sheet</summary>
+<ol><li>Assign two rotating hosts per shift. Arrange a brief overlap with the next pair and confirm the room links, moderators and caption support.</li>
+<li>Check ownership, consent, credits, captions, AI labels and withdrawal instructions. Agree on a backup recording or the next presenter.</li>
+<li>Plan a 25-minute session and a 5-minute buffer. Reserve 30% of prime slots for newcomers and underrepresented groups. Limit main-stage appearances to two per creator per month. Check for conflicts and the agreed weekly limit per creator. Reserve space for new voices and verified members’ drop-in tables.</li>
+<li>Test the microphone and captions. Between sessions, play only approved recordings. Pass open concerns and withdrawal requests privately to the next hosts.</li></ol>
+<button id="csv">Download weekly slots (CSV)</button>
+</details></section>
+<article id="charter">
+<div class="seal"><small>Digital Valley · Charter · Version 1.0 (Final)</small>
+<h2>Independent Online Cultural Exhibition Charter</h2>
+<em>One Universe · 1,000 Planets · One Connected Humanity</em></div>
+<h3>Article 1 — Purpose</h3>
+<p>Digital Valley provides an independent online space where communities can choose to share their cultures, traditions, creativity and living heritage with a global audience.</p>
+<h3>Article 2 — Cultural Exhibition</h3>
+<p>Each participating community may maintain a permanent cultural exhibition on its designated Planet, accessible 24 hours a day, seven days a week, subject to platform availability.</p>
+<h3>Article 3 — Fundamental Principles</h3>
+<ol>
+<li><strong>Voluntary participation.</strong> Communities decide freely what to exhibit.</li>
+<li><strong>Creator ownership.</strong> Contributors retain ownership of their creative works and intellectual property.</li>
+<li><strong>Consent.</strong> Contributors must have permission to share everything they submit.</li>
+<li><strong>Cultural respect.</strong> Participants must respect cultural sensitivities, privacy and restrictions on sharing traditions.</li>
+<li><strong>Independence.</strong> Participation does not imply governmental recognition, political affiliation or institutional endorsement.</li>
+<li><strong>Right to withdraw.</strong> Contributors may request removal of their material. Digital Valley cannot guarantee deletion of copies outside its control.</li>
+</ol>
+<h3>Article 4 — Digital Valley’s Responsibility</h3>
+<p>Digital Valley provides the exhibition infrastructure. Communities curate their own content. Permission to display work is non-exclusive and revocable. By default, Digital Valley does not use contributions to train AI models.</p>
+<h3>Article 5 — Legal Position</h3>
+<p>Digital Valley operates independently under applicable laws and its Terms of Participation. Requirements specific to each jurisdiction remain subject to verification. This charter is a non-binding statement of principles.</p>
+<p>For copyright, privacy or cultural concerns, or to request removal, identify the Planet and work in an email to <a id="report" href="mailto:connect@globalinstituteofpeople.org">Report / Withdrawal</a> at connect@globalinstituteofpeople.org.</p>
+<blockquote>“We provide a stage for culture. We do not claim ownership, authority, or representation over any culture.”</blockquote>
+<div class="seal"><strong>Ahmer Hilal Shah</strong><br>Chief Scientist &amp; Visionary Architect, Digital Valley<br>Global Institute of People LLC, USA · <a href="https://www.digitalvalley.space">digitalvalley.space</a></div>
+</article></main>
+<footer><a href="#galleries">Return to the galleries ↑</a></footer>
+<script src="/lib/planet-art.js"></script><script src="/lib/planets.js"></script>
+<script src="/lib/exhibition.js"></script>
+</html>
