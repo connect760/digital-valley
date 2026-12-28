@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cultural exhibition · Digital Valley</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf1;color:#361f16;font:17px/1.6 system-ui;overflow-wrap:anywhere}
+a{color:#784311;text-underline-offset:4px}nav,section,article,footer{width:min(92%,1100px);margin:auto}
+nav,.wings{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{padding:16px 0;font-size:15px}header{text-align:center;background:#311d14;color:#fff7e9;padding-top:28px}
+h1,h2,h3,blockquote{font:normal 2.5rem/1.12 Georgia,serif;margin:.5em 0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,76px);margin:10px 0 24px}h3{font-size:1.5rem}
+small,summary{font-weight:bold}small{letter-spacing:.13em;text-transform:uppercase;font-size:12px}
+header img{display:block;width:100%;max-height:70vh;object-fit:cover;object-position:center 64%}
+section,article,footer{padding:40px 0;border-bottom:1px solid #cfa974}
+.wings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));align-items:stretch}
+button,.action{background:#fffdf7;border:1px solid #bb925f;border-radius:8px;color:inherit;padding:14px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button[aria-pressed=true],.action,button:hover{background:#492a1b;color:white}
+#booth{padding:24px;background:#f7ead5;margin:18px 0;border-radius:10px}
+figure{margin:1em 0}figure img,video,audio{width:100%;max-height:65vh;object-fit:contain}
+summary{cursor:pointer;padding:14px 0}details{border-top:1px solid #d8bd98}
+.shift{padding:18px;border-left:3px solid #d5ad78;margin:14px 0}.shift[aria-current]{background:#f7ead5;border-color:#774011}
+article{max-width:780px}article h3{margin-top:32px;color:#754011}li{margin-bottom:10px}
+blockquote,footer,.seal{text-align:center}blockquote{font-size:1.65rem;line-height:1.35;font-style:italic;margin:42px auto 24px}
+@media print{nav,header,section,footer,.action{display:none}article{padding:0}body{font-size:11pt}h3{break-after:avoid}}
+</style>
+<nav><a id="back" href="/atlas">← Atlas</a><a href="#galleries">Galleries</a><a href="#programme">Programme</a><a href="#charter">Charter</a></nav>
+<header><small id="planet">Digital Valley</small><h1>Community Cultural Exhibition</h1>
+<img src="/img/exhibition-hall.webp" alt="Illustration of a sunlit exhibition hall overlooking a river valley, with craft displays and a globe in the atrium"></header>
+<main>
+<section id="galleries">
+<small>Digital Valley · Open galleries</small>
+<h2 id="welcome">Explore the hall</h2>
+<p id="status" role="status">Finding this Planet…</p>
+<div class="wings" id="categories"></div>
+<div id="booth" aria-live="polite" hidden></div>
+<details><summary>How to exhibit your work</summary>
+<p>Start with a short description. Share only work you own. Credit everyone involved and obtain consent from anyone shown or heard. Include captions, a transcript or a short context note. Clearly label AI-assisted work.</p>
+<p>Keep closed or sacred rites private. Hate speech, stolen work and advertising spam are prohibited. Please wait for participation terms before sending any files.</p>
+</details>
+</section>
+<section id="programme">
+<small>Daily programme · Planning guide</small><h2>A day in the atrium</h2>
+<p>These are proposed hosting shifts, not confirmed sessions. The highlighted shift follows your clock. Published exhibits remain available between sessions, subject to platform availability.</p>
+<div id="shifts"></div>
+<details><summary>Host handoff checklist and weekly sign-up sheet</summary>
+<ol><li>Assign two rotating hosts per shift. Arrange a brief overlap with the next pair and confirm the room links, moderators and caption support.</li>
+<li>Check ownership, consent, credits, captions, AI labels and withdrawal instructions. Agree on a backup recording or the next presenter.</li>
+<li>Schedule 20–45 minutes per session with a 10-minute buffer. Check for conflicts and the agreed weekly limit per creator. Reserve space for new voices and verified members’ drop-in tables.</li>
+<li>Test the microphone and captions. Between sessions, play only approved recordings. Pass open concerns and withdrawal requests privately to the next hosts.</li></ol>
+<button id="csv">Download weekly slots (CSV)</button>
+</details></section>
+<article id="charter">
+<div class="seal"><small>Digital Valley · Charter · Version 1.0 (Final)</small>
+<h2>Independent Online Cultural Exhibition Charter</h2>
+<em>One Universe · 1,000 Planets · One Connected Humanity</em></div>
+<h3>Article 1 — Purpose</h3>
+<p>Digital Valley provides an independent online space where communities can choose to share their cultures, traditions, creativity and living heritage with a global audience.</p>
+<h3>Article 2 — Cultural Exhibition</h3>
+<p>Each participating community may maintain a permanent cultural exhibition on its designated Planet, accessible 24 hours a day, seven days a week, subject to platform availability.</p>
+<h3>Article 3 — Fundamental Principles</h3>
+<ol>
+<li><strong>Voluntary participation.</strong> Communities decide freely what to exhibit.</li>
+<li><strong>Creator ownership.</strong> Contributors retain ownership of their creative works and intellectual property.</li>
+<li><strong>Consent.</strong> Contributors must have permission to share everything they submit.</li>
+<li><strong>Cultural respect.</strong> Participants must respect cultural sensitivities, privacy and restrictions on sharing traditions.</li>
+<li><strong>Independence.</strong> Participation does not imply governmental recognition, political affiliation or institutional endorsement.</li>
+<li><strong>Right to withdraw.</strong> Contributors may request removal of their material. Digital Valley cannot guarantee deletion of copies outside its control.</li>
+</ol>
+<h3>Article 4 — Digital Valley’s Responsibility</h3>
+<p>Digital Valley provides the exhibition infrastructure. Communities curate their own content. Permission to display work is non-exclusive and revocable. By default, Digital Valley does not use contributions to train AI models.</p>
+<h3>Article 5 — Legal Position</h3>
+<p>Digital Valley operates independently under applicable laws and its Terms of Participation. Requirements specific to each jurisdiction remain subject to verification. This charter is a non-binding statement of principles.</p>
+<p>For copyright, privacy or cultural concerns, or to request removal, identify the Planet and work in an email to <a id="report" href="mailto:connect@globalinstituteofpeople.org">Report / Withdrawal</a> at connect@globalinstituteofpeople.org.</p>
+<blockquote>“We provide a stage for culture. We do not claim ownership, authority, or representation over any culture.”</blockquote>
+<div class="seal"><strong>Ahmer Hilal Shah</strong><br>Chief Scientist &amp; Visionary Architect, Digital Valley<br>Global Institute of People LLC, USA · <a href="https://www.digitalvalley.space">digitalvalley.space</a></div>
+</article></main>
+<footer><a href="#galleries">Return to the galleries ↑</a></footer>
+<script src="/lib/planet-art.js"></script><script src="/lib/planets.js"></script>
+<script src="/lib/exhibition.js"></script>
+</html>
