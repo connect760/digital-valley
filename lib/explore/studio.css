@@ -29,3 +29,5 @@
 #dvStudio.natural [data-slot="6"] img{display:block;width:100%;aspect-ratio:1.12;object-fit:cover;border-radius:9px}
 #dvStudio.natural [data-index="6"]{margin-bottom:10px}
 #dvStudio [data-index="3"] button{padding-inline:8px}
+#dvStudio .dvGrid canvas{background:radial-gradient(ellipse at 33% 47%,#704875,#322450 55%,#110e27 100%)}
+#dvStudio canvas{cursor:grab;touch-action:pan-y}#dvStudio canvas:active{cursor:grabbing}
