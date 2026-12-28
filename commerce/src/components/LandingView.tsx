@@ -187,28 +187,25 @@ export function LandingView({
             <a href="/planet/america" className="whitespace-nowrap hover:text-[#765211] transition-colors">
               ← Planet America
             </a>
-            <a href="#tiers" className="hover:text-[#765211] transition-colors">
-              Allocations
+            <a href="#tiers" className="whitespace-nowrap hover:text-[#765211] transition-colors">
+              Spaces to Rent
             </a>
             <a href="#masterplan" className="hover:text-[#765211] transition-colors">
-              Masterplan
+              Map
             </a>
-            <a href="#trust" className="whitespace-nowrap hover:text-[#765211] transition-colors">
-              Dual-Ledger
-            </a>
+            <button
+              type="button"
+              onClick={() => onNavigate('corridor-3d')}
+              className="whitespace-nowrap hover:text-[#17635E] transition-colors uppercase"
+            >
+              3D Tour
+            </button>
             <button
               type="button"
               onClick={() => onEnterDistrict('C', null)}
               className="whitespace-nowrap font-semibold text-[#17635E] hover:text-[#352B20] transition-colors uppercase"
             >
               Step Inside A&ndash;Z
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('white-paper')}
-              className="whitespace-nowrap hover:text-[#17635E] transition-colors uppercase"
-            >
-              White Paper
             </button>
           </nav>
 

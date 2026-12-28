@@ -1933,18 +1933,9 @@ export function CommerceSquare3DView({
                     </button>
                   </div>
                 ) : (
-                  <div className="flex items-center justify-between gap-3 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3.5 py-2.5">
-                    <div className="flex items-center gap-2 text-xs text-[#5C4D3A]">
-                      <Sparkles className="h-3.5 w-3.5 text-[#765211]" />
-                      <span>SIO onboarding ready upon luxury, banking, or exchange house lease close.</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('sio-network')}
-                      className="font-mono text-[11px] font-medium text-[#765211] hover:underline"
-                    >
-                      SIO Directory →
-                    </button>
+                  <div className="flex items-center gap-2 rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3.5 py-2.5 text-xs text-[#5C4D3A]">
+                    <Sparkles className="h-3.5 w-3.5 text-[#765211]" />
+                    <span>Rent any size here at $0.10 per sq. ft. a month on a monthly rental contract.</span>
                   </div>
                 )}
 
@@ -1983,7 +1974,7 @@ export function CommerceSquare3DView({
                     className="inline-flex items-center gap-1.5 rounded-lg bg-[#D9B471] px-3 py-2 text-xs font-semibold text-[#352B20] hover:bg-[#F0D6A0]"
                   >
                     <Store className="h-3.5 w-3.5" />
-                    <span>Luxury &amp; Banking Market</span>
+                    <span>Spaces for Rent</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -2126,14 +2117,6 @@ export function CommerceSquare3DView({
             </>
           )}
 
-          <div className="mt-5 border-t border-[#DDCDAA] pt-4">
-            <div className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#765211]">
-              Digital Valley Spatial &amp; Area Verification
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#5C4D3A]">
-              Original Planet America destination owned by Global Institute of People LLC, USA: <span className="font-mono text-[#352B20]">10,000,000 sq. ft.</span> Commercial District portfolio (26 Districts A–Z + 70 flanking Towers as a vertical lens) integrated cleanly with the <span className="font-mono text-[#17635E]">4,000,000 sq. ft.</span> Aurelia Sanctuary Park planning envelope (2M Core Park · 5 Villages · 100 Shops totaling 80,000 sq. ft.).
-            </p>
-          </div>
         </section>
 
         {/* Unified Searchable Directory */}
