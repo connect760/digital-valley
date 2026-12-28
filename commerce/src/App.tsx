@@ -70,14 +70,14 @@ const SpaceOrganizerView = area(() => import('./components/SpaceOrganizerView').
 const WhitePaperView = area(() => import('./components/WhitePaperView').then((m) => m.WhitePaperView));
 
 const AUTH_SESSION_STORAGE_KEY = 'dcs_pa_auth_session_v1';
-const SPACES_STORAGE_KEY = 'dcs_pa_retail_spaces_v5';
-const APPS_STORAGE_KEY = 'dcs_pa_retail_apps_v5';
+const SPACES_STORAGE_KEY = 'dcs_pa_retail_spaces_v6';
+const APPS_STORAGE_KEY = 'dcs_pa_retail_apps_v6';
 const SIOS_STORAGE_KEY = 'dcs_pa_retail_sios_v5';
 const SIO_SESSIONS_STORAGE_KEY = 'dcs_pa_sio_sessions_v5';
 const SIO_LEADS_STORAGE_KEY = 'dcs_pa_sio_leads_v5';
 const SIO_INVITES_STORAGE_KEY = 'dcs_pa_sio_invites_v5';
 const SIO_AUDIT_STORAGE_KEY = 'dcs_pa_sio_audit_v5';
-const PARK_SHOPS_STORAGE_KEY = 'dcs_pa_park_shops_v5';
+const PARK_SHOPS_STORAGE_KEY = 'dcs_pa_park_shops_v6';
 const SKY_BOOKINGS_STORAGE_KEY = 'dcs_pa_sky_bookings_v5';
 const SKY_INCIDENTS_STORAGE_KEY = 'dcs_pa_sky_incidents_v5';
 const SAVED_SERVICES_STORAGE_KEY = 'dcs_pa_saved_services_v5';
@@ -85,7 +85,7 @@ const PARK_JOBS_STORAGE_KEY = 'dcs_pa_job_apps_v5';
 const PARK_EVENTS_STORAGE_KEY = 'dcs_pa_events_v5';
 const PARK_CREATORS_STORAGE_KEY = 'dcs_pa_creators_v5';
 
-const PUBLIC_VIEWS: DashboardView[] = ['landing', 'white-paper', 'legal-notice', 'corridor-3d'];
+const PUBLIC_VIEWS: DashboardView[] = ['landing', 'white-paper', 'legal-notice', 'corridor-3d', 'marketplace', 'great-park'];
 
 const INITIAL_RESERVED_SHOP_CODES = PARK_SHOP_UNITS.filter((s) => s.defaultStatus === 'Reserved').map(
   (s) => s.code,
@@ -542,7 +542,7 @@ export default function App() {
 
   const handleSubmitApplication = (app: RentalApplication) => {
     setApplications((prev) => [app, ...prev]);
-    notify(`Rental application submitted for ${app.unitCode}. Queued in Applications & Leases.`);
+    notify(`Reservation request sent for ${app.unitCode} on a monthly rental contract.`);
   };
 
   const handleHoldApplication = (applicationId: string) => {
@@ -1161,12 +1161,11 @@ export default function App() {
         <Lock className="h-5 w-5" />
       </div>
       <h1 className="mt-4 font-editorial text-3xl font-semibold text-[#352B20]">
-        Client Portal Sign-In Required
+        Sign in to continue
       </h1>
       <p className="mt-2 text-xs leading-relaxed text-[#5C4D3A]">
-        Public visitors may explore the Showcase Landing page, 3D District, White Paper, and IP &amp;
-        Legal Charter openly. Sign in with a preview role to access leasing, Dual-Ledger, Member, or
-        Admin workspaces.
+        Everyone can visit the Square in 3D, the Great Park and the spaces for rent without signing
+        in. Sign in to list a space, follow your reservations or open your member workspace.
       </p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <button
@@ -1341,7 +1340,7 @@ export default function App() {
         />
       )}
 
-      {session && activeView === 'great-park' && (
+      {activeView === 'great-park' && (
         <GreatParkView
           reservedShopCodes={reservedShopCodes}
           onToggleReserveShop={handleToggleReserveShop}
@@ -1395,7 +1394,7 @@ export default function App() {
         />
       )}
 
-      {session && activeView === 'marketplace' && (
+      {activeView === 'marketplace' && (
         <MarketplaceView
           spaces={spaces}
           onSubmitApplication={handleSubmitApplication}

@@ -53,46 +53,36 @@ type NavGroup = {
   }[];
 };
 
+// Kept short on purpose: what visitors come to see, and the few steps to rent a space.
 const NAV_GROUPS: NavGroup[] = [
   {
-    heading: 'Executive Portals',
+    heading: 'Visit',
     items: [
-      { id: 'landing', num: '00', label: 'Showcase Landing', icon: Globe },
+      { id: 'landing', num: '01', label: 'Welcome', icon: Globe },
+      { id: 'corridor-3d', num: '02', label: '3D Square & Showrooms', icon: Compass },
+      { id: 'great-park', num: '03', label: 'Great Park & Villages', icon: Trees },
+    ],
+  },
+  {
+    heading: 'Rent a Space',
+    items: [
+      { id: 'marketplace', num: '04', label: 'Spaces for Rent', icon: Store },
+      { id: 'offer', num: '05', label: 'List a Space (Realtors)', icon: Plus },
+      { id: 'applications', num: '06', label: 'Reservations', icon: ClipboardCheck },
+    ],
+  },
+  {
+    heading: 'Members',
+    items: [
       { id: 'member-workspace', num: 'M', label: 'Member Workspace', icon: Briefcase },
-      { id: 'admin-control', num: 'A', label: 'Admin Control Plane', icon: ShieldCheck, adminOnly: true },
-    ],
-  },
-  {
-    heading: 'Spaces & Leasing',
-    items: [
-      { id: 'overview', num: '01', label: 'Square Overview', icon: LayoutGrid },
-      { id: 'great-park', num: '02', label: 'Great Park & Villages', icon: Trees },
-      { id: 'organizer', num: '04', label: 'District Organizer', icon: Building2 },
-      { id: 'offer', num: '05', label: 'Offer District Space', icon: Plus },
-      { id: 'marketplace', num: '06', label: 'Luxury & Exchange Market', icon: Store },
-      { id: 'applications', num: '07', label: 'Applications & Leases', icon: ClipboardCheck },
-    ],
-  },
-  {
-    heading: 'Commerce & AI',
-    items: [
-      { id: 'park-os', num: '03', label: 'Great Park Digital OS', icon: Sparkles },
-      { id: 'sio-network', num: '08', label: 'SIO Network & Matching', icon: Network },
-      { id: 'growth-tech', num: '09', label: 'Growth Tech & FX Grid', icon: Cpu },
-      { id: 'corridor-3d', num: '10', label: '3D Square & Park', icon: Compass },
-    ],
-  },
-  {
-    heading: 'Governance & Docs',
-    items: [
-      { id: 'legal-notice', num: '11', label: 'IP & Legal Charter', icon: Scale },
-      { id: 'white-paper', num: '12', label: 'White Paper', icon: BookOpen },
+      { id: 'admin-control', num: 'A', label: 'Admin', icon: ShieldCheck, adminOnly: true },
+      { id: 'legal-notice', num: 'L', label: 'Legal', icon: Scale },
     ],
   },
 ];
 
 const VIEW_TITLES: Record<DashboardView, string> = {
-  landing: 'Digital Commerce Square · Public Showcase',
+  landing: 'Digital Commerce Square',
   'member-workspace': 'Member & Brand Workspace · Portfolio & D-2 Queue',
   'admin-control': 'Admin Control Plane · 1,000-Seat Cap & Compliance',
   overview: 'Digital Commerce Square · 10M Sq. Ft. Global District',
@@ -101,15 +91,15 @@ const VIEW_TITLES: Record<DashboardView, string> = {
   'commerce-exchange': 'B2B Commerce Products & Institutional Trade Desk',
   'exhibitions-os': '12 Flagship Annual Exhibitions & Pavilions',
   'district-governance': 'District Governance, Audit & Verification Charter',
-  'great-park': 'Great Park, 100 Villages & Sky Adventure',
+  'great-park': 'Great Park & Villages',
   'park-os': 'Great Park Digital OS · 8 Modules & 25 Categories',
   organizer: 'District A–Z Organizer & Floorplate Subdivision',
-  offer: 'Offer Luxury, Banking or Exchange Space',
-  marketplace: 'Luxury, Investment Banking & Exchange Marketplace',
-  applications: 'Institutional & Luxury Lease Review',
+  offer: 'List a Space',
+  marketplace: 'Spaces for Rent',
+  applications: 'Reservations',
   'sio-network': 'GIP SIO™ Network & Business Matching',
   'growth-tech': 'SIO Growth Prompting & Exchange Tech',
-  'corridor-3d': 'Interactive 3D World · Square & Great Park',
+  'corridor-3d': '3D Square & Showrooms',
   'legal-notice': 'Intellectual Property, Brand Independence & Safety Charter',
   'white-paper': 'Digital Commerce Square & Great Park · White Paper v1.0',
 };
@@ -230,36 +220,25 @@ export function DashboardShell({
           ))}
         </nav>
 
-        {/* Compact Portfolio Summary Block (no wrapping) */}
+        {/* Rent at a glance */}
         <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-3.5">
           <div className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#765211]">
-            Commerce Square &amp; Park
+            Monthly rent
           </div>
           <div className="mt-2.5 space-y-2">
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[11px] text-[#5C4D3A]">Inventory</span>
-              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#352B20]">
-                {formatSqFt(totalSqFt)}
-              </span>
-            </div>
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[11px] text-[#5C4D3A]">Open Pool</span>
-              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#765211]">
-                {formatSqFt(offeredSqFt)}
-              </span>
-            </div>
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[11px] text-[#5C4D3A]">Park</span>
-              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#17635E]">
-                4,000,000 sf
-              </span>
-            </div>
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[11px] text-[#5C4D3A]">Active SIOs</span>
-              <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#17635E]">
-                {activeSioCount} active
-              </span>
-            </div>
+            {[
+              ['Office, 600 sq. ft.', '$60'],
+              ['Showroom, 1,000 sq. ft.', '$100'],
+              ['Park shop, 500 sq. ft.', '$50'],
+            ].map(([label, price]) => (
+              <div key={label} className="flex items-baseline justify-between gap-2">
+                <span className="text-[11px] text-[#5C4D3A]">{label}</span>
+                <span className="font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap text-[#352B20]">
+                  {price}
+                </span>
+              </div>
+            ))}
+            <p className="text-[10px] text-[#5C4D3A]">$0.10 per sq. ft. a month · monthly rental contract</p>
           </div>
         </div>
       </div>
@@ -319,12 +298,10 @@ export function DashboardShell({
               </div>
               <div className="mt-0.5 flex items-center gap-2 text-[11px] text-[#5C4D3A]">
                 <span className="font-mono tabular-nums whitespace-nowrap text-[#765211]">
-                  {formatSqFt(totalSqFt)} Square
+                  $0.10 per sq. ft. a month
                 </span>
                 <span className="hidden text-[#7A6A54] sm:inline">·</span>
-                <span className="hidden truncate sm:inline">
-                  26 Districts · 70 Towers (non-additive) · 4M sf Park
-                </span>
+                <span className="hidden truncate sm:inline">Monthly rental contracts · free to visit</span>
               </div>
             </div>
           </div>
@@ -334,7 +311,7 @@ export function DashboardShell({
               <button
                 type="button"
                 onClick={() => onOpenDistrictTour('C')}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#A17127]/55 bg-[#FAF5EA] px-3 py-2 text-xs font-semibold text-[#17635E] transition-colors hover:bg-[#F1D18A] hover:text-[#352B20]"
+                className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#A17127]/55 bg-[#FAF5EA] px-3 py-2 text-xs font-semibold text-[#17635E] sm:inline-flex transition-colors hover:bg-[#F1D18A] hover:text-[#352B20]"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Step Inside A&ndash;Z</span>
@@ -381,6 +358,7 @@ export function DashboardShell({
               </button>
             )}
 
+            {session?.role === 'super_admin' && (
             <button
               type="button"
               onClick={onResetDemo}
@@ -390,6 +368,7 @@ export function DashboardShell({
               <RotateCcw className="h-3.5 w-3.5" />
               <span className="hidden md:inline">Reset Demo</span>
             </button>
+            )}
 
             <button
               type="button"
@@ -397,7 +376,7 @@ export function DashboardShell({
               className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#D9B471] px-3.5 py-2 text-xs font-semibold text-[#352B20] transition-colors hover:bg-[#F0D6A0]"
             >
               <Plus className="h-3.5 w-3.5" />
-              <span>Offer Space</span>
+              <span>Reserve a Space</span>
             </button>
           </div>
         </header>

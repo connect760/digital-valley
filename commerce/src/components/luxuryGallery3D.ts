@@ -40,7 +40,7 @@ export const GALLERY_ENTRANCE_VIEW = { camera: W(0, 2.3, 0.6), target: W(0, 2.0,
 
 export const BOUTIQUES: BoutiqueInfo[] = [
   { id: 'watches', label: 'Watches', brand: 'CORVANE', craft: 'Horlogerie', camera: W(-4.2, 1.85, 13.8), target: W(-8.6, 1.25, 11.2) },
-  { id: 'jewellery', label: 'Jewellery', brand: 'ORLIANE', craft: 'Joaillerie', camera: W(2.6, 1.9, 15.2), target: W(8.2, 1.15, 11.2) },
+  { id: 'jewellery', label: 'Jewellery', brand: 'ORLIANE', craft: 'Joaillerie', camera: W(3.3, 1.85, 11.2), target: W(9.0, 1.3, 11.2) },
   { id: 'perfume', label: 'Perfume', brand: 'MAISON ÉLANDRE', craft: 'Parfums', camera: W(-2.4, 2.0, 30.4), target: W(-7.9, 1.1, 27.4) },
   { id: 'cars', label: 'Cars', brand: 'HALVORN', craft: 'Automobiles', camera: W(0.8, 2.7, 21.0), target: W(8.6, 0.8, 28.5) },
 ];
@@ -523,76 +523,302 @@ export function buildLuxuryGallery(opts: { compact: boolean; isSoftwareGl: boole
   const sapphire = gemMat(0x2440a8);
   const ruby = gemMat(0xb0123a);
   const pearlMat = track(new THREE.MeshPhysicalMaterial({ color: 0xf6efe6, roughness: 0.25, sheen: 0.6, sheenColor: new THREE.Color(0xffe8f0), clearcoat: 1, iridescence: 0.4 }));
-  const gemGeo = new THREE.OctahedronGeometry(1, 1);
+  // Brilliant cut: table, crown, girdle and pavilion turned on a lathe and flat-shaded so every
+  // facet catches the light on its own. Girdle radius 1, so scale = stone radius.
+  const brilliantGeo = (() => {
+    const lathe = new THREE.LatheGeometry(
+      [new THREE.Vector2(0.001, -0.86), new THREE.Vector2(1, -0.02), new THREE.Vector2(1, 0.03), new THREE.Vector2(0.56, 0.32), new THREE.Vector2(0.001, 0.32)],
+      16,
+    );
+    const g = lathe.toNonIndexed();
+    lathe.dispose();
+    g.computeVertexNormals();
+    return track(g);
+  })();
+  const UP = new THREE.Vector3(0, 1, 0);
+  const tmpM = new THREE.Matrix4();
+  const tmpQ = new THREE.Quaternion();
+  const tmpS = new THREE.Vector3();
+  /** Many stones of one kind as one draw call; each entry is position, outward normal and radius. */
+  const gemSet = (stone: THREE.Material, items: Array<{ p: THREE.Vector3; n: THREE.Vector3; r: number }>) => {
+    const inst = new THREE.InstancedMesh(brilliantGeo, stone, items.length);
+    items.forEach((it, k) => {
+      tmpQ.setFromUnitVectors(UP, it.n.clone().normalize());
+      tmpS.setScalar(it.r);
+      inst.setMatrixAt(k, tmpM.compose(it.p, tmpQ, tmpS));
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    inst.computeBoundingSphere();
+    return inst;
+  };
   const makeRing = (band: THREE.Material, stone: THREE.Material, size = 1) => {
     const r = new THREE.Group();
     const bandMesh = new THREE.Mesh(new THREE.TorusGeometry(0.009, 0.0016, 16, 64), band);
-    const gem = new THREE.Mesh(gemGeo, stone);
-    gem.scale.set(0.0042, 0.0034, 0.0042);
-    gem.position.y = 0.0112;
-    const prongs = new THREE.Mesh(new THREE.TorusGeometry(0.0034, 0.0005, 8, 24), band);
+    const gem = new THREE.Mesh(brilliantGeo, stone);
+    gem.scale.setScalar(0.0042);
+    gem.position.y = 0.0118;
+    const prongs = new THREE.Mesh(new THREE.TorusGeometry(0.0036, 0.0005, 8, 24), band);
     prongs.rotation.x = Math.PI / 2;
-    prongs.position.y = 0.0098;
+    prongs.position.y = 0.0112;
     r.add(bandMesh, gem, prongs);
     r.scale.setScalar(size);
     return r;
   };
-  // Busts with pearl and gem necklaces
-  const bustMat = velvetMat(0x30364a);
-  [-3.4, 3.4].forEach((bz, bi) => {
-    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.38, 1.05, 48), darkStoneMat);
-    plinth.position.set(-2.4, 0.525, bz);
+
+  // A burgundy rug with a brass edge marks out the boutique on the marble.
+  const rug = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 11), track(new THREE.MeshStandardMaterial({ color: 0x2a0f19, roughness: 0.96 })));
+  rug.rotation.x = -Math.PI / 2;
+  rug.position.set(-2.7, 0.006, 0);
+  rug.receiveShadow = true;
+  const rugEdge = new THREE.Mesh(new THREE.RingGeometry(0.98, 1, 4, 1), brassMat);
+  rugEdge.rotation.set(-Math.PI / 2, 0, Math.PI / 4);
+  rugEdge.scale.set(6.4 / Math.SQRT2, 11 / Math.SQRT2, 1);
+  rugEdge.position.set(-2.7, 0.008, 0);
+  jewelBay.add(rug, rugEdge);
+
+  // Busts: a sculpted neck and shoulders in midnight velvet.
+  const bustProfile = [
+    [0.001, 0], [0.17, 0], [0.18, 0.02], [0.19, 0.12], [0.185, 0.2], [0.16, 0.26], [0.115, 0.3],
+    [0.075, 0.322], [0.06, 0.36], [0.056, 0.46], [0.06, 0.475], [0.001, 0.478],
+  ];
+  const bustSX = 1.35;
+  const bustSZ = 0.62;
+  const bustRadiusAt = (y: number) => {
+    for (let k = 1; k < bustProfile.length; k++) {
+      const [r0, y0] = bustProfile[k - 1];
+      const [r1, y1] = bustProfile[k];
+      if (y >= y0 && y <= y1) return r0 + ((y - y0) / Math.max(y1 - y0, 1e-6)) * (r1 - r0);
+    }
+    return 0.06;
+  };
+  const bustGeo = new THREE.LatheGeometry(bustProfile.map(([r, y]) => new THREE.Vector2(r, y)), 48);
+  const bustMat = velvetMat(0x1d2236);
+  /** Points along a necklace that rests on the bust, lowest at the front. */
+  const necklacePath = (count: number, spread: number, top: number, drop: number) =>
+    Array.from({ length: count }, (_, k) => {
+      const a = -spread + (k / (count - 1)) * spread * 2;
+      const y = top - drop * (Math.cos(a) * 0.5 + 0.5);
+      const r = bustRadiusAt(y) + 0.004;
+      const p = new THREE.Vector3(Math.sin(a) * r * bustSX, y, Math.cos(a) * r * bustSZ);
+      const n = new THREE.Vector3(Math.sin(a) * bustSZ, 0.35, Math.cos(a) * bustSX);
+      return { p, n, a };
+    });
+  [-3.5, 3.5].forEach((bz, bi) => {
+    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.34, 1.12, 48), darkStoneMat);
+    plinth.position.set(-1.3, 0.56, bz);
+    const cap = new THREE.Mesh(new THREE.TorusGeometry(0.305, 0.012, 8, 64), brassMat);
+    cap.rotation.x = Math.PI / 2;
+    cap.position.set(-1.3, 1.12, bz);
     const bust = new THREE.Group();
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.075, 0.22, 32), bustMat);
-    neck.position.y = 0.35;
-    const chest = new THREE.Mesh(new THREE.SphereGeometry(0.2, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.5), bustMat);
-    chest.scale.set(1.25, 1.1, 0.7);
-    chest.position.y = 0.12;
-    bust.add(neck, chest);
-    bust.position.set(-2.4, 1.05, bz);
+    const body = new THREE.Mesh(bustGeo, bustMat);
+    body.scale.set(bustSX, 1, bustSZ);
+    body.castShadow = true;
+    bust.add(body);
+    bust.position.set(-1.3, 1.12, bz);
     bust.rotation.y = -Math.PI / 2;
-    // Necklace: arc of pearls or gems around the neck
-    const count = 46;
-    const strand = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12), bi === 0 ? pearlMat : gold, count);
-    const m = new THREE.Matrix4();
-    for (let k = 0; k < count; k++) {
-      const a = -Math.PI * 0.82 + (k / (count - 1)) * Math.PI * 1.64;
-      const x = Math.sin(a) * 0.105;
-      const z = Math.cos(a) * 0.075;
-      const y = 0.27 - (1 - Math.cos(a)) * 0.06 - (Math.abs(a) < 0.3 ? 0.012 : 0);
-      const s = bi === 0 ? 0.0085 : 0.0042;
-      m.compose(new THREE.Vector3(x, y, z), new THREE.Quaternion(), new THREE.Vector3(s, s, s));
-      strand.setMatrixAt(k, m);
+    if (bi === 0) {
+      // Rivière: graduated diamonds, largest at the front, with a pear-shaped drop
+      const path = necklacePath(41, Math.PI * 0.86, 0.318, 0.085);
+      bust.add(
+        gemSet(
+          diamond,
+          path.map(({ p, n, a }) => ({ p, n, r: 0.0055 + 0.0055 * Math.pow(Math.cos(a * 0.6), 6) })),
+        ),
+      );
+      const drop = new THREE.Mesh(brilliantGeo, diamond);
+      drop.scale.set(0.017, 0.026, 0.017);
+      drop.rotation.x = Math.PI;
+      drop.position.set(0, 0.2, bustRadiusAt(0.2) * bustSZ + 0.012);
+      bust.add(drop);
+    } else {
+      // Two rows of pearls with an emerald pendant set in gold
+      const pearls = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12), pearlMat, 86);
+      [0, 1].forEach((row) => {
+        necklacePath(43, Math.PI * 0.85, 0.322 - row * 0.018, 0.075 + row * 0.03).forEach(({ p }, k) => {
+          const s = row ? 0.0078 : 0.0068;
+          pearls.setMatrixAt(row * 43 + k, tmpM.compose(p, tmpQ.identity(), tmpS.setScalar(s)));
+        });
+      });
+      pearls.instanceMatrix.needsUpdate = true;
+      pearls.computeBoundingSphere();
+      bust.add(pearls);
+      const zFront = bustRadiusAt(0.2) * bustSZ + 0.014;
+      const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.019, 0.003, 10, 40), gold);
+      bezel.scale.set(0.8, 1.15, 1);
+      bezel.position.set(0, 0.2, zFront);
+      const pendant = new THREE.Mesh(brilliantGeo, emerald);
+      pendant.scale.set(0.016, 0.022, 0.016);
+      pendant.rotation.x = Math.PI / 2;
+      pendant.position.set(0, 0.2, zFront);
+      bust.add(bezel, pendant);
     }
-    bust.add(strand);
-    if (bi === 1) {
-      const pendant = new THREE.Mesh(gemGeo, emerald);
-      pendant.scale.set(0.02, 0.028, 0.012);
-      pendant.position.set(0, 0.17, 0.088);
-      bust.add(pendant);
-    }
-    jewelBay.add(plinth, bust);
+    jewelBay.add(plinth, cap, bust);
   });
-  // Ring vitrine in the middle
-  const ringCase = vitrine(1.4, 0.7, 0.3, 1.0);
-  ringCase.position.set(-2.6, 0, 0);
+
+  // Backlit wall cabinet: three bays of glass shelves holding necklaces, bracelets and earrings
+  const cab = new THREE.Group();
+  cab.position.set(0.55, 0, 0);
+  const cabBase = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.9, 4.4, 3, 0.02), walnutMat);
+  cabBase.position.y = 0.45;
+  const cabTop = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.14, 4.5), walnutMat);
+  cabTop.position.y = 2.52;
+  const cabBack = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.2, 1.56),
+    track(new THREE.MeshStandardMaterial({ color: 0xf4e2c4, emissive: 0xf0d6a8, emissiveIntensity: 0.55, roughness: 1 })),
+  );
+  cabBack.position.set(0.2, 1.68, 0);
+  cabBack.rotation.y = -Math.PI / 2;
+  const cabGlass = new THREE.Mesh(new THREE.PlaneGeometry(4.3, 1.58), vitrineGlassMat);
+  cabGlass.position.set(-0.23, 1.68, 0);
+  cabGlass.rotation.y = -Math.PI / 2;
+  cabGlass.renderOrder = 2;
+  cab.add(cabBase, cabTop, cabBack, cabGlass);
+  [-2.2, -0.73, 0.73, 2.2].forEach((mz) => {
+    const mull = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.6, 0.04), brassMat);
+    mull.position.set(0, 1.68, mz);
+    cab.add(mull);
+  });
+  const shelfMat = track(new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, transparent: true, opacity: 0.25, depthWrite: false }));
+  const standMat = velvetMat(0x1d2236);
+  const shelfY = [0.9, 1.4, 1.9];
+  shelfY.forEach((sy, si) => {
+    if (si > 0) {
+      const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.012, 4.36), shelfMat);
+      shelf.position.set(0, sy, 0);
+      cab.add(shelf);
+    }
+    [-1.46, 0, 1.46].forEach((bz, bk) => {
+      const kind = (si + bk) % 3;
+      const stoneMat = [diamond, sapphire, ruby, emerald][(si * 3 + bk) % 4];
+      const item = new THREE.Group();
+      item.position.set(0, sy + 0.006, bz);
+      item.rotation.y = -Math.PI / 2; // face the hall
+      item.scale.setScalar(1.35);
+      if (kind === 0) {
+        // Necklace on a small velvet stand
+        const stand = new THREE.Mesh(bustGeo, standMat);
+        stand.scale.set(0.55 * bustSX, 0.75, 0.55 * bustSZ);
+        item.add(stand);
+        const pts = Array.from({ length: 21 }, (_, k) => {
+          const a = -Math.PI * 0.8 + (k / 20) * Math.PI * 1.6;
+          const y = 0.75 * (0.318 - 0.08 * (Math.cos(a) * 0.5 + 0.5));
+          const r = 0.55 * (bustRadiusAt(y / 0.75) + 0.006);
+          return { p: new THREE.Vector3(Math.sin(a) * r * bustSX, y, Math.cos(a) * r * bustSZ), n: new THREE.Vector3(Math.sin(a), 0.3, Math.cos(a)), r: 0.0045 + 0.004 * Math.pow(Math.cos(a * 0.6), 6) };
+        });
+        item.add(gemSet(stoneMat, pts));
+      } else if (kind === 1) {
+        // Bracelet standing on an oval velvet cushion
+        const cushion = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.05, 32), standMat);
+        cushion.scale.set(1.6, 1, 1);
+        cushion.position.y = 0.025;
+        const bangle = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.007, 12, 64), gold);
+        bangle.position.y = 0.11;
+        item.add(cushion, bangle);
+        item.add(
+          gemSet(
+            stoneMat === diamond ? sapphire : diamond,
+            Array.from({ length: 24 }, (_, k) => {
+              const a = (k / 24) * Math.PI * 2;
+              return { p: new THREE.Vector3(Math.cos(a) * 0.06, 0.11 + Math.sin(a) * 0.06, 0.007), n: new THREE.Vector3(0, 0, 1), r: 0.0042 };
+            }),
+          ),
+        );
+      } else {
+        // A pair of drop earrings on a brass stand
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.2, 12), brassMat);
+        post.position.y = 0.1;
+        const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.12, 12), brassMat);
+        bar.rotation.z = Math.PI / 2;
+        bar.position.y = 0.2;
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.012, 32), brassMat);
+        foot.position.y = 0.006;
+        item.add(post, bar, foot);
+        [-0.045, 0.045].forEach((ex) => {
+          const stud = new THREE.Mesh(brilliantGeo, diamond);
+          stud.scale.setScalar(0.006);
+          stud.rotation.x = Math.PI / 2;
+          stud.position.set(ex, 0.188, 0.006);
+          const drop = new THREE.Mesh(brilliantGeo, stoneMat);
+          drop.scale.set(0.011, 0.017, 0.011);
+          drop.rotation.x = Math.PI;
+          drop.position.set(ex, 0.155, 0.006);
+          item.add(stud, drop);
+        });
+      }
+      cab.add(item);
+    });
+  });
+  jewelBay.add(cab);
+
+  // Ring counter in front of the cabinet: rings stand in a velvet cushion row, stone up
+  const ringCase = vitrine(1.8, 0.7, 0.26, 0.86);
+  ringCase.position.set(-2.7, 0, 0);
   ringCase.rotation.y = -Math.PI / 2;
-  const stones = [diamond, emerald, sapphire, ruby, diamond, sapphire];
+  const ringCushion = new THREE.Mesh(new RoundedBoxGeometry(1.6, 0.05, 0.16, 3, 0.02), velvetMat(0x3a1424));
+  ringCushion.position.set(0, 0.91, 0);
+  ringCase.add(ringCushion);
+  const stones = [diamond, emerald, sapphire, ruby, diamond, sapphire, emerald];
+  const ringSize = 2.6;
   stones.forEach((st, k) => {
-    const ring = makeRing(k % 2 ? platinum : gold, st, 3.4);
-    ring.position.set(-0.55 + k * 0.22, 1.1, 0);
-    ring.rotation.y = 0.3;
+    const ring = makeRing(k % 2 ? platinum : gold, st, ringSize);
+    ring.position.set(-0.66 + k * 0.22, 0.935 + 0.004 * ringSize, 0);
     ringCase.add(ring);
   });
   jewelBay.add(ringCase);
-  // A large diamond on its own pedestal, turning under a spotlight
-  const gemPedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.25, 1.15, 48), brassMat);
-  gemPedestal.position.set(-4.7, 0.575, 0);
-  const heroGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 1), diamond);
-  heroGem.scale.set(1, 0.8, 1);
-  heroGem.position.set(-4.7, 1.5, 0);
-  turntables.push(heroGem);
-  jewelBay.add(gemPedestal, heroGem);
+
+  // A large brilliant turning inside a glass column, on fluted dark stone
+  const heroColumn = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 1.1, 24, 1), darkStoneMat);
+  heroColumn.position.set(-4.4, 0.55, -2.6);
+  const heroCap = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.04, 48), brassMat);
+  heroCap.position.set(-4.4, 1.12, -2.6);
+  const heroGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.5, 48, 1, true), vitrineGlassMat);
+  heroGlass.position.set(-4.4, 1.39, -2.6);
+  heroGlass.renderOrder = 2;
+  const heroGem = new THREE.Mesh(brilliantGeo, diamond);
+  heroGem.scale.setScalar(0.11);
+  heroGem.position.set(-4.4, 1.36, -2.6);
+  heroGem.rotation.x = 0.35;
+  const diamondHolder = new THREE.Group();
+  diamondHolder.position.copy(heroGem.position);
+  heroGem.position.set(0, 0, 0);
+  diamondHolder.add(heroGem);
+  turntables.push(diamondHolder);
+  jewelBay.add(heroColumn, heroCap, heroGlass, diamondHolder);
+
+  // A tiara under a glass dome
+  const tiaraColumn = heroColumn.clone();
+  tiaraColumn.position.z = 2.6;
+  const tiaraCap = heroCap.clone();
+  tiaraCap.position.z = 2.6;
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.24, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), vitrineGlassMat);
+  dome.scale.set(1, 1.5, 1);
+  dome.position.set(-4.4, 1.14, 2.6);
+  dome.renderOrder = 2;
+  const tiara = new THREE.Group();
+  tiara.position.set(-4.4, 1.2, 2.6);
+  tiara.rotation.y = -Math.PI / 2;
+  const tiaraBand = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.004, 8, 64, Math.PI), platinum);
+  tiaraBand.rotation.x = -Math.PI / 2;
+  tiaraBand.rotation.z = Math.PI;
+  tiaraBand.scale.set(1, 0.8, 1);
+  tiara.add(tiaraBand);
+  const tiaraStones: Array<{ p: THREE.Vector3; n: THREE.Vector3; r: number }> = [];
+  for (let k = 0; k <= 12; k++) {
+    const a = (k / 12) * Math.PI;
+    const x = -Math.cos(a) * 0.11;
+    const z = Math.sin(a) * 0.088;
+    const peak = Math.pow(Math.sin(a), 3) * 0.07;
+    for (let t = 0; t < 3; t++) {
+      tiaraStones.push({ p: new THREE.Vector3(x, 0.012 + t * (0.008 + peak / 3), z), n: new THREE.Vector3(x, 0, z), r: 0.0048 - t * 0.0006 });
+    }
+  }
+  tiara.add(gemSet(diamond, tiaraStones));
+  const tiaraCentre = new THREE.Mesh(brilliantGeo, sapphire);
+  tiaraCentre.scale.set(0.014, 0.02, 0.014);
+  tiaraCentre.rotation.x = Math.PI / 2;
+  tiaraCentre.position.set(0, 0.095, 0.09);
+  tiara.add(tiaraCentre);
+  jewelBay.add(tiaraColumn, tiaraCap, dome, tiara);
 
   /* Perfume: MAISON ÉLANDRE */
   const perfumeBay = boutiqueBay(-1, 27.4, 'MAISON ÉLANDRE', 'Parfums', 0x4a3424);
@@ -770,7 +996,7 @@ export function buildLuxuryGallery(opts: { compact: boolean; isSoftwareGl: boole
   addSpot(4.5, 8, 28.5, 8.8, 0.5, 28.5, 90, 0.7);
   if (spotScale) {
     addSpot(-5, 6.5, 13, -9.2, 2.05, 11.2, 30, 0.22);
-    addSpot(3, 6.5, 11.2, 6, 1.42, 11.2, 30, 0.2);
+    addSpot(3.4, 6.5, 8.4, 6.2, 1.35, 8.6, 30, 0.18);
     addSpot(-3, 6.5, 27.4, -6, 1.3, 27.4, 30, 0.25);
     addSpot(0, 7.5, 19, 0, 1.4, 19, 25, 0.35);
   }
@@ -784,7 +1010,7 @@ export function buildLuxuryGallery(opts: { compact: boolean; isSoftwareGl: boole
   people = buildRealisticPeople(
     [
       { person: 'business_female_02', x: -6.6, z: 10.2, yaw: -Math.PI / 2, mode: 'idle', phase: 0.2 },
-      { person: 'emirati_male_kandura', x: 6.4, z: 8.4, yaw: Math.PI / 2, mode: 'idle', phase: 0.6 },
+      { person: 'emirati_male_kandura', x: 5.0, z: 9.4, yaw: Math.PI / 2, mode: 'idle', phase: 0.6 },
       { person: 'female_adult_07', x: -6.5, z: 28.6, yaw: -Math.PI / 2, mode: 'idle', phase: 0.4 },
       { person: 'business_male_02', x: 5.4, z: 24.6, yaw: Math.PI * 0.4, mode: 'idle', phase: 0.1 },
       ...(compact

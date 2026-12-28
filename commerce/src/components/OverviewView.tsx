@@ -183,7 +183,7 @@ export function OverviewView({
             {utilizationPct}% ({formatSqFt(leasedAndReservedSqFt)})
           </div>
           <p className="mt-1.5 truncate text-[11px] text-[#5C4D3A]">
-            Annual ask: {formatCurrency(metrics.annualPortfolioValue)}
+            Monthly rent: {formatCurrency(metrics.monthlyPortfolioValue)} / month
           </p>
         </div>
       </section>
@@ -391,7 +391,7 @@ export function OverviewView({
                         {unit.sqFt.toLocaleString('en-US')} sf
                       </div>
                       <div className="font-mono text-[11px] tabular-nums whitespace-nowrap text-[#5C4D3A]">
-                        {formatCurrency(getMonthlyRent(unit.sqFt, unit.askingRatePerSqFtYr))}/mo
+                        {formatCurrency(getMonthlyRent(unit.sqFt))}/mo
                       </div>
                     </div>
                   </div>

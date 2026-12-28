@@ -73,6 +73,8 @@ export interface DigitalPremiseTypeSpec {
   id: PremiseTypeId;
   code: 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
   name: string;
+  /** Size of the premise; rent is 0.10 USD per sq. ft. a month on a monthly rental contract. */
+  sqFt: number;
   baseMonthlyUsd: number;
   includedSeats: number;
   description: string;
@@ -543,7 +545,8 @@ export const DIGITAL_PREMISE_TYPES: DigitalPremiseTypeSpec[] = [
     id: 'digital-office',
     code: 'A',
     name: 'Digital Office',
-    baseMonthlyUsd: 299,
+    sqFt: 600,
+    baseMonthlyUsd: 60, // 600 sq. ft. at $0.10 per sq. ft. a month
     includedSeats: 10,
     description: 'Persistent team workspace, client reception room, encrypted document vault, and corporate directory seal.',
     defaultPermissions: ['Team RBAC', 'Client Reception', 'Encrypted Vault'],
@@ -553,7 +556,8 @@ export const DIGITAL_PREMISE_TYPES: DigitalPremiseTypeSpec[] = [
     id: 'professional-studio',
     code: 'B',
     name: 'Professional Studio',
-    baseMonthlyUsd: 179,
+    sqFt: 400,
+    baseMonthlyUsd: 40, // 400 sq. ft. at $0.10 per sq. ft. a month
     includedSeats: 3,
     description: 'Portfolio showcase, consultation scheduler, milestone delivery workspace, and client review portal.',
     defaultPermissions: ['Portfolio Publish', 'Booking Calendar', 'Milestone Tracker'],
@@ -563,7 +567,8 @@ export const DIGITAL_PREMISE_TYPES: DigitalPremiseTypeSpec[] = [
     id: 'digital-retail-shop',
     code: 'C',
     name: 'Digital Retail Shop',
-    baseMonthlyUsd: 399,
+    sqFt: 800,
+    baseMonthlyUsd: 80, // 800 sq. ft. at $0.10 per sq. ft. a month
     includedSeats: 6,
     description: 'B2B/B2C storefront with structured SKU catalogue, comparison attributes, and merchant checkout links.',
     defaultPermissions: ['Catalogue Manage', 'Enquiry Desk', 'External Checkout URL'],
@@ -573,7 +578,8 @@ export const DIGITAL_PREMISE_TYPES: DigitalPremiseTypeSpec[] = [
     id: 'exhibition-booth',
     code: 'D',
     name: 'Exhibition Booth',
-    baseMonthlyUsd: 499,
+    sqFt: 300,
+    baseMonthlyUsd: 30, // 300 sq. ft. at $0.10 per sq. ft. a month
     includedSeats: 8,
     description: 'Trade show pavilion linked to one or more of the 12 annual expos—remains discoverable post-event.',
     defaultPermissions: ['Expo Lead Capture', 'Demo Video Reel', 'Post-Event Archive'],
@@ -583,7 +589,8 @@ export const DIGITAL_PREMISE_TYPES: DigitalPremiseTypeSpec[] = [
     id: 'digital-academy',
     code: 'E',
     name: 'Digital Academy',
-    baseMonthlyUsd: 549,
+    sqFt: 1200,
+    baseMonthlyUsd: 120, // 1,200 sq. ft. at $0.10 per sq. ft. a month
     includedSeats: 15,
     description: 'Cohort training center, syllabus & certification workspace, and live workshop auditorium.',
     defaultPermissions: ['Cohort Enrollments', 'Curriculum Host', 'Certificate Registry'],
@@ -593,7 +600,8 @@ export const DIGITAL_PREMISE_TYPES: DigitalPremiseTypeSpec[] = [
     id: 'business-trade-lounge',
     code: 'F',
     name: 'Business & Trade Lounge',
-    baseMonthlyUsd: 699,
+    sqFt: 1500,
+    baseMonthlyUsd: 150, // 1,500 sq. ft. at $0.10 per sq. ft. a month
     includedSeats: 20,
     description: 'Private diplomatic, investor, and buyer-supplier deal room for curated networking and briefings.',
     defaultPermissions: ['Invite-Only Access', 'Country & Sector Briefings', 'Deal Room Audit'],
@@ -610,7 +618,7 @@ export const INITIAL_PREMISE_HOLDINGS: DigitalPremiseHolding[] = [
     premiseTypes: ['digital-office', 'digital-retail-shop', 'exhibition-booth'],
     sectorNumber: 21,
     durationMonths: 12,
-    monthlyFeeUsd: 1098,
+    monthlyFeeUsd: 170,
     autoRenew: true,
     accessRoles: ['Operations Director', 'Export Sales Lead', 'QA Inspector'],
     status: 'Active',
@@ -624,7 +632,7 @@ export const INITIAL_PREMISE_HOLDINGS: DigitalPremiseHolding[] = [
     premiseTypes: ['digital-academy', 'exhibition-booth'],
     sectorNumber: 14,
     durationMonths: 12,
-    monthlyFeeUsd: 970,
+    monthlyFeeUsd: 150,
     autoRenew: true,
     accessRoles: ['Dean of Trade Studies', 'Admissions Coordinator'],
     status: 'Active',
@@ -638,7 +646,7 @@ export const INITIAL_PREMISE_HOLDINGS: DigitalPremiseHolding[] = [
     premiseTypes: ['digital-office', 'business-trade-lounge'],
     sectorNumber: 30,
     durationMonths: 24,
-    monthlyFeeUsd: 898,
+    monthlyFeeUsd: 210,
     autoRenew: true,
     accessRoles: ['Managing Partner', 'Compliance Officer', 'Deal Associate'],
     status: 'Active',

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CheckCircle2, ShieldCheck } from 'lucide-react';
 import { RETAIL_ZONES, ZONE_IMAGE_MAP } from '../data/retailSpaces';
 import type { RetailCategory, RetailSpaceUnit, RetailZone, SpaceStatus } from '../types';
-import { formatCurrency, formatSqFt, getAnnualRent, getMonthlyRent } from '../utils/format';
+import { HOUSE_RATE_LABEL, HOUSE_RATE_PER_SQFT_YR, formatCurrency, formatSqFt, getMonthlyRent } from '../utils/format';
 import { DistrictVisualCard, inferVisualVariant } from './ArchitecturalVisuals';
 
 interface OfferSpaceViewProps {
@@ -37,11 +37,10 @@ export function OfferSpaceView({
   const [blockCorridor, setBlockCorridor] = useState('Sector 01 · Digital Commerce Square West Promenade');
   const [floorLabel, setFloorLabel] = useState('Multi-Level Podium (Levels 1–4)');
   const [retailCategory, setRetailCategory] = useState<RetailCategory>('Private Wealth & Investment Banking');
-  const [sqFt, setSqFt] = useState(192000);
+  const [sqFt, setSqFt] = useState(600);
   const [frontageFt, setFrontageFt] = useState(120);
   const [ceilingFt, setCeilingFt] = useState(24);
-  const [askingRatePerSqFtYr, setAskingRatePerSqFtYr] = useState(450);
-  const [minTermMonths, setMinTermMonths] = useState(24);
+  const [minTermMonths, setMinTermMonths] = useState(1);
   const [memberHost, setMemberHost] = useState('');
   const [hostDistrict, setHostDistrict] = useState('Illinois, IL');
   const [amenitiesText, setAmenitiesText] = useState(
@@ -53,10 +52,9 @@ export function OfferSpaceView({
   const [publishMode, setPublishMode] = useState<SpaceStatus>('Offered');
   const [confirmedGovernance, setConfirmedGovernance] = useState(false);
 
-  const safeSqFt = Math.max(1000, sqFt || 0);
-  const safeRate = Math.max(40, askingRatePerSqFtYr || 0);
-  const monthlyAsk = getMonthlyRent(safeSqFt, safeRate);
-  const annualAsk = getAnnualRent(safeSqFt, safeRate);
+  const safeSqFt = Math.max(100, sqFt || 0);
+  const safeRate = HOUSE_RATE_PER_SQFT_YR;
+  const monthlyAsk = getMonthlyRent(safeSqFt);
   const projectedTotalSqFt = currentTotalSqFt + safeSqFt;
 
   const handleDistrictChange = (letter: string) => {
@@ -245,23 +243,15 @@ export function OfferSpaceView({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#5C4D3A]">
-                  Asking Rate ($/sq.ft./yr)
-                </label>
-                <input
-                  type="number"
-                  min={40}
-                  step={5}
-                  required
-                  value={askingRatePerSqFtYr}
-                  onChange={(e) => setAskingRatePerSqFtYr(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 font-mono text-xs tabular-nums text-[#352B20] focus:border-[#C19644] focus:outline-none"
-                />
+                <label className="block text-xs font-medium text-[#5C4D3A]">Monthly rent</label>
+                <div className="mt-1.5 w-full rounded-lg border border-[#DDCDAA] bg-[#F3E9D3]/40 px-3 py-2 font-mono text-xs tabular-nums text-[#352B20]">
+                  {formatCurrency(monthlyAsk)} / month · {HOUSE_RATE_LABEL}
+                </div>
               </div>
 
               <div>
                 <label className="block text-xs font-medium text-[#5C4D3A]">
-                  Min Lease Term (months)
+                  Minimum term (months)
                 </label>
                 <input
                   type="number"
@@ -402,13 +392,11 @@ export function OfferSpaceView({
                 </span>
               </div>
               <div className="flex items-baseline justify-between">
-                <span className="text-[#5C4D3A]">Annual Asking Rent</span>
-                <span className="font-mono tabular-nums text-[#352B20]">
-                  {formatCurrency(annualAsk)}/yr
-                </span>
+                <span className="text-[#5C4D3A]">Contract</span>
+                <span className="font-mono tabular-nums text-[#352B20]">Monthly rental contract</span>
               </div>
               <div className="flex items-baseline justify-between">
-                <span className="text-[#5C4D3A]">Monthly Rental Ask</span>
+                <span className="text-[#5C4D3A]">Monthly Rent</span>
                 <span className="font-mono text-base font-semibold tabular-nums text-[#765211]">
                   {formatCurrency(monthlyAsk)}/mo
                 </span>

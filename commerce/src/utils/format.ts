@@ -22,12 +22,22 @@ export function formatCurrency(amount: number): string {
   }).format(amount);
 }
 
-export function getMonthlyRent(sqFt: number, ratePerSqFtYr: number): number {
-  return Math.round((sqFt * ratePerSqFtYr) / 12);
+/**
+ * One house rate for every space in the Square and the Park (offices, showrooms, shops, booths):
+ * 0.10 USD per sq. ft. per month, let on a monthly rental contract. A 600 sq. ft. office is 60 USD a month.
+ */
+export const MONTHLY_RENT_PER_SQFT_USD = 0.1;
+/** The same rate per year, kept only for older records that store a yearly figure. */
+export const HOUSE_RATE_PER_SQFT_YR = MONTHLY_RENT_PER_SQFT_USD * 12;
+export const HOUSE_RATE_LABEL = '$0.10 per sq. ft. a month';
+export const CONTRACT_LABEL = 'Monthly rental contract';
+
+export function getMonthlyRent(sqFt: number): number {
+  return Math.round(Math.max(0, sqFt) * MONTHLY_RENT_PER_SQFT_USD);
 }
 
-export function getAnnualRent(sqFt: number, ratePerSqFtYr: number): number {
-  return Math.round(sqFt * ratePerSqFtYr);
+export function formatMonthlyRent(sqFt: number): string {
+  return `${formatCurrency(getMonthlyRent(sqFt))} / month`;
 }
 
 export function computePortfolioMetrics(spaces: RetailSpaceUnit[]) {
@@ -47,16 +57,13 @@ export function computePortfolioMetrics(spaces: RetailSpaceUnit[]) {
 
   const monthlyOfferedPool = spaces
     .filter((u) => u.status === 'Offered')
-    .reduce((acc, u) => acc + getMonthlyRent(u.sqFt, u.askingRatePerSqFtYr), 0);
+    .reduce((acc, u) => acc + getMonthlyRent(u.sqFt), 0);
 
   const monthlyLeasedPool = spaces
     .filter((u) => u.status === 'Leased')
-    .reduce((acc, u) => acc + getMonthlyRent(u.sqFt, u.askingRatePerSqFtYr), 0);
+    .reduce((acc, u) => acc + getMonthlyRent(u.sqFt), 0);
 
-  const annualPortfolioValue = spaces.reduce(
-    (acc, u) => acc + getAnnualRent(u.sqFt, u.askingRatePerSqFtYr),
-    0,
-  );
+  const monthlyPortfolioValue = spaces.reduce((acc, u) => acc + getMonthlyRent(u.sqFt), 0);
 
   const uniqueHosts = new Set(spaces.map((u) => u.memberHost)).size;
 
@@ -68,7 +75,7 @@ export function computePortfolioMetrics(spaces: RetailSpaceUnit[]) {
     organizingSqFt,
     monthlyOfferedPool,
     monthlyLeasedPool,
-    annualPortfolioValue,
+    monthlyPortfolioValue,
     uniqueHosts,
   };
 }

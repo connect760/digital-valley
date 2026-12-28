@@ -24,7 +24,7 @@ import type {
   SpaceTypeOption,
   VerificationEvidenceStatus,
 } from '../types';
-import { formatCurrency } from '../utils/format';
+import { HOUSE_RATE_LABEL, HOUSE_RATE_PER_SQFT_YR, formatCurrency, getMonthlyRent } from '../utils/format';
 import { DistrictVisualCard, inferVisualVariant, NonAdditiveTooltip } from './ArchitecturalVisuals';
 
 interface OfferSpaceDrawerProps {
@@ -46,36 +46,36 @@ const SPACE_TYPE_PRESETS: {
 }[] = [
   {
     type: 'Virtual Office / Mail & Compliance',
-    shortDesc: 'Registered sovereign suite, compliance dossier & mail desk',
-    defaultSqFt: 2500,
-    defaultRate: 120,
+    shortDesc: 'Private office for your team and clients (600 sq. ft. is $60 a month)',
+    defaultSqFt: 600,
+    defaultRate: HOUSE_RATE_PER_SQFT_YR,
     defaultPremise: 'A',
     defaultCategory: 'Institutional Family Office & Club',
     icon: ShieldCheck,
   },
   {
     type: 'Coworking Seat',
-    shortDesc: 'Executive desk cluster inside a verified District concourse',
-    defaultSqFt: 5000,
-    defaultRate: 190,
+    shortDesc: 'Shared desks in a District concourse',
+    defaultSqFt: 300,
+    defaultRate: HOUSE_RATE_PER_SQFT_YR,
     defaultPremise: 'B',
     defaultCategory: 'Private Wealth & Investment Banking',
     icon: Building2,
   },
   {
     type: 'Flagship Showroom',
-    shortDesc: 'Multi-level West A–M or East N–Z luxury flagship or salon',
-    defaultSqFt: 45000,
-    defaultRate: 520,
+    shortDesc: 'Showroom on the promenade (1,000 sq. ft. is $100 a month)',
+    defaultSqFt: 1000,
+    defaultRate: HOUSE_RATE_PER_SQFT_YR,
     defaultPremise: 'D',
     defaultCategory: 'Luxury Flagship & Haute Couture',
     icon: Sparkles,
   },
   {
     type: 'Park Village Shop',
-    shortDesc: 'Boutique pavilion inside GP, WQ, AC, EQ, or WN Park Village',
+    shortDesc: 'Shop in a Great Park village (800 sq. ft. is $80 a month)',
     defaultSqFt: 800,
-    defaultRate: 440,
+    defaultRate: HOUSE_RATE_PER_SQFT_YR,
     defaultPremise: 'F',
     defaultCategory: 'High-Jewelry & Horology Salon',
     icon: Store,
@@ -111,8 +111,8 @@ export function OfferSpaceDrawer({
   const [towerNum, setTowerNum] = useState(7);
   const [premiseType, setPremiseType] = useState<PremiseTypeCode>('D');
   const [zone, setZone] = useState<RetailZone>(RETAIL_ZONES[0]);
-  const [sqFt, setSqFt] = useState(45000);
-  const [askingRate, setAskingRate] = useState(520);
+  const [sqFt, setSqFt] = useState(1000);
+  const [askingRate, setAskingRate] = useState(HOUSE_RATE_PER_SQFT_YR);
   const [title, setTitle] = useState('');
   const [entityName, setEntityName] = useState('');
   const [naicsCode, setNaicsCode] = useState('448120');
@@ -159,7 +159,7 @@ export function OfferSpaceDrawer({
   const activePreset = SPACE_TYPE_PRESETS.find((p) => p.type === spaceType) || SPACE_TYPE_PRESETS[2];
   const letters = corridorSide === 'West' ? WEST_LETTERS : EAST_LETTERS;
   const towerLensCode = `${corridorSide === 'West' ? 'T-L' : 'T-R'}${String(towerNum).padStart(2, '0')}`;
-  const monthlyEstimate = Math.round((sqFt * askingRate) / 12);
+  const monthlyEstimate = getMonthlyRent(sqFt);
 
   const handleSelectSpaceType = (type: SpaceTypeOption) => {
     setSpaceType(type);
@@ -196,7 +196,7 @@ export function OfferSpaceDrawer({
       frontageFt: Math.max(24, Math.round(Math.sqrt(sqFt) * 0.9)),
       ceilingFt: spaceType === 'Flagship Showroom' ? 28 : 16,
       askingRatePerSqFtYr: askingRate,
-      minTermMonths: spaceType === 'Virtual Office / Mail & Compliance' ? 12 : 24,
+      minTermMonths: 1,
       memberHost: entityName.trim() || 'A. Vance',
       hostDistrict: `NAICS ${naicsCode} · ${corridorSide} Wing`,
       status: publishMode,
@@ -237,7 +237,7 @@ export function OfferSpaceDrawer({
           sioCheckSummary: `Guided Reservation submitted · ${disclosurePreset} disclosure · Human approval > $${approvalThreshold.toLocaleString('en-US')}`,
           d2Stage: evidenceStatus === 'Evidence Needed' ? 'Evidence Needed' : 'Pending D-2',
           evidenceStatus,
-          operatorFeeSummary: `Operator Ledger: ${formatCurrency(monthlyEstimate)}/mo allocation fee`,
+          operatorFeeSummary: `Monthly rental contract: ${formatCurrency(monthlyEstimate)} a month`,
           merchantPayoutRail: `Participant Ledger: ${checkoutMode} (strictly separated)`,
         }
       : undefined;
@@ -473,15 +473,11 @@ export function OfferSpaceDrawer({
                 </div>
                 <div>
                   <label className="block font-mono text-[10px] uppercase text-[#5C4D3A]">
-                    Rate ($ / sq. ft. / yr)
+                    Monthly rent
                   </label>
-                  <input
-                    type="number"
-                    min={50}
-                    value={askingRate}
-                    onChange={(e) => setAskingRate(Math.max(50, Number(e.target.value) || 50))}
-                    className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-3 py-2 font-mono text-xs tabular-nums text-[#352B20] focus:border-[#C19644] focus:outline-none"
-                  />
+                  <div className="mt-1 w-full rounded-lg border border-[#DDCDAA] bg-[#F3E9D3]/40 px-3 py-2 font-mono text-xs tabular-nums text-[#352B20]">
+                    {formatCurrency(monthlyEstimate)} / month · {HOUSE_RATE_LABEL}
+                  </div>
                 </div>
               </div>
 
@@ -703,7 +699,7 @@ export function OfferSpaceDrawer({
               {corridorSide} · District {districtLetter} · {towerLensCode} · Type {premiseType}
             </span>
             <span className="font-mono font-semibold tabular-nums whitespace-nowrap text-[#765211]">
-              {formatCurrency(monthlyEstimate)}/mo est.
+              {formatCurrency(monthlyEstimate)} / month
             </span>
           </div>
 

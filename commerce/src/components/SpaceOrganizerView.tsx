@@ -288,7 +288,7 @@ export function SpaceOrganizerView({
                   <th className="py-3 px-3">Official District &amp; Allocation</th>
                   <th className="py-3 px-3">Segment / Host</th>
                   <th className="py-3 px-3 text-right">Area (sq. ft.)</th>
-                  <th className="py-3 px-3 text-right">Rate / sf / yr</th>
+                  <th className="py-3 px-3 text-right">Rate / sf / month</th>
                   <th className="py-3 px-3 text-right">Monthly Ask</th>
                   <th className="py-3 px-3">Status</th>
                   <th className="py-3 pl-3 pr-4 text-right">Actions</th>
@@ -333,10 +333,10 @@ export function SpaceOrganizerView({
                         {unit.sqFt.toLocaleString('en-US')}
                       </td>
                       <td className="py-3 px-3 text-right font-mono tabular-nums text-[#5C4D3A] whitespace-nowrap">
-                        ${unit.askingRatePerSqFtYr}
+                        $0.10
                       </td>
                       <td className="py-3 px-3 text-right font-mono tabular-nums text-[#765211] whitespace-nowrap">
-                        {formatCurrency(getMonthlyRent(unit.sqFt, unit.askingRatePerSqFtYr))}
+                        {formatCurrency(getMonthlyRent(unit.sqFt))}
                       </td>
                       <td className="py-3 px-3 whitespace-nowrap">
                         <SpaceStatusLabel status={unit.status} />
@@ -457,9 +457,9 @@ export function SpaceOrganizerView({
                             </div>
                           </div>
                           <div>
-                            <div className="text-[10px] text-[#7A6A54]">Rate / yr</div>
+                            <div className="text-[10px] text-[#7A6A54]">Rate / month</div>
                             <div className="font-mono tabular-nums text-[#5C4D3A]">
-                              ${unit.askingRatePerSqFtYr}/sf
+                              $0.10/sf
                             </div>
                           </div>
                           <div>
@@ -473,7 +473,7 @@ export function SpaceOrganizerView({
 
                       <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#DDCDAA] pt-3">
                         <span className="font-mono text-xs font-semibold tabular-nums text-[#352B20]">
-                          {formatCurrency(getMonthlyRent(unit.sqFt, unit.askingRatePerSqFtYr))}/mo
+                          {formatCurrency(getMonthlyRent(unit.sqFt))}/mo
                         </span>
                         <div className="flex items-center gap-1.5">
                           {unit.sqFt >= 10000 && (
