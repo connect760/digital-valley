@@ -50,70 +50,51 @@ const ALLOCATION_TIERS: {
 }[] = [
   {
     id: 'virtual-office',
-    tierNum: 'TIER I',
-    title: 'Private Virtual Office & Sovereign Suite',
-    subtitle: 'Executive presence, regulated compliance dossier, and verified mail desk within Planet America.',
+    tierNum: 'OFFICE',
+    title: 'Private Office',
+    subtitle: 'A private office in the Square to meet clients, show your work and run your team.',
     preset: 'Virtual Office / Mail & Compliance',
-    priceBand: 'From $1,250 / mo',
-    footprint: 'Registered Suite · Digital Desk',
+    priceBand: '$60 / month',
+    footprint: '600 sq. ft. office',
     highlights: [
-      'GIP-verified entity & NAICS compliance profile',
-      'SIO™ D-2 selective disclosure preset (L0–L2)',
-      'Operator Ledger billing strictly separated from trade',
-      'Priority waitlist for coworking & flagship upgrades',
+      'Monthly rental contract',
+      'Priced by size at $0.10 per sq. ft. a month',
+      'Visitors walk in freely, with no sign-in',
+      'Shown on your district in the 3D Square',
     ],
     accent: 'slate',
   },
   {
     id: 'flagship-showroom',
-    tierNum: 'TIER II',
-    title: 'District Showroom & Flagship Seat',
-    subtitle: 'West A–M (622 positions) or East N–Z (378 positions) coordinates across Premise Types A–F.',
+    tierNum: 'SHOWROOM',
+    title: 'Showroom on the Promenade',
+    subtitle: 'Display watches, jewellery, perfume, cars or any product where visitors walk past.',
     preset: 'Flagship Showroom',
-    priceBand: 'From $8,400 / mo',
-    footprint: '10,000 – 384,615 sq. ft. lot',
+    priceBand: '$100 / month',
+    footprint: '1,000 sq. ft. showroom',
     highlights: [
-      'Native DCS, External Cart Sync, or RFQ Deal Room',
-      'Annual exhibition pavilion eligibility (12 global shows)',
-      'L5 competitor isolation & hash-chained audit trail',
-      'Full 3D Square coordinate & tower-lens elevation',
+      'Monthly rental contract',
+      'Same rate for any size: 2,000 sq. ft. is $200 a month',
+      'Lit vitrines and turning displays in the 3D Grand Gallery',
+      'Reserve in a few steps',
     ],
     accent: 'gold',
   },
   {
     id: 'village-bespoke',
-    tierNum: 'TIER III',
-    title: 'Village Atelier & Bespoke Tower Mandate',
-    subtitle: 'Curated GP–WN Great Park boutique or private tower mandate with white-glove D-2 onboarding.',
+    tierNum: 'VILLAGE SHOP',
+    title: 'Shop in the Great Park',
+    subtitle: 'A shop facing the park promenade, with cafés, galleries and family visitors around it.',
     preset: 'Park Village Shop',
-    priceBand: 'Custom Mandate',
-    footprint: '800 sf Atelier · or Tower Lens',
+    priceBand: 'From $50 / month',
+    footprint: '500 – 2,000 sq. ft.',
     highlights: [
-      'Direct frontage inside 4M sq. ft. Aurelia Sanctuary Park',
-      'Dedicated D-2 private deal room & family-office desk',
-      'Human-only executive sign-off on every binding term',
-      'Bespoke multi-currency settlement & compliance review',
+      'Monthly rental contract',
+      '500 sq. ft. $50 · 1,000 sq. ft. $100 · 2,000 sq. ft. $200',
+      '100 shops across five park villages',
+      'Park visitors pass your door',
     ],
     accent: 'teal',
-  },
-];
-
-const REGULATED_SECTORS = [
-  {
-    title: 'Fine Art & Collectibles',
-    detail: 'Provenance dossier review, vault specification checks, and private viewing rooms.',
-  },
-  {
-    title: 'Haute Horology & Jewelry',
-    detail: 'Authorized-house verification, armored logistics standards, and bespoke salon suites.',
-  },
-  {
-    title: 'Private Wealth & Family Offices',
-    detail: 'Strict L0–L4 disclosure gating, institutional entity checks, and human-only mandates.',
-  },
-  {
-    title: 'Clinical Longevity & Wellness',
-    detail: 'Licensing attestation before listing publication and separated retail payouts.',
   },
 ];
 
@@ -281,16 +262,17 @@ export function LandingView({
             </div>
 
             <h1 className="mt-5 font-editorial text-4xl font-semibold leading-[1.06] tracking-tight text-[#352B20] sm:text-5xl lg:text-[62px]">
-              Reserve Your Seat in{' '}
+              Rent Your Space in{' '}
               <span className="italic text-[#765211]">Global Virtual Commerce</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-sm leading-relaxed text-[#5C4D3A] sm:text-[15px]">
-              A virtual shopping district planned for 1,000 brands, galleries and makers from every
-              country, set around a great park. It is Planet America&rsquo;s first retail project.{' '}
+              A virtual shopping district for brands, galleries and makers from every country, set
+              around a great park in Planet America. Walk in freely, then rent an office, showroom or
+              shop on a simple monthly contract.{' '}
               <span className="text-[#352B20]">
-                You are looking at a working demonstration: names, seats and prices are samples, and no
-                payment is taken.
+                Every space is $0.10 per sq. ft. a month, so a 600 sq. ft. office is $60 a month.
+                Brand names in the tour are invented samples, and no payment is taken online.
               </span>
             </p>
 
@@ -437,57 +419,28 @@ export function LandingView({
         </div>
       </section>
 
-      {/* Canonical Scarcity & Inventory Strip */}
+      {/* Simple facts for visitors and realtors */}
       <section className="border-b border-[#DDCDAA]/80 bg-[#FCFAF4]">
         <div className="mx-auto grid max-w-[1380px] grid-cols-2 gap-px bg-[#F3E9D3]/50 lg:grid-cols-4">
           <div className="bg-[#FCFAF4] px-5 py-6 sm:px-8">
-            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C4D3A]">
-              Shopping space
-            </div>
-            <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#352B20]">
-              10,000,000 sf
-            </div>
-            <div className="mt-1 text-[11px] text-[#5C4D3A]">
-              West A–M (5M) · East N–Z (5M)
-            </div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C4D3A]">Monthly rent</div>
+            <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#765211]">$0.10 / sq. ft.</div>
+            <div className="mt-1 text-[11px] text-[#5C4D3A]">One rate for every space</div>
           </div>
-
           <div className="bg-[#FCFAF4] px-5 py-6 sm:px-8">
-            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#765211]">
-              Places for brands
-            </div>
-            <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#765211]">
-              1,000 Seats
-            </div>
-            <div className="mt-1 text-[11px] text-[#5C4D3A]">
-              622 West · 378 East · 26 Districts
-            </div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C4D3A]">Office</div>
+            <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#352B20]">$60 / month</div>
+            <div className="mt-1 text-[11px] text-[#5C4D3A]">600 sq. ft. private office</div>
           </div>
-
           <div className="bg-[#FCFAF4] px-5 py-6 sm:px-8">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#17635E]">
-                Towers
-              </span>
-            </div>
-            <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#352B20]">
-              70 Towers
-            </div>
-            <div className="mt-1 text-[11px] text-[#5C4D3A]">
-              T-L01–35 · T-R01–35 (~142,857 sf avg)
-            </div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C4D3A]">Contract</div>
+            <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#17635E]">Monthly</div>
+            <div className="mt-1 text-[11px] text-[#5C4D3A]">Monthly rental contract</div>
           </div>
-
           <div className="bg-[#FCFAF4] px-5 py-6 sm:px-8">
-            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#17635E]">
-              Aurelia Great Park
-            </div>
-            <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#17635E]">
-              4,000,000 sf
-            </div>
-            <div className="mt-1 text-[11px] text-[#5C4D3A]">
-              100 village shops planned
-            </div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C4D3A]">Visiting</div>
+            <div className="mt-2 font-mono text-2xl font-semibold tabular-nums whitespace-nowrap text-[#17635E]">Free</div>
+            <div className="mt-1 text-[11px] text-[#5C4D3A]">Tour the Square with no sign-in</div>
           </div>
         </div>
       </section>
@@ -844,15 +797,15 @@ export function LandingView({
         <div className="flex flex-col justify-between gap-6 border-b border-[#DDCDAA] pb-8 md:flex-row md:items-end">
           <div>
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#765211]">
-              Curated Participation Tiers
+              Spaces to rent
             </div>
             <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#352B20] sm:text-4xl">
-              Three Distinct Paths into Digital Commerce Square
+              Offices, showrooms and shops at one simple rate
             </h2>
           </div>
           <p className="max-w-md text-xs leading-relaxed text-[#5C4D3A]">
-            Begin with a sovereign virtual presence or secure multi-floor flagship coordinates.
-            Every allocation retains separated Dual-Ledger settlement and human-only D-2 sign-off.
+            Every space is $0.10 per sq. ft. a month on a monthly rental contract. Realtors can list
+            spaces at the same rate, so visitors always know the price.
           </p>
         </div>
 
@@ -896,7 +849,7 @@ export function LandingView({
                       {tier.priceBand}
                     </div>
                     <div className="mt-0.5 text-[11px] text-[#5C4D3A]">
-                      Operator Ledger lease / seat allocation fee
+                      Monthly rental contract
                     </div>
                   </div>
 
@@ -919,7 +872,7 @@ export function LandingView({
                       : 'border border-[#C19644]/45 bg-[#FCFAF4] text-[#765211] hover:bg-[#D9B471]/10'
                   }`}
                 >
-                  <span>Request Allocation</span>
+                  <span>Reserve this space</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </article>
@@ -934,43 +887,17 @@ export function LandingView({
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#17635E]">
-                Interactive Coordinate Atlas
+                Map of the Square
               </div>
               <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#352B20] sm:text-4xl">
-                Symmetrical Architecture. Zero Double-Counting.
+                Find your space
               </h2>
               <p className="mt-4 text-xs leading-relaxed text-[#5C4D3A]">
-                Inspect West Concourse Districts <strong className="text-[#352B20]">A–M</strong>, East
-                Concourse Districts <strong className="text-[#352B20]">N–Z</strong>, and the flanking{' '}
-                <strong className="text-[#352B20]">70 Towers</strong> directly below. The park sanctuary
-                anchors five commercial villages totaling exactly{' '}
-                <strong className="text-[#17635E]">100 shops (80,000 sq. ft. net retail)</strong>.
+                Districts <strong className="text-[#352B20]">A–M</strong> line the west side of the
+                promenade and <strong className="text-[#352B20]">N–Z</strong> the east, with the Great
+                Park and its <strong className="text-[#17635E]">100 village shops</strong> beyond. Tap any
+                district to step inside and see the spaces for rent.
               </p>
-
-              <div className="mt-6 space-y-3 border-t border-[#DDCDAA] pt-5 text-xs">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[#5C4D3A]">West Wing · Districts A–M</span>
-                  <span className="font-mono tabular-nums whitespace-nowrap text-[#765211]">
-                    5,000,000 sf · 622 seats
-                  </span>
-                </div>
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[#5C4D3A]">East Wing · Districts N–Z</span>
-                  <span className="font-mono tabular-nums whitespace-nowrap text-[#17635E]">
-                    5,000,000 sf · 378 seats
-                  </span>
-                </div>
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[#5C4D3A]">5 Park Villages (GP, WQ, AC, EQ, WN)</span>
-                  <span className="font-mono tabular-nums whitespace-nowrap text-[#17635E]">
-                    100 shops · 80,000 sf
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-2 pt-2">
-                  <span className="text-[#5C4D3A]">Accounting Safeguard</span>
-                  <NonAdditiveTooltip label="Explain 10M vs 70 Towers" />
-                </div>
-              </div>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <button
@@ -999,100 +926,29 @@ export function LandingView({
         </div>
       </section>
 
-      {/* Dual-Ledger & Evidence-Reviewed Trust Band */}
+      {/* Closing call to reserve */}
       <section id="trust" className="mx-auto max-w-[1380px] px-5 py-20 sm:px-8">
-        <div className="max-w-2xl">
-          <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#765211]">
-            Sovereign Financial &amp; Trust Architecture
-          </div>
-          <h2 className="mt-2 font-editorial text-3xl font-semibold text-[#352B20] sm:text-4xl">
-            Dual-Ledger Separation. Evidence-Reviewed Entry.
-          </h2>
-          <p className="mt-3 text-xs leading-relaxed text-[#5C4D3A]">
-            Institutional trust requires strict accounting boundaries and explicit human agency.
-            Global Institute of People LLC never commingles platform leases with member retail proceeds.
-          </p>
-        </div>
-
-        {/* Dual-Ledger Split */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-[#C19644]/40 bg-[#FAF5EA] p-7">
-            <div className="flex items-center gap-2.5 text-[#765211]">
-              <Landmark className="h-5 w-5" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em]">
-                Operator Ledger
-              </span>
-            </div>
-            <h3 className="mt-3 font-editorial text-2xl font-semibold text-[#352B20]">
-              District Infrastructure &amp; Allocations
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-[#5C4D3A]">
-              Records exclusively lease agreements, virtual-office subscriptions, booth allocations,
-              and flagship annual exhibition fees payable to Digital Commerce Square.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-[#A17127]/40 bg-[#FAF5EA] p-7">
-            <div className="flex items-center gap-2.5 text-[#17635E]">
-              <ShieldCheck className="h-5 w-5" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em]">
-                Participant / Merchant Ledger
-              </span>
-            </div>
-            <h3 className="mt-3 font-editorial text-2xl font-semibold text-[#352B20]">
-              Gross Trade, Advisory &amp; Retail Proceeds
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-[#5C4D3A]">
-              Tracks merchant transactions, private advisory retainers, and showroom retail payouts
-              routed to verified tenant entities—strictly isolated from Operator revenues.
-            </p>
-          </div>
-        </div>
-
-        {/* Regulated-Sector Verification Row */}
-        <div className="mt-8 rounded-2xl border border-[#DDCDAA] bg-[#FAF5EA] p-6 sm:p-7">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDCDAA] pb-4">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#352B20]">
-              <FileCheck2 className="h-4 w-4 text-[#17635E]" />
-              <span>Evidence-Reviewed Verification · Regulated Sectors</span>
-            </div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#17635E]">
-              Unverified → Evidence Submitted → Verified
-            </span>
-          </div>
-          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {REGULATED_SECTORS.map((sec) => (
-              <div key={sec.title} className="space-y-1.5">
-                <div className="text-xs font-semibold text-[#352B20]">{sec.title}</div>
-                <p className="text-[11px] leading-relaxed text-[#5C4D3A]">{sec.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* D-2 Closing Banner */}
-        <div className="mt-10 flex flex-col justify-between gap-6 rounded-2xl border border-[#C19644]/35 bg-[#FAF5EA] p-7 md:flex-row md:items-center">
+        <div className="flex flex-col justify-between gap-6 rounded-2xl border border-[#C19644]/35 bg-[#FAF5EA] p-7 md:flex-row md:items-center">
           <div className="max-w-xl">
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#765211]">
-              <Lock className="h-3.5 w-3.5" />
-              GIP SIO™ D-2 Protocol · Non-Binding Until Human Sign-Off
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#765211]">
+              Monthly rental contract · $0.10 per sq. ft. a month
             </div>
             <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#352B20]">
-              Ready to initiate your institutional or luxury allocation?
+              Ready to reserve an office, showroom or shop?
             </h3>
             <p className="mt-1.5 text-xs text-[#5C4D3A]">
-              Browse the full White Paper openly, sign in to preview role-gated Member &amp; Admin
-              workspaces, or submit a guided allocation dossier.
+              Walk the Square in 3D, pick the space you like and send a reservation request. Realtors
+              can list spaces at the same rate.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => onNavigate('white-paper')}
+              onClick={() => onNavigate('corridor-3d')}
               className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#DDCDAA] bg-[#FCFAF4] px-4 py-2.5 text-xs font-medium text-[#352B20] hover:border-[#A17127]/60 hover:text-[#352B20]"
             >
-              <BookOpen className="h-3.5 w-3.5 text-[#17635E]" />
-              <span>Read White Paper</span>
+              <Sparkles className="h-3.5 w-3.5 text-[#17635E]" />
+              <span>Take the 3D tour</span>
             </button>
             <button
               type="button"

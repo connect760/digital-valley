@@ -1,3 +1,4 @@
+import { getMonthlyRent } from '../utils/format';
 import type { RetailSpaceUnit } from '../types';
 
 export type DistrictSuiteKind = 'Showroom' | 'Office' | 'Lounge';
@@ -151,12 +152,11 @@ export function buildSuitesForDistrict(
   unit: RetailSpaceUnit,
 ): DistrictSuiteItem[] {
   const letter = districtLetter.toUpperCase();
-  const baseAnnualRate = unit.askingRatePerSqFtYr || 96;
   const totalUnitSqFt = Math.max(40000, unit.sqFt || 180000);
 
   return SUITE_TEMPLATES.map((tpl) => {
     const sqFt = Math.max(1800, Math.round((totalUnitSqFt * tpl.sqFtFactor) / 100) * 100);
-    const monthlyAskUsd = Math.round((sqFt * baseAnnualRate) / 12);
+    const monthlyAskUsd = getMonthlyRent(sqFt);
     return {
       id: `${letter}-${tpl.suffix}`,
       officeNumber: `${letter}-${tpl.suffix}`,

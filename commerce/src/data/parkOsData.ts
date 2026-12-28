@@ -200,7 +200,7 @@ export const GREAT_PARK_DIGITAL_OS_MODULES: ParkOsModuleSpec[] = [
     name: 'Payments and Revenue OS',
     headline: 'Merchant Checkout Autonomy & 12-Stream Financial Modeling',
     coreResponsibility:
-      'Models Village leases ($57,900/mo gross baseline), attraction concession revenue shares, sponsorship tiers, and scenario stress-tests while preserving tenant payment autonomy.',
+      'Models Village monthly rental contracts (80,000 sq. ft. at $0.10 per sq. ft. a month), attraction concession revenue shares, sponsorship tiers, and scenario stress-tests while preserving tenant payment autonomy.',
     sharedIdentityIntegration: 'Maps transparent settlement rules without mandatory lock-in on third-party merchant checkouts.',
     primaryWorkflows: ['Occupancy sensitivity (50%–100%)', 'Conservative/Base/Ambitious P&L', 'Operator revenue-share ledgers'],
   },
@@ -739,7 +739,7 @@ export const EMPLOYMENT_CATEGORIES_14: EmploymentCategorySpec[] = [
     entryQualifications: 'Village lease approval + health/safety hygiene compliance',
     workModel: 'Independent tenant business (500 / 1,000 / 2,000 sq ft tiers)',
     incomeMechanism: '100% direct retail sales retained by merchant under standardized flat space fee',
-    suggestedPayStructure: 'Fixed space package ($399 / $699 / $1,299/mo proposed initial) — merchant sets staff wages',
+    suggestedPayStructure: 'Monthly rental contract ($50 / $100 / $200 a month at $0.10 per sq. ft.) — merchant sets staff wages',
     growthPath: 'Small Atelier (500 sf) → Standard Shop (1,000 sf) → Destination Pavilion (2,000 sf)',
     complianceSafeguards: 'No undisclosed revenue skim; standardized commercial tenant rights',
   },
@@ -869,7 +869,7 @@ export const WORKFORCE_PLANNING_STAGES: WorkforceStageSpec[] = [
 ];
 
 export const COMMERCIAL_REVENUE_STREAMS_12: CommercialRevenueStream[] = [
-  { id: 'rev-01', number: '01', name: 'Commercial Village Space Leases (100 Shops)', payer: 'Independent Retail, F&B & Studio Tenants', pricingMechanism: 'Fixed monthly proposed tier ($399 / $699 / $1,299/mo · $57,900/mo @ 100%)', riskAndSafeguard: 'Vacancy risk modeled at 50%–85%; tenants keep checkout control.' },
+  { id: 'rev-01', number: '01', name: 'Commercial Village Space Leases (100 Shops)', payer: 'Independent Retail, F&B & Studio Tenants', pricingMechanism: 'Monthly rental contract at $0.10 per sq. ft. ($50 / $100 / $200 a month · $8,000 a month for all 100 shops)', riskAndSafeguard: 'Vacancy risk modeled at 50%–85%; tenants keep checkout control.' },
   { id: 'rev-02', number: '02', name: 'Sky Adventure Concession Revenue Shares', payer: 'Authorized Kestrelith Ground & Aerial Operators', pricingMechanism: '15%–20% gross ticket share + base pad maintenance fee', riskAndSafeguard: 'Weather sensitivity; balanced by indoor wind tunnel & virtual sims.' },
   { id: 'rev-03', number: '03', name: 'Living Planet Conservatories Timed Passes', payer: 'General Visitors (Free Public Community Days Reserved)', pricingMechanism: 'Low-friction general pass ($14–$22) while outdoor 2M sf park stays 100% free', riskAndSafeguard: 'Never paywall basic public green space or Sanctuary access.' },
   { id: 'rev-04', number: '04', name: 'Virtual Airspace & Simulator Pod Passes', payer: 'On-site Pod Guests & Digital Valley Members', pricingMechanism: '$12–$18 single session or bundled explorer pass', riskAndSafeguard: 'Clear labeling distinguishing simulated flight from physical aviation.' },
@@ -894,7 +894,7 @@ export const PARK_FINANCIAL_SCENARIOS: FinancialScenarioProjection[] = [
     annualOperatingCostsUsd: 890000,
     projectedNetOperatingMarginPct: 5.3,
     assumptionsNote:
-      'Year 1 ramp assumption: 55% Village occupancy ($382k gross rent), conservative 6.5% paid experience conversion, heavy free public programming.',
+      'Year 1 ramp assumption: 55% Village occupancy ($4,400 a month in rent), conservative 6.5% paid experience conversion, heavy free public programming.',
   },
   {
     scenario: 'Base Planning',
@@ -906,7 +906,7 @@ export const PARK_FINANCIAL_SCENARIOS: FinancialScenarioProjection[] = [
     annualOperatingCostsUsd: 1960000,
     projectedNetOperatingMarginPct: 26.9,
     assumptionsNote:
-      'Stabilized planning benchmark: 85% Village occupancy ($590k rent), active Kestrelith concessions, balanced Conservatory/Education/Corporate mix.',
+      'Stabilized planning benchmark: 85% Village occupancy ($6,800 a month in rent), active Kestrelith concessions, balanced Conservatory/Education/Corporate mix.',
   },
   {
     scenario: 'Ambitious Growth',

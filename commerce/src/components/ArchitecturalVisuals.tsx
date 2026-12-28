@@ -643,7 +643,7 @@ export function MasterplanSchematic({
               setSelected({
                 kind: 'park',
                 label: 'Aurelia Sanctuary Great Park · 4M sq. ft.',
-                detail: '8 Experiences · 100 Village Shops ($57,900/mo ask) · Sky Adventure Reserve',
+                detail: '8 Experiences · 100 Village Shops (from $50 a month) · Sky Adventure Reserve',
               })
             }
           >

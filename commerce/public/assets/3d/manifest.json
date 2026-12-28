@@ -61,6 +61,16 @@
       "importStatus": "active_in_scene (10 people, motion-captured walk and stance)"
     },
     {
+      "id": "ez_tree_avenue",
+      "category": "vegetation",
+      "source": "EZ-Tree by Dan Greenheck (procedural, grown offline)",
+      "license": "MIT",
+      "format": "glb",
+      "path": "/assets/3d/vegetation/trees/",
+      "sizeBytes": 979600,
+      "importStatus": "active_in_scene (ash avenue, oak and aspen gardens, instanced)"
+    },
+    {
       "id": "quiver_tree_01",
       "category": "vegetation",
       "source": "Poly Haven",

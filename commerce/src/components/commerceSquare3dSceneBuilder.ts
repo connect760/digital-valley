@@ -86,6 +86,15 @@ export interface SceneLayerGroups {
   goldTrimMat: THREE.MeshPhysicalMaterial;
   waterNormalTex: THREE.DataTexture;
   signageMats: THREE.MeshStandardMaterial[];
+  /**
+   * Avenue and south-garden trees that a realistic tree set can replace once it has loaded.
+   * `hideSimpleTrees` hides the simple stand-ins at exactly these places.
+   */
+  featureTrees: {
+    coords: Array<[number, number, number, number]>;
+    avenueCount: number;
+    hideSimpleTrees: (count: number) => void;
+  };
 }
 
 export interface TimeOfDayLightingRig {
@@ -2365,6 +2374,7 @@ export function buildCommerceSquareScene(params: {
     treeCoords.push([-10.1, 0.05, tz], [10.1, 0.05, tz]);
   }
 
+  const avenueTreeCount = treeCoords.length;
   // South entrance landscaped gardens
   for (const tz of [114, 130, 152]) {
     for (let tx = -132; tx <= 132; tx += 11) {
@@ -2373,6 +2383,7 @@ export function buildCommerceSquareScene(params: {
     }
   }
 
+  const featureTreeCount = treeCoords.length;
   // West & East 2M sq. ft. Great Park arboretum groves (avoiding outer lagoon water basins)
   const parkOffsetsX = [76, 86, 112, 126, 142];
   for (const side of [-1, 1]) {
@@ -2442,8 +2453,10 @@ export function buildCommerceSquareScene(params: {
 
   const dummy = new THREE.Object3D();
   const tint = new THREE.Color();
+  const featureCoords: Array<[number, number, number, number]> = [];
   treeCoords.forEach(([x, y, z], idx) => {
     const s = 0.82 + ((idx * 17) % 42) / 100;
+    if (idx < featureTreeCount) featureCoords.push([x, y, z, (idx * 1.13) % (Math.PI * 2)]);
     const baseYaw = (idx * 1.13) % (Math.PI * 2);
     const heightStretch = 0.94 + (idx % 4) * 0.07;
 
@@ -2470,6 +2483,15 @@ export function buildCommerceSquareScene(params: {
   trunkInst.computeBoundingSphere();
   canopyInst.computeBoundingSphere();
   parkGroup.add(trunkInst, canopyInst);
+  const hideSimpleTrees = (count: number) => {
+    const zero = new THREE.Matrix4().makeScale(0, 0, 0);
+    for (let i = 0; i < Math.min(count, featureTreeCount); i++) {
+      trunkInst.setMatrixAt(i, zero);
+      canopyInst.setMatrixAt(i, zero);
+    }
+    trunkInst.instanceMatrix.needsUpdate = true;
+    canopyInst.instanceMatrix.needsUpdate = true;
+  };
 
   // 4H. GPU-Instanced Promenade Street Furniture (Brushed-Bronze Lamps, Valet Bollards & Teak Benches)
   const lampZs: number[] = [];
@@ -2825,6 +2847,7 @@ export function buildCommerceSquareScene(params: {
     goldTrimMat,
     waterNormalTex,
     signageMats,
+    featureTrees: { coords: featureCoords, avenueCount: avenueTreeCount, hideSimpleTrees },
   };
 }
 

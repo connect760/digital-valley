@@ -808,10 +808,10 @@ export function BusinessDirectoryView({
                   <div>
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-mono text-[#765211]">
-                        Type {prem.code} · {prem.includedSeats} seats
+                        {prem.sqFt.toLocaleString('en-US')} sq. ft. · {prem.includedSeats} seats
                       </span>
                       <span className="font-mono font-semibold tabular-nums text-[#352B20]">
-                        ${prem.baseMonthlyUsd}/mo
+                        ${prem.baseMonthlyUsd} / month
                       </span>
                     </div>
                     <h3 className="mt-1.5 font-editorial text-base font-semibold text-[#352B20]">

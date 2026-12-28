@@ -205,7 +205,7 @@ export function DistrictExperienceModal({
 
   const side = letterIdx < 13 ? 'West Concourse' : 'East Concourse';
   const scene = SCENE_GALLERY[sceneIdx] || SCENE_GALLERY[0];
-  const monthly = getMonthlyRent(districtUnit.sqFt, districtUnit.askingRatePerSqFtYr);
+  const monthly = getMonthlyRent(districtUnit.sqFt);
 
   const handleWalkIntoSuite = (suite: DistrictSuiteItem) => {
     setActiveOfficeNumber(suite.officeNumber);

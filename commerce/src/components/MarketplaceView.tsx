@@ -55,7 +55,7 @@ export function MarketplaceView({
 
   const openUnitModal = (unit: RetailSpaceUnit) => {
     setSelectedUnit(unit);
-    setRequestedSqFt(unit.sqFt);
+    setRequestedSqFt(Math.min(unit.sqFt, 600));
     setTermMonths(unit.minTermMonths);
     setProposedUse(`${unit.retailCategory} flagship & client suite`);
   };
@@ -63,7 +63,7 @@ export function MarketplaceView({
   const handleApplicationSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedUnit) return;
-    const clampedSqFt = Math.max(10000, Math.min(selectedUnit.sqFt, requestedSqFt || selectedUnit.sqFt));
+    const clampedSqFt = Math.max(100, Math.min(selectedUnit.sqFt, requestedSqFt || selectedUnit.sqFt));
 
     const newApp: RentalApplication = {
       id: `app-${Date.now()}`,
@@ -77,7 +77,7 @@ export function MarketplaceView({
       proposedUse: proposedUse.trim(),
       termMonths: Math.max(selectedUnit.minTermMonths, termMonths),
       proposedRatePerSqFtYr: selectedUnit.askingRatePerSqFtYr,
-      monthlyCommitment: getMonthlyRent(clampedSqFt, selectedUnit.askingRatePerSqFtYr),
+      monthlyCommitment: getMonthlyRent(clampedSqFt),
       submittedAt: '2026-12-14 14:30',
       status: 'Pending Review',
       sioCheckSummary:
@@ -100,13 +100,13 @@ export function MarketplaceView({
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#765211]">
-            10,000,000 Sq. Ft. Masterplan · Districts A–Z &amp; 70 Towers
+            $0.10 per sq. ft. a month · Monthly rental contract
           </div>
           <h1 className="mt-1 font-editorial text-2xl font-bold tracking-wide text-[#352B20]">
-            Luxury, Investment Banking &amp; Exchange Marketplace
+            Spaces for Rent
           </h1>
           <p className="mt-1 text-xs text-[#5C4D3A]">
-            Browse multi-level luxury flagships, private wealth suites, and global currency exchange podiums offered across Districts A–Z.
+            Pick a district, then reserve the size you need. A 600 sq. ft. office is $60 a month and a 1,000 sq. ft. showroom is $100 a month.
           </p>
         </div>
 
@@ -199,7 +199,7 @@ export function MarketplaceView({
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {marketplaceSpaces.map((unit) => {
-            const monthly = getMonthlyRent(unit.sqFt, unit.askingRatePerSqFtYr);
+            const monthly = getMonthlyRent(unit.sqFt);
             return (
               <article
                 key={unit.id}
@@ -251,9 +251,9 @@ export function MarketplaceView({
                         </div>
                       </div>
                       <div>
-                        <div className="text-[10px] text-[#7A6A54]">Annual Rate</div>
+                        <div className="text-[10px] text-[#7A6A54]">Rate</div>
                         <div className="mt-0.5 font-mono tabular-nums text-[#5C4D3A]">
-                          ${unit.askingRatePerSqFtYr}/sf
+                          $0.10/sf/mo
                         </div>
                       </div>
                     </div>
@@ -272,7 +272,7 @@ export function MarketplaceView({
                       <span className="text-[11px] font-normal text-[#7A6A54]">/mo</span>
                     </div>
                     <div className="text-[10px] text-[#7A6A54]">
-                      Host: {unit.memberHost} · Min {unit.minTermMonths} mo
+                      Host: {unit.memberHost} · Monthly rental contract
                     </div>
                   </div>
 
@@ -281,7 +281,7 @@ export function MarketplaceView({
                     onClick={() => openUnitModal(unit)}
                     className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#F5C451] px-3.5 py-2 text-xs font-semibold text-[#352B20] transition-colors hover:bg-[#FFD875]"
                   >
-                    <span>Request Allocation</span>
+                    <span>Reserve</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -326,10 +326,10 @@ export function MarketplaceView({
             <div className="max-h-[70vh] space-y-4 overflow-y-auto p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDCDAA] bg-[#FFFEFA] px-4 py-3 text-xs">
                 <span className="text-[#5C4D3A]">
-                  Available: <strong className="font-mono text-[#352B20]">{formatSqFt(selectedUnit.sqFt)}</strong> · ${selectedUnit.askingRatePerSqFtYr}/sq.ft./yr
+                  Available: <strong className="font-mono text-[#352B20]">{formatSqFt(selectedUnit.sqFt)}</strong> · $0.10 per sq. ft. a month · monthly rental contract
                 </span>
                 <span className="font-mono font-semibold text-[#765211]">
-                  Est. {formatCurrency(getMonthlyRent(requestedSqFt || selectedUnit.sqFt, selectedUnit.askingRatePerSqFtYr))}/mo
+                  {formatCurrency(getMonthlyRent(requestedSqFt || selectedUnit.sqFt))} / month
                 </span>
               </div>
 
@@ -374,13 +374,13 @@ export function MarketplaceView({
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#5C4D3A]">
-                    Requested Sq. Ft. (10,000 – {selectedUnit.sqFt.toLocaleString('en-US')})
+                    Size you need in sq. ft. (100 – {selectedUnit.sqFt.toLocaleString('en-US')})
                   </label>
                   <input
                     type="number"
-                    min={10000}
+                    min={100}
                     max={selectedUnit.sqFt}
-                    step={1000}
+                    step={100}
                     required
                     value={requestedSqFt}
                     onChange={(e) => setRequestedSqFt(Number(e.target.value))}
@@ -389,7 +389,7 @@ export function MarketplaceView({
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#5C4D3A]">
-                    Lease Term (Min {selectedUnit.minTermMonths} mo)
+                    Monthly rental contract · months
                   </label>
                   <input
                     type="number"

@@ -666,7 +666,7 @@ export const SKY_ADVENTURE_OPERATORS: SkyAdventureOperator[] = [
     licenseId: 'KST-CON-001',
     insuranceStatus: 'Verified Coverage ($5M Ground Adventure)',
     credentialStatus: 'Verified',
-    revenueShareModel: '18% Gross Concession Fee · $3,500/mo Base Pad',
+    revenueShareModel: '18% Gross Concession Fee · Base pad on a monthly rental contract at $0.10 per sq. ft.',
     operatingStatus: 'Active Concession',
   },
   {
@@ -790,9 +790,10 @@ export const COMMERCIAL_VILLAGES: CommercialVillageSpec[] = [
 ];
 
 const TIER_RATES: Record<ShopSizeTier, { sqFt: number; monthlyUsd: number; frontageFt: number }> = {
-  Small: { sqFt: 500, monthlyUsd: 399, frontageFt: 20 },
-  Standard: { sqFt: 1000, monthlyUsd: 699, frontageFt: 35 },
-  Destination: { sqFt: 2000, monthlyUsd: 1299, frontageFt: 60 },
+  // House rate: 0.10 USD per sq. ft. per month on a monthly rental contract.
+  Small: { sqFt: 500, monthlyUsd: 50, frontageFt: 20 },
+  Standard: { sqFt: 1000, monthlyUsd: 100, frontageFt: 35 },
+  Destination: { sqFt: 2000, monthlyUsd: 200, frontageFt: 60 },
 };
 
 const VILLAGE_CATALOG_THEMES: Record<
@@ -921,8 +922,8 @@ export const PHASED_LEASING_WAVES = [
 export const VISITOR_OPERATIONAL_METRICS = {
   totalRentableSqFt: 80000,
   totalUnits: 100,
-  grossMonthlyAt100Pct: 57900,
-  grossAnnualAt100Pct: 694800,
+  grossMonthlyAt100Pct: 8000,
+  grossAnnualAt100Pct: 96000,
   plannedPeakDailyParkVisitors: '8,500 – 12,000 concurrent/daily digital & curated hybrid guests (planning estimate)',
   outdoorCafeAndPlazaSeats: '1,450+ shaded promenade & waterfront seats',
   accessibilityStandard: '100% step-free circulation (≤5% primary slopes, tactile edge coping, zero stairs required)',
@@ -930,8 +931,8 @@ export const VISITOR_OPERATIONAL_METRICS = {
 };
 
 export function calculateVillageFinancialScenarios(): OccupancyScenarioRow[] {
-  const grossAnnual = VISITOR_OPERATIONAL_METRICS.grossAnnualAt100Pct; // $694,800
-  const grossMonthly = VISITOR_OPERATIONAL_METRICS.grossMonthlyAt100Pct; // $57,900
+  const grossAnnual = VISITOR_OPERATIONAL_METRICS.grossAnnualAt100Pct; // 12 months of the monthly figure
+  const grossMonthly = VISITOR_OPERATIONAL_METRICS.grossMonthlyAt100Pct; // 80,000 sq. ft. at 0.10 USD per sq. ft. a month
   const scenarios = [
     { pct: 50, label: 'Conservative Ramp (50%)', opCostPct: 0.34 },
     { pct: 70, label: 'Stabilization Case (70%)', opCostPct: 0.30 },

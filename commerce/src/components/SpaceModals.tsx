@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Scissors, SlidersHorizontal, X } from 'lucide-react';
 import { RETAIL_ZONES } from '../data/retailSpaces';
 import type { RetailCategory, RetailSpaceUnit, RetailZone, SpaceStatus } from '../types';
-import { formatCurrency, formatSqFt, getMonthlyRent } from '../utils/format';
+import { HOUSE_RATE_LABEL, HOUSE_RATE_PER_SQFT_YR, formatCurrency, formatSqFt, getMonthlyRent } from '../utils/format';
 
 const CATEGORIES: RetailCategory[] = [
   'Luxury Flagship & Haute Couture',
@@ -43,8 +43,8 @@ export function SubdivideSpaceModal({
   );
 
   const suiteBSqFt = unit.sqFt - suiteASqFt;
-  const suiteAMonthly = getMonthlyRent(suiteASqFt, unit.askingRatePerSqFtYr);
-  const suiteBMonthly = getMonthlyRent(suiteBSqFt, unit.askingRatePerSqFtYr);
+  const suiteAMonthly = getMonthlyRent(suiteASqFt);
+  const suiteBMonthly = getMonthlyRent(suiteBSqFt);
 
   const handleNumberChange = (value: number) => {
     if (Number.isNaN(value)) return;
@@ -240,7 +240,6 @@ export function EditSpaceModal({ unit, onClose, onSaveSpace }: EditSpaceModalPro
   const [retailCategory, setRetailCategory] = useState<RetailCategory>(unit.retailCategory);
   const [sqFt, setSqFt] = useState(unit.sqFt);
   const [frontageFt, setFrontageFt] = useState(unit.frontageFt);
-  const [askingRatePerSqFtYr, setAskingRatePerSqFtYr] = useState(unit.askingRatePerSqFtYr);
   const [minTermMonths, setMinTermMonths] = useState(unit.minTermMonths);
   const [status, setStatus] = useState<SpaceStatus>(unit.status);
   const [sioMandateNote, setSioMandateNote] = useState(unit.sioMandateNote);
@@ -252,9 +251,9 @@ export function EditSpaceModal({ unit, onClose, onSaveSpace }: EditSpaceModalPro
       title: title.trim() || unit.title,
       zone,
       retailCategory,
-      sqFt: Math.max(1000, sqFt),
+      sqFt: Math.max(100, sqFt),
       frontageFt: Math.max(10, frontageFt),
-      askingRatePerSqFtYr: Math.max(40, askingRatePerSqFtYr),
+      askingRatePerSqFtYr: HOUSE_RATE_PER_SQFT_YR,
       minTermMonths: Math.max(1, minTermMonths),
       status,
       sioMandateNote: sioMandateNote.trim() || unit.sioMandateNote,
@@ -347,16 +346,10 @@ export function EditSpaceModal({ unit, onClose, onSaveSpace }: EditSpaceModalPro
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#5C4D3A]">Asking Rate ($/sq.ft./yr)</label>
-            <input
-              type="number"
-              min={40}
-              step={5}
-              required
-              value={askingRatePerSqFtYr}
-              onChange={(e) => setAskingRatePerSqFtYr(Number(e.target.value))}
-              className="mt-1.5 w-full rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2 font-mono text-xs tabular-nums text-[#352B20] focus:border-[#C19644] focus:outline-none"
-            />
+            <label className="block text-xs font-medium text-[#5C4D3A]">Rate</label>
+            <div className="mt-1.5 w-full rounded-lg border border-[#DDCDAA] bg-[#F3E9D3]/40 px-3 py-2 font-mono text-xs text-[#352B20]">
+              {HOUSE_RATE_LABEL}
+            </div>
           </div>
 
           <div>
@@ -401,9 +394,9 @@ export function EditSpaceModal({ unit, onClose, onSaveSpace }: EditSpaceModalPro
 
           <div className="flex items-end rounded-lg border border-[#DDCDAA] bg-[#FFFEFA] px-3 py-2">
             <div>
-              <div className="text-[11px] text-[#7A6A54]">Calculated Monthly Rental Ask</div>
+              <div className="text-[11px] text-[#7A6A54]">Monthly rent (monthly rental contract)</div>
               <div className="font-mono text-sm font-semibold tabular-nums text-[#765211]">
-                {formatCurrency(getMonthlyRent(sqFt || 0, askingRatePerSqFtYr || 0))}/mo
+                {formatCurrency(getMonthlyRent(sqFt || 0))}/mo
               </div>
             </div>
           </div>

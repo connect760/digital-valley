@@ -84,6 +84,7 @@ import {
   type TransitRigHandles,
 } from './transitModels3D';
 import { buildVisitorAvatar } from './realisticPeople3D';
+import { buildRealisticTrees } from './realisticTrees3D';
 import { BOUTIQUES, GALLERY_ENTRANCE_VIEW, GALLERY_ORIGIN, buildLuxuryGallery, type BoutiqueId } from './luxuryGallery3D';
 
 interface CommerceSquare3DViewProps {
@@ -606,6 +607,17 @@ export function CommerceSquare3DView({
       leads,
     });
     sceneGroupsRef.current = builtGroups;
+
+    // Realistic avenue and garden trees replace the simple stand-ins once they have loaded.
+    // Phones and slower computers get the promenade avenue only.
+    const compactTrees = window.innerWidth < 768 || (navigator.hardwareConcurrency || 8) <= 4;
+    const featureTrees = builtGroups.featureTrees;
+    const treeCoords = compactTrees ? featureTrees.coords.slice(0, featureTrees.avenueCount) : featureTrees.coords;
+    const realisticTrees = buildRealisticTrees(treeCoords, featureTrees.avenueCount, !isSoftwareGl);
+    builtGroups.parkGroup.add(realisticTrees.group);
+    realisticTrees.ready.then((n) => {
+      if (n > 0) featureTrees.hideSimpleTrees(treeCoords.length);
+    });
 
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
     const transitRig = buildTransitRigs(maxAniso, timeOfDay);
@@ -1133,6 +1145,7 @@ export function CommerceSquare3DView({
       controls.removeEventListener('start', onControlsStart);
       controls.dispose();
       visitorAvatar.dispose();
+      realisticTrees.dispose();
       gallery.dispose();
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
@@ -1807,54 +1820,27 @@ export function CommerceSquare3DView({
         </div>
       </section>
 
-      {/* Primary KPI Strip */}
+      {/* Benefits at a glance for visitors and realtors */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
-          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#765211]">
-            01 · Proposed Commercial District
-          </div>
-          <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-[#765211]">
-            {formatSqFt(totalSqFt)}
-          </div>
-          <p className="mt-1 text-xs text-[#5C4D3A]">
-            West {formatSqFt(westSqFt)} · East {formatSqFt(eastSqFt)}
-          </p>
+          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">Free to visit</div>
+          <div className="mt-1.5 text-base font-semibold text-[#352B20]">Walk, fly or ride</div>
+          <p className="mt-1 text-xs text-[#5C4D3A]">Explore the Square on foot, on the magic carpet or by e-bike, with no sign-in.</p>
         </div>
-
         <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
-          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">
-            02 · 26 Districts (A–Z)
-          </div>
-          <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-[#352B20]">
-            ~{avgDistrictSqFt.toLocaleString('en-US')} sq. ft. avg
-          </div>
-          <p className="mt-1 text-xs text-[#5C4D3A]">
-            1,000 brand capacity (622 W + 378 E)
-          </p>
+          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#765211]">Showrooms</div>
+          <div className="mt-1.5 text-base font-semibold text-[#352B20]">Watches · Jewellery · Perfume · Cars</div>
+          <p className="mt-1 text-xs text-[#5C4D3A]">Open the Grand Gallery from the bar above the 3D view.</p>
         </div>
-
         <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
-          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">
-            03 · 70 Futuristic Towers
-          </div>
-          <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-[#352B20]">
-            ~{avgTowerSqFt.toLocaleString('en-US')} sq. ft. avg
-          </div>
-          <p className="mt-1 text-xs text-[#5C4D3A]">
-            T-L01..35 &amp; T-R01..35 · Distinct vertical lens
-          </p>
+          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#765211]">Monthly rent</div>
+          <div className="mt-1.5 text-base font-semibold text-[#352B20]">$0.10 per sq. ft.</div>
+          <p className="mt-1 text-xs text-[#5C4D3A]">A 600 sq. ft. office is $60 a month; a 1,000 sq. ft. showroom is $100.</p>
         </div>
-
         <div className="rounded-xl border border-[#DDCDAA] bg-[#FAF5EA] p-4">
-          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">
-            04 · Aurelia Sanctuary Park
-          </div>
-          <div className="mt-1.5 font-mono text-xl font-semibold tabular-nums text-[#352B20]">
-            4,000,000 sq. ft. Envelope
-          </div>
-          <p className="mt-1 text-xs text-[#5C4D3A]">
-            2M Core Park · 5 Villages · 100 Shops (80k sf)
-          </p>
+          <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#17635E]">Contract</div>
+          <div className="mt-1.5 text-base font-semibold text-[#352B20]">Monthly rental contract</div>
+          <p className="mt-1 text-xs text-[#5C4D3A]">Pick a space below or tap Reserve a Space to send a request.</p>
         </div>
       </section>
 
@@ -1891,10 +1877,7 @@ export function CommerceSquare3DView({
                     <div className="font-mono text-[10px] uppercase text-[#5C4D3A]">Monthly Ask</div>
                     <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#765211]">
                       {formatCurrency(
-                        getMonthlyRent(
-                          selectedItem.data.unit.sqFt,
-                          selectedItem.data.unit.askingRatePerSqFtYr,
-                        ),
+                        getMonthlyRent(selectedItem.data.unit.sqFt),
                       )}
                     </div>
                   </div>
