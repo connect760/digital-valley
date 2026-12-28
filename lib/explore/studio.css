@@ -19,3 +19,13 @@
 #dvWheel button[aria-pressed=true]{outline:2px solid #74ffdc}
 .dvGrid section:first-child{background:radial-gradient(ellipse at 48% 34%,#536476,#202737 58%,#0c0f18)}
 #dvStudio .dvGrid canvas{background:radial-gradient(ellipse at 58% 38%,#9f75ab,#493572 68%,#251d43);border-radius:16px}
+#dvStudio [data-index="6"]{display:flex;flex-wrap:wrap}
+#dvStudio [data-index="6"] strong{width:100%;order:-1}
+#dvStudio [data-slot="3"]{color:#201629}
+#dvStudio [data-slot="3"]:is([value="3"],[value="4"]){color:white}
+#dvStudio [hidden]{display:none!important}
+#dvStudio [data-slot="6"] img{display:none}
+#dvStudio.natural [data-slot="6"]{flex-direction:column;width:calc(25% - 6px);padding:3px 3px 6px;gap:4px;font-size:12px}
+#dvStudio.natural [data-slot="6"] img{display:block;width:100%;aspect-ratio:1.12;object-fit:cover;border-radius:9px}
+#dvStudio.natural [data-index="6"]{margin-bottom:10px}
+#dvStudio [data-index="3"] button{padding-inline:8px}
