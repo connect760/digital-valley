@@ -17,3 +17,5 @@
 #dvWheel button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:6px;font-size:12px}
 @media(max-width:680px){.dvGrid{display:block}.dvGrid section{padding:12px}.dvGrid section:first-child{z-index:1;padding:2px}.dvGrid canvas{height:23vh}}
 #dvWheel button[aria-pressed=true]{outline:2px solid #74ffdc}
+.dvGrid section:first-child{background:radial-gradient(ellipse at 48% 34%,#536476,#202737 58%,#0c0f18)}
+#dvStudio .dvGrid canvas{background:radial-gradient(ellipse at 58% 38%,#9f75ab,#493572 68%,#251d43);border-radius:16px}
