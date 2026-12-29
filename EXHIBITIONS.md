@@ -53,3 +53,7 @@ Only the America slug loads lib/frontier.js and lib/frontier.css. Shared control
 Edit the exported config in lib/frontier.js for material colours, lighting, plinth spacing, model scale, booth finishes, wing names and device assignments. Each exhibits row maps the three positions in one wing to device indices. Keep the six rows aligned with the six campus sites. All models and telemetry routes are illustrative. The globe uses [Natural Earth 1:110m land polygons](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) in the public domain. The local frontier-land.json contains flattened longitude/latitude rings in tenths of a degree.
 
 For a smoke test, choose each wing in the aerial view, select a booth, drag a product in inspection view, return and verify the wing name. Check the seven plan destinations including the office, then check a different Planet still shows its own original galleries.
+
+### Fellowship offices
+
+Open #fellows or #office-wang, #office-zhao, #office-wu, #office-ba, #office-yu, #office-hong, #office-shi or #office-tan on the Planet America exhibition. The role definitions and input checks are in lib/fellowship.js. Each is a local decision aid with a checklist and text export. Drafts are device-local, visible to other users of the same browser profile. They do not grant accounts, execute external tools or contact people. Export a brief to share it intentionally.

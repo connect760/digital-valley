@@ -237,3 +237,83 @@ button,
     max-width: 100%;
   }
 }
+#tour #fellows {
+  border-color: #61daf9;
+  color: #92ebff;
+}
+#tour #fellows:hover {
+  color: #0a192a;
+}
+#fellowship {
+  color: #eef8ff;
+  background: #081829;
+  border: 1px solid #42677f;
+  width: min(96%, 790px);
+  max-height: 90svh;
+  border-radius: 16px;
+  padding: clamp(15px, 3vw, 30px);
+  font: 15px/1.5 system-ui;
+}
+#fellowship::backdrop {
+  background: #030d19bd;
+  backdrop-filter: blur(6px);
+}
+#fellowship h2 {
+  font: 600 clamp(22px, 3vw, 32px)/1.2 system-ui;
+}
+#fellowship small {
+  color: #90eaff;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+}
+#fellowship .dismiss {
+  float: right;
+}
+#fellowship .fellowGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 10px;
+}
+#tour #fellowship button {
+  margin: 3px 4px 3px 0;
+}
+#tour #fellowship .fellowGrid button {
+  border-left: 4px solid;
+  text-align: left;
+  padding: 14px;
+  background: #102841;
+  display: grid;
+  gap: 4px;
+}
+#tour #fellowship .fellowGrid button:hover {
+  background: #194464;
+  color: white;
+}
+#fellowship strong {
+  font-size: 18px;
+}
+#fellowship label {
+  display: block;
+  margin: 10px 0;
+}
+#fellowship input[type='number'],
+#fellowship textarea {
+  display: block;
+  border-radius: 6px;
+  padding: 9px;
+  width: 100%;
+  border: 1px solid #42677f;
+  background: #112a40;
+  color: white;
+  font: inherit;
+}
+#fellowship output {
+  white-space: pre-line;
+  display: block;
+  background: #123347;
+  color: #9ceeff;
+  padding: 12px;
+}
+#fellowship output:empty {
+  display: none;
+}
