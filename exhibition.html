@@ -45,6 +45,36 @@ section>small,.shift small,.seal small{color:#85511c}
 @media print{nav,header,section,footer,.action{display:none}article{padding:0}body{font-size:11pt}h3{break-after:avoid}}
 </style>
 <nav><a id="back" href="/atlas">← Atlas</a><a href="#galleries">Galleries</a><a href="#plaza">Plaza</a><a href="#programme">Programme</a><a href="#charter">Charter</a></nav>
+<style>
+#tour{position:relative;background:#231b15;color:white;height:82svh;min-height:460px;overflow:hidden}
+#tour canvas{width:100%;height:100%;touch-action:none;display:block;cursor:grab}
+#tour .bar,#tour .pad,#tour .guide{position:absolute;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#tour .bar{top:0;left:0;right:0;padding:12px;background:linear-gradient(#160d09cf,transparent)}
+#tour button,#tour select,#tour .guide{border:1px solid #e5c69485;background:#251811eb;color:#fff6df;border-radius:8px;font:500 14px system-ui;padding:11px}
+#tour button:hover{background:#744b28}
+#tour .pad{bottom:12px;left:12px}
+#tour .pad button{font-size:20px;touch-action:none;width:46px}
+#tour .guide{bottom:12px;right:12px;max-width:min(425px,50%);display:block}
+#tour #action{background:#ffe0a3;color:#301f12;font-weight:bold}
+#tour .guide:empty{display:none}
+#tour #brand{font:18px Georgia;margin-right:auto;text-shadow:0 1px 4px black}
+@media(max-width:760px){#tour #brand{width:100%;font-size:16px}#tour .guide{bottom:72px;max-width:95%;padding:7px;font-size:12px}#tour select{max-width:40%}#tour .bar{padding:8px;gap:4px}#tour button,#tour select{padding:9px 6px;font-size:13px}#tour .pad{left:8px}}
+#tour.mapping .guide,#tour.mapping .pad,#tour.mapping #home3{display:none}
+#tour #pins button{position:absolute;transform:translate(-50%,-50%);padding:7px;color:#261804;background:#fff2d9;border-radius:4px;font-size:13px}
+#tour #pins [aria-pressed=true]{background:#184699;color:white;border:2px solid white}
+#facts{position:absolute;top:90px;left:12px;background:#fffcf4;color:#352416;padding:15px;width:226px;font:14px/1.7 system-ui;box-shadow:0 4px 18px #27170833;border-radius:6px}
+#facts strong{display:block;font:22px Georgia;margin-bottom:8px}
+#facts a{margin-left:14px}
+#facts button{margin-top:8px}
+@media(max-width:749px){#facts{top:auto;bottom:6px;left:3%;width:94%;padding:7px 12px;font-size:13px}#facts strong{font-size:17px;margin-bottom:0}#tour #space{max-width:28%}#tour #home3{display:none}#tour #pins button{padding:5px}}
+</style>
+<div id="tour" hidden>
+<canvas id="view3d" tabindex="0" aria-label="3D exhibition. Drag to look and use arrow keys to walk, or choose a destination."></canvas>
+<div class="bar"><span id="brand"></span><button id="tourNext">Tour</button><button id="plan">Plan</button><button id="home3">Atrium</button><select id="space" aria-label="Select a stall or office"></select><button id="action">Enter stall</button><button id="expand" aria-label="Toggle full screen">⛶</button></div>
+<div id="pins" hidden></div><div id="facts" hidden></div><div class="pad"><button data-m="a" aria-label="Left">←</button><button data-m="w" aria-label="Forward">↑</button><button data-m="s" aria-label="Back">↓</button><button data-m="d" aria-label="Right">→</button></div>
+<div class="guide" id="guide" role="status"></div>
+</div>
+<script type="module" src="/lib/hall.js"></script>
 <header><div class="identity"><canvas id="orb" width="180" height="180" aria-hidden="true"></canvas><div><small id="planet">Digital Valley</small><h1>Cultural Exhibition Hall</h1></div></div>
 <img src="/img/exhibition-hall.webp" alt="Illustration of a sunlit exhibition hall overlooking a river valley, with craft displays and a globe in the atrium"></header>
 <main>
