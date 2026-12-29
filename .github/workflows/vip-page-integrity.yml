@@ -1,0 +1,15 @@
+name: VIP page integrity
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          test -s vipnetworkllc/index.html
+          test -s vipnetworkllc/founder.webp
+          grep -q 'founder.webp' vipnetworkllc/index.html
