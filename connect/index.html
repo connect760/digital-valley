@@ -39,11 +39,74 @@ input,textarea{display:block;width:100%;margin:6px 0 18px}
 .banner b{display:grid;place-items:center;background:var(--foil);color:white;width:64px;height:64px;font-size:24px;border-radius:50%}
 @media(max-width:700px){header{padding:16px 0;gap:7px}strong{width:100%;margin-bottom:8px}button,select{font-size:14px;padding:9px 10px}nav{gap:0;margin-top:16px}nav button{flex:auto;padding:8px 5px}h1{margin:24px 0}dialog{padding:18px}article div{padding:20px}}
 </style>
-<header><strong>Digital Valley / Connect</strong><select aria-label="Presence" id="mode"><option>Deep Work</option><option>Office Hours</option><option>Co-Building</option><option>Hiring / Questing</option><option>Advisory</option></select><button onclick="profile()">My profile</button><button onclick="admin()">Admin demo</button><button onclick="publish()">＋ Publish work</button></header>
-<nav id="tabs"></nav><div style="width:min(1180px,92%);margin:auto"><h1 id="title"></h1></div><main id="grid"></main><footer>Beta · Sample profiles and introductions · Calendar stays on this browser · Video calls are live.</footer>
+
+<style>
+[hidden]{display:none!important}
+#entry{width:min(1090px,90%);margin:auto;min-height:78vh;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:8%;padding:42px 0}
+#entry h1{display:block;margin:16px 0;max-width:15ch}
+#entry h1 em{color:#89621e}
+#entry p{font-size:18px;max-width:43ch}
+#entry form{background:white;padding:clamp(20px,3vw,38px);border:1px solid var(--line);border-radius:24px;box-shadow:0 22px 55px #80600c13}
+#entry form h2{margin:0 0 20px}
+#entry form button{width:100%;margin:5px 0}
+#entry .switch{color:var(--bronze);background:white;border:none;box-shadow:none}
+#entry svg{width:230px;border:none;background:transparent!important}
+#entry label{font-weight:550}
+#workspace>aside,#staff{width:min(1180px,92%);margin:24px auto}
+#staff article{padding:20px;margin:14px 0}
+article p,article h2,#panel p,#notice{white-space:pre-wrap;overflow-wrap:anywhere}
+#entry output{display:block;color:#7c4415}
+@media(max-width:780px){#entry{display:block;padding:24px 0}#entry svg{display:none}#entry p{font-size:16px}#entry h1{max-width:100%}}
+</style>
+<div id="landing"><header><strong>Digital Valley / Connect</strong></header><div id="entry"><div><small>DIGITAL VALLEY · CONNECT</small><h1>Put your work <em>in the room.</em></h1><p>Create your professional card, showcase projects and plan conversations with potential collaborators.</p><small>Beta · Explore sample introductions and opportunities.</small><div id="mark"></div></div>
+<form id="access"><h2 id="heading">Log in</h2>
+<label>Email address<input name="email" type="email" autocomplete="email" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button id="submitBtn">Log in</button><button class="switch" type="button" id="toggle">New to Connect? Sign up</button><output id="feedback" aria-live="polite"></output></form></div></div>
+<div id="workspace" hidden><header><strong>Digital Valley / Connect</strong><select aria-label="Presence" id="mode"><option>Deep Work</option><option>Office Hours</option><option>Co-Building</option><option>Hiring / Questing</option><option>Advisory</option></select><button onclick="profile()">My profile</button><button onclick="logout()">Log out</button><button onclick="publish()">＋ Publish work</button></header>
+<aside id="notice" hidden></aside><nav id="tabs"></nav><div style="width:min(1180px,92%);margin:auto"><h1 id="title"></h1></div><main id="grid"></main><footer>Beta · Sample profiles and introductions · Calendar stays on this browser · Video calling is experimental. <button onclick="reportIssue()">Report an issue</button></footer>
 <dialog id="box"><button style="float:right" onclick="box.close()">Close</button><div id="panel"></div></dialog>
-<script src="/lib/supabase.js"></script><script>
-let person=null, audience="Peers", cases=[{name:"Repeated introductions",note:"Three similar asks sent to different builders.",state:"Open"},{name:"Artifact ownership",note:"A collaborator disputes the stated contribution.",state:"Open"}], audit=[];
+</div><script src="/lib/supabase.js"></script><script>
+let signup=false,memberId=null,db
+const formFields=access.elements
+async function logout(){workspace.hidden=true;await db.auth.signOut({scope:'local'});location.replace(location.pathname)}
+async function enter(){
+const {data:{user}}=await db.auth.getUser()
+if(!user)return
+memberId=user.id
+try{meetings=JSON.parse(localStorage.getItem('dv.connect.v2.'+memberId)||'[]')}catch{}
+render()
+db.from('connect_notice').select('body').single().then(({data})=>{if(data?.body){notice.textContent=data.body;notice.hidden=false}})
+landing.hidden=true;workspace.hidden=false
+if(/^#pulse=[a-f0-9-]{36}$/.test(location.hash))room(location.hash.slice(7),true)
+}
+access.onsubmit=async e=>{
+e.preventDefault();submitBtn.disabled=true;feedback.textContent='Please wait…'
+try{
+const credentials={email:formFields.email.value.trim(),password:formFields.password.value}
+const result=signup?await db.auth.signUp({...credentials,options:{emailRedirectTo:location.origin+'/connect'}}):await db.auth.signInWithPassword(credentials)
+if(result.error){feedback.textContent=result.error.message;return}
+formFields.password.value=''
+if(!result.data.session){feedback.textContent='Check your inbox for a confirmation link, then log in.';return}
+await enter()
+}catch{feedback.textContent='Unable to connect. Check your network and retry.'}
+finally{submitBtn.disabled=false}}
+async function boot(){
+try{
+db=window.supabase.createClient('https://gpvobpwqqyvnpunbokvd.supabase.co','sb_publishable_vUbTYqatYuQfe_uWD3GfIA_jRJkWvYd')
+db.auth.onAuthStateChange((event,session)=>{if(memberId&&(!session||session.user.id!==memberId)){workspace.hidden=true;location.reload()}})
+if((await db.auth.getSession()).data.session)await enter()
+}catch{feedback.textContent='Could not load your account. Please retry.'}}
+
+toggle.onclick=()=>{signup=!signup;feedback.textContent='';heading.textContent=submitBtn.textContent=signup?'Create account':'Log in';toggle.textContent=signup?'Already registered? Log in':'New to Connect? Sign up';formFields.password.autocomplete=signup?'new-password':'current-password'}
+function reportIssue(){
+show('<h2>Report an issue</h2><form id="issue"><label>What happened?<textarea required minlength="8" maxlength="1200"></textarea></label><button>Submit report</button><output id="sent"></output></form>')
+issue.onsubmit=async e=>{e.preventDefault();const {error}=await db.from('connect_reports').insert({body:e.target.elements[0].value});sent.textContent=error?(error.code==='23505'?'You already have an open report.':'Report failed. Try again.'):'Report submitted.'}}
+function cover(text){
+let h=17;for(const c of text)h=(Math.imul(h,31)+c.codePointAt(0))>>>0
+return art(h%3).replace('</svg>','<g fill="none" stroke="#a8792a" opacity=".45"><rect x="10" y="10" width="380" height="220" rx="12"/>'+Array.from({length:8},(_,j)=>'<circle cx="200" cy="120" r="'+(84+j*3+((h>>j)&7))+'" stroke-width=".4"/>').join('')+'</g></svg>')}
+function artwork(i){return data[i][2]==='You'?cover(data[i][1]+data[i][3]):art(i)}
+let person=null,audience="Peers"
 let data=[['Spatial design','A city on a 4 MB budget','Mira Chen','Stream city blocks on older phones. Cut first load from 18 MB to 3.8 MB.','Urban simulation'],['Research','Mapping heat islands','Sam Rivera','Test shade coverage using 12 low-cost sensors. Found two missed hot spots.','Climate lab'],['Engineering','Offline field notes','Noor Ali','Sync reports across broken connections. Recovered 48 field notes in a pilot.','Local-first tools']],page=0,threads=[],ready=false
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let serial=0
@@ -58,10 +121,10 @@ return `<rect x="${62+j*4}" y="${48+19*Math.sin(j/6)}" width="140" height="144" 
 return `<svg viewBox="0 0 400 240" aria-hidden="true" style="background:radial-gradient(ellipse at 45% 32%,#fff,#f6edd9 80%,#ebdebd)"><defs><linearGradient id="${id}" x2="1" y2=".4"><stop stop-color="#885810"/><stop offset=".36" stop-color="#d7af58"/><stop offset=".55" stop-color="#f8dfa1"/><stop offset="1" stop-color="#9b6b18"/></linearGradient></defs>${shape}</svg>`}
 function show(s){panel.innerHTML="<br>"+s;if(!box.open)box.showModal();box.scrollTop=0}
 function render(n=page){page=n;tabs.innerHTML=['Work','Lounge','Quests','Introductions','Calendar','Video call'].map((s,i)=>'<button class="'+(i==n?'on':'')+'" onclick="render('+i+')">'+s+'</button>').join('');document.getElementById('title').textContent=['Explore the work','Find a small table','Try working together','Introductions','Calendar','Video calls'][n];if(n===4)return agenda();if(n===5)return videoPage()
-grid.innerHTML=n==2?'<article><div>Climate lab · Paid trial<h2>Map a shaded walking route</h2><p>$180 USD fixed · 90 minutes · 5 days · Async</p><p>Deliver a route sketch and explain two tradeoffs using sample data. Evaluated on accessibility and reasoning. No production use.</p><p>Role · Remote US · $120–145k USD/year · Employee</p><button onclick="trial()">'+(ready?'Review next steps':'Signal interest')+'</button></div></article>':n==3?threads.join('')||'Open a work sample to request an introduction.':data.filter(x=>!n||x[2]!='You').map(([tag,t,a,d,r],i)=>'<article>'+art(i)+'<div><small>'+ (n?'● Office Hours · 3 of 6 seats':tag+' / '+a)+'</small><h2>'+(n?r:t)+'</h2><p>'+(n?'Drop in with '+a+' to discuss “'+t+'”.':d)+'</p><button onclick="'+(n?'pod':'detail')+'('+i+')">'+(n?'Enter pod':'Open project')+' ↗</button></div></article>').join('')}
-function detail(i){let [tag,t,a,d]=data[i];show('<h2>'+t+'</h2>'+art(i)+'<p>'+d+'</p>'+ (a=='You'?'Draft receipt · Co-sign pending':'Sample ship receipt · v1 · '+a+'<p>Peer note from Jules · I tested this version during the field pilot.</p><section><button onclick="pod('+i+')">Join pod</button><button onclick="intro('+i+')">Request intro</button></section>'))}
+grid.innerHTML=n==2?'<article><div>Climate lab · Paid trial<h2>Map a shaded walking route</h2><p>$180 USD fixed · 90 minutes · 5 days · Async</p><p>Deliver a route sketch and explain two tradeoffs using sample data. Evaluated on accessibility and reasoning. No production use.</p><p>Role · Remote US · $120–145k USD/year · Employee</p><button onclick="trial()">'+(ready?'Review next steps':'Signal interest')+'</button></div></article>':n==3?threads.join('')||'Open a work sample to request an introduction.':data.filter(x=>!n||x[2]!='You').map(([tag,t,a,d,r],i)=>'<article>'+artwork(i)+'<div><small>'+ (n?'● Office Hours · 3 of 6 seats':tag+' / '+a)+'</small><h2>'+(n?r:t)+'</h2><p>'+(n?'Drop in with '+a+' to discuss “'+t+'”.':d)+'</p><button onclick="'+(n?'pod':'detail')+'('+i+')">'+(n?'Enter pod':'Open project')+' ↗</button></div></article>').join('')}
+function detail(i){let [tag,t,a,d]=data[i];show('<h2>'+t+'</h2>'+artwork(i)+'<p>'+d+'</p>'+ (a=='You'?'Draft receipt · Co-sign pending':'Sample ship receipt · v1 · '+a+'<p>Peer note from Jules · I tested this version during the field pilot.</p><section><button onclick="pod('+i+')">Join pod</button><button onclick="intro('+i+')">Request intro</button></section>'))}
 function pod(i){show('<h2>'+data[i][4]+'</h2><p>Audio off · Notes off · Visible in this pod only</p><section>◉ '+data[i][2]+'　◉ Jules　◉ You</section><p>Share your name and project with '+data[i][2]+' if they agree?</p><button onclick="intro('+i+')">Offer a card</button>')}
-function intro(i){show('<h2>Ask '+data[i][2]+'</h2><p>'+data[i][1]+'</p><form id="ask">Why this person?<textarea required minlength="10"></textarea>What would you like to do?<input required minlength="8"><select><option>10 minutes</option><option>20 minutes</option><option>Async review</option></select> <button>Send request</button></form>');ask.onsubmit=e=>{e.preventDefault();threads.push('<article><div><h2>'+data[i][2]+'</h2>'+Array.from(e.target.elements).slice(0,3).map(x=>'<p>'+esc(x.value)+'</p>').join('')+'Awaiting consent · Chat locked</div></article>');box.close();render(3)}}
+function intro(i){show('<h2>Ask '+data[i][2]+'</h2><p>'+data[i][1]+'</p><form id="ask">Why this person?<textarea required minlength="10"></textarea>What would you like to do?<input required minlength="8"><select><option>10 minutes</option><option>20 minutes</option><option>Async review</option></select> <button>Send request</button></form>');ask.onsubmit=e=>{e.preventDefault();threads.push('<article>'+cover(e.target.elements[0].value+e.target.elements[1].value)+'<div><h2>'+data[i][2]+'</h2>'+Array.from(e.target.elements).slice(0,3).map(x=>'<p>'+esc(x.value)+'</p>').join('')+'Awaiting consent · Chat locked</div></article>');box.close();render(3)}}
 function publish(){show('<h2>Publish work</h2><form id="work">Project title<input required>Constraint and outcome<textarea required></textarea>Co-builder<input required><select><option>Peers</option><option>Hiring</option><option>Investors</option><option>Public</option></select> <button>Request co-sign</button></form>');work.onsubmit=e=>{e.preventDefault();let [t,d,a,s]=Array.from(e.target.elements,x=>esc(x.value));data.push([s,t,'You',d+' · Pending '+a,t]);box.close();render(0);detail(data.length-1)}}
 function trial(){ready=true;render();show('<h2>Interest recorded</h2>Waiting for the team to confirm. Start only after funding is confirmed.<p>Submit → human review within 5 business days → payment and interview decision.</p>')}
 const scopes=['Peers','Hiring','Investors','Public']
@@ -80,16 +143,11 @@ let f=document.getElementById('card')
 for(let e of f.elements)if(e.name){if(p[e.name]!=null)e.value=p[e.name];if(['name','headline'].includes(e.name)){e.required=true;e.pattern='.*[^ ].*'}}
 if(!p.zone)f.elements.zone.value=Intl.DateTimeFormat().resolvedOptions().timeZone
 f.onsubmit=e=>{e.preventDefault();person=Object.fromEntries(new FormData(f));profile()};box.scrollTop=0}
-function admin(){
-show('<h2>Administration</h2><small>MODERATOR DEMO · SAMPLE CASES ONLY</small><p>Review reports, record decisions and inspect the action history. No live member access.</p><section><button class="on" onclick="admin()">Reports</button><button onclick="roles()">Permissions</button><button onclick="historyView()">Audit log</button></section>'+cases.map((c,i)=>'<fieldset><legend>'+c.name+'</legend><p>'+c.note+'</p><small>'+c.state+'</small> <button onclick="review('+i+')">Review</button></fieldset>').join(''));box.scrollTop=0}
-function roles(){show('<h2>Role permissions</h2><p><b>Member</b> · Manage own card and report abuse.</p><p><b>Moderator</b> · Review submitted evidence, limit introductions and refer appeals.</p><p><b>Verifier</b> · Check evidence and revoke specific claims.</p><p><b>Owner</b> · Manage access and security policy with second approval.</p><p>Private calls and inboxes are excluded from all roles.</p><button onclick="admin()">Back to reports</button>')}
-function historyView(){show('<h2>Audit log</h2>'+(audit.join('')||'<p>No decisions yet.</p>')+'<button onclick="admin()">Back to reports</button>')}
-function review(i){let c=cases[i];show('<h2>'+c.name+'</h2><p>'+c.note+'</p><form id="decision"><select aria-label="Decision"><option>Request evidence</option><option>Refer to verifier</option><option>Limit intros for 24 hours</option><option>Dismiss report</option><option>Reopen for appeal</option></select><label>Reason<textarea required minlength="8" maxlength="400"></textarea></label><button>Record demo decision</button></form><button onclick="admin()">Cancel</button>');decision.onsubmit=e=>{e.preventDefault();let f=e.target.elements;if(!f[1].value.trim())return;c.state=f[0].value;audit.unshift('<fieldset>'+new Date().toLocaleString('en')+' · Demo moderator<p>'+c.name+' → '+c.state+'</p>'+esc(f[1].value)+'</fieldset>');historyView()}}
 const uid=()=>crypto.randomUUID(),zoneName=Intl.DateTimeFormat().resolvedOptions().timeZone
 let meetings=[]
-try{meetings=JSON.parse(localStorage.getItem('dv.connect.v1')||'[]')}catch{}
+
 function saveList(next){
- try{localStorage.setItem('dv.connect.v1',JSON.stringify(next))}
+ try{localStorage.setItem('dv.connect.v2.'+memberId,JSON.stringify(next))}
  catch{alert('Browser storage unavailable. Meeting was not saved.');return}
  meetings=next;box.close();render(4)
 }
@@ -165,7 +223,8 @@ function endCall(){
 }
 box.addEventListener('close',endCall)
 window.addEventListener('pagehide',endCall)
-if(/^#pulse=[a-f0-9-]{36}$/.test(location.hash))room(location.hash.slice(7),true)
 
-render()
+mark.innerHTML=art(1)
+
+boot()
 </script>
