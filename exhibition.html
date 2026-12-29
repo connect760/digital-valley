@@ -67,10 +67,32 @@ section>small,.shift small,.seal small{color:#85511c}
 #facts a{margin-left:14px}
 #facts button{margin-top:8px}
 @media(max-width:749px){#facts{top:auto;bottom:6px;left:3%;width:94%;padding:7px 12px;font-size:13px}#facts strong{font-size:17px;margin-bottom:0}#tour #space{max-width:28%}#tour #home3{display:none}#tour .bar{background:#201008a6}#tour #brand{font-size:14px}#tour #pins button{padding:5px}}
+#designer{width:min(94vw,650px);max-height:90svh;background:#fff9ef;color:#351f11;border:1px solid #ceaa6e;border-radius:15px;padding:22px;font-size:15px}
+#designer::backdrop{background:#060d16bb}
+#designer label{display:block;margin:10px 0}
+#designer textarea{display:block;width:100%;padding:8px}
+#designer #lots{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;background:linear-gradient(90deg,transparent 49%,#a68753 49% 51%,transparent 51%)}
+#designer #lots button{background:#f4e6d2;color:#36291c;padding:5px}
+#designer #lots button[aria-pressed=true],#designer #applyDesign{background:#164b86;color:white}
+#designer select{max-width:100%}
 </style>
 <div id="tour" hidden>
+<dialog id="designer" aria-labelledby="studioTitle">
+<button id="closeDesign" style="float:right">Close</button>
+<small>Digital Valley · Demo</small><h3 id="studioTitle">Stall design studio</h3>
+<label>Exhibition hall <select id="designHall"></select></label>
+<p>Choose a booth. The centre aisle runs from the entrance at the top. Sizes are virtual frontage × depth in metres.</p>
+<div id="lots"></div>
+<p id="address" aria-live="polite"></p>
+<label>Design <select id="designModel"></select></label>
+<label>Accent colour <input type="color" id="tint" value="#ac5934"></label>
+<label>Design service <select id="service"><option>Self design</option><option>Layout consultation</option><option>Custom 3D booth</option><option>Full design and product staging</option></select></label>
+<label>Design brief <textarea id="brief" maxlength="600" placeholder="Products, branding and display needs"></textarea></label>
+<button id="applyDesign">Preview in 3D</button> <button id="requestDesign">Request design by email</button>
+<p>Previews are saved on this device. Email opens a draft. No space is reserved or charged.</p>
+</dialog>
 <canvas id="view3d" tabindex="0" aria-label="3D exhibition. Drag to look and use arrow keys to walk, or choose a destination."></canvas>
-<div class="bar"><span id="brand"></span><button id="city">Aerial</button><button id="tourNext">Tour</button><button id="plan">Plan</button><button id="home3">Atrium</button><select id="space" aria-label="Select a stall or office"></select><button id="action">Enter stall</button><select id="unit3" aria-label="Booth number" hidden><option value="">Booth</option></select><select id="style3" hidden aria-label="Showroom design"><option value="0">Terracotta arches</option><option value="1">Midnight pavilion</option><option value="2">Halo lights</option><option value="3">Ivory &amp; gold</option></select><button id="expand" aria-label="Toggle full screen">⛶</button></div>
+<div class="bar"><span id="brand"></span><button id="design3">Design</button><button id="city">Aerial</button><button id="tourNext">Tour</button><button id="plan">Plan</button><button id="home3">Atrium</button><select id="space" aria-label="Select a stall or office"></select><button id="action">Enter stall</button><select id="unit3" aria-label="Booth number" hidden><option value="">Booth</option></select><select id="style3" hidden aria-label="Showroom design"><option value="0">Terracotta arches</option><option value="1">Midnight pavilion</option><option value="2">Halo lights</option><option value="3">Ivory &amp; gold</option></select><button id="expand" aria-label="Toggle full screen">⛶</button></div>
 <div id="pins" hidden></div><div id="facts" hidden></div><div class="pad"><button data-m="a" aria-label="Left">←</button><button data-m="w" aria-label="Forward">↑</button><button data-m="s" aria-label="Back">↓</button><button data-m="d" aria-label="Right">→</button></div>
 <div class="guide" id="guide" role="status"></div>
 </div>
