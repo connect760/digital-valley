@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Connect · Digital Valley</title>
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width, initial-scale=1"><title>Connect · Digital Valley</title>
 <style>
 :root{color-scheme:light;--ink:#262119;--bronze:#745116;--line:#ded3bc;--foil:linear-gradient(115deg,#725018,#8b641d 55%,#694511);--paper:#fffdf8}
 *{box-sizing:border-box}
@@ -58,13 +58,58 @@ article p,article h2,#panel p,#notice{white-space:pre-wrap;overflow-wrap:anywher
 #entry output{display:block;color:#7c4415}
 @media(max-width:780px){#entry{display:block;padding:24px 0}#entry svg{display:none}#entry p{font-size:16px}#entry h1{max-width:100%}}
 </style>
-<div id="landing"><header><strong>Digital Valley / Connect</strong></header><div id="entry"><div><small>DIGITAL VALLEY · CONNECT</small><h1>Put your work <em>in the room.</em></h1><p>Create your professional card, showcase projects and plan conversations with potential collaborators.</p><small>Beta · Explore sample introductions and opportunities.</small><div id="mark"></div></div>
+<style>body:has(#workspace:not([hidden])),dialog{color-scheme:dark;--bg-void:#090A0D;--surface-1:#111318;--surface-2:#181B22;--border-hair:rgba(236,233,226,.12);--ink-1:#ECE9E2;--accent-tier:#C8A96A;--ink:var(--ink-1);--line:var(--border-hair);--bronze:var(--accent-tier);--paper:var(--surface-2);background:var(--bg-void);color:var(--ink)}
+#workspace :is(article,.inset),dialog{background:var(--surface-1);border:1px solid var(--line);box-shadow:none}
+#workspace :is(p,footer),dialog p{color:#bec3cd}
+body :is(#workspace,dialog) :is(button,input,select,textarea){background:var(--surface-2);color:var(--ink);border:1px solid #717680;border-radius:8px;min-width:0}
+body :is(#workspace,dialog) :is(.on,button[aria-pressed=true],form button){color:#090a0d;background:var(--bronze);border-color:var(--bronze)}
+body :is(#workspace,dialog) button:hover{border-color:var(--bronze)}
+body :is(#workspace,dialog) button:disabled{opacity:.6;cursor:default}
+#workspace nav button:not(.on){background:none;border-color:transparent}
+#workspace nav button:hover{color:var(--bronze)}
+#workspace h2,dialog h2{font:400 26px/1.18 Georgia,serif}
+#workspace article:hover,#workspace article:focus-within{border-color:#c8a96a}
+#workspace article{transition:border-color .18s}
+#workspace svg{filter:brightness(.88)}
+.wide{grid-column:1/-1;min-width:0}
+.pods,.split,.pair{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.split{grid-template-columns:1.4fr 1fr}
+.pair{grid-template-columns:1fr 1fr;gap:0 12px}
+.pair label,.split>*{min-width:0}
+.pair select,dialog label select{display:block;width:100%;margin-top:6px}
+.inset{padding:22px;border-radius:16px;margin-bottom:16px}
+#workspace .art{display:block;padding:0;flex:none}
+#workspace .pods h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;height:2.36em;overflow:hidden;margin:14px 0}
+#workspace .pods button{margin:6px 0;width:100%}
+.floor{perspective:1200px;background:linear-gradient(180deg,#111318,#292621);padding:26px;border-radius:16px}
+.floor article{transform:rotateX(12deg) translateZ(-30px)}
+.floor article:first-child{transform:rotateY(18deg)}
+.floor article:last-child{transform:rotateY(-18deg)}
+.floor article:is(:hover,:focus-within){transform:none}
+dialog.night{position:fixed;inset:0 0 0 auto;margin:auto 0;width:min(100%,560px);max-width:100%;padding:0;max-height:96dvh;border-radius:16px 0 0 16px;overflow:hidden}
+.night>button{display:none}
+.night #panel{display:flex;flex-direction:column;max-height:95dvh}
+.top,.dock{flex:none;padding:14px 20px;background:var(--surface-1)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line)}
+.top h2{margin:0;font-size:clamp(19px,4vw,26px)}
+.scroll{overflow:auto;padding:16px 20px;min-height:0;overscroll-behavior:contain}
+.dock{border-top:1px solid var(--line);padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.dock section{gap:3px}.dock button{padding:8px 11px;margin:2px}
+dialog a{color:#c8a96a}hr{border:0;border-top:1px solid var(--line)}
+.stage{position:relative;display:grid;place-items:center;aspect-ratio:16/9;max-height:34dvh;background:#090a0d;border-radius:12px;margin-top:12px;color:#c8a96a;font:52px Georgia;overflow:hidden}
+.stage video{position:absolute;width:100%;height:100%;object-fit:contain}
+.stage .pip{width:27%;height:31%;bottom:10px;right:10px;object-fit:cover;border-radius:6px}
+body :is(#workspace,dialog) :focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+@media(max-width:850px){.pods,.split{grid-template-columns:1fr}.floor article:nth-child(n){transform:none}.floor{padding:8px}}
+@media(max-width:500px){.pair{grid-template-columns:1fr}.dock,.top,.scroll{padding:10px 12px}.dock button{font-size:13px;padding:8px}.dock{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.floor article:nth-child(n){transform:none}}
+</style><div id="landing"><header><strong>Digital Valley / Connect</strong></header><div id="entry"><div><small>DIGITAL VALLEY · CONNECT</small><h1>Put your work <em>in the room.</em></h1><p>Create your professional card, showcase projects and plan conversations with potential collaborators.</p><small>Beta · Explore sample introductions and opportunities.</small><div id="mark"></div></div>
 <form id="access"><h2 id="heading">Log in</h2>
 <label>Email address<input name="email" type="email" autocomplete="email" required></label>
 <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
 <button id="submitBtn">Log in</button><button class="switch" type="button" id="toggle">New to Connect? Sign up</button><output id="feedback" aria-live="polite"></output></form></div></div>
-<div id="workspace" hidden><header><strong>Digital Valley / Connect</strong><select aria-label="Presence" id="mode"><option>Deep Work</option><option>Office Hours</option><option>Co-Building</option><option>Hiring / Questing</option><option>Advisory</option></select><button onclick="profile()">My profile</button><button onclick="logout()">Log out</button><button onclick="publish()">＋ Publish work</button></header>
-<aside id="notice" hidden></aside><nav id="tabs"></nav><div style="width:min(1180px,92%);margin:auto"><h1 id="title"></h1></div><main id="grid"></main><footer>Beta · Sample profiles and introductions · Calendar stays on this browser · Video calling is experimental. <button onclick="reportIssue()">Report an issue</button></footer>
+<div id="workspace" hidden><header><strong>Digital Valley / Connect</strong><select aria-label="Presence" id="mode"><option>Deep Work</option><option>Office Hours</option><option>Live Triage</option></select><small id="clock"></small><button onclick="profile()">My profile</button><button onclick="logout()">Log out</button><button onclick="publish()">＋ Publish work</button></header>
+<aside id="notice" hidden></aside><nav id="tabs"></nav><div style="width:min(1180px,92%);margin:auto"><h1 id="title"></h1></div><main id="grid"></main><footer>Beta · Sample profiles and introductions · Calendar stays on this browser · Video calling is experimental. <button onclick="render(2)">Paid trials</button> <button onclick="reportIssue()">Report an issue</button></footer>
 <dialog id="box"><button style="float:right" onclick="box.close()">Close</button><div id="panel"></div></dialog>
 </div><script src="/lib/supabase.js"></script><script>
 let signup=false,memberId=null,db
@@ -75,10 +120,10 @@ const {data:{user}}=await db.auth.getUser()
 if(!user)return
 memberId=user.id
 try{meetings=JSON.parse(localStorage.getItem('dv.connect.v2.'+memberId)||'[]')}catch{}
-render()
+ConnectUI.init();render()
 db.from('connect_notice').select('body').single().then(({data})=>{if(data?.body){notice.textContent=data.body;notice.hidden=false}})
 landing.hidden=true;workspace.hidden=false
-if(/^#pulse=[a-f0-9-]{36}$/.test(location.hash))room(location.hash.slice(7),true)
+if(/^#pulse=[a-f0-9-]{36}$/.test(location.hash)){const id=location.hash.slice(7);history.replaceState(null,"",location.pathname);room(id,true)}
 }
 access.onsubmit=async e=>{
 e.preventDefault();submitBtn.disabled=true;feedback.textContent='Please wait…'
@@ -120,29 +165,15 @@ return `<rect x="${62+j*4}" y="${48+19*Math.sin(j/6)}" width="140" height="144" 
 }).join('')
 return `<svg viewBox="0 0 400 240" aria-hidden="true" style="background:radial-gradient(ellipse at 45% 32%,#fff,#f6edd9 80%,#ebdebd)"><defs><linearGradient id="${id}" x2="1" y2=".4"><stop stop-color="#885810"/><stop offset=".36" stop-color="#d7af58"/><stop offset=".55" stop-color="#f8dfa1"/><stop offset="1" stop-color="#9b6b18"/></linearGradient></defs>${shape}</svg>`}
 function show(s){panel.innerHTML="<br>"+s;if(!box.open)box.showModal();box.scrollTop=0}
-function render(n=page){page=n;tabs.innerHTML=['Work','Lounge','Quests','Introductions','Calendar','Video call'].map((s,i)=>'<button class="'+(i==n?'on':'')+'" onclick="render('+i+')">'+s+'</button>').join('');document.getElementById('title').textContent=['Explore the work','Find a small table','Try working together','Introductions','Calendar','Video calls'][n];if(n===4)return agenda();if(n===5)return videoPage()
+function render(n=page){ConnectUI.clear(grid);grid.replaceChildren();page=n;tabs.innerHTML=['Work','Lounge','','Intros','Calendar','Calls'].map((s,i)=>!s?'':'<button class="'+(i==n?'on':'')+'" onclick="render('+i+')">'+s+'</button>').join('');document.getElementById('title').textContent=['Explore the work','Find a small table','Try working together','Introductions','Calendar','Video calls'][n];if(n===4)return agenda();if(n===1||n===5)return ConnectUI.page(grid,n)
 grid.innerHTML=n==2?'<article><div>Climate lab · Paid trial<h2>Map a shaded walking route</h2><p>$180 USD fixed · 90 minutes · 5 days · Async</p><p>Deliver a route sketch and explain two tradeoffs using sample data. Evaluated on accessibility and reasoning. No production use.</p><p>Role · Remote US · $120–145k USD/year · Employee</p><button onclick="trial()">'+(ready?'Review next steps':'Signal interest')+'</button></div></article>':n==3?threads.join('')||'Open a work sample to request an introduction.':data.filter(x=>!n||x[2]!='You').map(([tag,t,a,d,r],i)=>'<article>'+artwork(i)+'<div><small>'+ (n?'● Office Hours · 3 of 6 seats':tag+' / '+a)+'</small><h2>'+(n?r:t)+'</h2><p>'+(n?'Drop in with '+a+' to discuss “'+t+'”.':d)+'</p><button onclick="'+(n?'pod':'detail')+'('+i+')">'+(n?'Enter pod':'Open project')+' ↗</button></div></article>').join('')}
-function detail(i){let [tag,t,a,d]=data[i];show('<h2>'+t+'</h2>'+artwork(i)+'<p>'+d+'</p>'+ (a=='You'?'Draft receipt · Co-sign pending':'Sample ship receipt · v1 · '+a+'<p>Peer note from Jules · I tested this version during the field pilot.</p><section><button onclick="pod('+i+')">Join pod</button><button onclick="intro('+i+')">Request intro</button></section>'))}
+function detail(i){let [tag,t,a,d]=data[i];show('<h2>'+t+'</h2>'+artwork(i)+'<p>'+d+'</p>'+ (a=='You'?'Draft receipt · Co-sign pending':'Sample ship receipt · v1 · '+a+'<p>Peer note from Jules · I tested this version during the field pilot.</p><section><button onclick="box.close();render(1)">Explore pods</button><button onclick="intro('+i+')">Request intro</button></section>'))}
 function pod(i){show('<h2>'+data[i][4]+'</h2><p>Audio off · Notes off · Visible in this pod only</p><section>◉ '+data[i][2]+'　◉ Jules　◉ You</section><p>Share your name and project with '+data[i][2]+' if they agree?</p><button onclick="intro('+i+')">Offer a card</button>')}
 function intro(i){show('<h2>Ask '+data[i][2]+'</h2><p>'+data[i][1]+'</p><form id="ask">Why this person?<textarea required minlength="10"></textarea>What would you like to do?<input required minlength="8"><select><option>10 minutes</option><option>20 minutes</option><option>Async review</option></select> <button>Send request</button></form>');ask.onsubmit=e=>{e.preventDefault();threads.push('<article>'+cover(e.target.elements[0].value+e.target.elements[1].value)+'<div><h2>'+data[i][2]+'</h2>'+Array.from(e.target.elements).slice(0,3).map(x=>'<p>'+esc(x.value)+'</p>').join('')+'Awaiting consent · Chat locked</div></article>');box.close();render(3)}}
 function publish(){show('<h2>Publish work</h2><form id="work">Project title<input required>Constraint and outcome<textarea required></textarea>Co-builder<input required><select><option>Peers</option><option>Hiring</option><option>Investors</option><option>Public</option></select> <button>Request co-sign</button></form>');work.onsubmit=e=>{e.preventDefault();let [t,d,a,s]=Array.from(e.target.elements,x=>esc(x.value));data.push([s,t,'You',d+' · Pending '+a,t]);box.close();render(0);detail(data.length-1)}}
 function trial(){ready=true;render();show('<h2>Interest recorded</h2>Waiting for the team to confirm. Start only after funding is confirmed.<p>Submit → human review within 5 business days → payment and interview decision.</p>')}
-const scopes=['Peers','Hiring','Investors','Public']
-function profile(a=audience){
-if(!person)return edit()
-audience=a
-let p=person, extra=p[a]||'', initials=p.name.trim().split(/ +/).slice(0,2).map(w=>w[0]).join('').toUpperCase()
-show('<h2>My Connect Card</h2><small>PRIVATE PREVIEW · ENGLISH</small><p>View as</p>'+scopes.map(x=>'<button class="'+(x==a?'on':'')+'" onclick="profile(\''+x+'\')">'+x+'</button>').join('')+'<div class="banner"><b>'+esc(initials)+'</b><h2>'+esc(p.name)+'</h2>'+esc(p.headline)+'<p>'+esc(p.company)+'</p><small>Self-declared · Identity unchecked</small></div><p>'+esc(p.about)+'</p><p>'+esc(p.skills)+'</p>'+(extra?'<h3>'+a+' note</h3><p>'+esc(extra)+'</p>':'')+(a!='Public'?'<p>'+esc(p.zone)+' · '+esc(p.style)+'</p>':'')+'<h3>Work shared with '+a+'</h3>'+ (data.filter(x=>x[2]=='You'&&x[0]==a).map(x=>'<p>'+x[1]+' · Pending co-sign</p>').join('')||'<p>No work in this view.</p>')+'<button class="on" onclick="edit()">Edit profile</button><button onclick="publish()">Add work</button><button onclick="clearCard()">Remove card</button>')
-box.scrollTop=0}
-function clearCard(){show('<h2>Remove this draft?</h2><p>This clears your profile in this tab. Work samples stay separate.</p><button onclick="person=null;box.close()">Remove profile</button><button onclick="profile()">Keep profile</button>')}
-function edit(){
-let p=person||{}
-function field(k,label,required=false,long=false){return '<label>'+label+(required?' *':'')+(long?'<textarea rows="3" maxlength="500" name="'+k+'"></textarea>':'<input maxlength="100" name="'+k+'">')+'</label>'}
-show('<h2>'+(person?'Edit profile':'Create your profile')+'</h2><p>English · Private draft · This tab only</p><form id="card"><fieldset><legend>Visible in every preview</legend>'+field('name','Display name',true)+field('headline','What do you do?',true)+field('company','Company or independent practice')+field('about','What problem are you working on?',false,true)+field('skills','Skills and industries')+'</fieldset><fieldset><legend>Members only</legend>'+field('zone','Time zone')+'<select name="style" aria-label="Working style"><option>Async first</option><option>Live collaboration</option><option>Flexible</option></select></fieldset><fieldset><legend>Audience notes</legend>Only the selected audience sees each note.'+scopes.map((x,i)=>field(x,x+' · '+['Collaboration interests','Roles and availability','Venture and funding stage','Public introduction'][i],false,true)).join('')+'</fieldset><button>Save and preview</button></form>')
-let f=document.getElementById('card')
-for(let e of f.elements)if(e.name){if(p[e.name]!=null)e.value=p[e.name];if(['name','headline'].includes(e.name)){e.required=true;e.pattern='.*[^ ].*'}}
-if(!p.zone)f.elements.zone.value=Intl.DateTimeFormat().resolvedOptions().timeZone
-f.onsubmit=e=>{e.preventDefault();person=Object.fromEntries(new FormData(f));profile()};box.scrollTop=0}
+function profile(){ConnectUI.profile()}
+function room(id,guest=false){ConnectUI.room(id,guest)}
 const uid=()=>crypto.randomUUID(),zoneName=Intl.DateTimeFormat().resolvedOptions().timeZone
 let meetings=[]
 
@@ -168,63 +199,7 @@ function schedule(i=-1){
  saveList([...meetings.filter((_,j)=>j!==i),{id:old?.id||uid(),goal:f.goal.value.trim(),time,len,kind:f.tier.selectedOptions[0].text.split(' · ')[1],result:f.result.value}].sort((a,b)=>a.time-b.time))
  }
 }
-let active,client
-function videoPage(){
- grid.innerHTML='<article><div><small>PULSE · 1 TO 1</small><h2>Start a video conversation</h2><p>Open a room, share its private link and approve your guest. Camera and microphone require your permission.</p><button class="on" onclick="room()">Create room</button></div></article>'
-}
-function room(id=uid(),guest=false){
- const url=location.origin+location.pathname+'#pulse='+id
- show('<h2>Pulse · Video call</h2>'+(guest?'You have been invited to a one-to-one call.':'<label>Private guest link<input readonly id="linkField"></label><button id="copyLink">Copy invite</button>')+'<p>Only join with someone you trust. Direct calls can reveal your IP address to the other participant. No recording by Connect.</p><section><video style="width:100%;max-height:36vh;background:#241f17;border-radius:12px" id="remoteView" autoplay playsinline controls></video><video style="width:30%;border-radius:10px" id="selfView" muted autoplay playsinline></video></section><p id="statusLine" role="status">Camera and mic off</p><section><button id="startCall" class="on">'+(guest?'Request to join':'Start hosting')+'</button><button hidden id="admit">Admit guest</button><button hidden id="muteCall">Mute</button><button hidden id="camCall">Camera off</button><button onclick="box.close()">Leave</button></section>')
- if(!guest){linkField.value=url;copyLink.onclick=async()=>{try{await navigator.clipboard.writeText(url);copyLink.textContent='Copied'}catch{linkField.select()}}}
- startCall.onclick=async()=>{
- const state={}, me=uid();active=state;startCall.disabled=true
- const say=s=>{if(state===active)statusLine.textContent=s}
- try{
- if(!window.supabase||!window.RTCPeerConnection||!navigator.mediaDevices)throw Error()
- client??=window.supabase.createClient('https://gpvobpwqqyvnpunbokvd.supabase.co','sb_publishable_vUbTYqatYuQfe_uWD3GfIA_jRJkWvYd',{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}})
- say('Allow camera and microphone to continue.')
- const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true})
- if(active!==state){stream.getTracks().forEach(t=>t.stop());return}
- state.stream=stream;selfView.srcObject=stream
- for(let [btn,t,on,off] of [[muteCall,stream.getAudioTracks()[0],'Mute','Unmute'],[camCall,stream.getVideoTracks()[0],'Camera off','Camera on']]){
- btn.hidden=false;btn.onclick=()=>{t.enabled=!t.enabled;btn.textContent=t.enabled?on:off}}
- const pc=state.pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]})
- const ch=state.ch=client.channel('connect-'+id)
- let peer='',pending='',queue=[]
- const send=state.send=(type,value=null)=>ch.send({type:'broadcast',event:'call',payload:{type,value,from:me,to:peer}})
- pc.ontrack=e=>{if(active===state)remoteView.srcObject=e.streams[0]}
- pc.onicecandidate=e=>{if(e.candidate&&peer)send('ice',e.candidate.toJSON())}
- pc.onconnectionstatechange=()=>say(pc.connectionState==='failed'?'Direct connection failed. Try another network.':'Call · '+pc.connectionState)
- stream.getTracks().forEach(t=>pc.addTrack(t,stream))
- admit.onclick=async()=>{peer=pending;admit.hidden=true;say('Connecting…');try{await pc.setLocalDescription(await pc.createOffer());send('offer',pc.localDescription.toJSON())}catch{say('Call failed. Leave and retry.')}}
- ch.on('broadcast',{event:'call'},async({payload:p})=>{
- if(active!==state||!p||p.from===me||(p.to&&p.to!==me)||(peer&&p.from!==peer))return
- try{
- if(!guest&&p.type==='join'&&!peer&&!pending){pending=p.from;say('Someone with your link wants to join. Confirm their identity separately.');admit.hidden=false}
- if(guest&&p.type==='offer'&&!peer){peer=p.from;clearInterval(state.timer);await pc.setRemoteDescription(p.value);await pc.setLocalDescription(await pc.createAnswer());send('answer',pc.localDescription.toJSON())}
- if(!guest&&peer&&p.type==='answer')await pc.setRemoteDescription(p.value)
- if(p.type==='ice'){if(pc.remoteDescription)await pc.addIceCandidate(p.value);else if(queue.length<64)queue.push(p)}
- if(pc.remoteDescription)for(const item of queue.splice(0))if(item.from===peer)await pc.addIceCandidate(item.value)
- if(peer&&p.type==='bye'){say('The other person left.');endCall()}
- }catch{say('Unable to connect. Leave and retry.')}
- }).subscribe(s=>{
- if(active!==state)return
- if(s!=='SUBSCRIBED'){say('Signaling unavailable. Leave and retry.');return}
- if(!peer){say(guest?'Waiting for host approval…':'Waiting for a guest…')
- if(guest){clearInterval(state.timer);send('join');state.timer=setInterval(()=>send('join'),4000)}}
- })
- }catch{say('Unable to start. Check camera, microphone and network access, then reopen the room.');endCall()}
- }
-}
-function endCall(){
- const a=active;if(!a)return;active=null;clearInterval(a.timer)
- a.stream?.getTracks().forEach(t=>t.stop());a.pc?.close()
- if(a.ch){a.send('bye');setTimeout(()=>client.removeChannel(a.ch),300)}
-}
-box.addEventListener('close',endCall)
-window.addEventListener('pagehide',endCall)
-
 mark.innerHTML=art(1)
 
-boot()
+</script><script src="/connect/ui.js"></script><script>boot()
 </script>
