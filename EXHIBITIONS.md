@@ -45,3 +45,11 @@ Before release, confirm Terms of Participation, test the reporting inbox and end
 Pilot 250 members in four districts. Test captioning, room isolation, backup reels, scheduling and handoffs. Expand to 1,500 in ten districts after checking quotas. At 5,000 in sixteen districts, partition the catalogue by Planet and district and load-test queues. At 10,000 in twenty districts, plan for 7,500 asynchronous exhibitors, 2,000 performers and 500 hosts. Test regional delivery and audit rights quarterly. These are targets.
 
 The CSV is a planning template. With 120, 140, 180 and 160 rooms across four shifts and twelve possible slots per room per shift, the weekly ceiling is 50,400 slots. Open only staffed rooms. The 30% reserve applies across districts. Hosts check bookings and caps manually. Live streaming, booking enforcement, merchant sync and automated failover require separate services.
+
+## Planet America — Frontier Tech Expo
+
+Only the America slug loads lib/frontier.js and lib/frontier.css. Shared controls, the booth designer, camera state, scene switching and WebGL fallback remain in lib/hall.js. Open /exhibition.html?id=america with #district, #atrium, #plan, #aisle, #showroom or #office. Other planets continue to use the original scene.
+
+Edit the exported config in lib/frontier.js for material colours, lighting, plinth spacing, model scale, booth finishes, wing names and device assignments. Each exhibits row maps the three positions in one wing to device indices. Keep the six rows aligned with the six campus sites. All models and telemetry routes are illustrative. The globe uses [Natural Earth 1:110m land polygons](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) in the public domain. The local frontier-land.json contains flattened longitude/latitude rings in tenths of a degree.
+
+For a smoke test, choose each wing in the aerial view, select a booth, drag a product in inspection view, return and verify the wing name. Check the seven plan destinations including the office, then check a different Planet still shows its own original galleries.
