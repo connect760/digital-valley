@@ -317,3 +317,120 @@ button,
 #fellowship output:empty {
   display: none;
 }
+#tour #fellows,
+#tour #fellowship form button[type='submit'] {
+  background: #ffac80;
+  color: #28202a;
+  font-weight: 750;
+  border-color: #ffceb4;
+}
+#tour #fellows:hover {
+  background: #ffd5aa;
+}
+#fellowship .meetRow {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: linear-gradient(115deg, #204651, #243250 60%, #613d43);
+  padding: 14px;
+  border-radius: 16px;
+  font-size: 13px;
+}
+.meetRow > div {
+  min-width: 0;
+}
+#tour .meetRow select {
+  max-width: 100%;
+  font-weight: bold;
+  margin-bottom: 6px;
+  padding: 9px;
+}
+.hostFace {
+  flex: none;
+  width: 72px;
+  height: 62px;
+  border: 7px solid var(--tone);
+  background: #102333;
+  border-radius: 47% 47% 42% 42%;
+  box-shadow: 0 5px 28px #51fadb44;
+  display: grid;
+  place-content: center;
+  gap: 7px;
+}
+.hostFace:before,
+.hostFace:after {
+  content: '';
+  display: block;
+  border-radius: 10px;
+  margin: auto;
+}
+.hostFace:before {
+  width: 6px;
+  height: 13px;
+  background: var(--tone);
+  box-shadow: 21px 0 var(--tone);
+  margin-right: 23px;
+  animation: blink 5s infinite;
+}
+.hostFace:after {
+  width: 20px;
+  height: 6px;
+  border-bottom: 3px solid white;
+}
+.hostFace.talk:after {
+  background: white;
+  animation: blink 0.32s infinite;
+}
+@keyframes blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hostFace:before,
+  .hostFace.talk:after {
+    animation: none;
+  }
+}
+.meetInfo {
+  color: #bed1db;
+  font-size: 12px;
+  margin: 10px 0;
+}
+.meetLog {
+  margin: 12px 0;
+  max-height: 24svh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.meetLog > div {
+  background: #163247;
+  margin: 6px 5% 6px 0;
+  padding: 10px 14px;
+  border-radius: 14px 14px 14px 0;
+  white-space: pre-wrap;
+}
+.meetLog .mine {
+  background: #514052;
+  margin: 6px 0 6px 5%;
+}
+.meetLog b {
+  color: #ffc7a6;
+}
+#fellowship [role='status'] {
+  font-size: 13px;
+  color: #8ceada;
+  margin: 8px 0;
+}
+#tour #fellowship form button:last-child {
+  color: #9fffe7;
+  border-color: #6ce8c6;
+}
+#tour #fellowship form button:last-child:hover {
+  background: #175548;
+}
