@@ -66,11 +66,11 @@ section>small,.shift small,.seal small{color:#85511c}
 #facts strong{display:block;font:22px Georgia;margin-bottom:8px}
 #facts a{margin-left:14px}
 #facts button{margin-top:8px}
-@media(max-width:749px){#facts{top:auto;bottom:6px;left:3%;width:94%;padding:7px 12px;font-size:13px}#facts strong{font-size:17px;margin-bottom:0}#tour #space{max-width:28%}#tour #home3{display:none}#tour #pins button{padding:5px}}
+@media(max-width:749px){#facts{top:auto;bottom:6px;left:3%;width:94%;padding:7px 12px;font-size:13px}#facts strong{font-size:17px;margin-bottom:0}#tour #space{max-width:28%}#tour #home3{display:none}#tour .bar{background:#201008a6}#tour #brand{font-size:14px}#tour #pins button{padding:5px}}
 </style>
 <div id="tour" hidden>
 <canvas id="view3d" tabindex="0" aria-label="3D exhibition. Drag to look and use arrow keys to walk, or choose a destination."></canvas>
-<div class="bar"><span id="brand"></span><button id="tourNext">Tour</button><button id="plan">Plan</button><button id="home3">Atrium</button><select id="space" aria-label="Select a stall or office"></select><button id="action">Enter stall</button><button id="expand" aria-label="Toggle full screen">⛶</button></div>
+<div class="bar"><span id="brand"></span><button id="city">Aerial</button><button id="tourNext">Tour</button><button id="plan">Plan</button><button id="home3">Atrium</button><select id="space" aria-label="Select a stall or office"></select><button id="action">Enter stall</button><select id="unit3" aria-label="Booth number" hidden><option value="">Booth</option></select><select id="style3" hidden aria-label="Showroom design"><option value="0">Terracotta arches</option><option value="1">Midnight pavilion</option><option value="2">Halo lights</option><option value="3">Ivory &amp; gold</option></select><button id="expand" aria-label="Toggle full screen">⛶</button></div>
 <div id="pins" hidden></div><div id="facts" hidden></div><div class="pad"><button data-m="a" aria-label="Left">←</button><button data-m="w" aria-label="Forward">↑</button><button data-m="s" aria-label="Back">↓</button><button data-m="d" aria-label="Right">→</button></div>
 <div class="guide" id="guide" role="status"></div>
 </div>
