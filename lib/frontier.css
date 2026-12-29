@@ -1,0 +1,319 @@
+body {
+  background: #09121e;
+  color: #e2f0fd;
+}
+nav {
+  width: min(96%, 1460px);
+  font-size: 14px;
+}
+nav a,
+a,
+section > small,
+.seal small,
+.shift small,
+.shift div:last-child {
+  color: #91e9ff;
+}
+#tour {
+  background: #081321;
+  height: 86svh;
+  min-height: 580px;
+}
+#tour .bar {
+  background: linear-gradient(#040b16ee, transparent);
+  padding: 16px;
+  gap: 6px;
+  z-index: 2;
+}
+#tour #brand {
+  font: 650 16px/1.3 system-ui;
+  letter-spacing: 0.01em;
+}
+#tour button,
+#tour select,
+#tour .guide {
+  background: #081729ed;
+  border: 1px solid #7997b755;
+  color: #ecf8ff;
+  border-radius: 6px;
+  font-size: 13px;
+}
+#tour .guide {
+  max-width: 52%;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+#tour .guide button {
+  margin: 2px;
+}
+#tour #action,
+#tour button:hover,
+#tour button:focus-visible {
+  background: #75eaff;
+  color: #001b29;
+}
+#tour .wing-tag {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 7px 11px;
+  white-space: nowrap;
+  border-left: 3px solid #51e5ff;
+  box-shadow: 0 3px 14px #0005;
+  letter-spacing: 0.01em;
+}
+#tour .wing-tag:nth-child(even) {
+  border-left-color: #ffab65;
+}
+#tour #pins button,
+#facts,
+#designer,
+.shift,
+.shift[aria-current],
+#charter,
+#booth,
+.wings button,
+button,
+.action {
+  background: #112439;
+  color: #e9f6ff;
+  border-color: #38556b;
+}
+#designer #lots button {
+  color: #142438;
+}
+#designer #lots button[aria-pressed='true'] {
+  color: white;
+}
+#charter h3,
+.wings button:before {
+  color: #78dfff;
+}
+.wings button[aria-pressed='true'],
+.wings button:hover {
+  background: #164d68;
+}
+#tour #facts {
+  z-index: 3;
+}
+#tour .pad {
+  display: flex;
+}
+#tour.mapping .pad {
+  display: none;
+}
+@media (max-width: 760px) {
+  #tour .bar {
+    padding: 8px;
+    gap: 4px;
+    background: #051322de;
+  }
+  #tour .guide {
+    max-width: 96%;
+    bottom: 64px;
+    font-size: 12px;
+  }
+  #tour button,
+  #tour select,
+  #tour .guide button {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+  #tour #space,
+  #tour #style3 {
+    max-width: 60%;
+    width: auto;
+  }
+  #tour #brand {
+    font-size: 14px;
+  }
+  #tour .wing-tag {
+    font-size: 11px;
+    padding: 6px;
+  }
+}
+@media print {
+  #tour,
+  body:has(#tour) #tour {
+    display: none;
+  }
+  body,
+  #charter,
+  #charter h3,
+  a,
+  .seal small {
+    color: black;
+    background: white;
+  }
+}
+#tour [hidden] {
+  display: none !important;
+}
+#tour .bar {
+  background: linear-gradient(180deg, #03111efa 0%, #06182abf 75%, transparent);
+  padding: 12px 15px 22px;
+}
+#tour #brand {
+  font: 600 15px/1.2 system-ui;
+  letter-spacing: 0.01em;
+}
+#tour #space {
+  max-width: 100%;
+  min-width: 170px;
+}
+#tour .guide {
+  background: #051423ed;
+  border-left: 3px solid #69e5ff;
+}
+#tour .guide button {
+  border: 1px solid #38576b;
+}
+#tour .guide button:hover {
+  background: #a5efff;
+  color: #051625;
+}
+#tour #facts {
+  background: #09192af5;
+  color: #e0f3ff;
+  border: 1px solid #47718f;
+}
+#tour #facts a {
+  color: #7aefff;
+}
+#tour #facts strong {
+  font: 600 18px system-ui;
+}
+#tour #pins button {
+  color: white;
+  background: #103349;
+  border: 1px solid #437d99;
+}
+#tour #pins button[aria-pressed='true'] {
+  background: #59e8ff;
+  color: #092035;
+}
+#tour .spec {
+  display: block;
+  font: 600 14px/1.5 system-ui;
+  color: #8eeaff;
+}
+#tour select option {
+  color: #e6f6ff;
+  background: #112638;
+}
+#tour #designer textarea {
+  background: #081523;
+  color: white;
+}
+@media (max-width: 890px) {
+  #tour .bar {
+    background: #06172be6;
+    padding: 8px;
+    gap: 4px;
+  }
+  #tour #brand {
+    width: 100%;
+    font: 600 14px system-ui;
+  }
+  #tour #space {
+    min-width: 0;
+    width: auto;
+    max-width: 100%;
+  }
+  #tour #home3 {
+    display: inline-block;
+  }
+  #tour .guide {
+    max-width: 96%;
+    bottom: 64px;
+    font-size: 12px;
+  }
+  #tour button,
+  #tour select {
+    padding: 7px;
+    font-size: 12px;
+  }
+  #tour #unit3,
+  #tour #style3 {
+    max-width: 100%;
+  }
+}
+#tour #fellows {
+  border-color: #61daf9;
+  color: #92ebff;
+}
+#tour #fellows:hover {
+  color: #0a192a;
+}
+#fellowship {
+  color: #eef8ff;
+  background: #081829;
+  border: 1px solid #42677f;
+  width: min(96%, 790px);
+  max-height: 90svh;
+  border-radius: 16px;
+  padding: clamp(15px, 3vw, 30px);
+  font: 15px/1.5 system-ui;
+}
+#fellowship::backdrop {
+  background: #030d19bd;
+  backdrop-filter: blur(6px);
+}
+#fellowship h2 {
+  font: 600 clamp(22px, 3vw, 32px)/1.2 system-ui;
+}
+#fellowship small {
+  color: #90eaff;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+}
+#fellowship .dismiss {
+  float: right;
+}
+#fellowship .fellowGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 10px;
+}
+#tour #fellowship button {
+  margin: 3px 4px 3px 0;
+}
+#tour #fellowship .fellowGrid button {
+  border-left: 4px solid;
+  text-align: left;
+  padding: 14px;
+  background: #102841;
+  display: grid;
+  gap: 4px;
+}
+#tour #fellowship .fellowGrid button:hover {
+  background: #194464;
+  color: white;
+}
+#fellowship strong {
+  font-size: 18px;
+}
+#fellowship label {
+  display: block;
+  margin: 10px 0;
+}
+#fellowship input[type='number'],
+#fellowship textarea {
+  display: block;
+  border-radius: 6px;
+  padding: 9px;
+  width: 100%;
+  border: 1px solid #42677f;
+  background: #112a40;
+  color: white;
+  font: inherit;
+}
+#fellowship output {
+  white-space: pre-line;
+  display: block;
+  background: #123347;
+  color: #9ceeff;
+  padding: 12px;
+}
+#fellowship output:empty {
+  display: none;
+}
