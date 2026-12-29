@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Connect · Digital Valley</title>
+<style>
+:root{color-scheme:light;--ink:#262119;--bronze:#745116;--line:#ded3bc;--foil:linear-gradient(115deg,#725018,#8b641d 55%,#694511);--paper:#fffdf8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 88% 10%,#f8edcf88,transparent 45%),linear-gradient(155deg,#fff 10%,#faf7f0);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,nav,main,footer{width:min(1180px,92%);margin:auto}
+header,nav,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid var(--line)}
+strong{display:flex;align-items:center;gap:12px;margin-right:auto;font-size:22px;letter-spacing:-.8px;font-weight:600}
+strong:before{content:"";width:36px;height:40px;background:linear-gradient(135deg,#744706,#e3be69 50%,#885909);clip-path:polygon(50% 0,100% 24%,50% 100%,0 24%,12% 18%,50% 76%,79% 29%,50% 15%,38% 22%,52% 44%,45% 55%,19% 15%)}
+button,input,select,textarea{color:var(--ink);background:#fff;border:1px solid #948363;border-radius:11px;min-height:44px;padding:10px 16px;font:inherit;max-width:100%}
+button,select{cursor:pointer;font-size:15px;font-weight:550}
+button:hover,select:hover{background:#fff6df;border-color:#76531b}
+:focus-visible{outline:3px solid #805709;outline-offset:3px}
+.on,form button,header button:last-child{background:var(--foil);color:white;border-color:#76551a;box-shadow:0 4px 12px #70470018}
+button:hover{box-shadow:0 3px 12px #87611824}
+nav{margin:26px auto 0;gap:5px}
+nav button{background:transparent;border-color:transparent;border-radius:24px}
+h1{font:normal clamp(40px,5vw,68px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:34px 0 30px;display:flex;align-items:center;gap:28px}
+h1:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#b38a3f,transparent)}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:22px}
+article{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:21px;box-shadow:0 15px 38px -18px #65451433}
+article div{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:24px}
+article button{margin-top:auto;color:var(--bronze);background:var(--paper)}
+svg{width:100%;display:block;border-bottom:1px solid var(--line)}
+small{font-size:13px;font-weight:650;color:var(--bronze);letter-spacing:.04em}
+h2{font-size:24px;line-height:1.23;letter-spacing:-.035em;margin:12px 0 0}
+p{max-width:58ch;color:#50493e;margin:12px 0 22px}
+article,dialog{overflow-wrap:anywhere}
+footer{font-size:14px;color:#605645;padding:32px 0}
+dialog{width:min(620px,95%);max-height:90dvh;background:white;color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 25px 80px #30200640}
+dialog::backdrop{background:#30281166;backdrop-filter:blur(5px)}
+dialog button{margin:3px}dialog h2{margin:16px 0}
+fieldset{min-width:0;border:1px solid var(--line);border-radius:15px;background:var(--paper);margin:18px 0;padding:16px}
+legend{font-weight:650;color:var(--bronze)}
+label{display:block;margin:12px 0}
+input,textarea{display:block;width:100%;margin:6px 0 18px}
+.banner{border:1px solid #d5b674;background:linear-gradient(125deg,#fffdf9,#f5e4ba 72%,#fffbef);border-radius:16px;padding:24px;margin:16px 0}
+.banner b{display:grid;place-items:center;background:var(--foil);color:white;width:64px;height:64px;font-size:24px;border-radius:50%}
+@media(max-width:700px){header{padding:16px 0;gap:7px}strong{width:100%;margin-bottom:8px}button,select{font-size:14px;padding:9px 10px}nav{gap:0;margin-top:16px}nav button{flex:auto;padding:8px 5px}h1{margin:24px 0}dialog{padding:18px}article div{padding:20px}}
+</style>
+
+<style>
+[hidden]{display:none!important}
+#entry{width:min(1090px,90%);margin:auto;min-height:78vh;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:8%;padding:42px 0}
+#entry h1{display:block;margin:16px 0;max-width:15ch}
+#entry h1 em{color:#89621e}
+#entry p{font-size:18px;max-width:43ch}
+#entry form{background:white;padding:clamp(20px,3vw,38px);border:1px solid var(--line);border-radius:24px;box-shadow:0 22px 55px #80600c13}
+#entry form h2{margin:0 0 20px}
+#entry form button{width:100%;margin:5px 0}
+#entry .switch{color:var(--bronze);background:white;border:none;box-shadow:none}
+#entry svg{width:230px;border:none;background:transparent!important}
+#entry label{font-weight:550}
+#workspace>aside,#staff{width:min(1180px,92%);margin:24px auto}
+#staff article{padding:20px;margin:14px 0}
+article p,article h2,#panel p,#notice{white-space:pre-wrap;overflow-wrap:anywhere}
+#entry output{display:block;color:#7c4415}
+@media(max-width:780px){#entry{display:block;padding:24px 0}#entry svg{display:none}#entry p{font-size:16px}#entry h1{max-width:100%}}
+</style>
+<meta name="robots" content="noindex,nofollow"><div id="landing"><header><strong>Digital Valley / Administration</strong></header><div id="entry"><div><small>RESTRICTED ACCESS</small><h1>Connect <em>administration</em></h1><p>Sign in with an authorized Digital Valley account to manage notices and review member reports.</p></div>
+<form id="access"><h2 id="heading">Log in</h2>
+<label>Email address<input name="email" type="email" autocomplete="email" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button id="submitBtn">Log in</button><output id="feedback" aria-live="polite"></output></form></div></div>
+<div id="workspace" hidden><header><strong>Connect / Administration</strong><button onclick="logout()">Log out</button></header>
+<div id="staff"><h2>Member notice</h2><textarea id="announcement" maxlength="400" placeholder="Leave blank to remove the notice"></textarea><button onclick="postNotice()">Save notice</button> <output id="response"></output><h2>Member reports</h2><button onclick="refreshReports()">Refresh</button><div id="reports"></div></div></div><script src="/lib/supabase.js"></script><script>
+let signup=false,memberId=null,db
+const formFields=access.elements
+async function logout(){workspace.hidden=true;await db.auth.signOut({scope:'local'});location.replace(location.pathname)}
+async function enter(){
+const {data:{user}}=await db.auth.getUser()
+if(!user)return
+memberId=user.id
+const {data,error}=await db.rpc('dv_is_admin')
+if(error||data!==true){feedback.textContent='Access restricted. Use an authorized account.';return}
+await refreshReports()
+const info=await db.from('connect_notice').select('body').single()
+if(info.error)throw info.error
+announcement.value=info.data.body
+landing.hidden=true;workspace.hidden=false
+}
+access.onsubmit=async e=>{
+e.preventDefault();submitBtn.disabled=true;feedback.textContent='Please wait…'
+try{
+const credentials={email:formFields.email.value.trim(),password:formFields.password.value}
+const result=await db.auth.signInWithPassword(credentials)
+if(result.error){feedback.textContent=result.error.message;return}
+formFields.password.value=''
+if(!result.data.session){feedback.textContent='Check your inbox for a confirmation link, then log in.';return}
+await enter()
+}catch{feedback.textContent='Unable to connect. Check your network and retry.'}
+finally{submitBtn.disabled=false}}
+async function boot(){
+try{
+db=window.supabase.createClient('https://gpvobpwqqyvnpunbokvd.supabase.co','sb_publishable_vUbTYqatYuQfe_uWD3GfIA_jRJkWvYd')
+db.auth.onAuthStateChange((event,session)=>{if(memberId&&(!session||session.user.id!==memberId)){workspace.hidden=true;location.reload()}})
+if((await db.auth.getSession()).data.session)await enter()
+}catch{feedback.textContent='Could not load your account. Please retry.'}}
+
+async function postNotice(){
+const {error,data}=await db.from('connect_notice').update({body:announcement.value}).eq('id',1).select('id').single()
+response.textContent=error?'Save failed. Check permissions.':'Saved. Members see changes on reload.'}
+async function refreshReports(){
+const {data,error}=await db.from('connect_reports').select('id,body,resolved,created_at').order('resolved').order('created_at',{ascending:false}).limit(100)
+reports.textContent=error?'Unable to load reports.':data.length?'':'No reports yet.'
+for(const r of data||[]){
+const a=document.createElement('article'),p=document.createElement('p'),b=document.createElement('button')
+a.textContent=(r.resolved?'Resolved':'Open')+' · '+new Date(r.created_at).toLocaleString()
+p.textContent=r.body;b.textContent=r.resolved?'Reopen':'Resolve'
+b.onclick=async()=>{const {error}=await db.from('connect_reports').update({resolved:!r.resolved}).eq('id',r.id).select('id').single();if(error)alert('Update failed.');else refreshReports()}
+a.append(p,b);reports.append(a)}}
+
+boot()
+</script>
