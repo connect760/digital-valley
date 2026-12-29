@@ -27,6 +27,20 @@
       ],
       "rewrites": [
         {
+          "source": "/",
+          "has": [
+            {
+              "type": "host",
+              "value": "vipnetworkllc.digitalvalley.space"
+            }
+          ],
+          "destination": "/vipnetworkllc/index.html"
+        },
+        {
+          "source": "/vipnetworkllc",
+          "destination": "/vipnetworkllc/index.html"
+        },
+        {
           "source": "/academy",
           "destination": "/knowledgeverse/index.html"
         },
