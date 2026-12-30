@@ -1,0 +1,1115 @@
+{
+ "wing": "physics",
+ "reviewed": "2026-12-30",
+ "note": "Phase 1 exhibits. Every fact here was checked against the sources listed with it on 30 Dec 2026; see museum/REVIEW.md. No quotations are used. Portraits come from Wikimedia Commons (free-licensed files only) through the roster's Wikidata record, with the author and licence shown; the full-length figure in each chamber is a stylised hologram of the AI fellow, not a likeness.",
+ "scientists": [
+  {
+   "id": "henry",
+   "name": "Joseph Henry",
+   "life": "1797–1878",
+   "born": "17 December 1797, Albany, New York",
+   "died": "13 May 1878, Washington, D.C., in the Smithsonian Castle",
+   "american": "Born in Albany, New York.",
+   "field": "Electromagnetism",
+   "keywords": [
+    "electromagnet",
+    "induction",
+    "self-inductance",
+    "inductance",
+    "coil",
+    "telegraph",
+    "henry",
+    "smithsonian",
+    "weather",
+    "magnet",
+    "current"
+   ],
+   "headline": "Built powerful electromagnets and discovered self-induction; the SI unit of inductance, the henry, is named for him.",
+   "summary": "Henry taught at the Albany Academy and then at the College of New Jersey (Princeton). By winding many turns of insulated wire, he made electromagnets far stronger than those before him, and he studied how a changing current induces a voltage, including in its own circuit. In 1846 he became the first Secretary of the Smithsonian Institution.",
+   "timeline": [
+    [
+     1797,
+     "Born in Albany, New York."
+    ],
+    [
+     1826,
+     "Professor of mathematics and natural philosophy at the Albany Academy."
+    ],
+    [
+     1832,
+     "Professor of natural philosophy at the College of New Jersey (Princeton); publishes on currents produced from magnetism."
+    ],
+    [
+     1846,
+     "Becomes the first Secretary of the Smithsonian Institution, on 3 December."
+    ],
+    [
+     1849,
+     "The Smithsonian's volunteer weather-observer network is running; it later contributes to the founding of the national weather service."
+    ],
+    [
+     1878,
+     "Dies at the Smithsonian Castle on 13 May."
+    ]
+   ],
+   "contributions": [
+    "Strong electromagnets made from many layers of insulated wire.",
+    "Electromagnetic induction and self-induction, found independently of Michael Faraday in England.",
+    "Groundwork for the electric telegraph and the electric motor.",
+    "As Smithsonian Secretary, a national network of volunteer weather observers."
+   ],
+   "context": [
+    "Faraday published electromagnetic induction first, in 1831, so the discovery of induction is credited to Faraday, with Henry's independent work recognised alongside it."
+   ],
+   "school": {
+    "kind": "theme",
+    "title": "Electromagnetism by experiment",
+    "text": "There was no formal Henry school. This research theme follows his habit of improving apparatus step by step until a weak effect becomes strong enough to measure, and then asking what new effect the stronger apparatus reveals.",
+    "principles": [
+     "Improve the instrument before the theory.",
+     "Change one thing at a time.",
+     "Share results so others can build on them."
+    ]
+   },
+   "signature": "coil",
+   "demo": "solenoid",
+   "lab": "Ohmic current",
+   "library": [
+    {
+     "t": "On the Production of Currents and Sparks of Electricity from Magnetism",
+     "a": "Joseph Henry, American Journal of Science, vol. 22",
+     "y": "1832",
+     "kind": "Primary work"
+    },
+    {
+     "t": "Joseph Henry, 1797–1878",
+     "a": "Smithsonian Institution Archives",
+     "kind": "Archive biography",
+     "u": "https://siarchives.si.edu/history/joseph-henry"
+    }
+   ],
+   "fellow": {
+    "greeting": "I'm an AI research fellow for the Joseph Henry exhibit. Ask me about electromagnets, induction or how to improve an experiment step by step.",
+    "starters": [
+     "What is self-inductance?",
+     "Why do more turns make a stronger electromagnet?",
+     "Help me plan a coil experiment at home safely"
+    ],
+    "facts": [
+     "Henry made strong electromagnets by winding many turns of insulated wire around an iron core.",
+     "Henry studied electromagnetic induction independently of Faraday, who published first in 1831.",
+     "Self-induction is the voltage a changing current induces in its own circuit; the SI unit of inductance, the henry, is named after Joseph Henry.",
+     "Henry was named professor of natural philosophy at the College of New Jersey, now Princeton, in 1832.",
+     "Henry became the first Secretary of the Smithsonian Institution on 3 December 1846 and served until his death in 1878.",
+     "By 1849 the Smithsonian had a network of volunteer weather observers, which later led to the national weather service."
+    ]
+   },
+   "character": "Henry was largely self-taught: he worked as a watchmaker's apprentice and in the theatre before entering the Albany Academy at about 21."
+  },
+  {
+   "id": "gibbs",
+   "name": "J. Willard Gibbs",
+   "life": "1839–1903",
+   "born": "11 February 1839, New Haven, Connecticut",
+   "died": "28 April 1903, New Haven, Connecticut",
+   "american": "Born in New Haven, Connecticut.",
+   "field": "Thermodynamics and statistical mechanics",
+   "keywords": [
+    "thermodynamics",
+    "free energy",
+    "entropy",
+    "equilibrium",
+    "phase",
+    "statistical mechanics",
+    "ensemble",
+    "chemical potential",
+    "vector",
+    "gibbs"
+   ],
+   "headline": "Founded chemical thermodynamics and wrote the first textbook of statistical mechanics.",
+   "summary": "Gibbs received the first American doctorate in engineering, from Yale in 1863, and became Yale's professor of mathematical physics in 1871. His long paper On the Equilibrium of Heterogeneous Substances (1876–1878) showed how energy and entropy decide which phases and reactions are stable, and his 1902 book set out statistical mechanics with ensembles.",
+   "timeline": [
+    [
+     1839,
+     "Born in New Haven, Connecticut."
+    ],
+    [
+     1863,
+     "Yale doctorate, on gear design: the first doctorate of engineering in the United States."
+    ],
+    [
+     1866,
+     "Three years of study in Paris, Berlin and Heidelberg begin."
+    ],
+    [
+     1871,
+     "Professor of mathematical physics at Yale."
+    ],
+    [
+     1876,
+     "Part one of On the Equilibrium of Heterogeneous Substances; part two follows in 1878."
+    ],
+    [
+     1881,
+     "Prints vector analysis notes for his students."
+    ],
+    [
+     1902,
+     "Elementary Principles in Statistical Mechanics."
+    ],
+    [
+     1903,
+     "Dies in New Haven."
+    ]
+   ],
+   "contributions": [
+    "Chemical thermodynamics: free energy and chemical potential as the tests of equilibrium.",
+    "The phase rule for systems of several phases and components.",
+    "Statistical mechanics built on ensembles of possible states.",
+    "Vector analysis in the form physicists still use."
+   ],
+   "context": [],
+   "school": {
+    "kind": "historical",
+    "title": "Gibbsian statistical mechanics: the ensemble method",
+    "text": "Gibbs's 1902 book describes a system by an ensemble: a large imagined collection of copies of the system in every state it could be in, weighted by probability. Physicists and philosophers still call this the Gibbsian approach, set beside Boltzmann's, and it is the form most textbooks teach.",
+    "principles": [
+     "Find the quantity that decides stability.",
+     "Reason from the general case, then specialise.",
+     "Let geometry make the argument visible."
+    ]
+   },
+   "signature": "surface",
+   "demo": "gibbs",
+   "lab": "Wall conduction",
+   "library": [
+    {
+     "t": "On the Equilibrium of Heterogeneous Substances",
+     "a": "J. Willard Gibbs, Transactions of the Connecticut Academy of Arts and Sciences, vol. 3",
+     "y": "1876–1878",
+     "kind": "Primary work"
+    },
+    {
+     "t": "Elementary Principles in Statistical Mechanics",
+     "a": "J. Willard Gibbs, Charles Scribner's Sons, New York",
+     "y": "1902",
+     "kind": "Primary work"
+    },
+    {
+     "t": "Josiah Willard Gibbs",
+     "a": "MacTutor History of Mathematics, University of St Andrews",
+     "kind": "Biography",
+     "u": "https://mathshistory.st-andrews.ac.uk/Biographies/Gibbs/"
+    }
+   ],
+   "fellow": {
+    "greeting": "I'm an AI research fellow for the Gibbs exhibit. I can explain free energy, entropy and equilibrium, or help you reason about whether a process happens on its own.",
+    "starters": [
+     "What does Gibbs free energy tell me?",
+     "Why does ice melt above 0 °C but not below?",
+     "Explain an ensemble in plain words"
+    ],
+    "facts": [
+     "Gibbs received Yale's doctorate in 1863 for a thesis on gear design, the first doctorate of engineering conferred in the United States.",
+     "Gibbs became professor of mathematical physics at Yale in 1871.",
+     "On the Equilibrium of Heterogeneous Substances was published in two parts, in 1876 and 1878.",
+     "At constant temperature and pressure, a process happens on its own when the Gibbs free energy change, ΔG = ΔH − TΔS, is negative.",
+     "Gibbs's Elementary Principles in Statistical Mechanics (1902) describes systems using ensembles of possible states.",
+     "Gibbs printed notes on vector analysis for his students in 1881 and 1884."
+    ]
+   },
+   "character": "Gibbs lived quietly in New Haven all his life, in the house where he grew up, and was known as modest and reserved."
+  },
+  {
+   "id": "michelson",
+   "name": "Albert A. Michelson",
+   "life": "1852–1931",
+   "born": "19 December 1852, Strelno, Prussia (now Strzelno, Poland)",
+   "died": "9 May 1931, Pasadena, California",
+   "american": "Born in Prussia; grew up in the United States and graduated from the US Naval Academy.",
+   "field": "Optics and precision measurement",
+   "keywords": [
+    "light",
+    "speed of light",
+    "interferometer",
+    "interference",
+    "ether",
+    "aether",
+    "morley",
+    "fringes",
+    "wavelength",
+    "measurement",
+    "precision"
+   ],
+   "headline": "Invented the interferometer and measured the speed of light with record precision; the first American Nobel laureate in the sciences.",
+   "summary": "Michelson spent his career measuring light. His interferometer splits a beam, sends the halves along two arms and recombines them, so tiny differences in path show up as moving fringes. With Edward Morley in 1887 he looked for the Earth's motion through a supposed 'luminiferous ether' and found none. He received the Nobel Prize in Physics in 1907.",
+   "timeline": [
+    [
+     1852,
+     "Born in Strelno, Prussia."
+    ],
+    [
+     1873,
+     "Graduates from the US Naval Academy."
+    ],
+    [
+     1879,
+     "First precise measurement of the speed of light, at the Naval Academy."
+    ],
+    [
+     1887,
+     "Michelson–Morley experiment in Cleveland, Ohio."
+    ],
+    [
+     1907,
+     "Nobel Prize in Physics, while at the University of Chicago."
+    ],
+    [
+     1931,
+     "Dies in Pasadena, California."
+    ]
+   ],
+   "contributions": [
+    "The Michelson interferometer, still used from optics labs to gravitational-wave detectors.",
+    "Increasingly precise measurements of the speed of light.",
+    "The 1887 null result on the ether, later explained by special relativity.",
+    "Measuring the metre in wavelengths of light."
+   ],
+   "context": [],
+   "school": {
+    "kind": "theme",
+    "title": "Precision measurement",
+    "text": "There was no formal Michelson school. This research theme follows his conviction that better instruments reveal new physics: design the apparatus to cancel errors, repeat the measurement, and take a null result as seriously as a positive one.",
+    "principles": [
+     "Design out the errors you can foresee.",
+     "Repeat, and report the spread.",
+     "A null result is a result."
+    ]
+   },
+   "signature": "interferometer",
+   "demo": "interferometer",
+   "lab": "Sample variance",
+   "library": [
+    {
+     "t": "On the Relative Motion of the Earth and the Luminiferous Ether",
+     "a": "A. A. Michelson and E. W. Morley, American Journal of Science, vol. 34",
+     "y": "1887",
+     "kind": "Primary work"
+    },
+    {
+     "t": "Albert A. Michelson: facts",
+     "a": "The Nobel Prize",
+     "kind": "Reference",
+     "u": "https://www.nobelprize.org/prizes/physics/1907/michelson/facts/"
+    },
+    {
+     "t": "Michelson in 1887",
+     "a": "Physics Today",
+     "kind": "Article",
+     "u": "https://physicstoday.aip.org/features/michelson-in-1887"
+    }
+   ],
+   "fellow": {
+    "greeting": "I'm an AI research fellow for the Michelson exhibit. Ask me how an interferometer works, why the ether result mattered, or how to make a measurement more precise.",
+    "starters": [
+     "How does an interferometer measure tiny distances?",
+     "What did the Michelson–Morley experiment find?",
+     "How can I reduce error in my own measurement?"
+    ],
+    "facts": [
+     "Michelson was born on 19 December 1852 in Strelno, Prussia, now Strzelno in Poland, and died on 9 May 1931 in Pasadena, California.",
+     "Michelson received the 1907 Nobel Prize in Physics for his optical precision instruments and the spectroscopic and metrological investigations carried out with them.",
+     "When he won the Nobel Prize, Michelson was at the University of Chicago. He was the first American to receive a Nobel Prize in the sciences.",
+     "In 1887 Michelson and Edward Morley found no sign of the Earth's motion through the luminiferous ether.",
+     "An interferometer splits light into two paths and recombines it; moving one mirror by half a wavelength shifts the pattern by one fringe."
+    ]
+   },
+   "character": "Michelson was a trained naval officer, and outside the laboratory a painter in watercolour and a violinist."
+  },
+  {
+   "id": "compton",
+   "name": "Arthur H. Compton",
+   "life": "1892–1962",
+   "born": "10 September 1892, Wooster, Ohio",
+   "died": "15 March 1962, Berkeley, California",
+   "american": "Born in Wooster, Ohio.",
+   "field": "X-rays and quantum physics",
+   "keywords": [
+    "x-ray",
+    "x-rays",
+    "photon",
+    "scattering",
+    "compton",
+    "wavelength",
+    "quantum",
+    "electron",
+    "particle",
+    "light"
+   ],
+   "headline": "Showed that X-rays scatter from electrons like particles, losing energy as their wavelength grows: the Compton effect.",
+   "summary": "In 1923, at Washington University in St. Louis, Compton found that X-rays scattered by electrons come out with a longer wavelength, by an amount that depends only on the scattering angle. Treating light as particles with momentum explained it exactly, and helped convince physicists that photons are real. He shared the 1927 Nobel Prize in Physics.",
+   "timeline": [
+    [
+     1892,
+     "Born in Wooster, Ohio."
+    ],
+    [
+     1916,
+     "PhD at Princeton University."
+    ],
+    [
+     1923,
+     "Publishes the quantum theory of X-ray scattering in Physical Review."
+    ],
+    [
+     1927,
+     "Nobel Prize in Physics, shared with C. T. R. Wilson."
+    ],
+    [
+     1942,
+     "Directs the University of Chicago's Metallurgical Laboratory in the Manhattan Project."
+    ],
+    [
+     1945,
+     "Chancellor of Washington University in St. Louis, until 1953."
+    ],
+    [
+     1962,
+     "Dies in Berkeley, California."
+    ]
+   ],
+   "contributions": [
+    "The Compton effect: Δλ = (h / mₑc)(1 − cos θ).",
+    "Evidence that light carries momentum in particle-like packets.",
+    "Studies of cosmic rays around the world in the 1930s."
+   ],
+   "context": [
+    "Compton led the Metallurgical Laboratory, where the first nuclear reactor was built, as part of the Manhattan Project that produced the atomic bomb."
+   ],
+   "school": {
+    "kind": "theme",
+    "title": "Light as particles: learning from scattering",
+    "text": "There was no formal Compton school. This research theme follows how he worked: shine something on a target, measure exactly what comes out at each angle, and let the pattern decide between competing pictures of nature.",
+    "principles": [
+     "Measure the angle dependence.",
+     "Let conservation laws do the work.",
+     "Pick the picture the data demand."
+    ]
+   },
+   "signature": "scatter",
+   "demo": "compton",
+   "lab": "Qubit one probability",
+   "library": [
+    {
+     "t": "A Quantum Theory of the Scattering of X-rays by Light Elements",
+     "a": "Arthur H. Compton, Physical Review, vol. 21",
+     "y": "1923",
+     "kind": "Primary work"
+    },
+    {
+     "t": "Arthur H. Compton: facts",
+     "a": "The Nobel Prize",
+     "kind": "Reference",
+     "u": "https://www.nobelprize.org/prizes/physics/1927/compton/facts/"
+    }
+   ],
+   "fellow": {
+    "greeting": "I'm an AI research fellow for the Compton exhibit. I can explain why scattered X-rays change wavelength and what that says about light.",
+    "starters": [
+     "Why does the wavelength get longer after scattering?",
+     "What does the Compton effect prove about light?",
+     "Help me check the formula at 90 degrees"
+    ],
+    "facts": [
+     "Compton was born on 10 September 1892 in Wooster, Ohio, and died on 15 March 1962 in Berkeley, California.",
+     "Compton received the 1927 Nobel Prize in Physics for his discovery of the effect named after him, sharing the prize with C. T. R. Wilson.",
+     "In the Compton effect the wavelength shift is Δλ = (h / mₑc)(1 − cos θ); h / mₑc is about 2.426 picometres.",
+     "Compton published his quantum theory of X-ray scattering in Physical Review in 1923.",
+     "During the Manhattan Project, Compton directed the Metallurgical Laboratory at the University of Chicago.",
+     "Compton was Chancellor of Washington University in St. Louis from 1945 to 1953."
+    ]
+   },
+   "character": "Compton wrote and spoke often about science and religion, and saw no conflict between them."
+  },
+  {
+   "id": "lawrence",
+   "name": "Ernest O. Lawrence",
+   "life": "1901–1958",
+   "born": "8 August 1901, Canton, South Dakota",
+   "died": "27 August 1958, Palo Alto, California",
+   "american": "Born in Canton, South Dakota.",
+   "field": "Particle accelerators",
+   "keywords": [
+    "cyclotron",
+    "accelerator",
+    "magnet",
+    "particle",
+    "radiation laboratory",
+    "berkeley",
+    "isotope",
+    "radioactive",
+    "lawrencium",
+    "team"
+   ],
+   "headline": "Invented the cyclotron, which spins charged particles to high energy in a magnetic field.",
+   "summary": "At the University of California, Berkeley, Lawrence realised that a particle in a magnetic field circles at the same rate whatever its speed, so a gentle electric kick at that rate can push it faster and faster in a growing spiral. With M. Stanley Livingston he built the first working cyclotron in 1931. He received the 1939 Nobel Prize in Physics.",
+   "timeline": [
+    [
+     1901,
+     "Born in Canton, South Dakota."
+    ],
+    [
+     1925,
+     "PhD at Yale University."
+    ],
+    [
+     1928,
+     "Joins the University of California, Berkeley."
+    ],
+    [
+     1931,
+     "First working cyclotron, built with M. Stanley Livingston; founds the Radiation Laboratory at Berkeley."
+    ],
+    [
+     1939,
+     "Nobel Prize in Physics."
+    ],
+    [
+     1958,
+     "Dies in Palo Alto, California. Element 103, lawrencium, is later named after him."
+    ]
+   ],
+   "contributions": [
+    "The cyclotron and the idea of resonant acceleration.",
+    "New radioactive isotopes for physics, chemistry and medicine.",
+    "Large laboratories in which physicists, engineers and chemists work as one team."
+   ],
+   "context": [
+    "During the Second World War, Lawrence's laboratory developed electromagnetic separation of uranium isotopes for the Manhattan Project."
+   ],
+   "school": {
+    "kind": "historical",
+    "title": "The Radiation Laboratory: team science at large scale",
+    "text": "Historians credit Lawrence's Radiation Laboratory at Berkeley as an early model of 'big science': large machines, steady funding and mixed teams of physicists, engineers and chemists working on shared instruments. The national laboratories at Berkeley and Livermore carry his name.",
+    "principles": [
+     "Build the machine the question needs.",
+     "Mix disciplines on one team.",
+     "Scale up what works."
+    ]
+   },
+   "signature": "cyclotron",
+   "demo": "cyclotron",
+   "lab": "Remaining radioactive fraction",
+   "library": [
+    {
+     "t": "The Production of High Speed Light Ions Without the Use of High Voltages",
+     "a": "E. O. Lawrence and M. S. Livingston, Physical Review, vol. 40",
+     "y": "1932",
+     "kind": "Primary work"
+    },
+    {
+     "t": "Ernest Lawrence: facts",
+     "a": "The Nobel Prize",
+     "kind": "Reference",
+     "u": "https://www.nobelprize.org/prizes/physics/1939/lawrence/facts/"
+    },
+    {
+     "t": "The Life of Ernest Orlando Lawrence",
+     "a": "US Department of Energy, Office of Science",
+     "kind": "Biography",
+     "u": "https://science.osti.gov/lawrence/The-Life-of-Ernest-Orlando-Lawrence"
+    }
+   ],
+   "fellow": {
+    "greeting": "I'm an AI research fellow for the Lawrence exhibit. Ask me how a cyclotron works or how to plan a research project that needs a big team.",
+    "starters": [
+     "Why does a cyclotron's timing not change as particles speed up?",
+     "What limits how fast a cyclotron can go?",
+     "How would I organise a lab team like the Radiation Laboratory?"
+    ],
+    "facts": [
+     "Lawrence was born on 8 August 1901 in Canton, South Dakota, and died on 27 August 1958 in Palo Alto, California.",
+     "Lawrence received the 1939 Nobel Prize in Physics for the invention and development of the cyclotron and the results obtained with it, especially artificial radioactive elements.",
+     "A charged particle in a magnetic field circles at the cyclotron frequency f = qB / 2πm, which does not depend on its speed, until relativity sets in.",
+     "Lawrence and M. Stanley Livingston built the first working cyclotron at Berkeley in 1931.",
+     "Lawrence founded the Radiation Laboratory at Berkeley in 1931.",
+     "Element 103, lawrencium, is named after Lawrence."
+    ]
+   },
+   "character": "Lawrence was an energetic builder and organiser, known for raising money and keeping large teams moving."
+  },
+  {
+   "id": "bethe",
+   "name": "Hans Bethe",
+   "life": "1906–2005",
+   "born": "2 July 1906, Strasbourg, Germany (now France)",
+   "died": "6 March 2005, Ithaca, New York",
+   "american": "Born in Strasbourg; joined Cornell University in 1935 and spent his career in the United States.",
+   "field": "Nuclear astrophysics",
+   "keywords": [
+    "star",
+    "stars",
+    "sun",
+    "fusion",
+    "energy",
+    "nuclear reactions",
+    "carbon cycle",
+    "cno",
+    "proton-proton",
+    "neutrino",
+    "cornell",
+    "bethe"
+   ],
+   "headline": "Worked out the nuclear reactions that make the Sun and the stars shine.",
+   "summary": "Bethe earned his PhD under Arnold Sommerfeld in Munich in 1928 and joined Cornell University in 1935. In 1939 he showed which chains of nuclear reactions, the proton–proton chain and the carbon–nitrogen cycle, release the energy of stars. He received the 1967 Nobel Prize in Physics.",
+   "timeline": [
+    [
+     1906,
+     "Born in Strasbourg."
+    ],
+    [
+     1928,
+     "PhD in theoretical physics under Arnold Sommerfeld in Munich."
+    ],
+    [
+     1935,
+     "Assistant professor at Cornell University."
+    ],
+    [
+     1939,
+     "Publishes Energy Production in Stars in Physical Review."
+    ],
+    [
+     1943,
+     "Leads the theoretical division at Los Alamos during the Manhattan Project."
+    ],
+    [
+     1967,
+     "Nobel Prize in Physics."
+    ],
+    [
+     2005,
+     "Dies in Ithaca, New York."
+    ]
+   ],
+   "contributions": [
+    "The nuclear reactions that power stars: the proton–proton chain and the carbon–nitrogen cycle.",
+    "Quantum theory of how charged particles lose energy in matter.",
+    "Calculations of the Lamb shift that helped found modern quantum electrodynamics."
+   ],
+   "context": [
+    "Bethe led the theoretical division at Los Alamos, which designed the first atomic bombs. After the war he campaigned for arms control and against nuclear testing."
+   ],
+   "school": {
+    "kind": "theme",
+    "title": "The stars as nuclear reactors",
+    "text": "There was no formal Bethe school, though he trained generations of physicists at Cornell. This research theme follows his method: take a question from nature, list every process that could answer it, and calculate each one carefully until only the processes that fit the numbers remain.",
+    "principles": [
+     "List every candidate process.",
+     "Calculate, then eliminate.",
+     "Let the numbers decide."
+    ]
+   },
+   "character": "Bethe was known for steady, systematic calculation, and was a keen hiker all his life.",
+   "signature": "sun",
+   "demo": "sun",
+   "lab": "Planet equilibrium temperature",
+   "library": [
+    {
+     "t": "Energy Production in Stars",
+     "a": "H. A. Bethe, Physical Review, vol. 55",
+     "y": "1939",
+     "kind": "Primary work"
+    },
+    {
+     "t": "Hans Bethe: facts",
+     "a": "The Nobel Prize",
+     "kind": "Reference",
+     "u": "https://nobelprize.org/prizes/physics/1967/bethe/facts/"
+    },
+    {
+     "t": "Hans Bethe: biographical",
+     "a": "The Nobel Prize",
+     "kind": "Biography",
+     "u": "https://nobelprize.org/prizes/physics/1967/bethe/biographical"
+    }
+   ],
+   "fellow": {
+    "greeting": "I'm an AI research fellow for the Bethe exhibit. Ask me how the Sun makes its energy, or how to narrow down which process explains an observation.",
+    "starters": [
+     "How does the Sun turn mass into energy?",
+     "What is the carbon–nitrogen cycle?",
+     "Help me rule out explanations one by one"
+    ],
+    "facts": [
+     "Bethe was born on 2 July 1906 in Strasbourg and died on 6 March 2005 in Ithaca, New York.",
+     "Bethe received the 1967 Nobel Prize in Physics for his contributions to the theory of nuclear reactions, especially his discoveries concerning the energy production in stars.",
+     "Bethe earned his PhD in theoretical physics under Arnold Sommerfeld in July 1928.",
+     "Bethe was appointed assistant professor at Cornell University in February 1935.",
+     "In 1939 Bethe described the proton–proton chain and the carbon–nitrogen cycle, the reactions that power stars.",
+     "The Sun shines by fusing hydrogen into helium; it turns about 4 million tonnes of mass into energy every second.",
+     "During the Second World War Bethe worked at the Los Alamos laboratory, leading its theoretical division."
+    ]
+   }
+  },
+  {
+   "id": "mayer",
+   "name": "Maria Goeppert Mayer",
+   "life": "1906–1972",
+   "born": "28 June 1906, Kattowitz, Germany (now Katowice, Poland)",
+   "died": "20 February 1972, San Diego, California",
+   "american": "Born in Germany; moved to the United States in 1930 and spent her career at American universities.",
+   "field": "Nuclear structure",
+   "keywords": [
+    "nucleus",
+    "shell model",
+    "magic numbers",
+    "spin-orbit",
+    "protons",
+    "neutrons",
+    "nuclear",
+    "stability",
+    "two-photon",
+    "mayer"
+   ],
+   "headline": "Explained the nuclear 'magic numbers' with the shell model of the nucleus.",
+   "summary": "After a PhD in Göttingen in 1930, Goeppert Mayer moved to the United States, often working without a salaried post. In Chicago from 1946 she noticed that nuclei with 2, 8, 20, 28, 50, 82 or 126 protons or neutrons are unusually stable, and in 1949 she explained these magic numbers with a strong spin–orbit force in a shell model. She shared the 1963 Nobel Prize in Physics.",
+   "timeline": [
+    [
+     1906,
+     "Born in Kattowitz, then in Germany."
+    ],
+    [
+     1930,
+     "PhD in theoretical physics at Göttingen; moves to Johns Hopkins University in Baltimore."
+    ],
+    [
+     1939,
+     "Moves to Columbia University."
+    ],
+    [
+     1946,
+     "Professor at the University of Chicago and its Institute for Nuclear Studies; also works at Argonne National Laboratory."
+    ],
+    [
+     1949,
+     "Publishes the spin–orbit shell model; J. Hans D. Jensen reaches the same result independently."
+    ],
+    [
+     1960,
+     "Professor of physics at the University of California, San Diego."
+    ],
+    [
+     1963,
+     "Nobel Prize in Physics, shared with J. Hans D. Jensen and Eugene Wigner."
+    ],
+    [
+     1972,
+     "Dies in San Diego."
+    ]
+   ],
+   "contributions": [
+    "The nuclear shell model with spin–orbit coupling.",
+    "An explanation of the magic numbers of nuclear stability.",
+    "The theory of two-photon absorption, from her 1930 thesis."
+   ],
+   "context": [
+    "During the Second World War she worked on uranium isotope separation at Columbia, part of the Manhattan Project."
+   ],
+   "school": {
+    "kind": "theme",
+    "title": "Shell structure: finding order in the nucleus",
+    "text": "There was no formal Goeppert Mayer school. This research theme follows her method: gather a pattern from many measurements, ask what simple structure would produce it, and add the one missing ingredient, here the spin–orbit force, that makes it fit.",
+    "principles": [
+     "Collect the pattern first.",
+     "Look for the simplest structure behind it.",
+     "One missing piece can explain a whole table."
+    ]
+   },
+   "signature": "shells",
+   "demo": "shells",
+   "lab": "Radiocarbon age",
+   "library": [
+    {
+     "t": "On Closed Shells in Nuclei. II",
+     "a": "Maria Goeppert Mayer, Physical Review, vol. 75",
+     "y": "1949",
+     "kind": "Primary work"
+    },
+    {
+     "t": "Maria Goeppert Mayer: biographical",
+     "a": "The Nobel Prize",
+     "kind": "Biography",
+     "u": "https://www.nobelprize.org/prizes/physics/1963/mayer/biographical/"
+    }
+   ],
+   "fellow": {
+    "greeting": "I'm an AI research fellow for the Goeppert Mayer exhibit. Ask me about magic numbers, the shell model, or how to find structure in a table of data.",
+    "starters": [
+     "What are magic numbers?",
+     "Why is lead-208 so stable?",
+     "How do I look for a pattern in my data?"
+    ],
+    "facts": [
+     "Goeppert Mayer was born on 28 June 1906 in Kattowitz, then in Germany, and died on 20 February 1972.",
+     "She completed her PhD in theoretical physics at Göttingen in 1930 and moved to Johns Hopkins University in Baltimore that year.",
+     "From 1946 she was a professor in the physics department and Institute for Nuclear Studies at the University of Chicago.",
+     "Nuclei with 2, 8, 20, 28, 50, 82 or 126 protons or neutrons are unusually stable; these are the magic numbers.",
+     "Goeppert Mayer explained the magic numbers with a shell model including a strong spin–orbit force; J. Hans D. Jensen found it independently.",
+     "She shared the 1963 Nobel Prize in Physics with J. Hans D. Jensen and Eugene Wigner.",
+     "Lead-208, with 82 protons and 126 neutrons, is doubly magic."
+    ]
+   },
+   "character": "For years Goeppert Mayer worked without a salaried post, because rules of the time kept universities from paying a professor's wife; she kept doing physics anyway."
+  },
+  {
+   "id": "bardeen",
+   "name": "John Bardeen",
+   "life": "1908–1991",
+   "born": "23 May 1908, Madison, Wisconsin",
+   "died": "30 January 1991, Boston, Massachusetts",
+   "american": "Born in Madison, Wisconsin.",
+   "field": "Solid-state physics",
+   "keywords": [
+    "transistor",
+    "semiconductor",
+    "superconductivity",
+    "superconductor",
+    "bcs",
+    "electronics",
+    "bell labs",
+    "energy gap",
+    "cooper pairs",
+    "bardeen"
+   ],
+   "headline": "Co-invented the transistor and co-wrote the theory of superconductivity: the only person to win the Nobel Prize in Physics twice.",
+   "summary": "At Bell Telephone Laboratories in 1947, Bardeen and Walter Brattain made the first working transistor, the switch inside every modern electronic device. At the University of Illinois he then worked out, with Leon Cooper and Robert Schrieffer, why some metals lose all electrical resistance when cold: the BCS theory of 1957. He received the Nobel Prize in Physics in 1956 and again in 1972.",
+   "timeline": [
+    [
+     1908,
+     "Born in Madison, Wisconsin."
+    ],
+    [
+     1936,
+     "PhD at Princeton University."
+    ],
+    [
+     1947,
+     "With Walter Brattain, makes the first working point-contact transistor at Bell Labs."
+    ],
+    [
+     1951,
+     "Professor at the University of Illinois."
+    ],
+    [
+     1956,
+     "Nobel Prize in Physics for the transistor, shared with William Shockley and Walter Brattain."
+    ],
+    [
+     1957,
+     "BCS theory of superconductivity, with Leon Cooper and Robert Schrieffer."
+    ],
+    [
+     1972,
+     "Second Nobel Prize in Physics, shared with Cooper and Schrieffer."
+    ],
+    [
+     1991,
+     "Dies in Boston."
+    ]
+   ],
+   "contributions": [
+    "The transistor.",
+    "The BCS theory of superconductivity, in which electrons form Cooper pairs.",
+    "Surface states in semiconductors."
+   ],
+   "context": [],
+   "school": {
+    "kind": "theme",
+    "title": "From materials to devices",
+    "text": "There was no formal Bardeen school. This research theme follows how he worked: understand what electrons are doing inside a real material, and let that understanding lead to a device, or to a theory that explains a puzzle many others had tried and failed to solve.",
+    "principles": [
+     "Understand the material first.",
+     "Work in small, mixed teams.",
+     "Stay with a hard problem for years if it needs it."
+    ]
+   },
+   "character": "Bardeen was famously quiet and soft-spoken, and a keen golfer.",
+   "signature": "transistor",
+   "demo": "bcs",
+   "lab": "Series resistance",
+   "library": [
+    {
+     "t": "Theory of Superconductivity",
+     "a": "J. Bardeen, L. N. Cooper and J. R. Schrieffer, Physical Review, vol. 108",
+     "y": "1957",
+     "kind": "Primary work"
+    },
+    {
+     "t": "John Bardeen: facts",
+     "a": "The Nobel Prize",
+     "kind": "Reference",
+     "u": "https://www.nobelprize.org/prizes/physics/1972/bardeen/facts/"
+    }
+   ],
+   "fellow": {
+    "greeting": "I'm an AI research fellow for the Bardeen exhibit. I can explain transistors and superconductors, or help you think about how a material's inner workings lead to a device.",
+    "starters": [
+     "How does a transistor switch a current?",
+     "Why do superconductors have zero resistance?",
+     "Estimate the energy gap of a superconductor"
+    ],
+    "facts": [
+     "Bardeen was born on 23 May 1908 in Madison, Wisconsin, and died on 30 January 1991 in Boston.",
+     "Bardeen received the Nobel Prize in Physics in 1956 and in 1972, the only person to receive it twice.",
+     "Bardeen shared the 1956 prize with William Shockley and Walter Brattain for research on semiconductors and the discovery of the transistor effect.",
+     "Bardeen shared the 1972 prize with Leon Cooper and Robert Schrieffer for the BCS theory of superconductivity.",
+     "In 1947 at Bell Labs, Bardeen and Brattain made the first working transistor.",
+     "In BCS theory, electrons pair up into Cooper pairs; at absolute zero the energy gap is about 1.76 k_B T_c."
+    ]
+   }
+  },
+  {
+   "id": "wu",
+   "name": "Chien-Shiung Wu",
+   "life": "1912–1997",
+   "born": "31 May 1912, near Shanghai, China",
+   "died": "16 February 1997, New York City",
+   "american": "Born in China; PhD at Berkeley in 1940 and a US citizen from 1954.",
+   "field": "Experimental nuclear physics",
+   "keywords": [
+    "parity",
+    "symmetry",
+    "mirror",
+    "beta decay",
+    "cobalt",
+    "cobalt-60",
+    "weak force",
+    "experiment",
+    "columbia",
+    "wu"
+   ],
+   "headline": "Showed in 1957 that nature can tell left from right: parity is not conserved in beta decay.",
+   "summary": "Wu was a leading expert in beta decay. In 1956 the theorists Tsung-Dao Lee and Chen Ning Yang asked whether the weak force treats a process and its mirror image the same. Working with a team at the National Bureau of Standards, Wu cooled cobalt-60 nuclei, aligned their spins and found that electrons came out more often in one direction: parity was violated.",
+   "timeline": [
+    [
+     1912,
+     "Born near Shanghai, China."
+    ],
+    [
+     1940,
+     "PhD at the University of California, Berkeley."
+    ],
+    [
+     1944,
+     "Joins Columbia University and the Manhattan Project."
+    ],
+    [
+     1954,
+     "Becomes a US citizen."
+    ],
+    [
+     1957,
+     "Publishes the parity experiment with the National Bureau of Standards team."
+    ],
+    [
+     1975,
+     "First woman president of the American Physical Society."
+    ],
+    [
+     1978,
+     "First recipient of the Wolf Prize in Physics."
+    ],
+    [
+     1997,
+     "Dies in New York City."
+    ]
+   ],
+   "contributions": [
+    "The experiment showing parity violation in the weak interaction.",
+    "Precise measurements of beta-decay spectra.",
+    "Improved radiation detectors during the Manhattan Project."
+   ],
+   "context": [
+    "Lee and Yang received the 1957 Nobel Prize in Physics for the theory; Wu, who did the experiment, was not included.",
+    "She worked on the Manhattan Project at Columbia, including radiation detection and uranium enrichment."
+   ],
+   "school": {
+    "kind": "theme",
+    "title": "Testing symmetry by experiment",
+    "text": "There was no formal Wu school. This research theme follows her standard of care: when an assumption everyone shares can be tested, build the cleanest possible experiment to test it, control every alternative explanation, and believe the result.",
+    "principles": [
+     "Test what everyone assumes.",
+     "Control every alternative.",
+     "Precision before speed."
+    ]
+   },
+   "signature": "mirror",
+   "demo": "parity",
+   "lab": "Remaining radioactive fraction",
+   "library": [
+    {
+     "t": "Experimental Test of Parity Conservation in Beta Decay",
+     "a": "C. S. Wu, E. Ambler, R. W. Hayward, D. D. Hoppes and R. P. Hudson, Physical Review, vol. 105",
+     "y": "1957",
+     "kind": "Primary work"
+    },
+    {
+     "t": "Dr. Chien-Shiung Wu, the First Lady of Physics",
+     "a": "US National Park Service",
+     "kind": "Biography",
+     "u": "https://www.nps.gov/people/dr-chien-shiung-wu-the-first-lady-of-physics.htm"
+    },
+    {
+     "t": "The fall of parity: photo gallery and short biographies",
+     "a": "National Institute of Standards and Technology",
+     "kind": "History",
+     "u": "https://www.nist.gov/pml/fall-parity-photo-gallery-short-biographies"
+    }
+   ],
+   "fellow": {
+    "greeting": "I'm an AI research fellow for the Wu exhibit. I can explain parity and mirror symmetry, or help you design a careful experiment to test an assumption.",
+    "starters": [
+     "What does it mean that parity is violated?",
+     "How did the cobalt-60 experiment work?",
+     "Help me find the hidden assumption in my idea"
+    ],
+    "facts": [
+     "Wu was born on 31 May 1912 near Shanghai and died on 16 February 1997 in New York City.",
+     "Wu earned her PhD at the University of California, Berkeley, in 1940 and joined Columbia University in 1944.",
+     "Wu became a US citizen in 1954.",
+     "In 1956 Tsung-Dao Lee and Chen Ning Yang asked Wu to test parity conservation; she carried out the experiment at the National Bureau of Standards in Washington, DC, published in 1957.",
+     "In the experiment, electrons from aligned cobalt-60 nuclei came out preferentially opposite to the nuclear spin, which a mirror-symmetric world would not allow.",
+     "Wu was the first woman president of the American Physical Society, in 1975, and the first recipient of the Wolf Prize in Physics, in 1978.",
+     "Lee and Yang received the 1957 Nobel Prize in Physics; Wu was not included."
+    ]
+   },
+   "character": "Wu was known for meticulous, demanding experimental work, and spoke out for women in science."
+  },
+  {
+   "id": "feynman",
+   "name": "Richard P. Feynman",
+   "life": "1918–1988",
+   "born": "11 May 1918, New York City",
+   "died": "15 February 1988, Los Angeles, California",
+   "american": "Born in New York City.",
+   "field": "Quantum electrodynamics",
+   "keywords": [
+    "quantum",
+    "qed",
+    "path integral",
+    "sum over histories",
+    "diagram",
+    "feynman diagram",
+    "light",
+    "electron",
+    "photon",
+    "teaching",
+    "challenger",
+    "arrows",
+    "amplitude"
+   ],
+   "headline": "Reformulated quantum mechanics as a sum over all possible paths, and gave physics Feynman diagrams.",
+   "summary": "Feynman studied at MIT and Princeton, worked at Los Alamos during the war, and taught at Cornell and then Caltech. His version of quantum electrodynamics, built on diagrams that track every way a process can happen, earned him a share of the 1965 Nobel Prize. He was also a celebrated teacher; his Caltech lectures became The Feynman Lectures on Physics.",
+   "timeline": [
+    [
+     1918,
+     "Born in New York City."
+    ],
+    [
+     1939,
+     "BSc at MIT."
+    ],
+    [
+     1942,
+     "PhD at Princeton University."
+    ],
+    [
+     1943,
+     "Works at Los Alamos in the Manhattan Project, until 1945."
+    ],
+    [
+     1948,
+     "Publishes the space-time (path integral) approach to quantum mechanics."
+    ],
+    [
+     1950,
+     "Joins Caltech after teaching at Cornell from 1945."
+    ],
+    [
+     1965,
+     "Nobel Prize in Physics, shared with Sin-Itiro Tomonaga and Julian Schwinger."
+    ],
+    [
+     1986,
+     "Serves on the Rogers Commission on the Space Shuttle Challenger accident."
+    ],
+    [
+     1988,
+     "Dies in Los Angeles."
+    ]
+   ],
+   "contributions": [
+    "The path integral, or sum-over-histories, formulation of quantum mechanics.",
+    "Feynman diagrams for calculating particle interactions.",
+    "Fundamental work in quantum electrodynamics.",
+    "The Feynman Lectures on Physics."
+   ],
+   "context": [
+    "Feynman worked on the Manhattan Project at Los Alamos, which produced the atomic bomb.",
+    "Some of his own published stories describe conduct toward women that many readers today find troubling."
+   ],
+   "school": {
+    "kind": "theme",
+    "title": "Sum over histories: add up every way it could happen",
+    "text": "There was no formal Feynman school. This research theme follows his picture of quantum physics: give every possible path a small rotating arrow, add the arrows, and let the total decide what happens. It also follows his habit of re-deriving a result for yourself until it is simple enough to explain.",
+    "principles": [
+     "Add up every possibility.",
+     "Understand it well enough to explain it simply.",
+     "Don't fool yourself."
+    ]
+   },
+   "signature": "diagram",
+   "demo": "paths",
+   "lab": "Qubit Z expectation",
+   "library": [
+    {
+     "t": "Space-Time Approach to Non-Relativistic Quantum Mechanics",
+     "a": "R. P. Feynman, Reviews of Modern Physics, vol. 20",
+     "y": "1948",
+     "kind": "Primary work"
+    },
+    {
+     "t": "QED: The Strange Theory of Light and Matter",
+     "a": "Richard P. Feynman, Princeton University Press",
+     "y": "1985",
+     "kind": "Book"
+    },
+    {
+     "t": "Richard P. Feynman: facts",
+     "a": "The Nobel Prize",
+     "kind": "Reference",
+     "u": "https://www.nobelprize.org/prizes/physics/1965/feynman/facts/"
+    }
+   ],
+   "fellow": {
+    "greeting": "I'm an AI research fellow for the Feynman exhibit. I can explain quantum paths with arrows, read a Feynman diagram with you, or help you test whether you really understand an idea.",
+    "starters": [
+     "Explain the sum over paths with the mirror example",
+     "What does a Feynman diagram show?",
+     "Quiz me to check I understand reflection"
+    ],
+    "facts": [
+     "Feynman was born on 11 May 1918 in New York City and died on 15 February 1988 in Los Angeles.",
+     "Feynman received his BSc from MIT in 1939 and his PhD from Princeton in 1942.",
+     "Feynman taught at Cornell from 1945 to 1950 and then at Caltech.",
+     "Feynman shared the 1965 Nobel Prize in Physics with Sin-Itiro Tomonaga and Julian Schwinger for fundamental work in quantum electrodynamics.",
+     "In the sum-over-paths picture, each possible path gets an arrow whose direction turns with the path's length; adding the arrows gives the chance of the event.",
+     "Feynman served on the Rogers Commission that investigated the Space Shuttle Challenger accident in 1986.",
+     "Feynman worked at Los Alamos on the Manhattan Project from 1943 to 1945."
+    ]
+   },
+   "character": "Feynman was playful and curious: he played bongo drums, opened locked safes at Los Alamos for fun, and wrote about both in his memoirs."
+  }
+ ]
+}

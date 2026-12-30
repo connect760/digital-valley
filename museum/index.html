@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Museum of Human Discovery · Planet America · Digital Valley</title>
+<meta name="description" content="A free virtual science museum on Planet America: walk the Discovery Atrium, visit the Physics wing's ten scientists, try their experiments and talk with AI research fellows that run on your own device.">
+<meta name="theme-color" content="#fbf7ee">
+<link rel="manifest" href="/museum/manifest.webmanifest">
+<link rel="icon" href="/museum/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lib/theme.css">
+<link rel="stylesheet" href="/museum/museum.css">
+<script type="importmap">{"imports":{"three":"/lib/three/three.module.js","three/addons/":"/lib/three/addons/"}}</script>
+</head>
+<body class="gated">
+<a class="skip" href="#flat">Skip to the text version of the museum</a>
+<header class="mbar">
+  <a class="back" href="/planet/america" title="Back to Planet America"><img src="/img/dv-s.webp" alt="" width="50" height="30"><span><b>Museum of Human Discovery</b><small>Planet America · Digital Valley</small></span></a>
+  <form class="find" role="search" id="find"><label class="sr" for="q">Search scientists and research areas</label><input id="q" type="search" placeholder="Search 999 scientists or a research area" autocomplete="off"><div class="hits" id="hits" role="listbox" hidden></div></form>
+  <nav class="tools" aria-label="Museum">
+    <button type="button" class="findbtn" id="findbtn" aria-label="Search">Search</button>
+    <button type="button" data-open="map">Map</button>
+    <button type="button" data-open="missions">Missions <span class="badge" id="badgeCount">0</span></button>
+    <button type="button" data-open="charter" class="wide">Charter</button>
+    <button type="button" id="mode2d" aria-pressed="false" aria-label="Switch to the 2D text version">2D</button>
+  </nav>
+</header>
+
+<main id="main">
+  <canvas id="stage" aria-label="The 3D museum. Use the Map button or the text version to move around." tabindex="0"></canvas>
+  <div class="where" id="where" aria-live="polite"></div>
+  <p class="hint" id="hint">Drag to look around · Click the floor to walk · Click a chamber to open it</p>
+  <div class="stick" id="stick" aria-hidden="true"><i></i></div>
+
+  <section class="gate" id="gate" aria-labelledby="gateTitle">
+    <div class="gate-in">
+      <p class="eyebrow">Planet America · Digital Valley</p>
+      <h1 id="gateTitle">Museum of Human Discovery</h1>
+      <p class="lede">Walk the Discovery Atrium, cross a glass bridge into the Physics wing and meet ten American scientists, their Schools of Thought and their AI research fellows.</p>
+      <div class="gate-go"><button class="gold" id="enter" type="button" disabled>Preparing the atrium…</button><button class="plain" type="button" id="enter2d">Use the 2D version</button></div>
+      <p class="fine"><b>Beta, version 1.0.</b> In testing until 30 January 2027. Fellows are educational AI interpretations, not the scientists themselves. <a href="#charter" data-open="charter">Read the Charter of Scientific Heritage</a>.</p>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel" aria-modal="false" role="dialog" aria-labelledby="panelTitle" hidden>
+    <div class="panel-head"><h2 id="panelTitle"></h2><button type="button" class="x" id="panelClose" aria-label="Close">Close</button></div>
+    <div class="panel-body" id="panelBody"></div>
+  </aside>
+
+  <section class="flat" id="flat" hidden aria-label="Museum, text version"></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">The museum needs JavaScript. The scientists' exhibits are listed in <a href="/museum/data/wing-physics.json">the Physics wing data</a>.</p></noscript>
+<script type="module" src="/museum/app.js"></script>
+</body>
+</html>

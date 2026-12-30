@@ -1,0 +1,19 @@
+Qwen2.5-0.5B-Instruct Q4_K_M, Qwen Team (Apache-2.0)
+Model fetched directly from https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF
+Licence https://www.apache.org/licenses/LICENSE-2.0
+
+wllama 2.4.0 (https://github.com/ngxson/wllama)
+Copyright (c) Xuan Son NGUYEN and wllama contributors
+
+llama.cpp (https://github.com/ggml-org/llama.cpp)
+MIT License
+
+Copyright (c) 2023-2026 The ggml authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+
+Museum of Human Discovery 3D: Three.js r187 (MIT), Microsoft Rocketbox avatars (MIT), Natural Earth land outlines (public domain).
+Portraits: Wikimedia Commons, credited on each exhibit with author and licence.
