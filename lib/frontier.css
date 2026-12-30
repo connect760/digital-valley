@@ -463,3 +463,16 @@ button,
   padding: 8px;
   width: 105px;
 }
+#tour #walkEmma{background:#ffe0ad;color:#302014;font-weight:700}
+#concierge.beside[open]{position:fixed;inset:0 3vw 0 auto;margin:auto 0;width:min(420px,45vw);height:min(70dvh,580px);display:block}
+#concierge.beside aside{display:none}
+#concierge.beside .lounge{height:100%;box-sizing:border-box}
+#concierge.beside::backdrop{background:linear-gradient(to left,#05152670,transparent 70%);backdrop-filter:none}
+#tour:has(.beside[open]) :is(.guide,.bar,[data-m]){visibility:hidden}
+#tour #emmaCaption{position:absolute;top:17%;left:3%;width:min(34%,380px);white-space:normal;background:#0d2f38ed;color:white;text-align:left;line-height:1.5;padding:12px;border-left:3px solid #98fcd9}
+@media(max-width:720px){
+#concierge.beside[open]{inset:auto 2vw 1dvh;width:96vw;height:49dvh}
+#concierge.beside .thread{min-height:64px}
+#concierge.beside .top{font-size:16px}
+#tour #emmaCaption{width:94%;top:21%;font-size:12px;padding:6px}
+}
