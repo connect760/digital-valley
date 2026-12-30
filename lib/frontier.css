@@ -243,14 +243,6 @@ button,
   color: #112735;
   font-weight: 700;
 }
-#tour #emma img {
-  height: 26px;
-  width: 26px;
-  border-radius: 50%;
-  vertical-align: middle;
-  object-fit: cover;
-  margin-right: 5px;
-}
 #tour #emma {
   padding: 4px 11px 4px 5px;
 }
@@ -469,10 +461,9 @@ button,
 #concierge.beside .lounge{height:100%;box-sizing:border-box}
 #concierge.beside::backdrop{background:linear-gradient(to left,#05152670,transparent 70%);backdrop-filter:none}
 #tour:has(.beside[open]) :is(.guide,.bar,[data-m]){visibility:hidden}
-#tour #emmaCaption{position:absolute;top:17%;left:3%;width:min(34%,380px);white-space:normal;background:#0d2f38ed;color:white;text-align:left;line-height:1.5;padding:12px;border-left:3px solid #98fcd9}
 @media(max-width:720px){
 #concierge.beside[open]{inset:auto 2vw 1dvh;width:96vw;height:49dvh}
 #concierge.beside .thread{min-height:64px}
 #concierge.beside .top{font-size:16px}
-#tour #emmaCaption{width:94%;top:21%;font-size:12px;padding:6px}
 }
+#tour #concierge[open]:not(.beside){display:block;max-width:420px;height:min(580px,80dvh)}
