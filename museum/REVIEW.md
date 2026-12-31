@@ -2,7 +2,7 @@
 
 Phase 1 opens the Physics wing with ten scientists from the Planet America research roster
 (`data/catalogue.json`, imported by `tools/import-roster.mjs`). An exhibit is shown in full only
-after every check below passes. The other roster entries stay `candidate` until they are reviewed.
+after every check below passes. The other roster entries stay `candidate` until they are reviewed. Candidate names are not shown on the site or kept in this public repository; the public file holds only reviewed exhibits and a count of candidates per wing.
 
 ## Checks for each exhibit
 1. **Identity:** the roster row matches one person (name, death year and field), cross-checked with the source below.

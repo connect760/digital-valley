@@ -141,9 +141,8 @@ function fellowTab(el, p) {
 function openWing(id) {
   const w = data.museum.wings.find(x => x.id === id); if (!w) return;
   if (w.open) return panel(w.name + " wing", physicsList());
-  const list = (catalogue?.entries || []).filter(e => e.wing === id).sort((a, b) => a.name.localeCompare(b.name));
-  panel(w.name + " wing", `<p class="kicker">${esc(w.line)}</p><p>This wing opens in a later phase. ${list.length} scientists from the roster are placed here. Each exhibit opens only after its identity, sources, image rights and ethics are reviewed.</p>
-    <h3>On the roster · review pending</h3><ul class="list">${list.map(e => `<li>${esc(e.name)} <span>(died ${e.died ?? "?"})</span></li>`).join("")}</ul>`);
+  const n = data.counts[id] || 0;
+  panel(w.name + " wing", `<p class="kicker">${esc(w.line)}</p><p>This wing opens in a later phase. ${n} scientists from the roster are being reviewed for it. Each name and exhibit appears here only after its identity, sources, image rights and ethics are checked.</p>`);
 }
 const physicsList = () => `<div class="grid">${data.scientists.map(s => `<button class="card ${store.visited.includes(s.id) ? "done" : ""}" data-go="s:${s.id}"><b>${esc(s.name)}</b><span>${esc(s.life)} · ${esc(s.field)}</span></button>`).join("")}</div>`;
 
@@ -206,7 +205,6 @@ function search(text) {
   data.scientists.forEach(s => { if ((s.name + " " + s.field + " " + s.keywords.join(" ")).toLowerCase().includes(t)) out.push({ go: "s:" + s.id, b: s.name, s: `${s.life} · ${s.field} · Physics wing chamber` }); });
   data.museum.wings.forEach(w => { if ((w.name + " " + w.line).toLowerCase().includes(t)) out.push({ go: "w:" + w.id, b: w.name + " wing", s: w.open ? "Open" : "Opening later" }); });
   [["p:arena", "Experiment Arena", "experiment arena simulation demo"], ["p:tomorrow", "Hall of Tomorrow", "hall tomorrow question research future"], ["p:atrium", "Discovery Atrium", "atrium earth entrance"]].forEach(([g, b, k]) => { if (k.includes(t) || b.toLowerCase().includes(t)) out.push({ go: g, b, s: "Museum space" }); });
-  (catalogue?.entries || []).forEach(e => { if (e.status !== "reviewed" && out.length < 40 && (e.name + " " + e.field).toLowerCase().includes(t)) out.push({ go: e.wing ? "w:" + e.wing : "", b: e.name, s: `Died ${e.died} · ${e.field} · on the roster, review pending` }); });
   hitsBox.innerHTML = out.length ? out.slice(0, 40).map((o, k) => `<button type="button" role="option" ${o.go ? `data-go="${o.go}"` : "disabled"} aria-selected="${k === 0}"><b>${esc(o.b)}</b><span>${esc(o.s)}</span></button>`).join("") : `<p style="padding:10px">Nothing found for "${esc(text)}".</p>`;
   hitsBox.hidden = false;
 }

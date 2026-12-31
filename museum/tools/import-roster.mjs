@@ -1,5 +1,8 @@
 // Imports the Planet America research roster (tab-separated export of the .xlsx) into museum/data/catalogue.json.
-// Usage: node museum/tools/import-roster.mjs <roster.txt>
+// Usage: node museum/tools/import-roster.mjs <roster.txt> [<full-roster-out.json>]
+// The public catalogue.json holds only reviewed entries plus a count of candidates per wing. Candidate names
+// stay off the site and out of this public repository until each is reviewed; give a second path outside the
+// repository to save the full list for reviewers.
 // Every entry starts as a candidate. An entry becomes "reviewed" only when its exhibit file lists it
 // (see museum/REVIEW.md for the checks: identity, death and citizenship sources, image rights, ethics).
 import { readFileSync, writeFileSync } from "node:fs";
@@ -61,9 +64,11 @@ for (const line of lines.slice(head + 1)) {
   });
 }
 const byWing = {}; for (const e of out) byWing[e.wing || "unplaced"] = (byWing[e.wing || "unplaced"] || 0) + 1;
+const head0 = { imported: new Date().toISOString().slice(0, 10), source: "Planet America final research roster (sheet Final 1000)", rows: out.length, reviewed: out.filter(e => e.status === "reviewed").length, byWing };
 writeFileSync(join(data, "catalogue.json"), JSON.stringify({
-  imported: new Date().toISOString().slice(0, 10), source: "Planet America final research roster (sheet Final 1000)",
-  rows: out.length, reviewed: out.filter(e => e.status === "reviewed").length, byWing, problems, entries: out,
+  ...head0, note: "Public list: only reviewed exhibits. Candidates under review are kept outside the repository and shown here only as counts per wing.",
+  candidates: head0.rows - head0.reviewed, entries: out.filter(e => e.status === "reviewed"),
 }));
+if (process.argv[3]) writeFileSync(process.argv[3], JSON.stringify({ ...head0, problems, entries: out }));
 console.log(out.length, "entries;", out.filter(e => e.status === "reviewed").length, "reviewed;", byWing, problems.length, "problems");
 for (const p of problems) console.log(" -", p);
