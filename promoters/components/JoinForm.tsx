@@ -7,8 +7,8 @@ type Result = { ok?: string; error?: string; ref?: string; status?: string; exis
 
 // Public sign-up form. Keeps what the applicant typed when the server finds a problem, shows the consent
 // section only to 16- and 17-year-olds, and replaces itself with a confirmation and reference number on success.
-export function JoinForm({ T, districts, legal, legalVersion, countries }: { T: any; districts: string[]; legal: Doc[]; legalVersion: string; countries: { iso: string; name: string; dial: string; flag: string; full: boolean; reward: string | null }[] }) {
-  const [country, setCountry] = useState('RW');
+export function JoinForm({ initialCountry, T, districts, legal, legalVersion, countries }: { initialCountry: string; T: any; districts: string[]; legal: Doc[]; legalVersion: string; countries: { iso: string; name: string; dial: string; flag: string; full: boolean; reward: string | null }[] }) {
+  const [country, setCountry] = useState(initialCountry);
   const c = countries.find((x) => x.iso === country) || countries[0];
   const [state, run, pending] = useActionState(submitApplication as (s: Result, f: FormData) => Promise<Result>, null);
   const [dob, setDob] = useState('');

@@ -11,20 +11,21 @@ import { usdRates, localAmount, REWARD_USD } from '@/lib/fx';
 export const dynamic = 'force-dynamic';
 
 const DISTRICTS = ['Bugesera','Burera','Gakenke','Gasabo','Gatsibo','Gicumbi','Gisagara','Huye','Kamonyi','Karongi','Kayonza','Kicukiro','Kirehe','Muhanga','Musanze','Ngoma','Ngororero','Nyabihu','Nyagatare','Nyamagabe','Nyamasheke','Nyanza','Nyarugenge','Nyaruguru','Rubavu','Ruhango','Rulindo','Rusizi','Rutsiro','Rwamagana'];
-export default async function Join() {
+export default async function Join({searchParams}:{searchParams:Promise<{country?:string}>}) {
+  const requested=(await searchParams).country;
   const loc = await pageLocale(); const T = joinText[loc];
   const active = Object.fromEntries((await q(`SELECT country, count(*)::int n FROM promoters WHERE status='active' GROUP BY country`)).map((r: any) => [r.country, r.n]));
   const rates = await usdRates();
   const countries = COUNTRIES.map((c) => ({ iso: c.iso, name: c.name, dial: c.dial, flag: flag(c.iso), full: (active[c.iso] ?? 0) >= PROMOTERS_PER_COUNTRY,
-    reward: c.iso === 'RW' ? T.rewardsRw : (() => { const b = localAmount(REWARD_USD.basket, c.cur, rates), e = localAmount(REWARD_USD.extra, c.cur, rates), k = localAmount(REWARD_USD.target, c.cur, rates);
-      return b && e && k ? T.rewardsLocal.replace('{country}', c.name).replace('{basket}', b).replace('{extra}', e).replace('{target}', k) : null; })() }));
+    reward: (() => { const e = localAmount(REWARD_USD.extra, c.cur, rates), k = localAmount(REWARD_USD.target, c.cur, rates);
+      return e && k ? T.rewardsLocal.replace('{country}', c.name).replace('{extra}', e).replace('{target}', k) : null; })() }));
   return (
     <main className="min-h-dvh" lang={loc}>
       <header className="max-w-2xl mx-auto px-5 pt-5 flex items-center justify-between"><Link href="/" className="text-sm muted">{landing[loc].login.back}</Link><LangSwitch current={loc} /></header>
       <div className="max-w-2xl mx-auto px-5 py-8 space-y-6">
         <div><h1 className="text-3xl sm:text-4xl font-extrabold"><span className="grad-text">{T.title}</span></h1><p className="muted mt-2">{T.lead}</p></div>
         <section className="glass p-5"><h2 className="font-semibold mb-3">🎁 {T.rewardsTitle}</h2><ul className="space-y-2 text-sm">{T.rewards.map((r) => <li key={r} className="pl-5 relative"><span className="absolute left-0 text-emerald-300">✓</span>{r}</li>)}</ul><p className="text-xs text-amber-200 mt-3">{T.under18}</p></section>
-        <JoinForm T={T} countries={countries} districts={DISTRICTS} legal={LEGAL.map((d) => ({ id: d.id, title: d.title, body: [...d.body] }))} legalVersion={LEGAL_VERSION} />
+        <JoinForm initialCountry={countries.find(c=>c.iso===requested)?.iso ?? 'RW'} T={T} countries={countries} districts={DISTRICTS} legal={LEGAL.map((d) => ({ id: d.id, title: d.title, body: [...d.body] }))} legalVersion={LEGAL_VERSION} />
       </div>
     </main>
   );

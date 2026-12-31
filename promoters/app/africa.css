@@ -1,0 +1,320 @@
+.africa {
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+  color: #f8faff;
+  background:
+    radial-gradient(ellipse 46% 35% at 74% 18%, #22286e 0%, transparent 80%),
+    radial-gradient(ellipse 32% 23% at 15% 18%, #20123f88, transparent), #060918;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.africa * {
+  box-sizing: border-box;
+}
+.africa :is(header, section, footer, .hero) {
+  width: min(90%, 1300px);
+  margin: auto;
+}
+.africa
+  :is(
+    header,
+    header b,
+    nav,
+    .bar,
+    .row,
+    .primary,
+    .login,
+    .eyebrow,
+    .controls
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.africa header,
+.africa .bar {
+  justify-content: space-between;
+}
+.africa header {
+  height: 86px;
+  border-bottom: 1px solid #ffffff21;
+}
+.africa header b {
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+.africa nav {
+  gap: 40px;
+}
+.africa a {
+  color: #b9dfff;
+  text-decoration: none;
+}
+.africa nav a,
+.africa .login {
+  color: white;
+  font-size: 15px;
+}
+.africa a:hover {
+  filter: brightness(1.3);
+  text-decoration: underline;
+}
+.africa .login,
+.africa select,
+.africa button {
+  background: #101632;
+  border: 1px solid #ffffff40;
+  border-radius: 12px;
+  color: white;
+  padding: 12px 20px;
+  font: inherit;
+  cursor: pointer;
+  max-width: 100%;
+}
+.africa .hero {
+  display: grid;
+  grid-template-columns: 41% 59%;
+  align-items: center;
+  position: relative;
+  padding: 40px 0 50px;
+}
+.africa .hero:before {
+  content: "";
+  position: absolute;
+  inset: 0 -10%;
+  background-image:
+    radial-gradient(#a5cbff88 0.6px, transparent 1px),
+    radial-gradient(#95adff77 0.8px, transparent 1px);
+  background-size:
+    57px 65px,
+    89px 77px;
+  mask-image: linear-gradient(90deg, transparent 10%, black 70%);
+  pointer-events: none;
+}
+.africa .lead {
+  z-index: 1;
+  min-width: 0;
+}
+.africa .eyebrow {
+  font: bold 12px/1.4 monospace;
+  letter-spacing: 1.8px;
+  color: #74eeff;
+}
+.africa i {
+  width: 8px;
+  height: 8px;
+  background: #51ffe5;
+  box-shadow: 0 0 14px cyan;
+  border-radius: 50%;
+}
+.africa h1 {
+  font-size: clamp(56px, 6.15vw, 94px);
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+  font-weight: 750;
+  margin: 26px 0;
+}
+.africa em {
+  font-style: normal;
+  color: transparent;
+  background: linear-gradient(110deg, #64faff, #71abff 48%, #bf86ff);
+  background-clip: text;
+}
+.africa h2 {
+  font-size: clamp(23px, 3vw, 40px);
+  font-weight: bold;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.africa .lead h2 {
+  font-size: clamp(19px, 1.65vw, 25px);
+}
+.africa strong {
+  color: #69fdeb;
+}
+.africa p {
+  font-size: 16px;
+  line-height: 1.58;
+  color: #bcc6de;
+  margin: 14px 0 24px;
+}
+.africa .lead p {
+  max-width: 440px;
+  font-size: 18px;
+}
+.africa .primary {
+  display: inline-flex;
+  justify-content: center;
+  padding: 14px 22px;
+  border-radius: 12px;
+  font-weight: bold;
+  color: #071430;
+  background: linear-gradient(115deg, #72f7ea, #75cfff);
+  box-shadow: 0 0 30px #48caff25;
+  white-space: nowrap;
+}
+.africa .primary span {
+  font-size: 20px;
+  line-height: 1;
+}
+.africa .more {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 15px;
+}
+.africa .row select {
+  min-width: 0;
+  height: 52px;
+}
+.africa .globe {
+  min-width: 0;
+  text-align: center;
+  position: relative;
+  color: #c2cceb;
+}
+.africa .viewport {
+  overflow: auto;
+  max-height: min(54vw, 730px);
+  scrollbar-width: thin;
+}
+.africa .viewport svg {
+  display: block;
+  max-width: none;
+  filter: drop-shadow(0 10px 14px #3957fe6b);
+}
+.africa .controls {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  gap: 6px;
+}
+.africa button {
+  font-size: 22px;
+  padding: 0;
+  width: 37px;
+  height: 37px;
+}
+.africa button:disabled {
+  opacity: 0.48;
+}
+.africa section {
+  padding: 48px 0;
+  border-top: 1px solid #ffffff25;
+}
+.africa .cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 16px;
+  margin: 26px 0;
+}
+.africa article {
+  border-radius: 20px;
+  border: 1px solid #879fff40;
+  background: linear-gradient(135deg, #182449, #0c112a);
+  padding: 26px;
+}
+.africa article:last-child {
+  background: linear-gradient(125deg, #2a2057, #111836);
+}
+.africa article p {
+  margin: 10px 0 0;
+}
+.africa h3 {
+  font-weight: bold;
+  font-size: 20px;
+  margin: 0;
+}
+.africa .amount {
+  font-size: 38px;
+  letter-spacing: -1.5px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+.africa .amount small {
+  display: block;
+  color: #7ef2ea;
+  font-size: 19px;
+  letter-spacing: 0;
+}
+.africa footer {
+  padding: 30px 0;
+  color: #a4aed3;
+  font-size: 14px;
+}
+@media (max-width: 950px) {
+  .africa .hero {
+    grid-template-columns: 1fr;
+    padding-top: 44px;
+  }
+  .africa .lead {
+    text-align: center;
+  }
+  .africa .lead p {
+    margin: 18px auto;
+  }
+  .africa .row,
+  .africa .eyebrow {
+    justify-content: center;
+  }
+  .africa .globe {
+    margin-top: 20px;
+  }
+  .africa .viewport {
+    max-height: 80vw;
+  }
+  .africa .bar,
+  .africa .cards {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  .africa .bar {
+    text-align: center;
+  }
+  .africa nav {
+    display: none;
+  }
+  .africa h1 br:nth-child(2) {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .africa header b {
+    font-size: 18px;
+    gap: 5px;
+  }
+  .africa .login {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  .africa .row {
+    flex-wrap: wrap;
+  }
+  .africa .row > * {
+    width: 100%;
+  }
+  .africa .globe {
+    width: 110%;
+    margin-left: -5%;
+  }
+  .africa .viewport {
+    max-height: 90vw;
+    margin-bottom: 15px;
+  }
+  .africa .controls {
+    right: 5%;
+    position: static;
+    justify-content: center;
+    margin: 10px;
+  }
+  .africa h1 {
+    font-size: 14vw;
+  }
+  .africa .lead p {
+    font-size: 16px;
+  }
+  .africa section {
+    padding: 28px 0;
+  }
+}
