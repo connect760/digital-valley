@@ -53,7 +53,7 @@ function showWhere(w) {
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (!h) return;
-  const [kind, id, tab] = h.split("/");
+  const [kind, id, tab] = h.split(/[/:]/);
   if (kind === "s") { scene?.goTo("s:" + id); openChamber(id, tab); }
   else if (kind === "w") { scene?.goTo("w:" + id); if (id !== "physics") openWing(id); }
   else if (["arena", "tomorrow", "charter", "map", "missions"].includes(kind)) { if (scene && (kind === "arena" || kind === "tomorrow")) scene.goTo(kind); openAct({ open: kind }); }
