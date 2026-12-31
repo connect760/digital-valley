@@ -90,6 +90,7 @@ h3{font:400 21px/1.2 var(--dv-disp);margin:20px 0 8px;color:var(--ink)}
 .ask button{border-radius:14px;border:0;background:var(--ink);color:#fff;padding:0 18px;font-weight:700;cursor:pointer}
 .starters{display:flex;flex-wrap:wrap;gap:6px}.starters button{border:1px solid var(--line);background:#fffaf0;border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer}
 .engine{font-size:13px;color:var(--ink2)}
+.engine .plain{white-space:normal;height:auto;min-height:44px;padding:8px 14px;text-align:left;margin-top:6px;max-width:100%}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .card{display:flex;flex-direction:column;justify-content:flex-start;gap:4px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;cursor:pointer;text-decoration:none;color:var(--ink)}

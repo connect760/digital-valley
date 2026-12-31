@@ -1,6 +1,6 @@
 // Installable museum: keeps the museum's own pages, code and data on the device so they open offline.
 // The shared AI engine is kept in its own cache by fellow.js; portraits stay online.
-const V = "museum-v3", SHELL = ["/museum/", "/museum/museum.css", "/museum/app.js", "/museum/scene.js", "/museum/demos.js", "/museum/fellow.js", "/museum/calc.js", "/museum/portrait.js", "/museum/data/museum.json", "/museum/data/wing-physics.json", "/museum/data/catalogue.json", "/museum/icon.svg", "/lib/theme.css", "/lib/three/three.module.js", "/lib/three/three.core.js", "/lib/frontier-land.json"];
+const V = "museum-v4", SHELL = ["/museum/", "/museum/museum.css", "/museum/app.js", "/museum/scene.js", "/museum/demos.js", "/museum/fellow.js", "/museum/calc.js", "/museum/portrait.js", "/museum/data/museum.json", "/museum/data/wing-physics.json", "/museum/data/catalogue.json", "/museum/icon.svg", "/lib/theme.css", "/lib/three/three.module.js", "/lib/three/three.core.js", "/lib/frontier-land.json"];
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("museum-") && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
