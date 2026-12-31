@@ -90,7 +90,7 @@ function openChamber(id, tab = "profile") {
   function show(t) {
     stopDemo?.(); stopDemo = null; const el = $("#tabBody");
     if (t === "profile") {
-      el.innerHTML = `<div class="head"><div class="portrait" id="pp"><span class="mono">${esc(p.name.split(" ").filter(s => /^[A-Z]/.test(s)).map(s => s[0]).slice(0, 2).join(""))}</span></div><div><p class="life">${esc(p.life)} · ${esc(p.field)}</p><p class="kicker">${esc(p.headline)}</p><p style="font-size:14px;color:var(--ink2)">Born ${esc(p.born)}. Died ${esc(p.died)}. ${esc(p.american)}</p></div></div>
+      el.innerHTML = `<div class="head"><div class="portrait" id="pp"><span class="mono">${esc((w => w[0][0] + (w.length > 1 ? w[w.length - 1][0] : ""))(p.name.split(" ").filter(s => /^[A-Z]/.test(s))))}</span></div><div><p class="life">${esc(p.life)} · ${esc(p.field)}</p><p class="kicker">${esc(p.headline)}</p><p style="font-size:14px;color:var(--ink2)">Born ${esc(p.born)}. Died ${esc(p.died)}. ${esc(p.american)}</p></div></div>
         <p id="pcred" class="credit"></p><p>${esc(p.summary)}</p>
         <h3>Timeline</h3><ul class="tl">${p.timeline.map(([y, s]) => `<li><b>${y}</b>${esc(s)}</li>`).join("")}</ul>
         <h3>Major contributions</h3><ul>${p.contributions.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
