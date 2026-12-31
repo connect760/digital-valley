@@ -10,7 +10,7 @@ for(const f of files) if(/\.(html|css|m?js|tsx?|json|ya?ml|md|sql)$/.test(f) && 
 const site = files.filter(f => own(f) && !/^(promoters|godi|commerce|api|scripts)\//.test(f));
 const parses = (name, code, module) => { const t = join(tmp, 'x.' + (module ? 'mjs' : 'cjs')); writeFileSync(t, code); try{ execFileSync(process.execPath, ['--check', t], {stdio:'pipe'}); }catch(e){ bad.push(`${name}: ${String(e.stderr).split('\n').filter(l => /Error/.test(l))[0] || 'does not parse'}`); } };
 for(const f of site){
-  if(/\.m?js$/.test(f)){ const s = text(f); parses(f, s, /^\s*(import|export)\b/m.test(s)); }
+  if(/\.m?js$/.test(f)){ const s = text(f); parses(f, s, /^\s*(import|export)\b/m.test(s) || /[;}]\s*export\s*\{[^{}]*\}\s*;?\s*$/.test(s)); } /* a minified module can end with export{...} on the same line */
   if(/\.json$/.test(f)) try{ JSON.parse(text(f)); }catch(e){ bad.push(`${f}: ${e.message}`); }
   if(/\.html$/.test(f)) for(const [, a, code] of text(f).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) if(code.trim() && !/\bsrc=/.test(a) && !/type=["']?(application|importmap|speculationrules|text\/(?!javascript))/i.test(a) && !/importmap/.test(a)) parses(f + ' (inline script)', code, /type=["']?module/.test(a) || /^\s*import\b/m.test(code));
 }
