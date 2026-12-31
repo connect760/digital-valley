@@ -4,7 +4,7 @@ import { ask, startEngine, engineState, cachedQwen } from "./fellow.js";
 import { portrait } from "./portrait.js";
 
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const QIDS = { henry: "Q157043", gibbs: "Q153243", wu: "Q450317" }, ROSTER_NAME = { gibbs: "Josiah Willard Gibbs", lawrence: "Ernest Lawrence" };
+const QIDS = { henry: "Q157043", gibbs: "Q153243", michelson: "Q127234", compton: "Q127944", lawrence: "Q169577", bethe: "Q155794", mayer: "Q57100", bardeen: "Q949", wu: "Q450317", feynman: "Q39246" }, ROSTER_NAME = { gibbs: "Josiah Willard Gibbs", lawrence: "Ernest Lawrence" };
 const store = (() => { try { return JSON.parse(localStorage.getItem("museum-v1") || "{}"); } catch { return {}; } })();
 const save = () => { try { localStorage.setItem("museum-v1", JSON.stringify(store)); } catch {} };
 store.visited ??= []; store.schools ??= []; store.demos ??= 0; store.badges ??= []; store.briefs ??= [];

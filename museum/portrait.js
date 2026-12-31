@@ -5,10 +5,16 @@ const cache = new Map();
 const year = c => { const t = c?.mainsnak?.datavalue?.value?.time; return t ? Number(t.slice(1, 5)) : null; };
 const strip = h => String(h || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 
-async function json(url) {
-  const r = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer" });
-  if (!r.ok) throw Error(r.status);
-  return r.json();
+async function json(url, tries = 2) {
+  try {
+    const r = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer" });
+    if (!r.ok) throw Error(r.status);
+    return await r.json();
+  } catch (e) {
+    if (tries <= 1) throw e;
+    await new Promise(res => setTimeout(res, 1500));
+    return json(url, tries - 1);
+  }
 }
 
 async function findQid(name, born, died) {
@@ -39,5 +45,6 @@ export function portrait(person) {
     return { src: info.thumburl, page: info.descriptionurl, licence, author: strip(m.Artist?.value).slice(0, 90) || "Unknown author", qid };
   })().catch(() => null);
   cache.set(person.id, job);
+  job.then(v => { if (!v) cache.delete(person.id); }); // a failed look-up is tried again next time
   return job;
 }
