@@ -1,0 +1,216 @@
+{
+ "title": "Museum of Human Discovery",
+ "place": "Planet America",
+ "wings": [
+  {
+   "id": "physics",
+   "name": "Physics",
+   "line": "From electromagnetism to the quantum",
+   "open": true,
+   "file": "wing-physics.json",
+   "hue": "#d9a94e"
+  },
+  {
+   "id": "chemistry",
+   "name": "Chemistry",
+   "line": "Atoms, bonds and reactions",
+   "open": false,
+   "hue": "#7fb7a6"
+  },
+  {
+   "id": "medicine",
+   "name": "Medicine",
+   "line": "Healing, from the cell to the clinic",
+   "open": false,
+   "hue": "#d98b8b"
+  },
+  {
+   "id": "biology",
+   "name": "Biology",
+   "line": "Life, genes and evolution",
+   "open": false,
+   "hue": "#8fbf6a"
+  },
+  {
+   "id": "engineering",
+   "name": "Engineering",
+   "line": "Machines, materials and structures",
+   "open": false,
+   "hue": "#c9a36b"
+  },
+  {
+   "id": "mathematics",
+   "name": "Mathematics",
+   "line": "Number, shape and proof",
+   "open": false,
+   "hue": "#9aa7d8"
+  },
+  {
+   "id": "computing",
+   "name": "Computing",
+   "line": "Logic, code and information",
+   "open": false,
+   "hue": "#7aa9d6"
+  },
+  {
+   "id": "economics",
+   "name": "Economics and Society",
+   "line": "Markets, minds and people",
+   "open": false,
+   "hue": "#c79ad3"
+  },
+  {
+   "id": "space",
+   "name": "Astronomy and Space",
+   "line": "Stars, planets and the cosmos",
+   "open": false,
+   "hue": "#a3b6e0"
+  },
+  {
+   "id": "earth",
+   "name": "Earth and Environment",
+   "line": "Oceans, climate and the ground beneath us",
+   "open": false,
+   "hue": "#7fb38a"
+  }
+ ],
+ "tomorrow": [
+  {
+   "q": "What is dark matter?",
+   "why": "Galaxies rotate and cluster as if they hold far more mass than we can see. No experiment has yet detected the particle, if it is one.",
+   "fellows": [
+    "lawrence",
+    "wu"
+   ]
+  },
+  {
+   "q": "What is dark energy?",
+   "why": "The expansion of the universe is speeding up. Whatever drives it makes up most of the universe's energy, and we do not know what it is.",
+   "fellows": [
+    "bethe",
+    "feynman"
+   ]
+  },
+  {
+   "q": "How do gravity and quantum physics fit together?",
+   "why": "General relativity and quantum theory each work superbly, but no tested theory combines them.",
+   "fellows": [
+    "feynman",
+    "gibbs"
+   ]
+  },
+  {
+   "q": "Why is there more matter than antimatter?",
+   "why": "The Big Bang should have made equal amounts. The known differences between matter and antimatter are too small to explain the universe we see.",
+   "fellows": [
+    "wu",
+    "compton"
+   ]
+  },
+  {
+   "q": "Where does the mass of neutrinos come from?",
+   "why": "Neutrinos have a tiny mass, which the Standard Model of particle physics did not predict.",
+   "fellows": [
+    "bethe",
+    "wu"
+   ]
+  },
+  {
+   "q": "How do high-temperature superconductors work?",
+   "why": "Some materials lose all resistance far above the temperatures BCS theory explains. Their mechanism is still debated.",
+   "fellows": [
+    "bardeen",
+    "henry"
+   ]
+  },
+  {
+   "q": "What happens when a quantum measurement is made?",
+   "why": "Quantum theory predicts results with great accuracy, but physicists still disagree about what a measurement really is.",
+   "fellows": [
+    "feynman",
+    "michelson"
+   ]
+  },
+  {
+   "q": "Which nuclei can exist at all?",
+   "why": "Physicists are still mapping where the chart of nuclei ends and whether an 'island of stability' of very heavy nuclei exists.",
+   "fellows": [
+    "mayer",
+    "lawrence"
+   ]
+  }
+ ],
+ "missions": [
+  {
+   "id": "enter",
+   "name": "First steps",
+   "text": "Enter the Discovery Atrium."
+  },
+  {
+   "id": "chambers3",
+   "name": "Wing walker",
+   "text": "Visit 3 chambers in the Physics wing."
+  },
+  {
+   "id": "chambers10",
+   "name": "All ten",
+   "text": "Visit all 10 chambers in the Physics wing."
+  },
+  {
+   "id": "demo3",
+   "name": "Hands on",
+   "text": "Run 3 demonstrations in the Experiment Arena or the chambers."
+  },
+  {
+   "id": "ask",
+   "name": "Good question",
+   "text": "Ask an AI research fellow a question."
+  },
+  {
+   "id": "school",
+   "name": "Student of ideas",
+   "text": "Read 3 Schools of Thought."
+  },
+  {
+   "id": "tomorrow",
+   "name": "Tomorrow's researcher",
+   "text": "Draft your own research question in the Hall of Tomorrow."
+  }
+ ],
+ "charter": {
+  "title": "Planet America — Charter of Scientific Heritage",
+  "sub": "Museum of Human Discovery | Version 1.0",
+  "articles": [
+   [
+    "Article 1 — Purpose",
+    "Planet America recognizes and celebrates the extraordinary achievements of scientists whose research, discoveries and dedication have advanced human knowledge and contributed to humanity."
+   ],
+   [
+    "Article 2 — The 1,000 Scientific Legacies",
+    "Digital Valley has identified 1,000 deceased American scientists and researchers for a proposed scientific heritage collection. Their legacies will be presented respectfully, following historical, ethical and source verification."
+   ],
+   [
+    "Article 3 — Schools of Thought",
+    "A dedicated School of Thought will be developed around each scientist's documented research, discoveries, principles and intellectual contributions, forming a foundation for continued learning and scientific exploration. Newly established schools are Digital Valley initiatives inspired by these legacies."
+   ],
+   [
+    "Article 4 — AI Research Fellows",
+    "Each school will be supported by an educational AI Research Fellow, designed to encourage inquiry, explain scientific concepts, inspire new research and guide visitors toward evidence-based discovery. Fellows are AI interpretations, not the original scientists."
+   ],
+   [
+    "Article 5 — Knowledge for Humanity",
+    "The museum will strive to make scientific knowledge accessible to everyone through free virtual exploration, educational conversations and interactive learning, encouraging curiosity across generations and national boundaries."
+   ],
+   [
+    "Article 6 — Integrity and Respect",
+    "Digital Valley commits to historical accuracy, intellectual property rights, responsible representation and scientific integrity. Recognition does not imply endorsement by any scientist's family, estate or institution."
+   ]
+  ],
+  "pledge": "We honor the minds that illuminated humanity's past, so future generations may illuminate its future.",
+  "sign": [
+   "Planet America · Digital Valley",
+   "Global Institute of People, USA",
+   "www.digitalvalley.space"
+  ]
+ }
+}
