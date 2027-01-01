@@ -28,7 +28,61 @@ function zylo(){return createZylo()}
 function addPad(x,z,w,d,y=0,motion=null){const l=LEVELS[run.level],g=new T.Group();world.add(g);g.position.set(x,y,z);box(w,.6,d,l.ground,0,-.3,0,g);if(run.level===0){round(g,w*.98,.08,d*.98,ceramic(0x639f92,{roughness:.66,metalness:.04}),0,.015,0,.04);round(g,w*.98,.12,d*.98,ceramic(0xe1b885,{roughness:.4,metalness:.28}),0,-.13,0,.045)}else box(w*.98,.06,d*.98,0x101f39,0,.02,0,g,{metalness:.13});for(const s of [-1,1]){box(.11,.035,d*.92,l.accent,s*(w/2-.15),.065,0,g,{emissive:l.accent,emissiveIntensity:.64});box(w*.92,.035,.11,l.accent,0,.065,s*(d/2-.15),g,{emissive:l.accent,emissiveIntensity:.64})}supports.push({x,z,w,d,y,mesh:g});if(motion)moving.push({support:supports.at(-1),base:x,rate:motion});return g}
 function clearWorld(){if(!world)return;let geometries=new Set(),materials=new Set();world.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)materials.add(o.material)});scene.remove(world);geometries.forEach(o=>o.dispose());materials.forEach(o=>{for(const k of ['map','bumpMap','roughnessMap','normalMap'])o[k]?.dispose();o.dispose()});world=null}
 function createWorld(){clearWorld();world=new T.Group();scene.add(world);let l=LEVELS[run.level];scene.background=new T.Color(l.sky);scene.fog=new T.FogExp2(l.sky,run.level===0?.008:.012);supports=[];crystals=[];aliens=[];builds=[];targets=[];moving=[];scans=[];shieldMesh=null;shieldUntil=0;shieldCooldown=0;lockTarget=null;stamina=100;dashUntil=0;dashCooldown=0;peers.clear();hitPoints.clear();lastMoves.clear();
- if(run.level===0){const dome=make(new T.SphereGeometry(155,48,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{},vertexShader:'varying vec3 d; void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 d; void main(){float h=clamp(d.y*.7+.35,0.,1.);vec3 a=vec3(.95,.54,.53),b=vec3(.16,.17,.42);float n=pow(max(0.,dot(normalize(d),normalize(vec3(.3,.2,-.9)))),8.);gl_FragColor=vec4(mix(a,b,h)+vec3(.22,.15,.08)*n,1.); }'}),0,0,-20);dome.castShadow=false;dome.renderOrder=-10;}
+ if(run.level===0){
+   const skyMaterial=new T.ShaderMaterial({
+     side:T.BackSide,depthWrite:false,
+     uniforms:{drift:{value:0}},
+     vertexShader:`
+       varying vec3 ray;
+       void main(){
+         ray=position;
+         vec4 clip=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);
+         gl_Position=clip.xyww;
+       }`,
+     fragmentShader:`
+       varying vec3 ray;
+       uniform float drift;
+       float hashSky(vec2 p){
+         vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
+         q+=dot(q,q.yzx+33.33);
+         return fract((q.x+q.y)*q.z);
+       }
+       float vapor(vec2 p){
+         vec2 i=floor(p),f=fract(p);
+         f=f*f*(3.-2.*f);
+         return mix(mix(hashSky(i),hashSky(i+vec2(1,0)),f.x),
+                    mix(hashSky(i+vec2(0,1)),hashSky(i+vec2(1)),f.x),f.y);
+       }
+       void main(){
+         vec3 v=normalize(ray);
+         float h=max(v.y,0.);
+         vec3 lightDir=normalize(vec3(-.41,.16,-1.));
+         float dist=length(v-lightDir);
+         vec3 sky=mix(vec3(1.,.52,.31),vec3(.17,.22,.51),smoothstep(0.,.43,h));
+         sky=mix(sky,vec3(.009,.017,.083),smoothstep(.30,.94,h));
+         sky+=vec3(1.,.52,.18)*(.65*exp(-dist*4.)+2.*exp(-dist*24.));
+         sky+=vec3(6.,4.,2.)*(1.-smoothstep(.021,.024,dist));
+         if(h>.012){
+           vec2 p=v.xz/(h+.065)*1.65+vec2(drift,0.);
+           float density=0.,amp=.52;
+           for(int i=0;i<5;i++){
+             density+=amp*vapor(p);
+             p=mat2(1.73,1.09,-1.09,1.73)*p+13.;
+             amp*=.5;
+           }
+           float cloud=smoothstep(.48,.69,density)*smoothstep(.012,.14,h);
+           vec3 rim=vec3(1.5,.83,.58)+vec3(2.,1.,.4)*exp(-dist*5.);
+           sky=mix(sky,mix(rim,vec3(.21,.19,.34),smoothstep(.51,.76,density)),cloud*.87);
+         }
+         gl_FragColor=vec4(sky,1.);
+         #include <tonemapping_fragment>
+         #include <colorspace_fragment>
+       }`
+   });
+   const dome=make(new T.SphereGeometry(155,48,24),skyMaterial);
+   dome.castShadow=false;dome.frustumCulled=false;dome.renderOrder=-10;
+   dome.onBeforeRender=()=>{skyMaterial.uniforms.drift.value=performance.now()*.000012};
+ }
  const starGeo=new T.BufferGeometry(),pts=[];for(let i=0;i<1800;i++){let a=i*2.399963,y=20+(i*23%110);pts.push(Math.cos(a)*(100+i%50),y,Math.sin(a)*(100+i%50))}starGeo.setAttribute('position',new T.Float32BufferAttribute(pts,3));world.add(new T.Points(starGeo,new T.PointsMaterial({color:0xdcefff,size:.75,sizeAttenuation:true})));
  const planet=ball(11,l.accent,33,30,-88,world,{emissive:l.ground,emissiveIntensity:.4});planet.scale.set(1,.96,1);const rings=ring(15,.22,0xd4b7f3,33,30,-88);rings.rotation.set(.65,-.45,.4);
  if(run.level===0){scans=buildAmerica(world,addPad)}else{addPad(0,2,24,20,0);addPad(0,-10,5,3.5,.25);addPad(-.7,-15,5,3.5,.5,run.level>0?.8:0);addPad(.8,-20,5,3.5,.75,run.level>2?1.15:0);addPad(0,-25,5,3.5,.4);addPad(0,-37,24,20,0);addPad(-9,-10,4,4,.15);
