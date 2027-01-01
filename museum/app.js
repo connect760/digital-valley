@@ -102,7 +102,7 @@ function openChamber(id, tab = "profile") {
       if (!store.schools.includes(p.id)) { store.schools.push(p.id); save(); if (store.schools.length >= 3) earn("school"); }
       el.innerHTML = `<span class="label ${p.school.kind === "historical" ? "l-hist" : "l-theme"}">${p.school.kind === "historical" ? "Historical school of thought" : "Digital Valley research theme inspired by " + esc(p.name)}</span>
         <h3 style="margin-top:6px">${esc(p.school.title)}</h3><p>${esc(p.school.text)}</p><h3>Research principles</h3><ul>${p.school.principles.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
-        <h3>Core discoveries</h3><ul>${p.contributions.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+        <div class="btns"><a href="/museum/labs/?school=${encodeURIComponent(p.id)}">Enter the 5,000 sq ft research lab · Preview</a></div><h3>Core discoveries</h3><ul>${p.contributions.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
         <p class="note">${p.school.kind === "historical" ? "This school or approach is documented by historians of science." : "Newly established schools are Digital Valley initiatives inspired by these legacies (Charter, Article 3). The principles here summarise how the scientist worked; they are not quotations."}</p>
         <div class="btns"><button class="go" data-tab-go="fellow">Discuss it with the AI fellow</button><a href="/sciencelab/?experiment=${encodeURIComponent(p.lab)}">Open "${esc(p.lab)}" in Digital Science Lab</a></div>`;
       el.querySelector("[data-tab-go]").onclick = () => document.querySelector('[data-tab="fellow"]').click();
