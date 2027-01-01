@@ -94,7 +94,21 @@ export function createAstronaut(a=[0,0,0,0],reward=null,equipped=[]){
  }
  round(g,.295,.34,.136,pack.shell,0,1.335,-.17,.054);
  for(let s of [-1,1]){round(g,.096,.31,.127,pack.trim,s*.154,1.335,-.159,.041);round(g,.036,.219,.034,pack.light,s*.154,1.335,-.223,.014)}
- let head=new T.Group();g.add(head);head.scale.setScalar(.78);head.position.y=.46;
+ let head=new T.Group();g.add(head);head.scale.setScalar(nova?.46:.78);head.position.y=nova?.91:.46;
+ if(nova){
+  forge(g,trim,[[1.5,.12,.12],[1.55,.155,.15],[1.59,.15,.14]]);
+  for(const sign of [-1,1]){
+   const thigh=joints[sign<0?0:2];
+   forge(thigh,trim,[[-.263,.11,.114],[-.225,.115,.118]]);
+   round(thigh,.058,.052,.027,steel,sign*.076,-.24,.096,.006);
+  }
+ }
+ const gun=new T.Group();joints[3].add(gun);gun.position.set(.014,-.596,.139);
+ round(gun,.096,.115,.33,tool.base||dark,0,0,.054,.019);
+ round(gun,.109,.066,.235,tool.shell,0,.039,.06,.015);
+ for(let sign of [-1,1])round(gun,.008,.013,.18,tool.light,.056*sign,.032,.066,.003);
+ torus(gun,.037,.009,tool.light,0,0,.227);
+ g.userData.muzzle=gun;
  buildHead(head,a,helmet,dark);
  if(nova)violetExplorer(g,joints,dark,glow,trim,head);
  g.userData.joints=joints;g.userData.palette=p;return g;
@@ -104,14 +118,30 @@ function buildHead(g,a,helmet,dark){
  let collar=torus(g,.34,.076,helmet.trim,0,1.39,.012);collar.rotation.x=PI/2;let inner=torus(g,.31,.024,helmet.light,0,1.43,.012);inner.rotation.x=PI/2;
  // Full face stays clearly visible inside visor.
  ellipsoid(g,.365,.39,.335,face,0,1.81,.022);
- eyes(g,1.81,.313,0x483155,1);
+ if(a[0]===3){
+ for(const sign of [-1,1]){
+  const x=sign*.137;
+  ellipsoid(g,.075,.039,.024,ceramic(0xffefe1),x,1.84,.335);
+  ellipsoid(g,.031,.036,.015,ceramic(0x512819),x,1.84,.354);
+  ellipsoid(g,.018,.024,.012,dark,x,1.84,.365);
+  ellipsoid(g,.008,.008,.006,lightMat(0xffffff),x-.008,1.852,.375);
+  tube(g,[[x-.074,1.837,.35],[x,1.88,.36],[x+.074,1.837,.35]],.006,hairMat);
+ }
+ ellipsoid(g,.04,.086,.041,face,0,1.806,.35);
+ }else eyes(g,1.81,.313,0x483155,1);
  ellipsoid(g,.048,.037,.040,face,0,1.79,.350);
  for(let s of [-1,1])ellipsoid(g,.062,.032,.015,ceramic(0xf0a7aa,{transparent:true,opacity:.48}),s*.244,1.725,.268);
  tube(g,[[-.085,1.695,.311],[0,1.666,.342],[.085,1.695,.311]],.012,ceramic(0x85454d,{roughness:.5}));
  ellipsoid(g,.374,.19,.346,hairMat,0,2.045,-.033);
  for(let i=0;i<6;i++){let x=(i-2.5)*.104,h=ellipsoid(g,.10,.155,.12,hairMat,x,2.02-Math.abs(x)*.09,.237);h.rotation.z=(i-3)*.22;if(a[0]===3){h.position.y+=.092;h.rotation.z=-.72+i*.05;h.scale.y=.139}}
  if(a[3]===1){for(let s of [-1,1])ellipsoid(g,.14,.29,.13,hairMat,s*.285,1.83,-.085);ellipsoid(g,.30,.25,.19,hairMat,0,1.76,-.21)}else if(a[3]===2){for(let i=0;i<8;i++)ellipsoid(g,.105,.105,.10,hairMat,Math.sin(i*1.7)*.29,2.10+Math.cos(i*2)*.06,Math.cos(i*1.7)*.23)}
- visor(g,.49,0,1.86,.012);
+ if(a[0]===3){
+ const canopy=ceramic(0xbd94ee,{transparent:true,opacity:.34,depthWrite:false,side:T.DoubleSide});
+ mesh(g,new T.SphereGeometry(.534,48,32,Math.PI,Math.PI),canopy,0,1.86,0);
+ mesh(g,new T.SphereGeometry(.536,48,20,0,Math.PI,0,1.11),canopy,0,1.86,0);
+ torus(g,.534,.012,helmet.trim,0,1.86,0);
+ const lip=torus(g,.48,.009,helmet.trim,0,2.098,0,Math.PI);lip.rotation.x=Math.PI/2;
+ }else visor(g,.49,0,1.86,.012);
  for(let s of [-1,1]){ellipsoid(g,.13,.15,.14,helmet.trim,s*.475,1.84,0);ellipsoid(g,.066,.088,.09,dark,s*.572,1.84,0);ellipsoid(g,.027,.067,.071,helmet.light,s*.613,1.84,0)}
 }
 function heart(parent,m,x,y,z){const shp=new T.Shape();shp.moveTo(0,-.032);shp.bezierCurveTo(-.07,.02,-.03,.06,0,.025);shp.bezierCurveTo(.03,.06,.07,.02,0,-.032);const h=mesh(parent,new T.ShapeGeometry(shp),m,x,y,z);h.renderOrder=2;return h}
@@ -168,10 +198,10 @@ function violetExplorer(g,joints,dark,glow,trim,head){
    pos.needsUpdate=true;cloth.computeVertexNormals();
  }
  fold(0);
- const cape=mesh(g,cloth,new T.MeshStandardMaterial({color:0x6615a8,roughness:.55,side:T.DoubleSide}),0,0,0);
+ const cape=mesh(g,cloth,new T.MeshPhysicalMaterial({color:0x570d87,sheen:1,sheenColor:0xd479ff,roughness:.48,side:T.DoubleSide}),0,0,0);
  cape.name='Nova cape';
  for(const s of [-1,1])tube(g,[[s*.18,1.48,-.07],[s*.19,1.51,-.19],[s*.22,1.48,-.26]],.023,trim);
- const hand=joints[1],down=new T.Vector3(0,-1,0),reach=new T.Vector3(.037,.46,.32).normalize();
+ const hand=joints[1],down=new T.Vector3(0,-1,0),reach=new T.Vector3(.13,.30,.18).normalize();
  const pivot=new T.Group();pivot.position.copy(hand.position);g.add(pivot);hand.rotation.z=0;pivot.add(hand);hand.position.set(0,0,0);
  const salute=new T.Quaternion().setFromUnitVectors(down,reach);
  const fingers=new T.Group();hand.add(fingers);
@@ -191,7 +221,7 @@ function violetExplorer(g,joints,dark,glow,trim,head){
    const pose=Math.max(0,Math.min(1,(2.4-phase)*2));
    const amount=Math.abs(hand.rotation.x)<.01?pose:0;
    pivot.quaternion.identity().slerp(salute,amount);
-   hand.scale.y=1-amount*.19;fingers.visible=amount>.45;
+   hand.scale.y=1-amount*.48;fingers.visible=amount>.45;
    update.call(this,force);
  };
 }

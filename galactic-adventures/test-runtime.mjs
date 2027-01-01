@@ -20,13 +20,14 @@ try {
  await writeFile(join(dir,'mock-three.mjs'),`export * from '${threeURL}'; export class WebGLRenderer {shadowMap={};setPixelRatio(){}setSize(){}setAnimationLoop(f){this.loop=f}render(){}}`);
  let source=await readFile(new URL('./game.js',import.meta.url),'utf8');source=source.replace("'../lib/three/three.module.js'",JSON.stringify(rendererURL));
  source=source.replace(/from\s+'(\.\/[^']+)'/g,(_,p)=>'from '+JSON.stringify(new URL(p,import.meta.url).href));
- source+='\nexport {begin,mutate,run,actor,crystals,aliens,complete,playing,ended,pet,world,scans,pickups,gear,endOpening,collectGear,step,previewActor};';
+ source+='\nexport {lockOn,hit,begin,mutate,run,actor,crystals,aliens,complete,playing,ended,pet,world,scans,pickups,gear,endOpening,collectGear,step,previewActor};';
  const testURL=pathToFileURL(join(dir,'game-test.mjs'));await writeFile(testURL,source);
  for(const e of EXPLORERS){const avatar=createAstronaut(e.look,null,Array(8).fill(e.look[0]));assert.ok(avatar.children.length>30);assert.equal(avatar.userData.joints.length,4)}
  assert.equal(createZylo().userData.particles.children.length,16);
  const g=await import(testURL.href);
  assert.ok(g.world&&g.actor&&g.previewActor,'3D world and individual preview initialized');
  g.begin();g.endOpening();assert.equal(g.scans.length,3);
+ assert.equal(g.aliens.length,6);g.actor.position.set(-6,.1,1);let foe=g.aliens[0];let startX=foe.x;g.step(.04,1);assert.ok(foe.x>startX);g.lockOn();g.hit();await new Promise(resolve=>setTimeout(resolve,255));g.hit();assert.equal(foe.mesh.visible,false);g.begin();g.endOpening();
  const item=g.pickups[0];g.actor.position.set(item.x,item.y,item.z);g.collectGear();assert.ok(g.gear.owned.includes(item.item.id));assert.equal(item.group.visible,false);
  for(let i=0;i<10;i++){
    assert.equal(g.run.level,i);const l=LEVELS[i];
