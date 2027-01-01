@@ -16,6 +16,15 @@
           ]
         },
         {
+          "source": "/museum/sw.js",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
           "source": "/lib/playcanvas.min.js",
           "headers": [
             {
@@ -26,6 +35,10 @@
         }
       ],
       "rewrites": [
+        {
+          "source": "/museum",
+          "destination": "/museum/index.html"
+        },
         {
           "source": "/academy",
           "destination": "/knowledgeverse/index.html"
