@@ -7,7 +7,7 @@ export const makeCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),
 export const safeCode=v=>/^[A-Z0-9]{10}$/.test(v);
 const validId=v=>typeof v==='string'&&/^[a-f0-9-]{36}$/.test(v);
 const num=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
-export function validMove(m){return Array.isArray(m)&&m.length===5&&num(m[0],-80,80)&&num(m[1],-12,40)&&num(m[2],-100,40)&&num(m[3],-7,7)&&num(m[4],0,9)}
+export function validMove(m){return Array.isArray(m)&&(m.length===5||m.length===6)&&num(m[0],-80,80)&&num(m[1],-12,40)&&num(m[2],-100,40)&&num(m[3],-7,7)&&num(m[4],0,9)&&(m.length===5||Array.isArray(m[5])&&m[5].length===12&&m[5].every(Number.isInteger)&&m[5][0]>=0&&m[5][0]<=6&&m[5][1]>=0&&m[5][1]<=6&&m[5][2]>=0&&m[5][2]<=3&&m[5][3]>=0&&m[5][3]<=2&&m[5].slice(4).every(v=>v>=-1&&v<=6))}
 export function accepted(st){return Object.keys(st).filter(validId).sort((a,b)=>(Number(st[a]?.[0]?.at)||0)-(Number(st[b]?.[0]?.at)||0)||a.localeCompare(b)).slice(0,MAX_CREW)}
 let loading;
 function load(){return loading ||= new Promise((ok,no)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='/lib/supabase.js';s.onload=ok;s.onerror=()=>{loading=null;no(new Error('Realtime library unavailable'))};document.head.append(s)})}
