@@ -31,20 +31,76 @@ function eyes(g,headY,faceZ,irisColor,scale=1){const black=ceramic(0x20172c,{rou
  ellipsoid(g,.011*scale,.012*scale,.009*scale,spark,x+.030*scale,y-.034*scale,faceZ+.103*scale);
  const brow=tube(g,[[x-.070*scale,y+.143*scale,faceZ-.015*scale],[x,y+.161*scale,faceZ+.005*scale],[x+.066*scale,y+.142*scale,faceZ-.012*scale]],.012*scale,ceramic(0x52333a));brow.castShadow=false;
 }}
-export function createAstronaut(a=[0,0,0,0],reward=null,equipped=[]){const g=new T.Group(),p=palette[a[0]]??palette[0],shell=ceramic(reward??p.shell),trim=ceramic(p.trim,{metalness:.37}),dark=ceramic(p.base,{roughness:.45}),glow=lightMat(p.light,1.5),face=ceramic(skin[a[2]]??skin[0],{roughness:.46,metalness:0,clearcoat:.1}),hairMat=ceramic(hair[a[1]]??hair[0],{roughness:.4,metalness:0,clearcoat:.2});
- const part=(slot)=>{let q=palette[equipped[slot]]??p;return {shell:ceramic(q.shell),trim:ceramic(q.trim,{metalness:.35}),base:ceramic(q.base,{roughness:.44}),light:lightMat(q.light,1.4)}},helmet=part(0),body=part(1),glove=part(2),boot=part(3),pack=part(4),watch=part(5),legs=part(6),tool=part(7);
- const chest=equipped[1]>=0?body.shell:shell;
- // Short chibi proportions, broad boots, sculpted armour shells.
- round(g,.72,.56,.48,chest,0,1.08,0,.13);round(g,.59,.26,.50,dark,0,.85,.02,.09);round(g,.63,.12,.54,trim,0,.86,.01,.04);
- round(g,.46,.30,.11,body.base,0,1.16,.279,.055);round(g,.34,.17,.08,body.trim,0,1.17,.345,.038);
- let icon=torus(g,.067,.014,glow,0,1.18,.394);icon.rotation.z=-.4;ellipsoid(g,.027,.027,.014,glow,0,1.18,.4);
- for(let s of [-1,1]){round(g,.045,.27,.10,glow,s*.28,1.07,.26,.015);round(g,.17,.16,.11,trim,s*.25,.86,.33,.05)}
- const joints=[];
+// Cross-sections follow the silhouette from the lower edge to the upper edge.
+function forge(parent,mat,sections,x=0,z=0){
+ const vertices=[],indices=[],n=32;
+ sections.forEach(([y,w,d,offset=0],i)=>{
+  for(let k=0;k<n;k++){
+   let angle=2*PI*k/n,curve=t=>Math.sign(t)*Math.pow(Math.abs(t),.78);
+   vertices.push(w*curve(Math.sin(angle)),y,offset+d*curve(Math.cos(angle)));
+   if(i){let a=(i-1)*n+k,b=(i-1)*n+(k+1)%n;indices.push(a,b,a+n,b,b+n,a+n)}
+  }
+ });
+ let end=(sections.length-1)*n;
+ for(let i=1;i<n-1;i++)indices.push(0,i+1,i,end,end+i,end+i+1);
+ let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setIndex(indices);geo.computeVertexNormals();
+ return mesh(parent,geo,mat,x,0,z);
+}
+export function createAstronaut(a=[0,0,0,0],reward=null,equipped=[]){
+ const g=new T.Group(),p=palette[a[0]]??palette[0],nova=a[0]===3;
+ const metal=color=>ceramic(color,{metalness:.48,roughness:.235,clearcoat:.83});
+ const part=i=>{let q=palette[equipped[i]]??p;return {shell:metal(q.shell),trim:metal(q.trim),light:lightMat(q.light,2)}};
+ const [helmet,body,glove,boot,pack,watch,legs,tool]=Array.from({length:8},(_,i)=>part(i));
+ const chest=reward&&!(equipped[1]>=0)?metal(reward):body.shell,trim=body.trim,glow=body.light,dark=ceramic(p.base,{roughness:.62,clearcoat:.09}),steel=metal(0x73677c),joints=[];
+ forge(g,dark,[[.94,.13,.095],[1.02,.186,.13],[1.18,.146,.112],[1.38,.203,.142],[1.49,.242,.124],[1.55,.11,.09]]);
+ forge(g,chest,[[1.29,.124,.127],[1.32,.184,.148],[1.426,.246,.169],[1.49,.218,.146],[1.536,.125,.116]]);
+ for(let i=0;i<3;i++){let y=1.125+i*.058;forge(g,i===2?chest:trim,[[y,.135,.114],[y+.038,.15,.125],[y+.05,.146,.12]])}
+ forge(g,trim,[[1.043,.181,.133],[1.053,.19,.14],[1.112,.18,.136],[1.12,.17,.13]]);
+ round(g,.108,.068,.036,steel,0,1.08,.144,.012);round(g,.064,.022,.012,glow,0,1.08,.166,.005);
+ torus(g,.047,.006,glow,0,1.419,.171);
+ let logo=torus(g,.089,.005,glow,0,1.42,.18);logo.scale.y=.21;logo.rotation.z=.42;
  for(let s of [-1,1]){
-  let leg=new T.Group();leg.position.set(s*.205,.80,0);g.add(leg);
-  round(leg,.34,.38,.38,legs.base,0,-.16,0,.09);round(leg,.36,.27,.41,legs.shell,0,-.34,.025,.09);round(leg,.37,.24,.53,boot.shell,0,-.55,.07,.09);round(leg,.39,.07,.54,boot.trim,0,-.69,.07,.025);round(leg,.29,.065,.07,boot.light,0,-.50,.338,.02);round(leg,.25,.14,.055,trim,0,-.25,.24,.045);joints.push(leg);
-  let arm=new T.Group();arm.position.set(s*.49,1.30,0);g.add(arm);ellipsoid(arm,.18,.17,.18,shell,0,0,0);round(arm,.30,.29,.33,shell,0,-.15,.006,.085);round(arm,.28,.13,.32,trim,0,-.30,0,.04);round(arm,.28,.19,.31,glove.shell,0,-.44,.02,.08);round(arm,.21,.08,.06,glow,0,-.32,.18,.02);round(arm,.13,.16,.14,glove.trim,-s*.10,-.42,.08,.04);if(s===-1){round(arm,.20,.18,.075,watch.trim,0,-.31,.197,.045);round(arm,.151,.128,.035,watch.light,0,-.31,.244,.025)}if(s===1){round(arm,.12,.23,.27,tool.base,.10,-.45,.13,.04);round(arm,.29,.15,.38,tool.shell,.10,-.43,.30,.06);round(arm,.18,.09,.045,tool.light,.10,-.43,.51,.02)}joints.push(arm)
+  tube(g,[[s*.213,1.398,.111],[s*.15,1.348,.154],[s*.109,1.30,.145],[s*.093,1.16,.117]],.007,glow);
+  round(g,.073,.093,.067,trim,s*.155,1.079,.09,.012);
+  tube(g,[[s*.127,1.515,.105],[s*.183,1.46,.137],[s*.222,1.38,.079]],.017,trim);
+  ellipsoid(g,.029,.029,.012,steel,s*.158,1.482,.14);
+  ellipsoid(g,.013,.013,.009,glow,s*.158,1.482,.153);
+  for(let k=0;k<3;k++)round(g,.039,.013,.024,trim,s*(.148+k*.007),1.18+k*.035,.063,.005);
+  round(g,.089,.024,.067,pack.light,s*.133,1.183,-.19,.01);
+  let leg=new T.Group();leg.position.set(.098*s,.985,0);leg.rotation.z=s*.105;g.add(leg);
+  forge(leg,dark,[[-.87,.062,.068],[-.72,.076,.078],[-.61,.087,.095,-.014],[-.48,.072,.071],[-.405,.083,.089],[-.16,.104,.104],[-.055,.107,.11],[.044,.082,.09]]);
+  forge(leg,legs.shell,[[-.334,.048,.032],[-.27,.073,.05],[-.112,.069,.05],[-.075,.051,.038]],s*.052,.052);
+  tube(leg,[[s*.078,-.088,.101],[s*.068,-.18,.105],[s*.022,-.24,.104],[s*.021,-.35,.086]],.007,legs.light);
+  forge(leg,legs.trim,[[-.48,.05,.031],[-.443,.085,.05],[-.37,.079,.046],[-.352,.05,.026]],0,.076);
+  forge(leg,steel,[[-.457,.035,.012],[-.42,.057,.022],[-.381,.051,.018]],0,.111);
+  forge(leg,boot.shell,[[-.858,.079,.088],[-.76,.072,.087],[-.56,.094,.102],[-.516,.075,.084]]);
+  tube(leg,[[s*.059,-.54,.086],[s*.025,-.62,.102],[s*.025,-.769,.088]],.008,boot.light);
+  for(const [y,m] of [[-.98,boot.trim],[-.957,boot.light],[-.94,boot.trim]])forge(leg,m,[[y,.097,.158,.053],[y+.022,.1,.16,.053]]);
+  forge(leg,boot.shell,[[-.92,.1,.159,.05],[-.875,.099,.15,.049],[-.835,.085,.105,.018],[-.78,.077,.083]]);
+  joints.push(leg);
+  let arm=new T.Group();g.add(arm);arm.position.set(.256*s,1.456,0);arm.rotation.z=.19*s;
+  forge(arm,dark,[[-.583,.048,.053,.055],[-.43,.068,.073,.031],[-.313,.061,.061],[-.17,.081,.079],[-.041,.086,.086],[.055,.054,.057]]);
+  forge(arm,chest,[[-.106,.094,.105],[-.081,.108,.113],[.015,.096,.104],[.062,.061,.072],[.072,.029,.046]]);
+  forge(arm,trim,[[-.095,.109,.118],[-.077,.111,.119]]);
+  tube(arm,[[s*.085,-.11,.066],[s*.01,-.161,.083],[s*.01,-.25,.073]],.007,glow);
+  forge(arm,glove.shell,[[-.552,.061,.066,.05],[-.412,.089,.092,.028],[-.35,.072,.076,.01]]);
+  tube(arm,[[s*.053,-.383,.092],[0,-.423,.123],[0,-.521,.119]],.007,glove.light);
+  round(arm,.112,.118,.11,dark,0,-.602,.065,.047);
+  for(let f=0;f<4;f++)ellipsoid(arm,.015,.044,.027,glove.trim,(f-1.5)*.026,-.657,.087);
+  ellipsoid(arm,.027,.046,.031,glove.shell,-s*.048,-.604,.108);
+  let device=s<0?watch:tool;
+  round(arm,.105,.055,.039,device.trim,0,-.521,.123,.014);round(arm,.075,.026,.013,device.light,0,-.521,.145,.006);
+  joints.push(arm);
  }
+ round(g,.295,.34,.136,pack.shell,0,1.335,-.17,.054);
+ for(let s of [-1,1]){round(g,.096,.31,.127,pack.trim,s*.154,1.335,-.159,.041);round(g,.036,.219,.034,pack.light,s*.154,1.335,-.223,.014)}
+ let head=new T.Group();g.add(head);head.scale.setScalar(.78);head.position.y=.46;
+ buildHead(head,a,helmet,dark);
+ if(nova)violetExplorer(g,joints,dark,glow,trim,head);
+ g.userData.joints=joints;g.userData.palette=p;return g;
+}
+function buildHead(g,a,helmet,dark){
+ const face=ceramic(skin[a[2]]??skin[0],{roughness:.49,metalness:0,clearcoat:.08}),hairMat=ceramic(hair[a[1]]??hair[0],{roughness:.34});
  let collar=torus(g,.34,.076,helmet.trim,0,1.39,.012);collar.rotation.x=PI/2;let inner=torus(g,.31,.024,helmet.light,0,1.43,.012);inner.rotation.x=PI/2;
  // Full face stays clearly visible inside visor.
  ellipsoid(g,.365,.39,.335,face,0,1.81,.022);
@@ -57,11 +113,6 @@ export function createAstronaut(a=[0,0,0,0],reward=null,equipped=[]){const g=new
  if(a[3]===1){for(let s of [-1,1])ellipsoid(g,.14,.29,.13,hairMat,s*.285,1.83,-.085);ellipsoid(g,.30,.25,.19,hairMat,0,1.76,-.21)}else if(a[3]===2){for(let i=0;i<8;i++)ellipsoid(g,.105,.105,.10,hairMat,Math.sin(i*1.7)*.29,2.10+Math.cos(i*2)*.06,Math.cos(i*1.7)*.23)}
  visor(g,.49,0,1.86,.012);
  for(let s of [-1,1]){ellipsoid(g,.13,.15,.14,helmet.trim,s*.475,1.84,0);ellipsoid(g,.066,.088,.09,dark,s*.572,1.84,0);ellipsoid(g,.027,.067,.071,helmet.light,s*.613,1.84,0)}
- // Back-mounted oxygen/jet unit with layered casings and exhaust rings.
- round(g,.54,.55,.24,pack.shell,0,1.10,-.34,.09);round(g,.38,.33,.10,pack.base,0,1.14,-.49,.06);round(g,.23,.07,.06,pack.light,0,1.22,-.551,.018);
- for(let s of [-1,1]){round(g,.18,.48,.27,pack.trim,s*.306,1.06,-.36,.06);round(g,.12,.30,.08,dark,s*.306,1.10,-.52,.04);let port=torus(g,.072,.024,pack.light,s*.306,.83,-.37);port.rotation.x=PI/2}
- if(a[0]===3)violetExplorer(g,joints,dark,glow,trim);
- g.userData.joints=joints;g.userData.palette=p;return g;
 }
 function heart(parent,m,x,y,z){const shp=new T.Shape();shp.moveTo(0,-.032);shp.bezierCurveTo(-.07,.02,-.03,.06,0,.025);shp.bezierCurveTo(.03,.06,.07,.02,0,-.032);const h=mesh(parent,new T.ShapeGeometry(shp),m,x,y,z);h.renderOrder=2;return h}
 export function createZylo(){let g=new T.Group();const pearl=ceramic(0xcaffed,{iridescence:1,iridescenceIOR:1.35,iridescenceThicknessMinimum:120,iridescenceThicknessMaximum:430,metalness:.18,roughness:.19,clearcoat:1}),pink=ceramic(0xf4bbec),mint=ceramic(0xbef6d9),skinMat=ceramic(0xdaf5e7,{metalness:0,roughness:.34}),glow=lightMat(0xb9ffe8,1.3);
@@ -90,7 +141,7 @@ export function createPickup(item){const p=palette[item.set],g=new T.Group(),she
  case 6: for(let i of [-1,1]){round(g,.18,.40,.21,shell,i*.12,.25,0,.06);round(g,.14,.10,.05,gl,i*.12,.22,.115,.02)}break;
  case 7: round(g,.34,.18,.34,shell,0,.29,.06,.055);round(g,.13,.22,.16,dark,0,.13,-.02,.04);round(g,.18,.07,.05,gl,0,.29,.25,.02);break;
  }return g}
-function violetExplorer(g,joints,dark,glow,trim){
+function violetExplorer(g,joints,dark,glow,trim,head){
  const frames=ceramic(0x180e28,{metalness:.45});
  for(const s of [-1,1]){
    const path=[];
@@ -99,43 +150,32 @@ function violetExplorer(g,joints,dark,glow,trim){
      const x=.145*s+.131*curve(Math.cos(a));
      path.push([x,1.843+.123*curve(Math.sin(a)),.446-.68*x*x]);
    }
-   tube(g,path,.012,frames);
-   tube(g,[[s*.272,1.87,.391],[s*.331,1.89,.25],[s*.359,1.86,.03]],.011,frames);
-   tube(g,[[s*.06,1.978,.345],[s*.146,2.015,.322],[s*.239,1.991,.256]],.016,frames);
-   torus(g,.087,.012,glow,s*.598,1.84,0).rotation.y=PI/2;
-   tube(g,[[s*.34,1.26,.205],[s*.29,1.17,.255],[s*.29,1.09,.265],[s*.16,.974,.254]],.014,glow);
-   let leg=joints[s<0?0:2],arm=joints[s<0?1:3];
-   tube(leg,[[s*.135,-.05,.193],[s*.08,-.15,.204],[s*.08,-.23,.242]],.012,glow);
-   round(leg,.385,.025,.545,glow,0,-.65,.069,.012);
-   round(leg,.30,.10,.16,dark,0,-.577,.276,.042);
-   tube(arm,[[s*.14,0,.116],[s*.095,-.075,.17],[s*.095,-.185,.17]],.012,glow);
-   ellipsoid(arm,.19,.082,.195,trim,0,.085,0);
+   tube(head,path,.012,frames);
+   tube(head,[[s*.272,1.87,.391],[s*.331,1.89,.25],[s*.359,1.86,.03]],.011,frames);
+   tube(head,[[s*.06,1.978,.345],[s*.146,2.015,.322],[s*.239,1.991,.256]],.016,frames);
+   torus(head,.087,.012,glow,s*.598,1.84,0).rotation.y=PI/2;
  }
- tube(g,[[-.025,1.86,.445],[0,1.872,.45],[.025,1.86,.445]],.011,frames);
- const orbit=torus(g,.125,.009,glow,0,1.18,.414);
- orbit.scale.y=.22;orbit.rotation.z=.42;
- round(g,.16,.101,.063,dark,0,.86,.304,.022);
- round(g,.093,.044,.015,glow,0,.86,.34,.007);
+ tube(head,[[-.025,1.86,.445],[0,1.872,.45],[.025,1.86,.445]],.011,frames);
  // Draped cloth fastens behind the jetpack, with more movement at the hem.
  const cloth=new T.PlaneGeometry(1,1,32,24),pos=cloth.attributes.position;
  function fold(t){
    for(let i=0;i<pos.count;i++){
      const u=(i%33)/16-1,v=Math.floor(i/33)/24;
      pos.setXYZ(i,u*(.27+.34*v)-.31*v*v+.09*v*v*Math.sin(t),
-       1.36-v*(1.04-.105*u*u+.03*Math.cos(9*u+t)),
-       -.59-.35*v*v+v*(.068*Math.cos(11*u+v*2+t)+.12*Math.sin(4*v-t)));
+       1.49-v*(1.04-.105*u*u+.03*Math.cos(9*u+t)),
+       -.26-.35*v*v+v*(.068*Math.cos(11*u+v*2+t)+.12*Math.sin(4*v-t)));
    }
    pos.needsUpdate=true;cloth.computeVertexNormals();
  }
  fold(0);
  const cape=mesh(g,cloth,new T.MeshStandardMaterial({color:0x6615a8,roughness:.55,side:T.DoubleSide}),0,0,0);
  cape.name='Nova cape';
- for(const s of [-1,1])tube(g,[[s*.23,1.34,-.16],[s*.23,1.39,-.40],[s*.22,1.33,-.59]],.042,trim);
- const hand=joints[1],down=new T.Vector3(0,-1,0),reach=new T.Vector3(.19,.56,.43).normalize();
- const pivot=new T.Group();pivot.position.copy(hand.position);g.add(pivot);pivot.add(hand);hand.position.set(0,0,0);
+ for(const s of [-1,1])tube(g,[[s*.18,1.48,-.07],[s*.19,1.51,-.19],[s*.22,1.48,-.26]],.023,trim);
+ const hand=joints[1],down=new T.Vector3(0,-1,0),reach=new T.Vector3(.037,.46,.32).normalize();
+ const pivot=new T.Group();pivot.position.copy(hand.position);g.add(pivot);hand.rotation.z=0;pivot.add(hand);hand.position.set(0,0,0);
  const salute=new T.Quaternion().setFromUnitVectors(down,reach);
  const fingers=new T.Group();hand.add(fingers);
- for(let i=0;i<2;i++)round(fingers,.059,.23,.075,dark,i*.066-.033,-.625,0,.029);
+ for(let i=0;i<2;i++)round(fingers,.028,.117,.034,dark,i*.031-.015,-.708,.082,.029);
  let last=-1;
  cape.onBeforeRender=()=>{
    const t=performance.now()*.001;
@@ -151,7 +191,7 @@ function violetExplorer(g,joints,dark,glow,trim){
    const pose=Math.max(0,Math.min(1,(2.4-phase)*2));
    const amount=Math.abs(hand.rotation.x)<.01?pose:0;
    pivot.quaternion.identity().slerp(salute,amount);
-   hand.scale.y=1+amount*.09;fingers.visible=amount>.45;
+   hand.scale.y=1-amount*.19;fingers.visible=amount>.45;
    update.call(this,force);
  };
 }
