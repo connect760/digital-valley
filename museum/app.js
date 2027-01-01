@@ -102,7 +102,7 @@ function openChamber(id, tab = "profile") {
       if (!store.schools.includes(p.id)) { store.schools.push(p.id); save(); if (store.schools.length >= 3) earn("school"); }
       el.innerHTML = `<span class="label ${p.school.kind === "historical" ? "l-hist" : "l-theme"}">${p.school.kind === "historical" ? "Historical school of thought" : "Digital Valley research theme inspired by " + esc(p.name)}</span>
         <h3 style="margin-top:6px">${esc(p.school.title)}</h3><p>${esc(p.school.text)}</p><h3>Research principles</h3><ul>${p.school.principles.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
-        <h3>Core discoveries</h3><ul>${p.contributions.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+        <div class="btns"><a href="/museum/labs/index.html?school=${encodeURIComponent(p.id)}">Enter the 5,000 sq ft research lab · Preview</a></div><h3>Core discoveries</h3><ul>${p.contributions.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
         <p class="note">${p.school.kind === "historical" ? "This school or approach is documented by historians of science." : "Newly established schools are Digital Valley initiatives inspired by these legacies (Charter, Article 3). The principles here summarise how the scientist worked; they are not quotations."}</p>
         <div class="btns"><button class="go" data-tab-go="fellow">Discuss it with the AI fellow</button><a href="/sciencelab/?experiment=${encodeURIComponent(p.lab)}">Open "${esc(p.lab)}" in Digital Science Lab</a></div>`;
       el.querySelector("[data-tab-go]").onclick = () => document.querySelector('[data-tab="fellow"]').click();
@@ -182,7 +182,7 @@ function openMap() {
       <line x1="0" y1="30" x2="0" y2="46" stroke="#c69a45" stroke-width="5"/><text x="0" y="56" font-size="6" text-anchor="middle">Entrance</text><text x="0" y="3" font-size="6" text-anchor="middle">Atrium</text>
     </svg>
     <div class="btns"><button data-go="p:entrance">Entrance</button><button data-go="p:atrium">Discovery Atrium</button><button data-go="p:arena">Experiment Arena</button><button data-go="p:tomorrow">Hall of Tomorrow</button>${scene ? `<button id="aerial">Aerial view</button>` : ""}</div>
-    <h3>Physics wing · 10 reviewed scientists</h3>${physicsList()}
+    <div class="btns"><a href="/museum/labs/index.html">Explore 100 research lab prototypes →</a></div><h3>Physics wing · 10 reviewed scientists</h3>${physicsList()}
     <h3>The ten wings</h3><div class="grid">${W.map(w => `<button class="card ${w.open ? "" : "off"}" data-go="w:${w.id}"><b>${esc(w.name)}</b><span>${w.open ? "Open" : (data.counts[w.id] || 0) + " on the roster · opening later"}</span></button>`).join("")}</div>`,
     b => { const a = b.querySelector("#aerial"); if (a) a.onclick = () => { scene.aerial(); $("#panel").hidden = true; }; });
 }
@@ -220,7 +220,7 @@ function renderFlat() {
   $("#flat").innerHTML = `<p class="eyebrow">Planet America · Digital Valley · Beta 1.0</p><h1>Museum of Human Discovery</h1>
     <p class="lede" style="text-align:left;margin:0">A free virtual museum of American science. The Discovery Atrium opens onto ten wings; the Physics wing is the first to open, with ten reviewed scientists.</p>
     <div class="btns"><button data-open="charter">Charter of Scientific Heritage</button><button data-open="missions">Discovery missions</button></div>
-    <h2 id="physics-list">Physics wing · Living Legacy Chambers</h2><div class="sci">${data.scientists.map(s => `<button class="card" data-go="s:${s.id}"><b>${esc(s.name)}</b><span>${esc(s.life)} · ${esc(s.field)}</span><br><span>${esc(s.headline)}</span></button>`).join("")}</div>
+    <div class="btns"><a href="/museum/labs/index.html">Explore 100 research lab prototypes →</a></div><h2 id="physics-list">Physics wing · Living Legacy Chambers</h2><div class="sci">${data.scientists.map(s => `<button class="card" data-go="s:${s.id}"><b>${esc(s.name)}</b><span>${esc(s.life)} · ${esc(s.field)}</span><br><span>${esc(s.headline)}</span></button>`).join("")}</div>
     <h2>Experiment Arena</h2><p>Ten hands-on simulations, calculated in your browser.</p><div class="btns"><button class="go" data-go="p:arena">Open the Experiment Arena</button></div>
     <h2>Hall of Tomorrow</h2><p>${m.tomorrow.length} unanswered questions in physics, and a place to start your own research.</p><div class="btns"><button class="go" data-go="p:tomorrow">Open the Hall of Tomorrow</button></div>
     <h2>The ten wings</h2><div class="wingrow">${m.wings.map(w => `<button class="card ${w.open ? "" : "off"}" data-go="w:${w.id}"><b>${esc(w.name)}</b><span>${esc(w.line)} · ${w.open ? "Open" : (data.counts[w.id] || 0) + " on the roster"}</span></button>`).join("")}</div>

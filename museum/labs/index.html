@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Schools of Thought · Planet America</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #070f18;
+      color: #f7f4ea;
+      font:
+        16px/1.55 system-ui,
+        sans-serif;
+      --gold: #f2cd90;
+      --ice: #85e9ef;
+    }
+    main {
+      max-width: 1480px;
+      margin: auto;
+      padding: 0 5% 48px;
+    }
+    header,
+    .row,
+    nav,
+    .steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid #ffffff24;
+    }
+    a {
+      color: var(--ice);
+    }
+    header a {
+      text-decoration: none;
+      color: white;
+      font: 22px Georgia;
+    }
+    button,
+    select,
+    input {
+      background: #112437;
+      border: 1px solid #ffffff35;
+      color: white;
+      font: inherit;
+      border-radius: 9px;
+      padding: 10px 14px;
+      cursor: pointer;
+      max-width: 100%;
+    }
+    button:hover,
+    button:focus,
+    select:hover {
+      border-color: var(--gold);
+    }
+    button:focus-visible {
+      outline: 3px solid white;
+    }
+    small,
+    .label {
+      font: 600 11px/1.5 monospace;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font: clamp(34px, 4vw, 68px)/1.12 Georgia;
+      letter-spacing: -0.035em;
+      margin: 8px 0;
+    }
+    h2 {
+      font: 32px/1.12 Georgia;
+      margin: 10px 0;
+    }
+    h3 {
+      font: 25px Georgia;
+      margin: 7px 0;
+    }
+    p,
+    summary,
+    li {
+      color: #c1d1dd;
+    }
+    summary {
+      cursor: pointer;
+      padding: 10px 0;
+    }
+    #title {
+      margin: 32px 0 24px;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1.37fr 1fr;
+      gap: 22px;
+    }
+    .space,
+    article,
+    details {
+      border: 1px solid #aaccff30;
+      border-radius: 18px;
+      background: #0e1b29;
+      min-width: 0;
+    }
+    .space {
+      position: relative;
+      background: radial-gradient(
+        ellipse at 50% 48%,
+        #16485b,
+        #091b2a 62%,
+        #091420
+      );
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .space > .row {
+      padding: 20px 22px;
+    }
+    .room {
+      position: relative;
+      perspective: 850px;
+      height: clamp(285px, 28vw, 425px);
+      display: grid;
+      place-items: center;
+    }
+    .floor {
+      width: 77%;
+      aspect-ratio: 2;
+      position: absolute;
+      transform: rotateX(51deg);
+      transform-style: preserve-3d;
+      background:
+        linear-gradient(#63cfeb23 1px, transparent 1px) 0 0/10% 20%,
+        linear-gradient(90deg, #63cfeb23 1px, transparent 1px) 0 0/10% 20%,
+        #103448;
+      border: 2px solid #8befee;
+      box-shadow:
+        0 5px #2e7485,
+        0 12px #0b1c2b,
+        0 13px #62eefe,
+        0 0 50px #00ddff36,
+        inset 0 0 38px #00ddff30;
+    }
+    .wall {
+      position: absolute;
+      width: 100%;
+      height: 20%;
+      bottom: 100%;
+      background: linear-gradient(#29647b80, #132d48);
+      border: 1px solid #7fcfdb;
+      transform-origin: bottom;
+      transform: rotateX(-90deg);
+    }
+    .station {
+      position: absolute;
+      width: 13%;
+      height: 21%;
+      padding: 0;
+      border: 1px solid #7fe8f9;
+      border-radius: 5px;
+      color: #c2fcff;
+      background: linear-gradient(145deg, #226481, #0d2437);
+      font: bold clamp(13px, 1.3vw, 20px) monospace;
+      transform-origin: bottom;
+      transform: rotateX(-48deg);
+      box-shadow:
+        0 5px #102634,
+        0 6px #42b1c0,
+        0 0 20px #64dbe750;
+    }
+    .station.active {
+      background: #f7d49c;
+      color: #231b12;
+      box-shadow:
+        0 5px #ad743a,
+        0 0 32px #ffb237ab;
+      transform: rotateX(-48deg) translateY(-5px);
+    }
+    .orb {
+      position: absolute;
+      width: 27%;
+      pointer-events: none;
+      filter: drop-shadow(0 0 10px #0ddfff);
+      transform: translateY(-19%);
+    }
+    .orb g {
+      transform-origin: center;
+      animation: spin 26s linear infinite;
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orb g {
+        animation: none;
+      }
+    }
+    .guide {
+      padding: 20px 24px;
+      background: #0a1624cc;
+      border-top: 1px solid #82c7ec33;
+    }
+    .guide p {
+      font: 20px/1.4 Georgia;
+      margin: 8px 0 15px;
+      color: white;
+    }
+    article {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    article p {
+      font-size: 16px;
+    }
+    .project {
+      padding: 18px;
+      background: #102c39;
+      border-left: 2px solid var(--ice);
+      border-radius: 0 12px 12px 0;
+    }
+    .project small,
+    .ice {
+      color: var(--ice);
+    }
+    .cite {
+      font-size: 13px;
+      color: #abbed0;
+    }
+    .steps {
+      margin-top: auto;
+    }
+    .next {
+      background: var(--gold);
+      color: #182027;
+      font-weight: 600;
+    }
+    .steps button {
+      font-size: 14px;
+    }
+    details {
+      margin-top: 14px;
+      padding: 6px 20px 12px;
+    }
+    details p {
+      margin: 10px 0;
+    }
+    nav {
+      justify-content: start;
+    }
+    nav button {
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 24px;
+      color: #a2b5c4;
+      font-size: 13px;
+    }
+    #question {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    input {
+      cursor: text;
+      min-width: 0;
+      flex: 1;
+    }
+    #answer {
+      white-space: pre-line;
+    }
+    #list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    #list button {
+      text-align: left;
+    }
+    #list .active {
+      border-color: var(--gold);
+    }
+    @media (max-width: 920px) {
+      .split {
+        grid-template-columns: 1fr;
+      }
+      .room {
+        height: 46vw;
+      }
+      .floor {
+        width: 74%;
+      }
+      .orb {
+        width: 23%;
+      }
+    }
+    @media (max-width: 540px) {
+      .room {
+        height: 56vw;
+      }
+      .floor {
+        width: 86%;
+      }
+      .space > .row,
+      article,
+      .guide {
+        padding: 15px;
+      }
+      .label,
+      small {
+        letter-spacing: 1px;
+      }
+      #list {
+        grid-template-columns: 1fr;
+      }
+      .station {
+        height: 27%;
+        width: 15%;
+      }
+      .guide p {
+        font-size: 18px;
+      }
+      .steps {
+        gap: 6px;
+      }
+      button {
+        padding: 9px;
+      }
+      header {
+        gap: 15px;
+      }
+    }
+    .orb {
+      transform: translateY(-106%);
+      width: 18%;
+    }
+    #walk {
+      height: clamp(300px, 32vw, 500px);
+      position: relative;
+      overflow: hidden;
+    }
+    #walk nav {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      z-index: 1;
+    }
+    #walk button {
+      font-size: 13px;
+      padding: 8px;
+      touch-action: none;
+    }
+    #walk canvas {
+      display: block;
+    }
+    #walk[hidden],
+    .room[hidden] {
+      display: none;
+    }
+    .notice {
+      margin: 16px 0;
+      display: flex;
+      gap: 10px 22px;
+      flex-wrap: wrap;
+      color: #b8cbdd;
+      font-size: 14px;
+    }
+    .notice b {
+      color: var(--gold);
+    }
+    .filters {
+      display: flex;
+      gap: 12px;
+    }
+    .filters input {
+      flex: 1 1 260px;
+    }
+    .filters span {
+      color: var(--ice);
+      font-size: 14px;
+    }
+    #matches {
+      max-height: 260px;
+      overflow: auto;
+      margin-top: 8px;
+    }
+    #matches button {
+      width: 100%;
+      text-align: left;
+      margin-bottom: 4px;
+    }
+    textarea {
+      width: 100%;
+      display: block;
+      color: white;
+      background: #091420;
+      font: 16px monospace;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    output {
+      display: block;
+      color: var(--ice);
+      white-space: pre-wrap;
+      margin-top: 12px;
+      font: 15px/1.6 monospace;
+    }
+    article p {
+      white-space: pre-line;
+    }
+    #starter {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    article,
+    .cite,
+    details {
+      overflow-wrap: anywhere;
+    }
+    header select {
+      max-width: 100%;
+    }
+    .steps {
+      gap: 5px;
+    }
+    .steps button {
+      padding: 8px 10px;
+    }
+
+    #projection {
+      height: clamp(295px, 26vw, 400px);
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 78%, #18e8f622, transparent 64%),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 38px,
+          #71deff09 39px 40px
+        );
+    }
+    #projection[hidden] {
+      display: none;
+    }
+    #lens {
+      width: min(76%, clamp(230px, 20vw, 300px));
+      aspect-ratio: 1;
+      position: relative;
+      display: grid;
+      place-items: center;
+      transform: translateY(-6%);
+      border-radius: 50%;
+      border: 1px solid #a1f6ff99;
+      box-shadow: 0 0 42px #56edff38;
+    }
+    #face {
+      position: absolute;
+      inset: 3%;
+      background-image: url(fellows.png);
+      background-size: 1000% 1000%;
+      border-radius: 50%;
+      box-shadow:
+        inset 0 -16px 25px #16799a80,
+        inset 0 0 20px #20faff77;
+      filter: saturate(0.92) contrast(1.06);
+    }
+    #lens:before,
+    #lens:after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      inset: -5%;
+      border: 1px dashed #6fe0f39c;
+      animation: orbit 64s linear infinite;
+    }
+    #lens:after {
+      inset: -9%;
+      border: 2px solid transparent;
+      border-left-color: #a5edff;
+      border-right-color: #eec18b;
+      animation: orbit 21s linear infinite reverse;
+    }
+    #scan {
+      position: absolute;
+      inset: 3%;
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(transparent 0 3px, #81fcff16 3px 4px),
+        linear-gradient(
+          transparent 42%,
+          #6bfaff22 49%,
+          #a1ffff66 50%,
+          transparent 51%
+        );
+      background-size:
+        auto,
+        100% 220%;
+      animation: beam 7s linear infinite;
+    }
+    #projection:before {
+      content: "";
+      position: absolute;
+      bottom: 6%;
+      height: 74%;
+      width: min(56%, 250px);
+      background: linear-gradient(0deg, #5be7ff80, transparent 70%);
+      clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+      z-index: -1;
+    }
+    #projection:after {
+      content: "";
+      position: absolute;
+      bottom: 3%;
+      width: 34%;
+      height: 6%;
+      border-radius: 50%;
+      border: 2px solid #95fbff;
+      box-shadow:
+        0 0 22px #30ecff,
+        inset 0 0 12px #19e5ff,
+        0 6px 0 -1px #146884;
+    }
+    #tag {
+      position: absolute;
+      left: 4%;
+      bottom: 4%;
+      font: 11px monospace;
+      letter-spacing: 1.5px;
+      color: #9dedff;
+    }
+    @keyframes orbit {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    @keyframes beam {
+      from {
+        background-position:
+          0 0,
+          0 100%;
+      }
+      to {
+        background-position:
+          0 0,
+          0 0;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #lens:before,
+      #lens:after,
+      #scan {
+        animation: none;
+      }
+    }
+    .views {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .views button {
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    .views button[aria-pressed="true"] {
+      background: #173c4b;
+      border-color: var(--ice);
+      color: var(--ice);
+    }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "/lib/three/three.module.js" } }
+  </script>
+  <main>
+    <header>
+      <a href="/museum/">◎ &nbsp;Planet America</a
+      ><small>Research laboratory directory</small
+      ><select id="school" aria-label="Choose a scientist"></select>
+    </header>
+    <div class="notice">
+      <b>100 research labs · Public prototypes</b
+      ><span
+        >Editorial review in progress. AI studies are proposals. No results or
+        endorsements are implied.</span
+      >
+    </div>
+    <div class="row filters">
+      <input
+        type="search"
+        id="search"
+        aria-label="Search scientists or research topics"
+        placeholder="Find a scientist, method or publication"
+      /><select id="discipline" aria-label="Discipline">
+        <option value="">All disciplines</option></select
+      ><span id="count" aria-live="polite"></span>
+    </div>
+    <div id="matches" hidden></div>
+    <div id="title"></div>
+    <div class="split">
+      <div class="space">
+        <div class="row">
+          <small>5,000 ft² · 100 × 50 ft</small>
+          <div class="views">
+            <button id="holo" aria-pressed="true">Fellow</button
+            ><button id="mapview">Floor plan</button
+            ><button id="mode">Walk in 3D</button>
+          </div>
+        </div>
+        <div id="walk" hidden>
+          <nav>
+            <button data-dir="1">Forward</button
+            ><button data-dir="-1">Back</button
+            ><button id="center">Overview</button>
+          </nav>
+        </div>
+        <div
+          id="projection"
+          role="img"
+          aria-label="Fictional AI research fellow holographic portrait"
+        >
+          <div id="lens">
+            <div id="face"></div>
+            <div id="scan"></div>
+          </div>
+          <div id="tag"></div>
+        </div>
+        <div class="room" id="plan" hidden>
+          <div class="floor" id="floor"></div>
+          <svg class="orb" viewBox="-100 -100 200 200" aria-hidden="true">
+            <defs>
+              <radialGradient id="glow">
+                <stop stop-color="#ecffff" />
+                <stop offset=".15" stop-color="#9af5ff" />
+                <stop offset="1" stop-color="#32bbde" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle r="75" fill="url(#glow)" />
+            <g id="rings" stroke="#a5f6ff" fill="none" stroke-width=".75"></g>
+            <circle r="9" fill="white" />
+          </svg>
+        </div>
+        <div class="guide">
+          <small class="ice" id="role"></small>
+          <p id="cue"></p>
+          <nav>
+            <button id="read">▷ Hear the tour</button
+            ><button id="ask">Ask the fellow</button
+            ><button id="index">All stations</button>
+          </nav>
+        </div>
+      </div>
+      <article id="exhibit" aria-live="polite"></article>
+    </div>
+    <details id="bench">
+      <summary>Validation bench · Compare your model with a baseline</summary>
+      <p id="criterion"></p>
+      <p>
+        One row per held-out observation. Enter three numeric columns in the
+        same units, separated by commas, tabs or spaces. Calculations run in
+        this browser. Positive bias means overprediction.
+      </p>
+      <label for="samples"
+        >Observed value, baseline prediction, model prediction</label
+      >
+      <textarea
+        id="samples"
+        rows="4"
+        placeholder="10, 9, 10.2&#10;14, 16, 15"
+      ></textarea>
+      <nav>
+        <button id="measure">Compare predictions</button
+        ><button id="sample">Load synthetic example</button
+        ><button id="clear">Clear</button>
+      </nav>
+      <output id="scores" aria-live="polite"></output>
+      <p class="cite">
+        MAE is mean absolute error. RMSE gives greater weight to large errors. A
+        difference on one sample does not demonstrate significance or transfer
+        to a new population.
+      </p>
+    </details>
+    <details id="directory">
+      <summary>
+        Station directory · 10 research topics and proposed studies
+      </summary>
+      <div id="list"></div>
+    </details>
+    <details id="chat">
+      <summary>Talk to the school’s AI Research Fellow</summary>
+      <p id="greeting"></p>
+      <div id="starter"></div>
+      <form id="question">
+        <input
+          id="query"
+          placeholder="Ask about the historical record"
+          maxlength="500"
+          required
+          aria-label="Your question"
+        /><button>Ask</button>
+      </form>
+      <p id="answer" aria-live="polite"></p>
+      <button id="engine">Enable on-device AI · up to 491 MB</button>
+      <p class="cite" id="status">
+        Guided answers use the prototype record. Optional AI responses may
+        contain errors.
+      </p>
+    </details>
+    <details id="record">
+      <summary>School of thought, context and reading room</summary>
+      <div id="bio"></div>
+    </details>
+    <footer>
+      Curatorial preview · New station texts and references await review. The
+      fellow is a Digital Valley educational interpretation. No endorsement by
+      the scientist, family or institution is implied. All 2027 projects are
+      proposals by Digital Valley. <a id="back">Original chamber →</a>
+    </footer>
+  </main>
+  <script type="module">
+    // The ten review tasks are shared across disciplines. Their inputs and benchmarks
+    // belong to the individual study, separately from its historical attribution.
+    const stages = [
+      [
+        "Measurement audit",
+        "Identify the observable, its units and how sampling constrains inference.",
+        "Train a ridge model on a development sample. Estimate performance on independent observations with a second measurement process.",
+      ],
+      [
+        "Sensitivity analysis",
+        "Determine which parameter changes can be separated from the measurement uncertainty.",
+        "Fit a Gaussian process emulator. Sweep one input over its documented range, keeping the others fixed. Check the resulting response against a full reference calculation.",
+      ],
+      [
+        "Missing data",
+        "Distinguish unobserved values from genuine zeros. Record what governed inclusion in the sample.",
+        "Mask contiguous blocks of observations. Compare a learned imputer with the reference workflow and repeat with missingness concentrated in the extremes.",
+      ],
+      [
+        "Residual structure",
+        "Look for systematic variation in residuals across the observed range. Identify the scale at which the reference assumptions could fail.",
+        "Fit a boosted tree to out-of-fold baseline residuals. Add its correction only to new observations and measure the change in absolute error.",
+      ],
+      [
+        "Model attribution",
+        "Decide which inputs could carry information about the answer only after the observation was made.",
+        "Remove one feature group at a time and refit a random forest. Evaluate the loss of accuracy on the same held-out cases.",
+      ],
+      [
+        "Instrument bias",
+        "Separate systematic offsets from random variation. State what independent calibration evidence is available.",
+        "Introduce a known offset in simulated records. Test whether a robust regression model recovers the offset without suppressing genuine variation.",
+      ],
+      [
+        "Generalization",
+        "Specify which features of the source population limit transfer to a different sample.",
+        "Withhold a complete source or simulation regime. Compare predictive performance before and after recalibration on a small, separate sample.",
+      ],
+      [
+        "Uncertainty calibration",
+        "List the assumptions required to assign an uncertainty interval to the estimate.",
+        "Calibrate conformal intervals on a separate split. Compare nominal 90% coverage with empirical coverage and report interval width by subgroup.",
+      ],
+      [
+        "Failure analysis",
+        "Find a plausible boundary case in which the reference approximation loses validity.",
+        "Use an isolation forest trained on ordinary cases to flag unusual observations. Check whether flagged cases actually have larger errors and count false alerts.",
+      ],
+      [
+        "Independent replication",
+        "Identify the reported conclusion that depends most strongly on this part of the analysis. Specify a result that would contradict it.",
+        "Freeze model weights, preprocessing and inclusion criteria. Repeat the comparison on a new dataset and bootstrap the paired error difference by independent sampling unit.",
+      ],
+    ];
+    export function extend(wing, labs, records) {
+      for (const [
+        id,
+        name,
+        life,
+        group,
+        title,
+        summary,
+        reference,
+        link,
+        topics,
+        goal,
+        unit,
+        baseline,
+        cue,
+        bio,
+        nobel,
+      ] of records) {
+        const terms = topics.split(";");
+        const rows = terms.map((term, j) => {
+          const [phase, review, method] = stages[j];
+          const heading = term[0].toUpperCase() + term.slice(1);
+          return [
+            heading,
+            summary + "\n\nMethod review · " + heading + ". " + review,
+            reference,
+            phase + " · " + heading,
+            goal + ". " + method,
+          ];
+        });
+        const assessment =
+          "Benchmark against " +
+          baseline +
+          ". Report mean absolute error in " +
+          unit +
+          " and signed bias on the same cases. Document sampling, exclusions and uncertainty.";
+        const reading = [
+          {
+            t: reference,
+            a: link.includes("doi.org")
+              ? "DOI record"
+              : "Search for publication",
+            u: link,
+          },
+          {
+            t: name + " · Biographical overview",
+            a: "Wikipedia · secondary reference",
+            u: bio,
+          },
+        ];
+        if (nobel)
+          reading.push({ t: "Prize record", a: "Nobel Prize", u: nobel });
+        const person = {
+          id,
+          name,
+          life,
+          field: title,
+          group,
+          summary,
+          character: cue,
+          keywords: terms,
+          library: reading,
+          context: [
+            "These are analytical topics drawn from one research program. The project designs are contemporary proposals.",
+          ],
+          contributions: [summary],
+          school: {
+            title,
+            text: "Research focus · " + title,
+            principles: [
+              "Separate direct observations from derived quantities.",
+              "Reconstruct the original argument before testing extensions.",
+              cue,
+            ],
+          },
+          fellow: {
+            greeting:
+              "I’m the AI research fellow for " +
+              title +
+              ". I can explain the scope of the record or outline the benchmark.",
+            starters: [
+              "What did the study establish?",
+              "Which reference should I read?",
+              "How should I validate this proposal?",
+            ],
+            facts: [
+              summary,
+              "Publication · " + reference,
+              "Topics · " + terms.join(", "),
+            ],
+          },
+        };
+        wing.scientists.push(person);
+        labs[id] = { role: title, cue, rows, assessment, link, baseline, unit };
+      }
+    }
+
+    const $ = (id) => document.getElementById(id),
+      esc = (s) =>
+        String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+    const [wing, labs] = await Promise.all(
+      ["../data/wing-physics.json", "projects.json"].map((p) =>
+        fetch(p).then((r) => r.json()),
+      ),
+    );
+    const collections = await Promise.all(
+      [0, 1, 2].map((i) =>
+        fetch("collection" + i + ".json").then((r) => r.json()),
+      ),
+    );
+    extend(wing, labs, collections.flat());
+    const options = wing.scientists
+      .filter((p) => labs[p.id])
+      .sort((a, b) => a.name.localeCompare(b.name));
+    let tour;
+    function view(id) {
+      for (const [key, btn] of [
+        ["plan", "mapview"],
+        ["walk", "mode"],
+        ["projection", "holo"],
+      ]) {
+        $(key).hidden = id !== key;
+        $(btn).setAttribute("aria-pressed", String(id === key));
+      }
+      $("cue").textContent =
+        id === "walk"
+          ? "Drag to look around. Use the arrow keys or hold Forward or Back. Select a panel to inspect its study."
+          : lab.cue;
+    }
+    $("mapview").onclick = () => view("plan");
+    $("holo").onclick = () => view("projection");
+    $("mode").onclick = async () => {
+      try {
+        if (!tour) {
+          const { room } = await import("./room.js");
+          if (!tour) tour = room($("walk"), show);
+        }
+        if (!$("walk").hidden) {
+          view("projection");
+          return;
+        }
+        view("walk");
+        tour.visit(lab, n);
+        tour.overview();
+      } catch (e) {
+        $("mode").textContent = "3D unavailable";
+        view("plan");
+        console.error(e);
+      }
+    };
+    $("center").onclick = () => tour.overview();
+    let person,
+      lab,
+      n = 0,
+      ai,
+      revision = 0;
+    const number = (i) => String(i + 1).padStart(2, "0");
+    $("school").innerHTML = options
+      .map((p) => '<option value="' + p.id + '">' + esc(p.name) + "</option>")
+      .join("");
+    function clearResults() {
+      $("samples").value = "";
+      $("scores").textContent = "";
+    }
+    $("clear").onclick = clearResults;
+    $("samples").oninput = () => ($("scores").textContent = "");
+    $("sample").onclick = () => {
+      $("samples").value = "10,9,10.2\n14,16,15\n13,12,13.5\n9,10,8.8";
+      $("measure").click();
+    };
+    $("measure").onclick = () => {
+      const lines = $("samples").value.trim().split(/\r?\n/);
+      const pairs = lines.map((s) =>
+        s
+          .trim()
+          .split(/\s*,\s*|\s+/)
+          .map((t) => (t ? Number(t) : NaN)),
+      );
+      if (
+        pairs.length < 2 ||
+        pairs.some(
+          (r) =>
+            r.length !== 3 ||
+            r.some((v) => !Number.isFinite(v) || Math.abs(v) > 1e140),
+        )
+      ) {
+        $("scores").textContent =
+          "Enter at least two rows, each containing three finite numbers.";
+        return;
+      }
+      const avg = (arr) => arr.reduce((a, b) => a + b, 0) / arr.length;
+      const metrics = [1, 2].map((j) => {
+        let e = pairs.map((r) => r[j] - r[0]);
+        return [
+          avg(e.map(Math.abs)),
+          Math.sqrt(avg(e.map((x) => x * x))),
+          avg(e),
+        ];
+      });
+      const fmt = (x) => Number(x.toPrecision(5));
+      $("scores").textContent =
+        "Pairs · " +
+        pairs.length +
+        "\n" +
+        metrics
+          .map(
+            ([mae, rms, bias], j) =>
+              (j ? "Model" : "Baseline") +
+              "   MAE " +
+              fmt(mae) +
+              "   RMSE " +
+              fmt(rms) +
+              "   Bias " +
+              fmt(bias),
+          )
+          .join("\n") +
+        "\nMAE change (model − baseline)   " +
+        fmt(metrics[1][0] - metrics[0][0]);
+    };
+
+    const group = (p) => p.group || "Physics";
+    for (const g of [...new Set(options.map(group))].sort())
+      $("discipline").add(new Option(g, g));
+    const norm = (t) =>
+      t
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    function filter() {
+      const q = norm($("search").value.trim()),
+        g = $("discipline").value;
+      const people = options.filter(
+        (p) =>
+          (!g || group(p) === g) &&
+          norm(
+            [
+              p.name,
+              p.school.title,
+              p.summary,
+              ...p.library.map((b) => b.t),
+              ...labs[p.id].rows.map((r) => r[0]),
+            ].join(" "),
+          ).includes(q),
+      );
+      $("count").textContent = people.length + " / 100";
+      $("matches").hidden = !q && !g;
+      $("matches").replaceChildren(
+        ...people.map((p) => {
+          let b = document.createElement("button");
+          b.textContent = p.name + " · " + p.school.title;
+          b.onclick = () => {
+            openSchool(p.id);
+            $("search").value = "";
+            $("discipline").value = "";
+            filter();
+          };
+          return b;
+        }),
+      );
+    }
+    $("search").oninput = filter;
+    $("discipline").onchange = filter;
+    filter();
+    function openSchool(id) {
+      person =
+        options.find((p) => p.id === id) ||
+        options.find((p) => p.id === "michelson");
+      lab = labs[person.id];
+      lab.tile = options.indexOf(person);
+      $("face").style.backgroundPosition =
+        ((lab.tile % 10) * 100) / 9 +
+        "% " +
+        (Math.floor(lab.tile / 10) * 100) / 9 +
+        "%";
+      $("tag").textContent = "AI • " + String(lab.tile + 1).padStart(3, "0");
+
+      clearResults();
+      $("criterion").textContent =
+        lab.assessment ||
+        "Use paired data from your own analysis. Specify the physical units, comparator and inclusion criteria before inspecting results.";
+      if (location.protocol.startsWith("http"))
+        history.replaceState(
+          null,
+          "",
+          "?school=" + encodeURIComponent(person.id),
+        );
+      $("school").value = person.id;
+      $("title").innerHTML =
+        "<small>" +
+        esc(group(person)) +
+        " &nbsp; / &nbsp; School of Thought &nbsp; / &nbsp; " +
+        esc(person.life) +
+        "</small><h1>" +
+        esc(person.name) +
+        "</h1><p>" +
+        esc(person.school.title) +
+        "</p>";
+      $("role").textContent = "Fictional AI fellow · " + lab.role;
+      $("cue").textContent = lab.cue;
+      $("greeting").textContent = person.fellow.greeting;
+      $("query").value = "";
+      $("answer").textContent = "";
+      $("back").hidden = !!lab.link;
+      $("back").href = "/museum/#s:" + person.id;
+      $("bio").innerHTML =
+        "<h2>" +
+        esc(person.school.title) +
+        "</h2><p>" +
+        esc(person.school.text) +
+        "</p><p>" +
+        esc(person.character) +
+        "</p><p>" +
+        esc(person.summary) +
+        "</p><ul>" +
+        person.school.principles
+          .map((x) => "<li>" + esc(x) + "</li>")
+          .join("") +
+        "</ul><p>" +
+        esc(person.context.join(" ")) +
+        "</p>" +
+        person.library
+          .map(
+            (b) =>
+              "<p>" +
+              (b.u
+                ? '<a href="' + esc(b.u) + '">' + esc(b.t) + "</a>"
+                : esc(b.t)) +
+              " · " +
+              esc(b.a) +
+              " " +
+              esc(b.y || "") +
+              "</p>",
+          )
+          .join("");
+      $("starter").replaceChildren(
+        ...person.fellow.starters.map((t) => {
+          const b = document.createElement("button");
+          b.textContent = t;
+          b.onclick = () => {
+            $("query").value = t;
+            $("question").requestSubmit();
+          };
+          return b;
+        }),
+      );
+      $("rings").innerHTML = Array.from(
+        { length: 26 },
+        (_, i) =>
+          '<ellipse rx="87" ry="' +
+          (24 + (options.indexOf(person) % 10) * 4) +
+          '" transform="rotate(' +
+          (i * 180) / 26 +
+          ')"/>',
+      ).join("");
+      show(0);
+      if (tour && !$("walk").hidden) {
+        tour.overview();
+        view("walk");
+      }
+    }
+    function stop() {
+      window.speechSynthesis?.cancel();
+      $("read").textContent = "▷ Hear the tour";
+    }
+    function show(i) {
+      stop();
+      $("answer").textContent = "";
+      n = (i + 10) % 10;
+      revision++;
+      if (tour) tour.visit(lab, n);
+      const [title, fact, source, project, test] = lab.rows[n];
+      $("floor").innerHTML =
+        '<div class="wall"></div>' +
+        lab.rows
+          .map(
+            ([t], j) =>
+              '<button class="station ' +
+              (n === j ? "active" : "") +
+              '" data-i="' +
+              j +
+              '" title="' +
+              esc(t) +
+              '" aria-label="' +
+              number(j) +
+              " " +
+              esc(t) +
+              '" style="left:' +
+              (3.5 + 19.2 * (j < 5 ? j : 9 - j)) +
+              "%;top:" +
+              (j < 5 ? 10 : 73) +
+              '%">' +
+              number(j) +
+              "</button>",
+          )
+          .join("");
+      $("list").innerHTML = lab.rows
+        .map(
+          ([t, , , proj], j) =>
+            '<button class="' +
+            (j === n ? "active" : "") +
+            '" data-i="' +
+            j +
+            '">' +
+            number(j) +
+            " · " +
+            esc(t) +
+            " → " +
+            esc(proj) +
+            "</button>",
+        )
+        .join("");
+      $("exhibit").innerHTML =
+        "<div><small>Station " +
+        number(n) +
+        " / 10 &nbsp; · &nbsp; Research record</small><h2>" +
+        esc(title) +
+        "</h2><p>" +
+        esc(fact) +
+        '</p></div><div class="cite">' +
+        (lab.link
+          ? '<a href="' +
+            esc(lab.link) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            esc(source) +
+            " ↗</a>"
+          : '<a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/scholar?q=' +
+            encodeURIComponent(person.name + " " + source) +
+            '">' +
+            esc(source) +
+            " · Search ↗</a>") +
+        '</div><div class="project"><small>2027 · Proposed AI research</small><h3>' +
+        esc(project) +
+        "</h3><p>" +
+        esc(test) +
+        (lab.baseline
+          ? "<br><br>Baseline · " +
+            esc(lab.baseline) +
+            "<br>Report error · " +
+            esc(lab.unit)
+          : "") +
+        '</p></div><div class="steps"><button id="prev">← Previous</button><button id="save">Save brief</button><button class="next" id="next">' +
+        (n === 9 ? "Restart" : "Next") +
+        " →</button></div>";
+      $("prev").onclick = () => show(n - 1);
+      $("next").onclick = () => show(n + 1);
+      $("save").onclick = () => {
+        const a = document.createElement("a");
+        a.download = person.id + "-" + number(n) + ".txt";
+        a.href = URL.createObjectURL(
+          new Blob(
+            [
+              [
+                "Planet America · Curatorial draft",
+                person.name,
+                person.school.title,
+                title,
+                fact,
+                source,
+                "Proposed 2027 AI project · " + project,
+                test,
+                lab.assessment || "",
+                lab.link || "",
+                "My hypothesis:",
+                "Baseline:",
+                "Evidence that would change my mind:",
+              ].join("\n\n"),
+            ],
+            { type: "text/plain" },
+          ),
+        );
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      };
+    }
+    document.addEventListener("click", (e) => {
+      if (e.target.dataset.i !== undefined) {
+        show(+e.target.dataset.i);
+        if (innerWidth <= 920 || e.target.closest("#list"))
+          $("exhibit").scrollIntoView({ block: "nearest" });
+      }
+    });
+    $("school").onchange = (e) => {
+      openSchool(e.target.value);
+      $("search").value = "";
+      $("discipline").value = "";
+      filter();
+    };
+    for (const [key, id] of [
+      ["ask", "chat"],
+      ["index", "directory"],
+    ])
+      $(key).onclick = () => {
+        $(id).open = true;
+        $(id).scrollIntoView({ block: "nearest" });
+        if (id === "chat") $("query").focus();
+      };
+    $("read").onclick = () => {
+      if (speechSynthesis.speaking) return stop();
+      const [t, f, , p, q] = lab.rows[n],
+        u = new SpeechSynthesisUtterance(
+          "AI research fellow. " +
+            person.name +
+            ". " +
+            lab.cue +
+            " " +
+            t +
+            ". " +
+            f +
+            " Our proposal for 2027. " +
+            p +
+            ". " +
+            q,
+        );
+      u.lang = "en-US";
+      u.rate = 0.96;
+      u.onend = u.onerror = () => {
+        $("read").textContent = "▷ Hear the tour";
+      };
+      speechSynthesis.speak(u);
+      $("read").textContent = "Stop tour";
+    };
+    if (!window.speechSynthesis) $("read").hidden = true;
+    $("engine").onclick = async () => {
+      try {
+        ai = await import("../fellow.js");
+        $("status").textContent = "Starting…";
+        await ai.startEngine((f, m) => ($("status").textContent = String(m)));
+        $("status").textContent =
+          ai.engineState().status + " · Check AI replies against the sources.";
+      } catch {
+        $("status").textContent =
+          "Live model unavailable. Guided answers remain available.";
+      }
+    };
+    $("question").onsubmit = async (e) => {
+      e.preventDefault();
+      const q = $("query").value,
+        rev = revision;
+      $("answer").textContent = "Checking the profile…";
+      try {
+        if (lab.link && person.fellow.starters.includes(q)) {
+          $("answer").textContent = [
+            person.summary,
+            lab.rows[n][2] + " · " + lab.link,
+            lab.rows[n][4] + " " + lab.assessment,
+          ][person.fellow.starters.indexOf(q)];
+          return;
+        }
+        ai = await import("../fellow.js");
+        let res = await ai.ask(person, [], q);
+        if (rev === revision)
+          $("answer").textContent = res
+            .map(
+              (x) =>
+                x.text +
+                "\n" +
+                (x.label === "record"
+                  ? "Prototype record · See the reading room."
+                  : x.note),
+            )
+            .join("\n\n");
+      } catch {
+        const words = q.toLowerCase().match(/[a-z]{4,}/g) || [],
+          scores = person.fellow.facts
+            .map((t) => [
+              words.filter((w) => t.toLowerCase().includes(w)).length,
+              t,
+            ])
+            .sort((a, b) => b[0] - a[0]);
+        $("answer").textContent = scores[0][0]
+          ? "Guided record · " + scores[0][1]
+          : "Try one of the suggested topics or open the reading room.";
+      }
+    };
+    openSchool(
+      new URLSearchParams(location.search).get("school") || "arno-penzias",
+    );
+  </script>
+</html>

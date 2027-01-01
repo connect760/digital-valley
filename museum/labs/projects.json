@@ -1,0 +1,762 @@
+{
+ "michelson": {
+  "role": "The instrument maker",
+  "cue": "Before we decide what the universe is doing, let’s find out what the instrument might be doing.",
+  "rows": [
+   [
+    "Timing light",
+    "Michelson improved rotating-mirror measurements of light speed by using a long surveyed path.",
+    "1879 · Experimental Determination of the Velocity of Light",
+    "Clock drift",
+    "Train a model on simulated timing errors. Can it recover a hidden clock offset more accurately than a linear fit?"
+   ],
+   [
+    "Two paths, one beam",
+    "His interferometer splits and recombines light. Tiny changes in distance shift the bright and dark bands.",
+    "1881 · The Relative Motion of the Earth and the Luminiferous Ether",
+    "Earthquake sensors",
+    "Use AI to separate vibration from thermal drift in simulated interferograms. Count missed weak tremors."
+   ],
+   [
+    "A first ether test",
+    "His 1881 test in Potsdam looked for a directional change as Earth moved through a proposed ether. Its sensitivity was limited.",
+    "1881 · Relative Motion",
+    "Instrument limits",
+    "Train a classifier on synthetic fringes of varying contrast. Find the smallest shift it detects reliably on a new camera."
+   ],
+   [
+    "A revealing null",
+    "In 1887 Michelson and Edward Morley found a much smaller shift than the stationary ether prediction. This constrained a model of light propagation.",
+    "1887 · Michelson & Morley, American Journal of Science",
+    "Catching false discoveries",
+    "Ask an anomaly detector to find a signal in blinded noise-only trials. Measure its false discovery rate."
+   ],
+   [
+    "A metre of light",
+    "With Jean-René Benoît he compared the international metre with the wavelength of red cadmium light.",
+    "1895 · Détermination expérimentale de la valeur du mètre en longueurs d’ondes lumineuses",
+    "Portable standards",
+    "Estimate wavelength drift in low-cost spectrometers using known lines. Compare calibration errors across devices."
+   ],
+   [
+    "Light as a fingerprint",
+    "Michelson used interference at different path lengths to resolve fine structure in spectral lines.",
+    "1892 · On the Application of Interference Methods to Spectroscopic Measurements",
+    "Cleaner air maps",
+    "Recover overlapping atmospheric lines with a learned spectral model. Compare concentration errors with least squares on simulated mixtures."
+   ],
+   [
+    "The echelon",
+    "His stepped glass spectroscope produced large optical delays, helping distinguish closely spaced wavelengths.",
+    "1898 · The Echelon Spectroscope",
+    "Compact sensing",
+    "Use Bayesian optimization to choose simulated glass steps. Compare resolution at the same instrument volume."
+   ],
+   [
+    "Moons in the fringes",
+    "Michelson tested stellar interferometry on the apparent widths of Jupiter’s satellites.",
+    "1891 · Measurement of Jupiter’s Satellites by Interference",
+    "Tiny worlds",
+    "Fit a learned visibility curve to synthetic moon observations. Check diameter estimates against known inputs."
+   ],
+   [
+    "Measuring Betelgeuse",
+    "Michelson and Francis Pease used a 20-foot interferometer at Mount Wilson to measure the red supergiant’s angular diameter.",
+    "1921 · Measurement of the Diameter of Alpha Orionis with the Interferometer",
+    "Starspots or size?",
+    "Train a model to distinguish a spotted stellar disk from a larger uniform disk. Report confusion across viewing angles."
+   ],
+   [
+    "Mountains as a ruler",
+    "Michelson timed light between Mount Wilson and Mount San Antonio using a rotating polygonal mirror.",
+    "1927 · Measurement of the Velocity of Light Between Mount Wilson and Mount San Antonio",
+    "Atmospheric correction",
+    "Learn a correction for air-density changes along mountain paths. Test residual range error in an unseen season."
+   ]
+  ]
+ },
+ "henry": {
+  "role": "The experimentalist",
+  "cue": "I’ll change one part of the apparatus. You tell me which observation would make you change your mind.",
+  "rows": [
+   [
+    "Insulated turns",
+    "Henry insulated the wire so many turns could occupy the same iron core without shorting together.",
+    "1831 · On the Application of the Principle of the Galvanic Multiplier",
+    "Efficient coils",
+    "Optimize a simulated coil for magnetic field per watt. Compare with an evenly wound reference."
+   ],
+   [
+    "Parallel windings",
+    "He connected short coils in parallel for strong lifting magnets powered by low-voltage cells.",
+    "1831 · Galvanic Multiplier",
+    "Sharing current",
+    "Predict uneven current sharing from simulated branch resistance. Test peak temperature against a simple equal-split estimate."
+   ],
+   [
+    "Long circuits",
+    "Henry matched longer windings to batteries with cells in series to operate magnets at a distance.",
+    "1831 · Galvanic Multiplier",
+    "Monitor remote sensors",
+    "Estimate cable losses from sparse voltage readings using a regression tree. Test on unseen cable lengths."
+   ],
+   [
+    "An electromagnetic bell",
+    "At Albany he demonstrated electrical signaling by sounding a bell over a long wire.",
+    "Smithsonian Archives · Joseph Henry papers, Albany experiments",
+    "Accessible alerts",
+    "Classify recorded bell patterns for visual notifications. Count missed alerts in noisy rooms."
+   ],
+   [
+    "Rocking motion",
+    "His electric machine reversed magnetic action to keep a beam rocking, an early demonstration of motor action.",
+    "1831 · On a Reciprocating Motion Produced by Magnetic Attraction and Repulsion",
+    "Motor maintenance",
+    "Learn normal vibration cycles from virtual motors. Measure warning time before a simulated bearing fault."
+   ],
+   [
+    "Independent induction",
+    "Henry investigated currents induced by changing magnetism independently. Michael Faraday published first.",
+    "1832 · On the Production of Currents and Sparks of Electricity from Magnetism",
+    "Harvesting motion",
+    "Learn which motion patterns produce useful energy in a simulated bicycle generator. Compare energy per trip."
+   ],
+   [
+    "Self-induction",
+    "He observed a spark when interrupting a long circuit. Changing current induces a voltage in the circuit itself.",
+    "1832 · Currents and Sparks",
+    "Better circuit models",
+    "Infer inductance from noisy virtual voltage traces. Check error against known simulator values."
+   ],
+   [
+    "Cascades of induction",
+    "Henry investigated how an induced current could induce a further current in another circuit.",
+    "1839 · Contributions to Electricity and Magnetism, No. III",
+    "Wireless charging",
+    "Train a surrogate model of coupled coils. Test predicted efficiency when the receiver moves off center."
+   ],
+   [
+    "Weather volunteers",
+    "As Smithsonian Secretary he organized a network of observers who recorded local weather consistently.",
+    "Smithsonian Institution Archives · Meteorological Project",
+    "Missing observations",
+    "Estimate missing temperatures with a spatial model. Hold out entire weather stations to measure error."
+   ],
+   [
+    "Storms on a map",
+    "Telegraph reports allowed the Smithsonian to display weather from multiple locations on a daily map.",
+    "Smithsonian Institution Archives · Meteorological Project",
+    "Faster forecasts",
+    "Forecast rain from sparse hourly reports using a graph model. Compare with yesterday’s weather during storms."
+   ]
+  ]
+ },
+ "gibbs": {
+  "role": "The theorist",
+  "cue": "Let’s draw the boundary of the system first. What can cross it, and what must stay fixed?",
+  "rows": [
+   [
+    "Thermal diagrams",
+    "Gibbs showed how to read heat and work from geometric diagrams of thermodynamic states.",
+    "1873 · Graphical Methods in the Thermodynamics of Fluids",
+    "Heat pumps",
+    "Train an AI tutor to flag impossible cycles. Check it on hand-labeled diagrams from unfamiliar textbooks."
+   ],
+   [
+    "Surfaces of state",
+    "He represented energy as a surface over entropy and volume, making stability a geometric question.",
+    "1873 · A Method of Geometrical Representation of the Thermodynamic Properties of Substances",
+    "Stable models",
+    "Fit a convex neural surface to simulated materials. Count unphysical predictions relative to an unconstrained fit."
+   ],
+   [
+    "Available energy",
+    "He developed a potential now called Gibbs free energy to assess change at fixed temperature and pressure.",
+    "1876–78 · On the Equilibrium of Heterogeneous Substances",
+    "Heat storage",
+    "Rank published thermal storage candidates with a learned free-energy model. Test predicted rankings on held-out data."
+   ],
+   [
+    "Chemical potential",
+    "Gibbs described how adding a component changes a system’s energy under specified constraints.",
+    "1876–78 · Equilibrium",
+    "Salt and water",
+    "Estimate seawater chemical potentials with a statistical model. Compare predicted osmotic pressure with reference tables."
+   ],
+   [
+    "Phase rule",
+    "He related independent intensive variables to the numbers of phases and components at equilibrium.",
+    "1876–78 · Equilibrium",
+    "Reading phase diagrams",
+    "Use computer vision to identify boundaries in published diagrams. Count violations of the phase rule."
+   ],
+   [
+    "Interfaces",
+    "Gibbs introduced a dividing surface to account for excess properties at an interface.",
+    "1876–78 · Equilibrium",
+    "Measuring droplets",
+    "Segment droplet boundaries with AI. Compare estimated contact angles against calibrated synthetic shapes."
+   ],
+   [
+    "Adsorption",
+    "His adsorption relation links changes in surface tension with composition at an interface.",
+    "1876–78 · Equilibrium",
+    "Cleaning with less water",
+    "Fit surface-tension curves from public data. Check whether model slopes agree with the adsorption relation."
+   ],
+   [
+    "Ensembles",
+    "Gibbs studied collections of possible microscopic states to predict macroscopic averages.",
+    "1902 · Elementary Principles in Statistical Mechanics",
+    "Faster sampling",
+    "Train a sampler on toy spin systems. Compare mean energy to exact small-system calculations."
+   ],
+   [
+    "Variable particle counts",
+    "His grand ensemble describes systems exchanging particles and energy with a reservoir.",
+    "1902 · Elementary Principles",
+    "Gas storage",
+    "Learn fluctuations in simulated pore occupancy. Compare predicted variance with a grand-ensemble calculation."
+   ],
+   [
+    "Vector language",
+    "Gibbs developed a compact vector notation for physical fields, circulated in lecture notes and developed further by E. B. Wilson.",
+    "1881–84 · Elements of Vector Analysis",
+    "Tracking ocean currents",
+    "Reconstruct vector fields from sparse drifters with a neural model. Compare trajectory error with interpolation."
+   ]
+  ]
+ },
+ "compton": {
+  "role": "The collision detective",
+  "cue": "We’ll start with what came out of the collision and work backward. Which quantities survived?",
+  "rows": [
+   [
+    "Scattered color",
+    "Compton measured a shift to longer wavelengths when X-rays scattered from light elements.",
+    "1923 · A Quantum Theory of the Scattering of X-rays by Light Elements",
+    "Sharper spectra",
+    "Train a spectral denoiser on simulated peaks. Check whether it biases their positions."
+   ],
+   [
+    "An angular law",
+    "He derived a wavelength shift proportional to one minus the cosine of the scattering angle.",
+    "1923 · Quantum Theory of Scattering",
+    "Finding angles",
+    "Estimate scattering angle from synthetic spectra with a probabilistic model. Compare uncertainty with analytic propagation."
+   ],
+   [
+    "A length for the electron",
+    "His shift formula contains Planck’s constant divided by electron mass and light speed, now called the Compton wavelength of the electron.",
+    "1923 · Quantum Theory of Scattering",
+    "Recovering constants",
+    "Fit a common length to simulated results from several instruments. Compare robust AI regression with ordinary least squares."
+   ],
+   [
+    "Photon momentum",
+    "The collision model explained the shift by assigning momentum to each quantum of light.",
+    "1923 · Quantum Theory of Scattering",
+    "Conservation tutor",
+    "Train a tutor to spot momentum errors in diagrams. Test on unseen collision orientations."
+   ],
+   [
+    "Recoil electrons",
+    "His energy and momentum balance predicted the electron’s recoil direction and energy.",
+    "1923 · Quantum Theory of Scattering",
+    "Track reconstruction",
+    "Use a vision model to locate recoil tracks in synthetic images. Compare angular errors at different noise levels."
+   ],
+   [
+    "Coincident events",
+    "Compton and Alfred Simon studied paired scattering and recoil events, supporting conservation in individual collisions.",
+    "1925 · Directed Quanta of Scattered X-Rays",
+    "Matching events",
+    "Match noisy simulated event pairs using a graph model. Compare false matches against nearest-neighbor pairing."
+   ],
+   [
+    "Two spectral components",
+    "Compton distinguished shifted and essentially unshifted radiation in scattered X-rays.",
+    "1927 · Nobel lecture, X-Rays as a Branch of Optics",
+    "Separating peaks",
+    "Infer mixed peak fractions with a learned model. Score recovery on deliberately overlapping peaks."
+   ],
+   [
+    "Grazing reflection",
+    "He demonstrated total reflection of X-rays at small grazing angles, extending optical methods to X-rays.",
+    "1923 · The Total Reflexion of X-Rays",
+    "Telescope optics",
+    "Use a surrogate to optimize simulated telescope mirror angles. Compare collected light across wavelengths."
+   ],
+   [
+    "Latitude and cosmic rays",
+    "A worldwide survey led by Compton established how cosmic-ray intensity varies with geomagnetic latitude.",
+    "1933 · A Geographic Study of Cosmic Rays",
+    "Global sky maps",
+    "Interpolate historic survey readings with a spatial model. Validate by leaving out one continent."
+   ],
+   [
+    "A moving observer",
+    "Compton and Ivan Getting predicted a directional effect from an observer moving through cosmic radiation.",
+    "1935 · An Apparent Effect of Galactic Rotation on the Intensity of Cosmic Rays",
+    "Motion or bias?",
+    "Train a model to distinguish observer motion from detector bias in simulated skies. Count spurious directions."
+   ]
+  ]
+ },
+ "lawrence": {
+  "role": "The laboratory director",
+  "cue": "Choose a role on our team. What would the engineer, the physicist and the technician each notice first?",
+  "rows": [
+   [
+    "A spiral path",
+    "Lawrence proposed bending charged particles around repeatedly so they could cross the same accelerating gap many times.",
+    "1939 · Nobel lecture, The Evolution of the Cyclotron",
+    "Learning curved motion",
+    "Predict the next point on a virtual spiral with a learned model. Compare against classical mechanics."
+   ],
+   [
+    "A repeating rhythm",
+    "Lawrence exploited the near-constant orbital period of slow charged particles in a uniform magnetic field.",
+    "1939 · Nobel lecture",
+    "Rhythm tutor",
+    "Classify simulated trajectories by their timing. Find where a constant-period model stops fitting."
+   ],
+   [
+    "A tabletop proof",
+    "M. Stanley Livingston built and demonstrated the early small cyclotron under Lawrence’s direction.",
+    "Livingston · 1931 doctoral dissertation, Berkeley",
+    "Virtual museum replica",
+    "Recover dimensions from archival photographs using computer vision. Compare with catalogued measurements."
+   ],
+   [
+    "Publishing the machine",
+    "Lawrence and Livingston published their method for accelerating light ions with repeated moderate voltages.",
+    "1932 · The Production of High Speed Light Ions Without the Use of High Voltages",
+    "Reading old diagrams",
+    "Extract labels from scanned instrument papers with OCR. Check transcription accuracy against manual copies."
+   ],
+   [
+    "A dedicated laboratory",
+    "Lawrence founded Berkeley’s Radiation Laboratory and brought different scientific specialties together.",
+    "US DOE · The Life of Ernest Orlando Lawrence",
+    "Team science",
+    "Recommend cross-disciplinary reading from open publications. Compare topic coverage with keyword search."
+   ],
+   [
+    "Bigger instruments",
+    "His team developed the 27-inch cyclotron, expanding the range of experiments possible at Berkeley.",
+    "1939 · Nobel lecture",
+    "Museum restoration",
+    "Detect scratches in digitized laboratory photographs. Compare with an archivist’s markings and retain originals."
+   ],
+   [
+    "Shared access",
+    "Lawrence’s laboratory distributed research radioisotopes to investigators outside Berkeley.",
+    "1939 · Nobel lecture",
+    "Research access",
+    "Model demand for shared computing facilities. Test whether predicted queues reduce waiting time at smaller institutions."
+   ],
+   [
+    "Medical collaboration",
+    "Ernest worked with his brother John Lawrence to connect cyclotron research with clinical investigation.",
+    "US DOE · Lawrence biography",
+    "Finding collaborators",
+    "Link public physics and medicine papers by instrument names. Ask librarians to rate relevance."
+   ],
+   [
+    "Changing the rhythm",
+    "Lawrence led the Berkeley program that converted the 184-inch machine into a synchrocyclotron using frequency modulation developed by others.",
+    "Berkeley Lab · History of the 184-Inch Cyclotron",
+    "Learning from sound",
+    "Identify changing frequencies in synthetic audio. Compare AI tracking against a spectrogram."
+   ],
+   [
+    "Color television",
+    "His postwar interests included the Chromatron, a color television display using a wire grid.",
+    "US DOE · Lawrence biography, postwar work",
+    "Color accessibility",
+    "Use a learned palette to adapt science displays. Compare label recognition for visitors with color-vision differences."
+   ]
+  ]
+ },
+ "bethe": {
+  "role": "The stellar modeler",
+  "cue": "We can’t visit a star’s core. Which observations could still prove a model wrong?",
+  "rows": [
+   [
+    "Energy loss",
+    "Bethe described how swift charged particles lose energy as they travel through matter.",
+    "1930 · Zur Theorie des Durchgangs schneller Korpuskularstrahlen durch Materie",
+    "Physics-aware graphs",
+    "Predict missing segments of public stopping-power curves. Test error on held-out materials."
+   ],
+   [
+    "Spin chains",
+    "His Bethe ansatz solved a model of interacting spins arranged in a line.",
+    "1931 · Zur Theorie der Metalle",
+    "Quantum benchmarks",
+    "Train a neural approximation of spin-chain energies. Compare with exact short chains."
+   ],
+   [
+    "Crystal fields",
+    "Bethe applied group theory to the way a crystal’s surroundings split atomic energy levels.",
+    "1929 · Termaufspaltung in Kristallen",
+    "Mineral identification",
+    "Classify simulated mineral spectra. Test against an unseen symmetry group."
+   ],
+   [
+    "Stellar collisions",
+    "With Charles Critchfield he calculated how two protons can begin the sequence that powers the Sun.",
+    "1938 · The Formation of Deuterons by Proton Combination",
+    "Solar storytelling",
+    "Train an explanation checker to find missing steps in classroom solar diagrams. Compare with teacher reviews."
+   ],
+   [
+    "Carbon as catalyst",
+    "His account of the carbon–nitrogen cycle explained energy production in hot stars. Carl von Weizsäcker developed related ideas independently.",
+    "1939 · Energy Production in Stars",
+    "Stellar classification",
+    "Use open stellar models to classify dominant energy sources. Compare with a simple mass threshold."
+   ],
+   [
+    "Temperature matters",
+    "Bethe compared the temperature sensitivity of alternative stellar energy processes.",
+    "1939 · Energy Production in Stars",
+    "Uncertain stars",
+    "Train an emulator for published stellar tracks. Test uncertainty estimates on stars outside its training range."
+   ],
+   [
+    "Hydrogen’s puzzle",
+    "He estimated the Lamb shift using a calculation that removed the free electron’s self-energy contribution.",
+    "1947 · The Electromagnetic Shift of Energy Levels",
+    "Spectral residuals",
+    "Use a regression model to flag systematic differences in synthetic spectral tables. Compare with injected shifts."
+   ],
+   [
+    "Light through tiny holes",
+    "Bethe calculated diffraction through an aperture much smaller than a wavelength.",
+    "1944 · Theory of Diffraction by Small Holes",
+    "Optical simulation",
+    "Predict optical transmission through virtual apertures. Test against the small-hole scaling law."
+   ],
+   [
+    "Dense stars",
+    "With Gerald Brown he explored how dense matter might affect the fate of collapsing stars.",
+    "1994 · A Scenario for a Large Number of Low-Mass Black Holes in the Galaxy",
+    "Population models",
+    "Compare simulated compact-object populations with public astronomical catalogs. Quantify selection bias."
+   ],
+   [
+    "Exploding stars",
+    "Bethe and James Wilson studied how neutrino heating might revive a stalled supernova shock.",
+    "1985 · Revival of a Stalled Supernova Shock by Neutrino Heating",
+    "Collapse timelines",
+    "Detect shock revival in archived simulations with a temporal model. Compare onset times with expert labels."
+   ]
+  ]
+ },
+ "mayer": {
+  "role": "The pattern finder",
+  "cue": "Look for the exception in the sequence. It might tell us more than the tidy pattern.",
+  "rows": [
+   [
+    "Two photons",
+    "Goeppert Mayer’s thesis developed the theory of transitions involving absorption of two photons.",
+    "1931 · Über Elementarakte mit zwei Quantensprüngen",
+    "Low-light imaging",
+    "Denoise simulated optical microscopy images. Check that faint test patterns survive."
+   ],
+   [
+    "Two quanta emitted",
+    "The same work considered the reverse possibility of emitting two light quanta together.",
+    "1931 · Über Elementarakte",
+    "Paired light",
+    "Recover paired events in synthetic optical data. Compare accidental matches with shuffled timestamps."
+   ],
+   [
+    "Double beta decay",
+    "She calculated the possibility of double beta decay, a rare process involving two simultaneous changes in a nucleus.",
+    "1935 · Double Beta-Disintegration",
+    "Rare signals",
+    "Benchmark anomaly detection on simulated astronomy light curves. Measure false alarms per million observations."
+   ],
+   [
+    "Molecular states",
+    "With Alfred Sklar she applied molecular orbital methods to the electronic levels of benzene.",
+    "1938 · Calculations of the Lower Excited Levels of Benzene",
+    "Molecular symmetry",
+    "Use a graph model to predict textbook optical transitions. Test whether rotating the drawing changes its answer."
+   ],
+   [
+    "A shared textbook",
+    "She and Joseph Mayer wrote Statistical Mechanics, connecting microscopic models to observable properties.",
+    "1940 · Statistical Mechanics",
+    "Interactive ensembles",
+    "Learn the temperature of a simulated gas from snapshots. Compare with a kinetic-energy estimate."
+   ],
+   [
+    "Magic numbers",
+    "She assembled evidence for exceptional stability at particular proton or neutron counts.",
+    "1948 · On Closed Shells in Nuclei",
+    "Patterns in catalogs",
+    "Ask AI to find recurring gaps in planet-size catalogs. Test on shuffled data for false gaps."
+   ],
+   [
+    "Shell closures",
+    "She used several independent patterns in nuclear data to argue for filled shells.",
+    "1948 · On Closed Shells in Nuclei",
+    "Evidence maps",
+    "Cluster astronomical observations by source. Check whether apparently independent reports used the same telescope."
+   ],
+   [
+    "Spin and orbit",
+    "Strong spin–orbit coupling explained the ordering needed for the observed shell closures. Haxel, Jensen and Suess reached a similar conclusion independently.",
+    "1949 · On Closed Shells in Nuclei II",
+    "Seeing hidden couplings",
+    "Fit a toy system of coupled pendulums. Compare predictions with and without cross terms."
+   ],
+   [
+    "Angular momentum",
+    "She used the shell model to interpret observed nuclear spins and moments.",
+    "1950 · Nuclear Configurations in the Spin-Orbit Coupling Model",
+    "Teaching angular momentum",
+    "Train a tutor to recognize errors in vector diagrams. Validate on hand-drawn examples."
+   ],
+   [
+    "A model made teachable",
+    "With J. Hans D. Jensen she synthesized shell-model reasoning into a systematic book.",
+    "1955 · Elementary Theory of Nuclear Shell Structure",
+    "Concept pathways",
+    "Build an AI prerequisite map for physics lessons. Compare suggested reading order with an instructor’s sequence."
+   ]
+  ]
+ },
+ "bardeen": {
+  "role": "The materials investigator",
+  "cue": "Let’s zoom from a device you can hold down to the electrons inside. Where does the simple picture break?",
+  "rows": [
+   [
+    "Metal surfaces",
+    "Bardeen analyzed how electrons at a metal surface affect the energy needed to remove one.",
+    "1936 · Theory of the Work Function II",
+    "Solar contacts",
+    "Predict work functions from public materials data. Test against a withheld material family."
+   ],
+   [
+    "Surface states",
+    "He explained how electronic states at semiconductor surfaces could screen an applied electric field.",
+    "1947 · Surface States and Rectification at a Metal Semi-Conductor Contact",
+    "Hidden interfaces",
+    "Identify interface effects in virtual sensor readings. Compare with a bulk-only fit."
+   ],
+   [
+    "The point contact",
+    "Bardeen and Walter Brattain demonstrated transistor action using two nearby contacts on germanium.",
+    "1948 · The Transistor, A Semi-Conductor Triode",
+    "Low-power amplifiers",
+    "Predict amplifier distortion from simulated signals. Measure error against a circuit solver."
+   ],
+   [
+    "How gain arises",
+    "Their follow-up analysis examined how injected charge changed conduction near a contact.",
+    "1949 · Physical Principles Involved in Transistor Action",
+    "Chip diagnostics",
+    "Train a classifier on synthetic gain curves. Check its ability to separate contact faults from temperature changes."
+   ],
+   [
+    "Lattice vibrations",
+    "Bardeen studied how vibrations of a crystal affect electrical resistance in metals.",
+    "1937 · Conductivity of Monovalent Metals",
+    "Cooling electronics",
+    "Fit resistance versus temperature with a learned model. Compare extrapolation with a linear law."
+   ],
+   [
+    "Superconducting clues",
+    "Bardeen explored the role of lattice vibrations in superconductivity after evidence from isotope experiments.",
+    "1950 · Zero-Point Vibrations and Superconductivity",
+    "Finding confounders",
+    "Use AI to group published measurements by experimental conditions. Check which correlations survive matching."
+   ],
+   [
+    "Collective electrons",
+    "Bardeen, Leon Cooper and Robert Schrieffer explained conventional superconductivity using a collective state of paired electrons.",
+    "1957 · Theory of Superconductivity",
+    "Transitions in noise",
+    "Locate transition temperatures in noisy public resistance curves. Compare with expert estimates."
+   ],
+   [
+    "An energy gap",
+    "BCS theory predicts an energy cost to break pairs and its dependence on temperature.",
+    "1957 · Theory of Superconductivity",
+    "Measuring the gap",
+    "Fit synthetic spectra with a neural estimator. Compare gap recovery with a conventional curve fit."
+   ],
+   [
+    "Magnetic vortices",
+    "Bardeen and Michael Stephen modeled energy dissipation when magnetic vortices move in superconductors.",
+    "1965 · Theory of the Motion of Vortices in Superconductors",
+    "Following vortices",
+    "Track simulated vortex trajectories with computer vision. Measure identity swaps at crossings."
+   ],
+   [
+    "Collective charge motion",
+    "He proposed a tunneling model for charge-density-wave transport, one interpretation of a debated phenomenon.",
+    "1979 · Theory of Non-Ohmic Conduction from Charge-Density Waves",
+    "Comparing explanations",
+    "Train a classifier on synthetic curves from rival models. Determine when their predictions become indistinguishable."
+   ]
+  ]
+ },
+ "wu": {
+  "role": "The symmetry tester",
+  "cue": "I’ll show you a result and its mirror image. What would we have to reverse in the apparatus to trust the difference?",
+  "rows": [
+   [
+    "Better detectors",
+    "Wu improved radiation detection instruments during her wartime work at Columbia.",
+    "National Park Service · Dr. Chien-Shiung Wu",
+    "Instrument drift",
+    "Train a model to flag slow drift in simulated counters. Measure false warnings during stable periods."
+   ],
+   [
+    "A spectral puzzle",
+    "Wu and colleagues obtained beta spectra that helped resolve disagreements between experiment and Fermi’s theory.",
+    "National Park Service · Wu biography",
+    "Distorted spectra",
+    "Fit simulated instrument response with AI. Check peak recovery on a second detector."
+   ],
+   [
+    "A mirror test",
+    "Wu helped turn Lee and Yang’s question about weak-interaction symmetry into an experimental test with a National Bureau of Standards team.",
+    "1957 · Experimental Test of Parity Conservation in Beta Decay",
+    "Mirror bias",
+    "Compare computer vision labels on mirrored street scenes. Report the rate of inconsistent decisions."
+   ],
+   [
+    "A common axis",
+    "The team aligned cobalt-60 nuclear spins at very low temperatures, giving the experiment a preferred direction.",
+    "1957 · Experimental Test of Parity Conservation",
+    "Orienting images",
+    "Estimate the axis of noisy synthetic arrow fields. Measure angular error as alignment weakens."
+   ],
+   [
+    "Checking alignment",
+    "The team used the angular distribution of gamma radiation to monitor alignment independently.",
+    "1957 · Experimental Test of Parity Conservation",
+    "Independent validation",
+    "Compare predicted wind direction from video with weather vane data. Measure disagreement by wind speed."
+   ],
+   [
+    "The asymmetric result",
+    "Electrons were preferentially emitted opposite the nuclear spin. This showed that the weak interaction can violate parity.",
+    "1957 · Experimental Test of Parity Conservation",
+    "Real or accidental?",
+    "Use a statistical classifier to detect directional imbalance in artificial samples. Validate against known symmetric controls."
+   ],
+   [
+    "Reverse the field",
+    "Reversing polarization helped separate a real directional effect from an instrumental preference.",
+    "1957 · Experimental Test of Parity Conservation",
+    "Sensor bias",
+    "Use paired rotated images to estimate camera bias. Test whether corrected readings agree after reversal."
+   ],
+   [
+    "A warm control",
+    "As the apparatus warmed and alignment faded, so did the asymmetry, a crucial check of the result.",
+    "1957 · Experimental Test of Parity Conservation",
+    "Vanishing effects",
+    "Ask a time-series model when an injected signal disappears. Compare with a change-point test."
+   ],
+   [
+    "Entangled light",
+    "Wu and Irving Shaknov measured angular correlations of scattered photons from electron–positron annihilation.",
+    "1950 · The Angular Correlation of Scattered Annihilation Radiation",
+    "Pairs in noise",
+    "Use AI to recover optical polarization correlations from synthetic photon counts. Compare against shuffled pairs."
+   ],
+   [
+    "A reference for students",
+    "Wu and Steven Moszkowski wrote a systematic account of beta-decay experiments and theory.",
+    "1966 · Beta Decay",
+    "Checking explanations",
+    "Train a tutor to identify unsupported symmetry claims. Have instructors grade answers blinded to method."
+   ]
+  ]
+ },
+ "feynman": {
+  "role": "The visual explainer",
+  "cue": "Let’s draw the simplest picture we can test, then look for the first place it fails.",
+  "rows": [
+   [
+    "Every path",
+    "Feynman expressed quantum amplitudes as sums over possible histories, building on Dirac’s work.",
+    "1948 · Space-Time Approach to Non-Relativistic Quantum Mechanics",
+    "Sampling paths",
+    "Use learned importance sampling for a toy oscillator. Compare error at a fixed sample count."
+   ],
+   [
+    "Drawing interactions",
+    "His diagrams organize terms in a calculation of particle interactions. The lines are bookkeeping devices.",
+    "1949 · Space-Time Approach to Quantum Electrodynamics",
+    "Readable diagrams",
+    "Parse hand-drawn graphs with computer vision. Score edge recognition on unseen handwriting."
+   ],
+   [
+    "Quantum electrodynamics",
+    "Feynman developed a relativistic framework for calculating how light and charged particles interact, alongside independent work by Schwinger and Tomonaga.",
+    "1949 · Space-Time Approach to Quantum Electrodynamics",
+    "Checking units",
+    "Use a symbolic AI assistant to detect unit errors in worked textbook examples. Count missed mistakes."
+   ],
+   [
+    "Particles and their surroundings",
+    "Feynman and Frank Vernon described how an environment changes a quantum system using an influence functional.",
+    "1963 · The Theory of a General Quantum System Interacting with a Linear Dissipative System",
+    "Equivalent expressions",
+    "Rank simpler forms of classroom equations with AI. Verify equivalence numerically on held-out inputs."
+   ],
+   [
+    "Liquid helium",
+    "Feynman related superfluid helium’s behavior to quantum exchange and collective excitations.",
+    "1954 · Atomic Theory of the Two-Fluid Model of Liquid Helium",
+    "Fluid patterns",
+    "Identify vortex signatures in public fluid movies with AI. Compare locations with expert annotations."
+   ],
+   [
+    "A shared weak theory",
+    "Feynman and Murray Gell-Mann proposed a vector-minus-axial-vector account of weak interactions. Sudarshan and Marshak independently developed the idea.",
+    "1958 · Theory of the Fermi Interaction",
+    "Model discrimination",
+    "Classify synthetic angular distributions. Check how many observations are needed to tell two toy models apart."
+   ],
+   [
+    "Inside a proton",
+    "His parton model treated fast-moving hadrons as containing pointlike constituents in high-energy collisions.",
+    "1969 · Very High-Energy Collisions of Hadrons",
+    "Structure from clues",
+    "Infer hidden shapes from synthetic projections. Test performance when key viewing angles are missing."
+   ],
+   [
+    "A new way to teach",
+    "The Feynman Lectures on Physics grew from his Caltech course with Robert Leighton and Matthew Sands.",
+    "1963–65 · The Feynman Lectures on Physics",
+    "Explain it twice",
+    "Generate visual and verbal explanations of resonance. Compare student transfer to a new example."
+   ],
+   [
+    "Simulating nature",
+    "He argued for using quantum systems to simulate quantum physics.",
+    "1982 · Simulating Physics with Computers",
+    "Small simulators",
+    "Use AI to choose a compact simulator for a toy spin chain. Compare its output with exact calculations."
+   ],
+   [
+    "Challenger and evidence",
+    "On the Rogers Commission he publicly demonstrated reduced resilience of chilled O-ring material and examined organizational risk judgments.",
+    "1986 · Rogers Commission Report, Appendix F",
+    "Risk communication",
+    "Detect conflicting uncertainty claims in public reports with a language model. Score against independent human reviewers."
+   ]
+  ]
+ }
+}
