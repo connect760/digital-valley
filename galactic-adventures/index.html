@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Galactic Adventures: The Journey Home, an independent space exploration game contributed to Digital Valley by Rumaisah, Grade 6, Digital Valley Academy USA.">
+<meta name="theme-color" content="#0a1426">
+<title>Galactic Adventures: The Journey Home | Planet America</title>
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<canvas id="scene" aria-label="Galactic Adventures 3D game"></canvas>
+<header class="top"><a href="/planet/america">‹ Planet America</a><span>GALACTIC ADVENTURES</span><button id="music" type="button" aria-pressed="false">♪ Music off</button></header>
+<main id="lobby" class="lobby">
+  <section class="intro"><p class="eyebrow">DIGITAL VALLEY · PLANET AMERICA</p><h1>Galactic<br>Adventures<span>The Journey Home</span></h1><p class="lead">Stranded among the stars. Explore ten worlds, build a future, meet an extraordinary alien companion and find your way back to Earth.</p><p class="credit">Created by <strong>Rumaisah</strong><br>Grade 6 · Digital Valley Academy USA<br>Independently contributed to Digital Valley.</p>
+  <div class="actions"><button id="new" class="primary">Start solo adventure</button><button id="continue" hidden>Continue adventure</button></div>
+  <p id="preview" class="fine">Playable development preview · Solo campaign · Free to play</p>
+  <div id="crew-panel" class="crew"><h2>Cooperative crew preview</h2><p>Up to 7 explorers. Experimental private-code rooms; no public chat or account required.</p><div class="actions"><button id="host">Create crew</button><input id="code" aria-label="Crew code" placeholder="Crew code" autocomplete="off" maxlength="20" spellcheck="false"><button id="join">Join</button></div><p id="network-status" class="fine" role="status">Crew networking requires a live connection; not yet release-verified.</p></div>
+  </section>
+  <section class="studio"><div class="art"><img src="./suit-studio-seven.webp" alt="Approved concept artwork of friendly futuristic astronauts in transparent helmets"><span>SEVEN-EXPLORER DESIGN REFERENCE</span></div><div class="custom"><div><h2>Choose your explorer</h2><p>Free starter customization. Earn new suits on each world.</p></div><div id="presets" class="presets" aria-label="Seven explorer presets"></div><div class="model-preview"><canvas id="avatar-preview" aria-label="Live 3D character preview"></canvas><label>Rotate character <input type="range" id="rotate-avatar" min="0" max="360" value="15"></label></div><div class="fields"><label>Suit <select id="suit"><option value="0">Ivory / gold</option><option value="1">Ember red</option><option value="2">Glacier blue</option><option value="3">Cosmic violet</option><option value="4">Emerald cream</option><option value="5">Coral white</option><option value="6">Navy silver</option></select></label><label>Hair <select id="hair"><option value="0">Chestnut</option><option value="1">Midnight</option><option value="2">Rose</option><option value="3">Silver blue</option><option value="4">Forest green</option><option value="5">Copper orange</option><option value="6">Midnight blue</option></select></label><label>Complexion <select id="skin"><option value="0">Light</option><option value="1">Warm</option><option value="2">Brown</option><option value="3">Deep</option></select></label><label>Hair style <select id="style"><option value="0">Swept</option><option value="1">Long</option><option value="2">Curly</option></select></label></div></div></section>
+</main>
+<div id="hud" hidden>
+ <div class="hudcard mission"><p class="eyebrow" id="level-tag"></p><h2 id="mission-name"></h2><p id="goal"></p><div class="progress"><span id="fill"></span></div><p id="mission-detail"></p></div>
+ <div class="hudcard stats"><div>♥ <span id="hp">100</span></div><div>⚡ <span id="stamina">100</span></div><div>◆ <span id="ore">0</span></div><div>▣ <span id="blocks">0</span></div><div id="crew-count">Solo</div><div id="equipment"></div></div>
+ <div id="crosshair">+</div><div id="message" role="status" aria-live="polite"></div><div id="nearby" class="nearby" hidden></div>
+ <div class="hotbar"><span class="active">1 · Multi-tool</span><span>2 · Build block</span><span>Q · Jetpack</span><span>R · Scan</span><span>F · Pick up</span><span>E · Inventory</span><span>G · ZYLO</span></div>
+ <div class="help">WASD move · Space jump · Mouse look · Left mine / attack · Right build · R scan · F pick up · E inventory · C lock · X dodge · F5 camera · Esc pause</div>
+ <div id="touch" hidden><div class="pad"><button data-key="KeyW">▲</button><div><button data-key="KeyA">◀</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button></div></div><div class="touch-actions"><button id="touch-hit">Mine / hit</button><button id="touch-build">Place</button><button id="touch-scan">Scan</button><button id="touch-pick">Pick up</button><button id="touch-bag">Inventory</button><button data-key="Space">Jump</button><button data-key="KeyQ">Fly</button></div></div>
+</div>
+<section id="opening" class="overlay opening" hidden><div class="opening-dialog"><p class="eyebrow">PLANET AMERICA · LEVEL 1</p><h2 id="opening-title">Awakening</h2><p id="opening-copy">The escape pod has crash-landed on an unfamiliar world.</p><div class="actions"><button id="opening-next" class="primary">Continue</button><button id="opening-skip">Step outside</button></div></div></section>
+<section id="inventory" class="overlay" hidden><div class="dialog inventory-dialog"><div class="inventory-head"><div><p class="eyebrow">GALACTIC SUIT STUDIO</p><h2>Explorer inventory</h2><p id="inventory-count">0 / 56 discoveries</p></div><button id="inventory-close" class="primary">Return to adventure</button></div><div id="inventory-items" class="inventory-items"></div><p class="fine">Discover equipment across the ten worlds. Pick it up with F and equip it here. Everything is free.</p></div></section>
+<section id="pause" class="overlay" hidden><div class="dialog"><h2>Adventure paused</h2><p>Click resume to return to your explorer.</p><button id="resume" class="primary">Resume</button><button id="exit">Return to title</button></div></section>
+<section id="ending" class="overlay" hidden><div class="dialog ending"><p class="eyebrow">MISSION COMPLETE</p><h2>Welcome home.</h2><p>The explorers return to Earth, reunited with their families. ZYLO, their fearless little guardian, has found a new home too.</p><button id="again" class="primary">Back to Planet America</button></div></section>
+<section id="error" class="overlay" hidden><div class="dialog"><h2>3D is unavailable</h2><p id="error-text">Enable WebGL 2 on a supported browser to play.</p><a href="/planet/america">Return to Planet America</a></div></section>
+<noscript>This game requires JavaScript and WebGL 2.</noscript>
+<audio id="theme" loop preload="none" src="./starbound.mp3"></audio>
+<script type="module" src="./game.js"></script>
+</body></html>
