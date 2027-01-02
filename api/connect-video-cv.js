@@ -8,10 +8,10 @@ const SECRET_MIN = 32;
 const LANGS = new Set(['en','es','fr','de','ar','hi','ur','zh','pt','it','ja','ko','sw']);
 // Fixed American voices already selected for Digital Valley Academy. Account access must be verified.
 const VOICES = Object.freeze([
- {id:'jeremy',providerId:'EwzF7Z2UMSib9JaKx0Kg',name:'Jeremy',gender:'male',description:'American male · warm, confident professional'},
- {id:'ella',providerId:'MX0URTwXZSc0YLXuD9IN',name:'Ella',gender:'female',description:'American female · smooth, personable professional'}
+ {id:'jeremy',providerId:'EwzF7Z2UMSib9JaKx0Kg',name:'Jeremy',gender:'male',description:'American male · warm, confident professional',publicSample:'https://storage.googleapis.com/eleven-public-prod/database/workspace/77466a60c55e4e4cbbd21b401cf2bf34/voices/EwzF7Z2UMSib9JaKx0Kg/BTxo26L7BFFZ7RE9IKws.mp3'},
+ {id:'ella',providerId:'MX0URTwXZSc0YLXuD9IN',name:'Ella',gender:'female',description:'American female · smooth, personable professional',publicSample:'https://api.us.elevenlabs.io/v1/voices/MX0URTwXZSc0YLXuD9IN/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiSUpGanR2RVpnTVJhU2d3NzNJdTlqSlFZSlJIMiIsImZpbGVuYW1lIjoiYmJjYjYyMzAtMDYyOS00NmU4LWE3MDYtODJhM2JiZmNmMTQ5Lm1wMyIsInRpbWVzdGFtcCI6MTc5ODQ3MDAwMDAwMDAwMH0%3D'}
 ]);
-const catalogue=()=>VOICES.map(({id,name,gender,description,providerId})=>({id,name,gender,description,libraryUrl:'https://elevenlabs.io/app/voice-library?voiceId='+providerId,preview:null,previewStatus:'not_configured'}));
+const catalogue=()=>VOICES.map(({id,name,gender,description,providerId,publicSample})=>({id,name,gender,description,libraryUrl:'https://elevenlabs.io/app/voice-library?voiceId='+providerId,preview:publicSample,previewStatus:'public_sample',accountStatus:'not_configured'}));
 const WORDS_MIN=14, WORDS_MAX=30;
 const clean=(x,n)=>typeof x==='string'?x.replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n):'';
 const wordCount=(s,lang='en')=>Array.from(new Intl.Segmenter(lang,{granularity:'word'}).segment(s)).filter(x=>x.isWordLike).length;
@@ -42,10 +42,10 @@ function createHandler({env=process.env,fetchImpl=globalThis.fetch,authenticate=
    const info=catalogue()[i];
    try{
     const response=await fetchImpl('https://api.elevenlabs.io/v1/voices/'+v.providerId,{method:'GET',headers:{'xi-api-key':voiceMetadataKey},signal:AbortSignal.timeout(6000)});
-    if(response.ok){const data=await response.json();if(data.voice_id===v.providerId)info.preview=safeHttps(data.preview_url);info.previewStatus=info.preview?'available':'no_sample';}else{info.previewStatus=[401,403,404].includes(response.status)?'account_access_required':'provider_unavailable';}
-   }catch{info.previewStatus='provider_unavailable';} // Public library link remains available even if the account cannot read previews.
+    if(response.ok){const data=await response.json();const official=data.voice_id===v.providerId?safeHttps(data.preview_url):null;if(official){info.preview=official;info.previewStatus='available';}info.accountStatus=official?'sample_available':'sample_missing';}else{info.accountStatus=[401,403,404].includes(response.status)?'account_access_required':'provider_unavailable';}
+   }catch{info.accountStatus='provider_unavailable';} // Public library link remains available even if the account cannot read previews.
    return info;
-  })).then(rows=>{voiceCache=rows;voiceCacheUntil=now()+(rows.every(v=>v.preview)?6*3600000:5*60000);return rows;}).finally(()=>{voiceLoading=null;});
+  })).then(rows=>{voiceCache=rows;voiceCacheUntil=now()+(rows.every(v=>v.accountStatus==='sample_available')?6*3600000:5*60000);return rows;}).finally(()=>{voiceLoading=null;});
   return voiceLoading;
  }
  async function synthesize(c,voice,script,language){
