@@ -37,12 +37,12 @@ async function call(handler,action,body={},signedIn=true){let payload;const res=
  assert.equal((await call(handler,'render',{...base,photo:'invalid'})).status,400);
  assert.equal((await call(handler,'render',{...base,voiceId:'old_heygen_voice'})).payload.error,'choose_public_voice');
  const v=await call(handler,'voices',{},false);assert.deepEqual(v.payload.voices.map(v=>v.id),['jeremy','ella']);
- assert.equal(v.payload.voices[1].preview,'https://example.test/sample.mp3');assert.equal(v.payload.voices[1].previewStatus,'available');
+ assert.deepEqual(v.payload.voices.map(x=>x.name),['American male','American female']);assert.equal(v.payload.voices[1].preview,'https://example.test/sample.mp3');assert.equal(v.payload.voices[1].previewStatus,'available');
  assert.equal(calls.filter(c=>c.url.includes('/v1/voices/')).length,2);
  assert.ok(calls.filter(c=>c.url.includes('/v1/voices/')).every(c=>c.opts.headers['xi-api-key']==='read-only-voice-key'));
  await call(handler,'voices',{},false);assert.equal(calls.filter(c=>c.url.includes('/v1/voices/')).length,2);
  const started=await call(handler,'render',base);assert.equal(started.status,202);assert.ok(started.payload.receipt);
- assert.equal(started.payload.voiceProvider,'ElevenLabs');assert.equal(started.payload.voiceName,'Jeremy');
+ assert.equal(started.payload.voiceProvider,'ElevenLabs');assert.equal(started.payload.voiceName,'American male');
  const synth=calls.find(c=>c.url.includes('/v1/text-to-speech/'));
  assert.ok(synth.url.includes('EwzF7Z2UMSib9JaKx0Kg'));assert.equal(synth.opts.headers['xi-api-key'],'test-voice-key');assert.equal(JSON.parse(synth.opts.body).text,script);
  const audioUpload=calls.find(c=>c.url.endsWith('/assets')&&c.opts.body.get('file').type==='audio/mpeg');
