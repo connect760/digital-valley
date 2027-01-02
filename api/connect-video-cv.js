@@ -8,8 +8,8 @@ const SECRET_MIN = 32;
 const LANGS = new Set(['en','es','fr','de','ar','hi','ur','zh','pt','it','ja','ko','sw']);
 // Fixed American voices already selected for Digital Valley Academy. Account access must be verified.
 const VOICES = Object.freeze([
- {id:'jeremy',providerId:'EwzF7Z2UMSib9JaKx0Kg',name:'Jeremy',gender:'male',description:'American male · warm, confident professional',publicSample:'https://storage.googleapis.com/eleven-public-prod/database/workspace/77466a60c55e4e4cbbd21b401cf2bf34/voices/EwzF7Z2UMSib9JaKx0Kg/BTxo26L7BFFZ7RE9IKws.mp3'},
- {id:'ella',providerId:'MX0URTwXZSc0YLXuD9IN',name:'Ella',gender:'female',description:'American female · smooth, personable professional',publicSample:'https://api.us.elevenlabs.io/v1/voices/MX0URTwXZSc0YLXuD9IN/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiSUpGanR2RVpnTVJhU2d3NzNJdTlqSlFZSlJIMiIsImZpbGVuYW1lIjoiYmJjYjYyMzAtMDYyOS00NmU4LWE3MDYtODJhM2JiZmNmMTQ5Lm1wMyIsInRpbWVzdGFtcCI6MTc5ODQ3MDAwMDAwMDAwMH0%3D'}
+ {id:'jeremy',providerId:'EwzF7Z2UMSib9JaKx0Kg',name:'American male',gender:'male',description:'Warm, confident professional narration',publicSample:'https://storage.googleapis.com/eleven-public-prod/database/workspace/77466a60c55e4e4cbbd21b401cf2bf34/voices/EwzF7Z2UMSib9JaKx0Kg/BTxo26L7BFFZ7RE9IKws.mp3'},
+ {id:'ella',providerId:'MX0URTwXZSc0YLXuD9IN',name:'American female',gender:'female',description:'Smooth, natural professional narration',publicSample:'https://api.us.elevenlabs.io/v1/voices/MX0URTwXZSc0YLXuD9IN/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiSUpGanR2RVpnTVJhU2d3NzNJdTlqSlFZSlJIMiIsImZpbGVuYW1lIjoiYmJjYjYyMzAtMDYyOS00NmU4LWE3MDYtODJhM2JiZmNmMTQ5Lm1wMyIsInRpbWVzdGFtcCI6MTc5ODQ3MDAwMDAwMDAwMH0%3D'}
 ]);
 const catalogue=()=>VOICES.map(({id,name,gender,description,providerId,publicSample})=>({id,name,gender,description,libraryUrl:'https://elevenlabs.io/app/voice-library?voiceId='+providerId,preview:publicSample,previewStatus:'public_sample',accountStatus:'not_configured'}));
 const WORDS_MIN=14, WORDS_MAX=30;
