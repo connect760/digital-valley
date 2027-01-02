@@ -40,11 +40,12 @@ Download H1 project creates an offline ZIP containing:
 - design.mjs: original parametric geometry, configuration and reach-planning source;
 - mesh.mjs: geometry export and ZIP implementation;
 - recolor_visual.py and adapt_visual.py: reproducible material remap and Blender adaptation scripts;
+- detail_visual.py: apply original precision seams, fastener relief, joint housing details and swept crest trim to a copy of the adapted GLB; optionally render the full model and native 4K product study;
 - inspection.json and inspection.mjs: actual-model camera inspection catalog;
 - training.json: virtual observations, actions and outcome records;
 - GENIE-PROJECT-BRIEF.txt, MANUAL.md, REFERENCES.md and LICENSE.txt.
 
-The GLB is an adapted CC0 appearance asset, not a rigged controller model.
+The GLB includes the adapted CC0 appearance asset with additional original visual detailing, not a rigged controller model. The mechanical relief is an exterior study, not a functional bearing or actuator. The 4K product render depicts this actual GLB geometry.
 The GLB can be inspected in a compatible 3D editor. To make a small study
 mock-up, inspect the mesh, scale the geometry, isolate the desired part, check
 watertightness and wall thickness in a slicer, and print a display test piece
@@ -81,3 +82,15 @@ rights in third-party technology. The Digital Valley name and marks are not
 licensed by the source-code license. See REFERENCES.md for research context.
 
 The externally sourced appearance assets are CC0, not MIT or proprietary Digital Valley meshes. See ASSET-NOTICE.txt.
+
+## 254-position conceptual anatomy atlas
+Use **Reveal all 254 component positions** for a single interactive atlas with an
+actual separated exterior shell study and numbered schematic component
+positions in 13 subsystems. The model has 18 illustrative exterior shell
+regions plus the head; the surrounding 254 individually selectable positions
+are an educational functional decomposition, not a measured count of parts in
+a manufacturable H1, a purchase list, electrical diagram or tested safety system.
+Export the complete atlas as SVG or the concept catalog as CSV. The file
+parts_catalog.csv and the editable JavaScript catalog explain each component
+category. Exploded mesh regions are approximate visual divisions; edges and
+cut surfaces must not be interpreted as actual fabrication interfaces.
