@@ -1,6 +1,6 @@
 # Research references — Digital Valley H1
 
-Original virtual design, geometry and educational program: Digital Valley.
+Original educational design, workcell geometry and program: Digital Valley. For the independently sourced textured appearance model, see ASSET-NOTICE.txt.
 Third-party projects below are learning references only. Their humanoid
 models, manufacturing CAD, images, product branding and control code are not
 included in the Digital Valley H1 design. No institutional affiliation or
@@ -33,9 +33,8 @@ endorsement is implied.
 
 The existing Digital Valley site includes the Three.js rendering library, used
 under its original MIT license: https://github.com/mrdoob/three.js
-See /lib/three/LICENSE on Digital Valley. Original geometry is also rendered
-with Blender for the static product image and default GLB; these assets are
-generated from the H1 original design, not from third-party humanoid meshes.
+See /lib/three/LICENSE on Digital Valley. The H1 appearance is assembled from Mint CC0 assets and rendered using Blender.
+See ASSET-NOTICE.txt for source listings and terms.
 
 The H1 is a virtual concept for educational learning, not a validated
 industrial robot, a physically manufacturable complete design, or a claim of

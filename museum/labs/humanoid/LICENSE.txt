@@ -24,3 +24,6 @@ Scope: new H1 parametric geometry, mesh exporter, learning implementation and
 associated resources authored for this studio, to the extent licensable. No
 trademark, design-patent clearance, physical fabrication assurance or
 third-party rights are granted beyond applicable licenses.
+
+The adapted external appearance mesh and rendered views are based on CC0 assets.
+See ASSET-NOTICE.txt; no exclusive rights in the source meshes are claimed.
