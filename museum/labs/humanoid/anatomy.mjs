@@ -1,3 +1,6 @@
+import {assetFor,regionSelections} from "./component-map.mjs";
+import {componentManifest,thumbSheet} from "./component-manifest.mjs";
+import {initComponents,openComponent} from "./component-workbench.mjs";
 import {groups,parts,partTypes} from "./parts_catalog.mjs";
 const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
 const S=(tag,attrs={},value)=>{let n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(value!==undefined)n.textContent=value;return n};
@@ -29,7 +32,9 @@ let scale=1,revealed=false,selected=1,filter="all",search="";
 const W=1500,H=1730,cardW=458,groupEls=new Map(),partEls=new Map();
 function build(){
  const svg=$("anatomySvg");svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("xmlns",NS);
- const defs=add(svg,"defs");const lg=add(defs,"linearGradient",{id:"atlasBg",x1:0,y1:0,x2:0,y2:1});add(lg,"stop",{"offset":"0%","stop-color":"#f7f6f2"});add(lg,"stop",{"offset":"100%","stop-color":"#e6e2d9"});
+ const defs=add(svg,"defs");
+ add(defs,"image",{id:"component-thumbnail-sheet",href:"./assets/components/component-thumbs.webp",x:0,y:0,width:thumbSheet.width,height:thumbSheet.height,"data-thumbs":"true"});for(const [key,m] of Object.entries(componentManifest)){let sym=add(defs,"symbol",{id:"component-thumb-"+key,viewBox:m.thumb.join(" ")+" "+thumbSheet.tile+" "+thumbSheet.tile,overflow:"hidden"});add(sym,"use",{href:"#component-thumbnail-sheet"})}
+ const lg=add(defs,"linearGradient",{id:"atlasBg",x1:0,y1:0,x2:0,y2:1});add(lg,"stop",{"offset":"0%","stop-color":"#f7f6f2"});add(lg,"stop",{"offset":"100%","stop-color":"#e6e2d9"});
  for(const [id,code] of Object.entries(icons)){const sym=add(defs,"symbol",{id:"an-icon-"+id,viewBox:"0 0 32 32",fill:"none",stroke:gold,"stroke-width":"1.25","stroke-linejoin":"round","stroke-linecap":"round"});sym.innerHTML=code}
  add(svg,"rect",{width:W,height:H,rx:24,fill:"url(#atlasBg)"});
  add(svg,"rect",{x:12,y:12,width:W-24,height:H-24,rx:22,fill:"none",stroke:"#c5b28a","stroke-width":2});
@@ -40,6 +45,8 @@ function build(){
  add(svg,"text",{x:750,y:165,fill:"#f7f0dc","font-size":13,"text-anchor":"middle","font-family":"Arial","font-weight":"700"},"SEPARATED EXTERIOR SHELL STUDY");
  const central=add(svg,"image",{x:495,y:200,width:510,height:1120,href:"./assets/h1-exploded.webp",preserveAspectRatio:"xMidYMid meet","aria-label":"Actual separated H1 exterior surface regions"});
  central.setAttribute("id","atlasModelImage");
+ for(const [name,id,x,y] of [["HEAD",1,750,430],["EYES",5,790,460],["NECK",25,750,520],["CHEST",37,750,580],["SHOULDER",101,656,568],["ELBOW",111,610,660],["HAND",147,590,750],["THUMB",150,610,778],["WAIST",85,750,674],["HIPS",94,750,735],["KNEE",209,680,875],["FOOT",239,680,1060]]){let g=add(svg,"g",{role:"button",tabindex:0,"aria-label":"Inspect "+name.toLowerCase()+" as a 3D component","data-hotspot":id,style:"cursor:pointer"});add(g,"circle",{cx:x,cy:y,r:8,fill:"#f9e5af",stroke:"#7c5420","stroke-width":2});add(g,"title",{},"Inspect "+name.toLowerCase());g.addEventListener("click",()=>select(id,true));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(id,true)}})}
+
  add(svg,"text",{x:750,y:1345,fill:"#fff7e2","font-size":18,"text-anchor":"middle","font-family":"Georgia"},"The Anatomy of H1");
  add(svg,"text",{x:750,y:1374,fill:"#fff5dc","font-size":13,"text-anchor":"middle","font-family":"Arial"},"Exterior shell divisions are illustrative,");
  add(svg,"text",{x:750,y:1394,fill:"#fff5dc","font-size":13,"text-anchor":"middle","font-family":"Arial"},"not verified manufacturing boundaries.");
@@ -61,18 +68,18 @@ function build(){
    g.items.forEach((p,k)=>{
     const tx=x+10+(k%8)*55,ty=y+36+Math.floor(k/8)*55,el=add(box,"g",{tabindex:0,role:"button","aria-label":code(p)+" "+p.name,"data-id":p.id,style:"cursor:pointer;outline:none"});partEls.set(p.id,el);
     const rect=add(el,"rect",{x:tx,y:ty,width:49,height:49,rx:7,fill:"#f9f6ed",stroke:"#d8c49a","stroke-width":1});add(el,"title",{},code(p)+" — "+p.name);
-    add(el,"use",{href:"#an-icon-"+p.type,x:tx+11,y:ty+3,width:27,height:27});
+    add(el,"use",{href:"#component-thumb-"+assetFor(p),x:tx+5,y:ty+1,width:39,height:36});
     add(el,"text",{x:tx+24.5,y:ty+42,fill:"#6f552c","font-size":11,"font-weight":"700","font-family":"Arial","text-anchor":"middle"},code(p));
-    el.addEventListener("click",()=>select(p.id));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(p.id)}});el.addEventListener("focus",()=>{rect.setAttribute("stroke-width","2")});el.addEventListener("blur",()=>{rect.setAttribute("stroke-width",p.id===selected?"2.7":"1")});
+    el.addEventListener("click",()=>select(p.id,true));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(p.id,true)}});el.addEventListener("focus",()=>{rect.setAttribute("stroke-width","2")});el.addEventListener("blur",()=>{rect.setAttribute("stroke-width",p.id===selected?"2.7":"1")});
    });
    y+=h+11;
   }
  }
  add(svg,"text",{x:750,y:H-45,fill:"#6c6251","font-size":13,"text-anchor":"middle","font-family":"Arial"},"DIGITAL VALLEY H1 · Educational conceptual atlas · Not a validated bill of materials");
 }
-function select(id){
+function select(id,showWorkbench=false){
  const p=parts.find(v=>v.id===Number(id));if(!p)return;selected=p.id;$("atlasPart").value=String(p.id);$("atlasSelectedNumber").textContent=code(p);$("atlasSelectedName").textContent=p.name;$("atlasSelectedRegion").textContent=p.regionLabel;const desc=partTypes[p.type];$("atlasSelectedDetail").textContent=desc[1];$("atlasSelectedType").textContent=desc[0];
- for(const [id,el] of partEls){const r=el.querySelector("rect");r.setAttribute("fill",id===selected?"#e6cf9c":"#f9f6ed");r.setAttribute("stroke",id===selected?"#7a5420":"#d8c49a");r.setAttribute("stroke-width",id===selected?"2.7":"1")}
+ for(const [id,el] of partEls){const r=el.querySelector("rect");r.setAttribute("fill",id===selected?"#e6cf9c":"#f9f6ed");r.setAttribute("stroke",id===selected?"#7a5420":"#d8c49a");r.setAttribute("stroke-width",id===selected?"2.7":"1")}openComponent(p);if(showWorkbench)$("componentWorkbench").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})
 }
 function applyFilter(){
  let hits=0;for(const p of parts){const match=(filter==="all"||p.region===filter)&&(!search||code(p).includes(search)||p.name.toLowerCase().includes(search)||p.regionLabel.toLowerCase().includes(search));partEls.get(p.id).setAttribute("opacity",match?"1":".18");if(match)hits++}for(const g of groups)groupEls.get(g.id).setAttribute("opacity",filter==="all"||g.id===filter?"1":".55");$("atlasCount").textContent=hits+" / "+parts.length+" positions";
@@ -81,8 +88,10 @@ function toggle(){
  revealed=!revealed;$("atlasReveal").setAttribute("aria-expanded",String(revealed));$("atlasReveal").textContent=revealed?"Return to assembled H1":"Reveal all 254 component positions";$("atlasCover").hidden=revealed;$("atlasContent").hidden=!revealed;if(revealed&&!partEls.size){build();select(1);applyFilter()}if(revealed)zoom(1)
 }
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function csv(){const q=v=>'"'+String(v).replaceAll('"','""')+'"';return ["Position,Subsystem,Conceptual component,Component category,Educational note",...parts.map(p=>[code(p),p.regionLabel,p.name,partTypes[p.type][0],partTypes[p.type][1]].map(q).join(","))].join("\r\n")}
-async function exportAtlas(){const btn=$("atlasSVG");btn.disabled=true;try{const copy=$("anatomySvg").cloneNode(true),r=await fetch("./assets/h1-exploded.webp");if(!r.ok)throw Error("diagram image unavailable");const blob=await r.blob(),data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});copy.querySelector("#atlasModelImage").setAttribute("href",data);copy.setAttribute("width",W);copy.setAttribute("height",H);copy.removeAttribute("style");copy.querySelectorAll("[opacity]").forEach(e=>{if(e.hasAttribute("data-id")||e.hasAttribute("data-region"))e.setAttribute("opacity","1")});download(new Blob([new XMLSerializer().serializeToString(copy)],{type:"image/svg+xml"}),"Digital_Valley_H1_Conceptual_Anatomy.svg")}catch(e){$("atlasCount").textContent="Atlas download unavailable: "+e.message}finally{btn.disabled=false}}
+function csv(){const q=v=>'"'+String(v).replaceAll('"','""')+'"';return ["Position,Subsystem,Conceptual component,Component category,Educational note,3D reference model,Reference asset class,Asset source",...parts.map(p=>{let m=componentManifest[assetFor(p)];return [code(p),p.regionLabel,p.name,partTypes[p.type][0],partTypes[p.type][1],m.label,m.kind,m.source].map(q).join(",")})].join("\r\n")}
+async function exportAtlas(){const btn=$("atlasSVG");btn.disabled=true;try{const copy=$("anatomySvg").cloneNode(true),r=await fetch("./assets/h1-exploded.webp");if(!r.ok)throw Error("diagram image unavailable");const blob=await r.blob(),data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});copy.querySelector("#atlasModelImage").setAttribute("href",data);const sr=await fetch("./assets/components/component-thumbs.webp");if(!sr.ok)throw Error("model thumbnails unavailable");const sd=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;sr.blob().then(b=>reader.readAsDataURL(b),reject)});copy.querySelectorAll("[data-thumbs]").forEach(i=>i.setAttribute("href",sd));copy.setAttribute("width",W);copy.setAttribute("height",H);copy.removeAttribute("style");copy.querySelectorAll("[opacity]").forEach(e=>{if(e.hasAttribute("data-id")||e.hasAttribute("data-region"))e.setAttribute("opacity","1")});download(new Blob([new XMLSerializer().serializeToString(copy)],{type:"image/svg+xml"}),"Digital_Valley_H1_Conceptual_Anatomy.svg")}catch(e){$("atlasCount").textContent="Atlas download unavailable: "+e.message}finally{btn.disabled=false}}
+initComponents();
+window.addEventListener("dv-h1-component-region",e=>{if(!revealed)toggle();select(regionSelections[e.detail]||1,true)});
 for(const g of groups){const o=document.createElement("option");o.value=g.id;o.textContent=g.label+" ("+g.items.length+")";$("atlasRegion").append(o)}
 for(const p of parts){const o=document.createElement("option");o.value=String(p.id);o.textContent=code(p)+" — "+p.name;$("atlasPart").append(o)}
 $("atlasReveal").onclick=toggle;$("atlasRegion").onchange=e=>{filter=e.target.value;applyFilter()};$("atlasSearch").oninput=e=>{search=e.target.value.trim().toLowerCase();applyFilter()};$("atlasPart").onchange=e=>select(e.target.value);

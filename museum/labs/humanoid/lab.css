@@ -49,3 +49,38 @@
 #anatomySvg{display:block;width:100%;max-width:none;height:auto;touch-action:pan-x pan-y;min-width:0}
 .atlas-footer{padding:18px 24px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;background:#fffdf8}.atlas-footer p{flex:1;min-width:240px;font-size:12px;line-height:1.6;color:#675f50;margin:0}
 @media(max-width:750px){.anatomy-header{display:block;padding:20px}.anatomy-header button{margin-top:13px;width:100%}.anatomy-cover{padding:20px;grid-template-columns:120px 1fr;gap:15px}.anatomy-cover img{height:210px}.anatomy-cover h3{font-size:24px}.anatomy-cover p{font-size:13px}.atlas-detail{grid-template-columns:56px 1fr;padding:14px;gap:10px}.atlas-part-picker{grid-column:1/-1}.atlas-tools{padding:14px}.atlas-canvas{max-height:75vh}.atlas-footer{padding:16px}.anatomy-section{margin-top:35px}}
+
+.part-open{margin-top:12px;width:100%}
+.component-workbench{padding:22px 24px 26px;background:linear-gradient(145deg,#f8f4ea,#fffdf9);border-bottom:1px solid #d6c4a0}
+.component-intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px}
+.component-intro h3{font:29px Georgia,serif;color:#393128;margin:5px 0}
+.component-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+.component-visual{border:1px solid #c5b48c;background:#f7f0df;border-radius:16px;overflow:hidden}
+.component-visual-top{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fffaf0}
+.component-badge{font-size:10px;letter-spacing:1.5px;font-weight:750;color:#89672e}
+.component-viewport{height:clamp(280px,38vw,470px);position:relative;background:radial-gradient(ellipse at 46% 35%,#8b8d90,#595c61);overflow:hidden}
+.component-viewport canvas,.component-viewport img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-drag:none}
+.component-viewport canvas[hidden],.component-viewport img[hidden]{display:none}.component-viewport canvas:active,.component-viewport img:active{cursor:grabbing}
+.component-orbit-hint{position:absolute;bottom:10px;left:12px;color:#f8e7c2;background:#27292ca8;font-size:10px;border-radius:7px;padding:7px 10px;pointer-events:none}
+.component-angles{display:flex;flex-wrap:wrap;gap:6px;padding:12px}
+.component-angles button{padding:8px 10px;border:1px solid #c8b185;background:#fffdf8;color:#795526;font-weight:700;border-radius:8px;font-size:13px;cursor:pointer}
+.component-angles button[aria-pressed=true]{background:#9f7533;color:#fff;border-color:#9f7533}
+.component-visual p.fine{margin:0;padding:0 12px 12px}
+.component-spec{border:1px solid #dbcaa6;border-radius:16px;background:#fffdf9;padding:19px}
+.component-top{display:flex;align-items:center;gap:12px;min-height:80px}
+.component-num{display:grid;place-items:center;background:#a7813d;color:#fff;border-radius:10px;width:62px;min-width:62px;height:68px}
+.component-num small{font-size:10px;letter-spacing:1.3px}.component-num strong{font:26px Georgia,serif}
+.component-top h3{font:24px Georgia,serif;margin:5px 0;color:#332a20}
+.spec-rows{margin-top:13px;border-top:1px solid #dfd0ae}
+.spec-rows div{display:grid;grid-template-columns:115px 1fr;gap:8px;border-bottom:1px solid #e6d9be;padding:10px 0;font-size:13px;align-items:start}
+.spec-rows span{color:#8a7956}.spec-rows b{color:#4a3b21;font-weight:700}
+.component-spec p{font-size:13px;line-height:1.5;color:#665b46;margin:10px 0}
+.component-source{overflow-wrap:anywhere}
+.component-source a{color:#845b19;word-break:break-word}
+.component-downloads{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+.component-downloads button{font:700 13px Arial,sans-serif;padding:12px 10px}
+.component-downloads button:last-child{grid-column:1/-1}
+.component-downloads button:disabled{opacity:.45;cursor:wait}
+.component-notice{margin:14px 0;padding:12px;border:1px solid #e6d6b0;border-radius:10px;background:#faf5e7;color:#785a27;font-size:12px}
+.component-notice p{margin:5px 0 0}
+@media(max-width:760px){.component-workbench{padding:15px}.component-grid{grid-template-columns:1fr;gap:12px}.component-viewport{height:340px}.component-intro h3{font-size:24px}.component-spec{padding:15px}.component-visual-top .pill{font-size:9px}.component-badge{font-size:9px}}

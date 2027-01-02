@@ -94,3 +94,26 @@ Export the complete atlas as SVG or the concept catalog as CSV. The file
 parts_catalog.csv and the editable JavaScript catalog explain each component
 category. Exploded mesh regions are approximate visual divisions; edges and
 cut surfaces must not be interpreted as actual fabrication interfaces.
+
+## Component workbench: actual selectable 3D study geometry
+Every one of the 254 conceptual positions maps to one of 52 real downloadable
+3D geometries: separated pieces of H1's sculpted exterior, CC0 component
+references (e.g. a servo, planetary gear, bearing, board, threaded bolt, cell,
+fan), and original detailed visual concepts (e.g. thumb segments, digit
+links, neck and knee joint studies). Repeated/mirrored learning positions may
+share one reference. Select an atlas thumbnail or a body-region hotspot to
+open the actual mesh, orbit, zoom and inspect its purpose. Devices without
+WebGL see actual renders of the same downloadable geometry.
+Download GLB for visual inspection in a 3D editor, STL for an independent
+100 mm maximum-dimension non-powered display study (millimeter units; inspect
+mesh closure and slicer suitability), or the study package with source notice.
+The individual study models are normalized separately and **do not fit
+together as a validated build kit**. No loads, dimensions, wiring, actuator
+or safety specifications are established. Real hardware requires mechanical,
+electrical and controls design, tested parts, supervised assembly and safety
+validation. For the component sources and learning-position mapping, see
+component-manifest.json and parts_catalog.csv. The component library generator,
+package script and component workbench source are downloadable in the project.
+Individual component packs are fetched only when a component is selected.
+
+Exterior refinement v2: exterior_v2.py adds actual surface-projected neck, abdomen, knee, thumb/finger, ankle and foot detail to a copy of the precision model. It is cosmetic 3D exterior geometry, not functional actuation. The updated 4K product render depicts the upgraded model. The component-source-links.json file records the verified public CC0 asset download locations.

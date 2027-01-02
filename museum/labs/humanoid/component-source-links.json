@@ -1,0 +1,51 @@
+{
+  "motor": {
+    "name": "Micro Servo Motor",
+    "url": "https://mint.gg/free-3d-models/micro-servo-motor",
+    "license": "CC0 1.0",
+    "bytes": 190272,
+    "source": "https://mint.gg/examples/machine-parts/micro-servo-motor.glb"
+  },
+  "gear": {
+    "name": "Planetary Gear Set",
+    "url": "https://mint.gg/free-3d-models/planetary-gear-set",
+    "license": "CC0 1.0",
+    "bytes": 969248,
+    "source": "https://mint.gg/examples/machine-parts/planetary-gear-set.glb"
+  },
+  "bearing": {
+    "name": "Deep Groove Ball Bearing",
+    "url": "https://mint.gg/free-3d-models/deep-groove-ball-bearing",
+    "license": "CC0 1.0",
+    "bytes": 550300,
+    "source": "https://mint.gg/examples/machine-parts/deep-groove-ball-bearing.glb"
+  },
+  "board": {
+    "name": "Microcontroller Board",
+    "url": "https://mint.gg/free-3d-models/microcontroller-board",
+    "license": "CC0 1.0",
+    "bytes": 2322964,
+    "source": "https://cdn.mint.gg/owned-artifacts/e782d01e2f65707bd0a9a26dedb2345d62494eb6fd7884e3707a71ad2cb0ea20"
+  },
+  "bolt": {
+    "name": "M10 Hex Bolt",
+    "url": "https://mint.gg/free-3d-models/m10-hex-bolt",
+    "license": "CC0 1.0",
+    "bytes": 833280,
+    "source": "https://mint.gg/examples/machine-parts/m10-hex-bolt.glb"
+  },
+  "fan": {
+    "name": "120 Mm Computer Fan",
+    "url": "https://mint.gg/free-3d-models/120-mm-computer-fan",
+    "license": "CC0 1.0",
+    "bytes": 383616,
+    "source": "https://mint.gg/examples/machine-parts/120-mm-computer-fan.glb"
+  },
+  "cell": {
+    "name": "18650 Lithium Cell",
+    "url": "https://mint.gg/free-3d-models/18650-lithium-cell",
+    "license": "CC0 1.0",
+    "bytes": 165248,
+    "source": "https://mint.gg/examples/machine-parts/18650-lithium-cell.glb"
+  }
+}
