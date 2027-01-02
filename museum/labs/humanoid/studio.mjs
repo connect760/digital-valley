@@ -66,14 +66,14 @@ function attachOrbit(canvas){let last=null;canvas.onpointerdown=x=>{last=x.clien
 function cpuView(){
  let old=$("canvas"),c=e("canvas");c.id="canvas";c.setAttribute("aria-label","Interactive CPU-rendered Digital Valley H1 model; drag to rotate");old.replaceWith(c);const ctx=c.getContext("2d");if(!ctx){$("renderer").textContent="Source render";return}
  $("heroFallback").hidden=true;c.hidden=false;$("renderer").textContent="Interactive 3D · CPU mode";$("viewNote").textContent="This device uses the local CPU 3D renderer. Rotate or configure the actual original mesh; the workcell remains a conceptual kinematic simulation.";
- let cache=[];rebuildView=()=>{cache=data.parts.map(part=>({part,m:surface(part,12),col:[1,3,5].map(i=>parseInt(data.materials[part.mat].color.slice(i,i+2),16))}))};
+ let cache=[];rebuildView=()=>{cache=data.parts.map(part=>({part,m:surface(part,16),col:[1,3,5].map(i=>parseInt(data.materials[part.mat].color.slice(i,i+2),16))}))};
  function render(){
   let w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;let ratio=Math.min(devicePixelRatio||1,1.25);c.width=w*ratio;c.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);let bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#fffdf4");bg.addColorStop(1,"#dacba8");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
   let sc=Math.min(h/2.05,w/1.5), cx=w*.49,cy=h*.91;function camera(v){let x=Math.cos(angle)*v[0]-Math.sin(angle)*v[2],z=Math.sin(angle)*v[0]+Math.cos(angle)*v[2];let tilt=.10;return [x,v[1]*Math.cos(tilt)-z*Math.sin(tilt),v[1]*Math.sin(tilt)+z*Math.cos(tilt)]}function screen(v){return [cx+v[0]*sc,cy-v[1]*sc]}
   ctx.fillStyle="#baad8a78";ctx.beginPath();ctx.ellipse(cx,cy+5,sc*.47,sc*.085,0,0,Math.PI*2);ctx.fill();const polys=[];
   for(const {part,m,col} of cache){const v=m.v.map(x=>camera(transformed(x,part))),pts=v.map(screen);for(const f of m.f){const [a,b,d]=f.map(i=>v[i]);let u=b.map((x,i)=>x-a[i]),q=d.map((x,i)=>x-a[i]);let n=[u[1]*q[2]-u[2]*q[1],u[2]*q[0]-u[0]*q[2],u[0]*q[1]-u[1]*q[0]],len=Math.hypot(...n);if(len<1e-8||n[2]<=0)continue;let light=.54+.38*Math.max(0,(n[0]*-.34+n[1]*.62+n[2]*.7)/len);let rgb=col.map(x=>Math.round(Math.min(255,x*light+22)));polys.push({z:(a[2]+b[2]+d[2])/3,p:f.map(i=>pts[i]),color:"rgb("+rgb.join(",")+")"})}}
   if(!neutral){const spec=propSpec(),m=surface(spec,12),pos=propPosition(),v=m.v.map(x=>camera(x.map((a,i)=>a+pos[i]))),pts=v.map(screen);for(const f of m.f){const [a,b,d]=f.map(i=>v[i]),u=b.map((x,i)=>x-a[i]),q=d.map((x,i)=>x-a[i]);let nz=u[0]*q[1]-u[1]*q[0];if(nz<=0)continue;polys.push({z:(a[2]+b[2]+d[2])/3,p:f.map(i=>pts[i]),color:spec.color})}}
-  polys.sort((a,b)=>a.z-b.z);for(const o of polys){ctx.beginPath();ctx.moveTo(...o.p[0]);ctx.lineTo(...o.p[1]);ctx.lineTo(...o.p[2]);ctx.closePath();ctx.fillStyle=o.color;ctx.fill()}
+  polys.sort((a,b)=>a.z-b.z);for(const o of polys){ctx.beginPath();ctx.moveTo(...o.p[0]);ctx.lineTo(...o.p[1]);ctx.lineTo(...o.p[2]);ctx.closePath();ctx.fillStyle=o.color;ctx.strokeStyle=o.color;ctx.lineWidth=.65;ctx.lineJoin="round";ctx.fill();ctx.stroke()}
  }
  const TAU=Math.PI*2;let queued=false;frameView=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;render()})};attachOrbit(c);new ResizeObserver(frameView).observe(c);rebuildView();frameView()
 }
