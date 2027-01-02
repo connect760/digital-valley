@@ -5,16 +5,22 @@ const crypto = require('node:crypto');
 const { member, limited, send } = require('./_kv');
 const ID = /^[A-Za-z0-9_-]{8,128}$/;
 const SECRET_MIN = 32;
-const LANGS = new Set(['en','es','fr','de','ar','hi','ur','zh','pt','it','ja','ko','sw','rw']);
+const LANGS = new Set(['en','es','fr','de','ar','hi','ur','zh','pt','it','ja','ko','sw']);
+// ElevenLabs Infinity voices: licensed originals with an indefinite notice period.
+const VOICES = Object.freeze([
+ {id:'caleb',providerId:'AaOhDHYJ1XLZk74lXhdE',name:'Caleb',gender:'male',description:'Trusted guide · warm professional tone'},
+ {id:'elara',providerId:'WQP7cQUF5aAS6Axh5yaa',name:'Elara',gender:'female',description:'Crisp professional narrator'}
+]);
+const catalogue=()=>VOICES.map(({id,name,gender,description,providerId})=>({id,name,gender,description,libraryUrl:'https://elevenlabs.io/app/voice-library?voiceId='+providerId,preview:null}));
 const WORDS_MIN=40, WORDS_MAX=78;
 const clean=(x,n)=>typeof x==='string'?x.replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n):'';
 const wordCount=(s,lang='en')=>Array.from(new Intl.Segmenter(lang,{granularity:'word'}).segment(s)).filter(x=>x.isWordLike).length;
 function config(env){
  const until=Date.parse(env.CONNECT_CV_PILOT_UNTIL||'');
  const allowed=String(env.CONNECT_CV_PILOT_EMAILS||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
- return {key:env.CONNECT_CV_HEYGEN_API_KEY||'',secret:env.CONNECT_CV_JOB_SECRET||'',allowed,run:env.CONNECT_CV_PILOT_RUN_ID||'',until,
+ return {key:env.CONNECT_CV_HEYGEN_API_KEY||'',elevenKey:env.CONNECT_CV_ELEVENLABS_API_KEY||'',secret:env.CONNECT_CV_JOB_SECRET||'',allowed,run:env.CONNECT_CV_PILOT_RUN_ID||'',until,
   on:env.CONNECT_CV_RENDER_ENABLED==='on',scriptKey:env.CONNECT_CV_SCRIPT_API_KEY||'',scriptModel:env.CONNECT_CV_SCRIPT_MODEL||'',
-  configured:!!env.CONNECT_CV_HEYGEN_API_KEY && String(env.CONNECT_CV_JOB_SECRET||'').length>=SECRET_MIN && /^[A-Za-z0-9_-]{8,64}$/.test(env.CONNECT_CV_PILOT_RUN_ID||'') && allowed.length>0 && Number.isFinite(until)};
+  configured:!!env.CONNECT_CV_HEYGEN_API_KEY && !!env.CONNECT_CV_ELEVENLABS_API_KEY && String(env.CONNECT_CV_JOB_SECRET||'').length>=SECRET_MIN && /^[A-Za-z0-9_-]{8,64}$/.test(env.CONNECT_CV_PILOT_RUN_ID||'') && allowed.length>0 && Number.isFinite(until)};
 }
 const isAllowed=(c,u)=>!!(u?.id&&u?.email_confirmed_at&&c.allowed.includes(String(u.email||'').toLowerCase()));
 const windowOpen=(c,now)=>Number.isFinite(c.until)&&now<c.until&&c.until-now<=23*60*60*1000;
@@ -22,24 +28,54 @@ function sign(secret,payload){const raw=Buffer.from(JSON.stringify(payload)).toS
 function verify(secret,receipt,uid,now){try{if(typeof receipt!=='string'||receipt.length>2500)return null;const [raw,sig,extra]=receipt.split('.');if(!raw||!sig||extra!==undefined)return null;const expected=crypto.createHmac('sha256',secret).update(raw).digest();const got=Buffer.from(sig,'base64url');if(got.length!==expected.length||!crypto.timingSafeEqual(got,expected))return null;const v=JSON.parse(Buffer.from(raw,'base64url').toString());return v.owner===uid&&ID.test(v.video)&&Number.isFinite(v.exp)&&v.exp>now?v:null;}catch{return null;}}
 function validPhoto(value){if(typeof value!=='string'||value.length>2_450_000||!/^[A-Za-z0-9+/]+={0,2}$/.test(value))return null;const b=Buffer.from(value,'base64');if(b.length<1000||b.length>1_800_000||b[0]!==0xff||b[1]!==0xd8||b[2]!==0xff||b[b.length-2]!==0xff||b[b.length-1]!==0xd9)return null;let i=2;while(i+4<b.length&&b[i]===0xff){while(b[i]===0xff)i++;const m=b[i++];if(m===0xd9||m===0xda)break;if(m===0x01||(m>=0xd0&&m<=0xd7))continue;if(i+2>b.length)break;const len=b.readUInt16BE(i);if(len<2||i+len>b.length)break;if([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(m)){if(len<8)return null;const h=b.readUInt16BE(i+3),w=b.readUInt16BE(i+5);return w>=160&&h>=160&&w<=1920&&h<=1920?b:null;}i+=len;}return null;}
 function safeHttps(value){try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password)return null;return u.href;}catch{return null;}}
-function createHandler({env=process.env,fetchImpl=globalThis.fetch,authenticate=member,rateLimit=limited,now=Date.now}={}){
+function createHandler({env=process.env,fetchImpl=globalThis.fetch,authenticate=member,rateLimit=limited,now=Date.now,voiceMetadataKey=env.CONNECT_CV_ELEVENLABS_API_KEY||''}={}){
+ // Only the fixed two catalogue records may be read using the metadata-only key.
+ // It is never used for synthesis. The existing Academy paid-AI switch stays off.
+ let voiceCache=null, voiceCacheUntil=0, voiceLoading=null;
+ const attempts=new Map();
  async function hey(c,path,method='GET',body=null,idempotency=null){const h={'x-api-key':c.key};if(idempotency)h['Idempotency-Key']=idempotency;if(body&&!(body instanceof FormData))h['Content-Type']='application/json';const req={method,headers:h,signal:AbortSignal.timeout(55000)};if(body)req.body=body instanceof FormData?body:JSON.stringify(body);const r=await fetchImpl('https://api.heygen.com/v3'+path,req);let j;try{j=await r.json();}catch{j=null;}if(!r.ok||!j){const e=new Error('provider');e.status=r.status;throw e;}return j.data;}
- async function publicVoices(c,language,gender){const q=new URLSearchParams({type:'public',limit:'12',language});if(gender==='male'||gender==='female')q.set('gender',gender);const data=await hey(c,'/models/audio/voices?'+q.toString());const rows=Array.isArray(data)?data:[];return rows.filter(v=>ID.test(v?.voice_id||'')&&String(v.status||'ACTIVE').toUpperCase()==='ACTIVE').map(v=>({id:v.voice_id,name:clean(v.name,80),locale:clean(v.locale,20),gender:clean(v.gender,20),preview:safeHttps(v.preview_audio_url)})).slice(0,12);}
+ async function publicVoices(){
+  if(!voiceMetadataKey)return catalogue();
+  if(voiceCache&&now()<voiceCacheUntil)return voiceCache;
+  if(voiceLoading)return voiceLoading;
+  voiceLoading=Promise.all(VOICES.map(async(v,i)=>{
+   const info=catalogue()[i];
+   try{
+    const response=await fetchImpl('https://api.elevenlabs.io/v1/voices/'+v.providerId,{method:'GET',headers:{'xi-api-key':voiceMetadataKey},signal:AbortSignal.timeout(6000)});
+    if(response.ok){const data=await response.json();if(data.voice_id===v.providerId)info.preview=safeHttps(data.preview_url);}
+   }catch{} // Public library link remains available even if the account cannot read previews.
+   return info;
+  })).then(rows=>{voiceCache=rows;voiceCacheUntil=now()+(rows.every(v=>v.preview)?6*3600000:5*60000);return rows;}).finally(()=>{voiceLoading=null;});
+  return voiceLoading;
+ }
+ async function synthesize(c,voice,script,language){
+  const multilingualV3=language==='ur'||language==='sw';
+  const body={text:script,model_id:multilingualV3?'eleven_v3':'eleven_multilingual_v2',voice_settings:multilingualV3?{stability:0.5}:{stability:0.5,similarity_boost:0.78,style:0.12,use_speaker_boost:true,speed:1}};
+  if(multilingualV3)body.language_code=language;
+  const response=await fetchImpl('https://api.elevenlabs.io/v1/text-to-speech/'+voice.providerId+'?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':c.elevenKey,'Content-Type':'application/json',Accept:'audio/mpeg'},body:JSON.stringify(body),signal:AbortSignal.timeout(45000)});
+  if(!response.ok){const e=Error('voice_provider');e.status=response.status;e.provider='elevenlabs';throw e;}
+  const audio=Buffer.from(await response.arrayBuffer());
+  if(audio.length<1000||audio.length>3_000_000||!(audio.subarray(0,3).toString()==='ID3'||(audio[0]===0xff&&(audio[1]&0xe0)===0xe0))){const e=Error('invalid_audio');e.provider='elevenlabs';throw e;}
+  return audio;
+ }
+ async function upload(c,data,mime,filename,key){
+  const form=new FormData();form.append('file',new Blob([data],{type:mime}),filename);
+  const asset=await hey(c,'/assets','POST',form,key);return asset?.asset_id||asset?.id;
+ }
  function idempotency(c,u){return 'dv-cv-'+crypto.createHmac('sha256',c.secret).update(c.run+'|'+u.id).digest('hex');}
  return async function handler(req,res){
-  const c=config(env), b=req.body&&typeof req.body==='object'?req.body:{}, action=req.method==='GET'?'capabilities':b.action;
+  const c=config(env), b=req.body&&typeof req.body==='object'?req.body:{}, action=req.method==='GET'?(req.query?.view==='voices'?'voices':'capabilities'):b.action;
   if(req.method!=='GET'&&req.method!=='POST')return send(res,405,{error:'method'});
+  // Public, fixed provider sample metadata only; no script, identity, or paid TTS call.
+  if(action==='voices')return send(res,200,{voices:await publicVoices(),provider:'ElevenLabs'});
   let u=null;try{if(req.headers.authorization)u=await authenticate(req);}catch{return send(res,503,{error:'account_unavailable'});}
   const eligible=isAllowed(c,u), available=!!(c.on&&c.configured&&eligible&&windowOpen(c,now()));
-  if(action==='capabilities')return send(res,200,{renderAvailable:available,scriptAvailable:!!(available&&c.scriptKey&&c.scriptModel),signedIn:!!u,pilot:eligible,status:available?'pilot_ready':'not_enabled',price:30,targetSeconds:30,requestedResolution:'3840x2160',nativeAvatarResolution:'1080p',outputQuality:'enhanced_4k'});
+  if(action==='capabilities')return send(res,200,{renderAvailable:available,scriptAvailable:!!(available&&c.scriptKey&&c.scriptModel),signedIn:!!u,pilot:eligible,status:available?'pilot_ready':'not_enabled',price:30,targetSeconds:30,requestedResolution:'3840x2160',nativeAvatarResolution:'1080p',outputQuality:'enhanced_4k',voiceProvider:'ElevenLabs',voices:catalogue()});
   if(!u)return send(res,401,{error:'sign_in'});
   if(!c.on||!c.configured||!eligible)return send(res,403,{error:'pilot_not_enabled'});
   if(action!=='status'&&!available)return send(res,403,{error:'pilot_window_closed'});
   if(rateLimit('connect-cv:'+u.id+':'+action,action==='status'?25:action==='voices'?8:action==='script'?4:3,60_000))return send(res,429,{error:'rate_limited'});
   try{
-   if(action==='voices'){
-    const language=LANGS.has(b.language)?b.language:'en';return send(res,200,{voices:await publicVoices(c,language,b.gender)});
-   }
    if(action==='script'){
     if(!c.scriptKey||!c.scriptModel)return send(res,503,{error:'script_provider_off'});
     if(b.consent!==true)return send(res,400,{error:'consent_required'});
@@ -53,15 +89,31 @@ function createHandler({env=process.env,fetchImpl=globalThis.fetch,authenticate=
     if(b.consent!==true||b.identityConsent!==true||b.factsApproved!==true)return send(res,400,{error:'consent_required'});
     const language=LANGS.has(b.language)?b.language:'en';const script=clean(b.script,1000);if(!script||script.length>720||script.includes('<')||script.includes('>')||wordCount(script,language)<WORDS_MIN||wordCount(script,language)>WORDS_MAX)return send(res,400,{error:'script_length',min:WORDS_MIN,max:WORDS_MAX});
     const photo=validPhoto(b.photo);if(!photo)return send(res,400,{error:'invalid_photo'});
-    const gender=b.gender==='female'?'female':'male';
-    const voices=await publicVoices(c,language,gender);const voice=voices.find(v=>v.id===b.voiceId);if(!voice)return send(res,400,{error:'choose_public_voice'});
-    // ONE rendering idempotency key per authenticated pilot member and approved window.
-    // New pilot IDs must be explicitly configured by the operator. No public billing endpoint.
-    const key=idempotency(c,u), form=new FormData();form.append('file',new Blob([photo],{type:'image/jpeg'}),'portrait.jpg');
-    const asset=await hey(c,'/assets','POST',form,key+'-portrait');const assetId=asset?.asset_id||asset?.id;if(!ID.test(assetId||''))return send(res,502,{error:'asset_upload_failed'});
-    const payload={type:'image',image:{type:'asset_id',asset_id:assetId},title:'Digital Valley Connect — Video CV',script,voice_id:voice.id,engine:{type:'avatar_iv'},aspect_ratio:'16:9',resolution:'4k',output_format:'mp4',fit:'contain',motion_prompt:'A calm confident professional speaks directly to the camera, maintaining natural eye contact, realistic blinking, natural facial expressions and subtle head and upper body movement. No exaggerated gestures, identity change, sudden camera movement or additional people.',expressiveness:'medium'};
-    const v=await hey(c,'/videos','POST',payload,key);if(!ID.test(v?.video_id||''))return send(res,502,{error:'provider_job_missing'});
-    const receipt=sign(c.secret,{owner:u.id,video:v.video_id,asset:assetId,exp:now()+7*24*3600*1000});return send(res,202,{receipt,status:'processing',requestedResolution:'4k',resolutionNote:'Enhanced 4K target; source digital human is rendered at 1080p. Review final media dimensions and quality.'});
+    const voice=VOICES.find(v=>v.id===b.voiceId);if(!voice)return send(res,400,{error:'choose_public_voice'});
+    // One attempt per member and pilot run per server instance. The HeyGen video key
+    // remains stable across instances; ElevenLabs has no documented TTS idempotency key.
+    const key=idempotency(c,u);
+    for(const [k,attempt] of attempts)if(attempt.expires<=now())attempts.delete(k);
+    const prior=attempts.get(key);
+    if(prior?.status==='ready')return send(res,202,prior.response);
+    if(prior?.status==='working')return send(res,409,{error:'job_in_progress'});
+    if(prior?.status==='failed')return send(res,409,{error:'pilot_attempt_used'});
+    if(attempts.size>=500)return send(res,503,{error:'pilot_attempt_used'});
+    const attempt={status:'working',expires:c.until};attempts.set(key,attempt);
+    try{
+     // Validate inputs and upload the image before spending ElevenLabs credits.
+     const assetId=await upload(c,photo,'image/jpeg','portrait.jpg',key+'-portrait');
+     if(!ID.test(assetId||''))return send(res,502,{error:'asset_upload_failed'});
+     const audio=await synthesize(c,voice,script,language);
+     const audioAssetId=await upload(c,audio,'audio/mpeg','narration.mp3',key+'-audio');
+     if(!ID.test(audioAssetId||''))return send(res,502,{error:'audio_upload_failed'});
+     // Do not send script or voice_id: the exact ElevenLabs waveform drives lip-sync.
+     const payload={type:'image',image:{type:'asset_id',asset_id:assetId},title:'Digital Valley Connect — Video CV',audio_asset_id:audioAssetId,engine:{type:'avatar_iv'},aspect_ratio:'16:9',resolution:'4k',output_format:'mp4',fit:'contain',motion_prompt:'A calm confident professional speaks directly to the camera, maintaining natural eye contact, realistic blinking, natural facial expressions and subtle head and upper body movement. No exaggerated gestures, identity change, sudden camera movement or additional people.',expressiveness:'medium'};
+     const v=await hey(c,'/videos','POST',payload,key);if(!ID.test(v?.video_id||''))return send(res,502,{error:'provider_job_missing'});
+     const receipt=sign(c.secret,{owner:u.id,video:v.video_id,asset:assetId,audioAsset:audioAssetId,exp:now()+7*24*3600*1000});
+     attempt.response={receipt,status:'processing',voiceProvider:'ElevenLabs',voiceName:voice.name,requestedResolution:'4k',resolutionNote:'Enhanced 4K target; source digital human is rendered at 1080p. Review final media dimensions and quality.'};
+     attempt.status='ready';return send(res,202,attempt.response);
+    }finally{if(attempt.status==='working')attempt.status='failed';}
    }
    if(action==='status'){
     const receipt=verify(c.secret,b.receipt,u.id,now());if(!receipt)return send(res,400,{error:'invalid_job'});
@@ -72,7 +124,7 @@ function createHandler({env=process.env,fetchImpl=globalThis.fetch,authenticate=
     return send(res,200,{status:'processing'});
    }
    return send(res,400,{error:'bad_action'});
-  }catch(error){if(error?.status===409)return send(res,409,{error:'job_in_progress'});if(error?.status===429)return send(res,429,{error:'provider_rate_limited'});if(error?.status===401||error?.status===403)return send(res,503,{error:'provider_configuration'});if(error?.status===400||error?.status===422)return send(res,422,{error:'provider_rejected_input'});return send(res,502,{error:'provider_unavailable'});}
+  }catch(error){if(error?.provider==='elevenlabs')return send(res,error.status===429?429:502,{error:'elevenlabs_voice_failed'});if(error?.status===409)return send(res,409,{error:'job_in_progress'});if(error?.status===429)return send(res,429,{error:'provider_rate_limited'});if(error?.status===401||error?.status===403)return send(res,503,{error:'provider_configuration'});if(error?.status===400||error?.status===422)return send(res,422,{error:'provider_rejected_input'});return send(res,502,{error:'provider_unavailable'});}
  };
 }
 module.exports=createHandler();module.exports.createHandler=createHandler;module.exports.verify=verify;module.exports.sign=sign;
