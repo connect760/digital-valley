@@ -5,3 +5,5 @@
 .voice-panel{padding:12px 14px;background:rgba(255,255,255,.045);border:1px solid #514733;border-radius:10px;margin:12px 0 14px}.voice-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.voice-heading strong{font-weight:600;color:#f9f4e9;font-size:13px}.voice-brand{color:#d6b477;font-size:11px;letter-spacing:.03em}.voice-panel audio{display:block;width:100%;height:40px;margin:10px 0}.voice-panel a{display:inline-block;color:#f4d59b;font-weight:600;font-size:13px;margin-top:8px;text-decoration:underline;text-underline-offset:3px}.voice-panel .note{margin:6px 0 0;color:#c2bdb1}
 
 .voice-jump{display:inline-block;color:#73531f;font-weight:650;text-decoration:underline;text-underline-offset:3px;margin-top:6px}#voice-panel{scroll-margin-top:20px}
+
+.portrait-preview{margin:16px 0 12px}.portrait-preview canvas{width:100%;display:block;aspect-ratio:16/9;border-radius:10px;background:#171b1d;border:1px solid #514733}.portrait-preview .note{margin-top:6px}
