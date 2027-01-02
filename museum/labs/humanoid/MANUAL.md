@@ -12,14 +12,12 @@ industries.
 
 ## 2. Assemble your Digital Bricks
 Select Body, Hand, Perception, Power, Intelligence and Finish modules, and a
-virtual height. These choices alter original parametric geometry and/or the
-learning task. The Body shell, right wrist tool, perception module and power
-pack are shown as visible parts. Finish changes material appearance. The
+virtual height. These choices configure the original educational design parameters and learning task.
+The appearance is a textured GLB adapted from CC0 assets by Mint. Only display
+height changes in the WebGL viewer; other module choices describe the
+configuration and do not automatically alter the appearance mesh. The
 intelligence brick changes simulation behavior, not a pretrained AI model.
-
-The articulated visual body is constructed using named geometric parts in
-design.mjs. The panel displays simplified virtual scale, not measured mass,
-torque, payload, runtime, ingress protection or certified performance.
+The separate two-joint workcell is the motion-learning system.
 
 ## 3. Train inside the workcell
 The shoulder and elbow controller use a two-link planar kinematic model. Link
@@ -38,15 +36,15 @@ If it fails, collect more varied demonstrations.
 ## 4. Download and study
 Download H1 project creates an offline ZIP containing:
 - project.json: industry, selected bricks, part geometry, training examples and a Genie project prompt;
-- h1-configured.obj and h1-materials.mtl: named geometric components in metres, neutral virtual pose;
+- DV-H1-visual.glb: textured static visual study model; configuration.json and ASSET-NOTICE.txt;
 - design.mjs: original parametric geometry, configuration and reach-planning source;
 - mesh.mjs: geometry export and ZIP implementation;
+- adapt_visual.py: reproducible Blender adaptation script for the two CC0 sources;
 - training.json: virtual observations, actions and outcome records;
 - GENIE-PROJECT-BRIEF.txt, MANUAL.md, REFERENCES.md and LICENSE.txt.
 
-The default GLB file on the web page contains the original neutral manufacturing
-configuration as static visual geometry; it is not a rigged controller model.
-OBJ and GLB can be inspected in a compatible 3D editor. To make a small study
+The GLB is an adapted CC0 appearance asset, not a rigged controller model.
+The GLB can be inspected in a compatible 3D editor. To make a small study
 mock-up, inspect the mesh, scale the geometry, isolate the desired part, check
 watertightness and wall thickness in a slicer, and print a display test piece
 under appropriate supervision. Do not treat the meshes as load-bearing parts
@@ -80,3 +78,5 @@ The design is released for study, customization and simulation, not with a
 warranty. The licensed materials do not imply trademark clearance or exclusive
 rights in third-party technology. The Digital Valley name and marks are not
 licensed by the source-code license. See REFERENCES.md for research context.
+
+The externally sourced appearance assets are CC0, not MIT or proprietary Digital Valley meshes. See ASSET-NOTICE.txt.

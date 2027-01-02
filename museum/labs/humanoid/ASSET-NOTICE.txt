@@ -1,0 +1,11 @@
+Digital Valley H1 — visual asset provenance
+Sources: Mint (mint.gg), publicly downloadable CC0 1.0 GLB assets.
+Female Android Robot — https://mint.gg/free-3d-models/female-android-robot
+Robot Head Bust — https://mint.gg/free-3d-models/robot-head-bust
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Retrieved 2027-01-02. Both source listings identify the mesh and maps as CC0.
+Adaptation: Digital Valley combines the sculpted body and head, removes pedestal and
+original head, normalizes scale, and renders the combined mesh. Rendered appearance
+is an adaptation, not an assertion of exclusive ownership nor a physical CAD design.
+Original Digital Valley educational design and motion code remain under LICENSE.txt.
+No affiliation or endorsement by Mint is implied.

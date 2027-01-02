@@ -1,9 +1,9 @@
-import {profiles,bricks,configFor,sanitizeConfig,geometry,ARM,pose,plan,projectPackage} from "./design.mjs";
-import {surface,rotate,exportOBJ,zipStore} from "./mesh.mjs";
+import {profiles,bricks,configFor,sanitizeConfig,ARM,pose,plan,projectPackage} from "./design.mjs";
+import {zipStore} from "./mesh.mjs";
 const $=id=>document.getElementById(id), e=(tag,text,cls)=>{let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
-let config=configFor("manufacturing"), demos=[], data=geometry(config), angle=0.72, exploded=false, neutral=true, working=false, moving=false, attachObject=false, objectAt=null, leftPose=0, right=[15,50], frameView=()=>{}, rebuildView=()=>{};
+let config=configFor("manufacturing"), demos=[], angle=Math.PI/4, neutral=true, working=false, attachObject=false, objectAt=null, right=[15,50], frameView=()=>{};
 try{const saved=JSON.parse(localStorage.getItem("dv-h1-studio-v1")||"null");if(saved)config=sanitizeConfig(saved)}catch{}
-data=geometry(config);
+
 const rad=Math.PI/180, reduced=globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches??false;
 function profile(){return profiles.find(x=>x.id===config.industry)||profiles[0]}
 function name(){return config.industry==="custom"&&config.customIndustry?config.customIndustry:profile().name}
@@ -18,10 +18,10 @@ function renderMetrics(){const m=metrics();for(const [id,v] of [["shoulder",m.s]
  for(const [id,attrs] of [["diagA",{x2:ex,y2:ey}],["diagB",{x1:ex,y1:ey,x2:hx,y2:hy}],["diagHand",{cx:hx,cy:hy}],["diagElbow",{cx:ex,cy:ey}],["diagTarget",{cx:tx,cy:ty}],["diagObject",{cx:ox,cy:oy}]]) for(const [a,v] of Object.entries(attrs))$(id).setAttribute(a,v);
 }
 function draw(){renderMetrics();frameView()}
-function updateDesign({resetTask=false}={}){config=sanitizeConfig(config);data=geometry(config);$("configName").textContent="H1 / "+name();$("configSummary").textContent=name()+" · H1";$("industryDesc").textContent=profile().description;$("taskName").textContent=task();$("taskDesc").textContent=profile().description;$("height").value=config.height;$("heightValue").value=config.height.toFixed(2)+" m";$("heightDisplay").textContent=config.height.toFixed(2)+" m";$("toolDisplay").textContent=bricks.tool.options[config.tool];$("sensorDisplay").textContent=bricks.sensor.options[config.sensor];$("customFields").hidden=config.industry!=="custom";$("customIndustry").value=config.customIndustry;$("customTask").value=config.customTask;
+function updateDesign({resetTask=false}={}){config=sanitizeConfig(config);$("configName").textContent="H1 / "+name();$("configSummary").textContent=name()+" · H1";$("industryDesc").textContent=profile().description;$("taskName").textContent=task();$("taskDesc").textContent=profile().description;$("height").value=config.height;$("heightValue").value=config.height.toFixed(2)+" m";$("heightDisplay").textContent=config.height.toFixed(2)+" m";$("toolDisplay").textContent=bricks.tool.options[config.tool];$("sensorDisplay").textContent=bricks.sensor.options[config.sensor];$("customFields").hidden=config.industry!=="custom";$("customIndustry").value=config.customIndustry;$("customTask").value=config.customTask;
  for(const [id] of Object.entries(bricks))$("brick-"+id).value=config[id];for(const btn of $("industries").children)btn.setAttribute("aria-pressed",String(btn.dataset.industry===config.industry));
  if(resetTask){const t=profile().target;$("targetX").value=Math.round(t[0]*100);$("targetY").value=Math.round(t[1]*100);$("shoulder").value=15;$("elbow").value=50;right=[15,50];neutral=true;attachObject=false;objectAt=null;stage(1);$("feedback").textContent=profile().description+" Use Plan reach or Run industry task to simulate the workcell."}
- save();rebuildView();draw();
+ save();draw();
 }
 for(const p of profiles){const b=e("button",undefined,"industry");b.dataset.industry=p.id;b.type="button";b.append(e("span",p.icon),e("span",p.name));b.setAttribute("aria-pressed","false");b.onclick=()=>{if(working)return;config=configFor(p.id);updateDesign({resetTask:true})};$("industries").append(b)}
 for(const [id,brick] of Object.entries(bricks)){let div=e("div",undefined,"brick"),label=e("label"),badge=e("span",String(Object.keys(bricks).indexOf(id)+1).padStart(2,"0"));label.htmlFor="brick-"+id;label.append(badge,document.createTextNode(brick.title));const select=e("select");select.id="brick-"+id;for(const [c,text] of Object.entries(brick.options)){let o=e("option",text);o.value=c;select.append(o)}select.onchange=()=>{if(working){select.value=config[id];return}config[id]=select.value;updateDesign()};div.append(label,select);$("brickControls").append(div)}
@@ -42,53 +42,47 @@ $("record").onclick=()=>{if(working)return;let m=metrics();if(m.error>ARM.tolera
 $("learn").onclick=async()=>{if(working)return;let candidates=demos.filter(x=>x.industry===config.industry&&Math.abs(x.configuration.height-config.height)<.005);if(!candidates.length){$("feedback").textContent="Record a successful demonstration for this industry and height first.";return}working=true;let t=selectedTarget(),d=candidates.reduce((a,b)=>Math.hypot(...b.observation.target_m.map((x,i)=>x-t[i]))<Math.hypot(...a.observation.target_m.map((x,i)=>x-t[i]))?b:a);stage(3);await animateTo({s:d.action.shoulder_deg,e:d.action.elbow_deg});let m=metrics();stage(4);$("feedback").textContent="Nearest-neighbour imitation policy replayed the closest learned action. Error: "+(m.error*100).toFixed(1)+" cm. "+(m.error<=ARM.tolerance?"Target reached.":"Collect more diverse demonstrations for this configuration.");working=false};
 $("reset").onclick=()=>{if(!working)updateDesign({resetTask:true})};$("neutral").onclick=()=>{if(working)return;neutral=true;attachObject=false;objectAt=null;draw()};
 for(const [id,v] of [["front",0],["side",Math.PI/2],["back",Math.PI]])$(id).onclick=()=>{angle=v;frameView()};
-$("explode").onclick=()=>{exploded=!exploded;$("explode").setAttribute("aria-pressed",String(exploded));frameView()};
+$("detail").onclick=()=>{angle=Math.PI/4;frameView()};
 function download(blob,filename){let url=URL.createObjectURL(blob),a=e("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
 function dataset(){return {schema:"dv-h1-imitation/1.0",scope:"virtual kinematic demo only",config,examples:demos}}
-$("downloadModel").onclick=()=>{const {obj,mtl}=exportOBJ(config);download(zipStore({"dv-h1-configured.obj":obj,"h1-materials.mtl":mtl,"README.txt":"Original conceptual DV-H1 geometry. Not optimized or validated for manufacturing; treat as a visual study model."}),"DV-H1-"+config.industry+"-model.zip");$("downloadNote").textContent="Configured OBJ and materials exported in a ZIP. The geometry is a study model, not a mechanical fabrication plan."};
+$("downloadModel").onclick=async()=>{try{download(zipStore(await modelFiles()),"DV-H1-"+config.industry+"-model.zip");$("downloadNote").textContent="Textured GLB, your configuration and CC0 asset notice exported. Appearance mesh is not fabrication CAD."}catch(err){$("downloadNote").textContent=err.message}};
 $("downloadData").onclick=()=>{download(new Blob([JSON.stringify(dataset(),null,2)],{type:"application/json"}),"DV-H1-training.json");$("downloadNote").textContent="Training dataset exported with "+demos.length+" demonstration(s)."};
-$("downloadPack").onclick=async()=>{let b=$("downloadPack");b.disabled=true;b.textContent="Preparing project…";try{let {obj,mtl}=exportOBJ(config);let files={"h1-configured.obj":obj,"h1-materials.mtl":mtl,"project.json":JSON.stringify(projectPackage(config,demos),null,2),"training.json":JSON.stringify(dataset(),null,2)};
- for(const f of ["design.mjs","mesh.mjs","MANUAL.md","REFERENCES.md","LICENSE.txt"]){let r=await fetch("./"+f);if(!r.ok)throw Error("Resource unavailable: "+f);files[f]=await r.text()}
+$("downloadPack").onclick=async()=>{let b=$("downloadPack");b.disabled=true;b.textContent="Preparing project…";try{let files={...(await modelFiles()),"project.json":JSON.stringify(projectPackage(config,demos),null,2),"training.json":JSON.stringify(dataset(),null,2)};
+ for(const f of ["design.mjs","mesh.mjs","adapt_visual.py","MANUAL.md","REFERENCES.md","LICENSE.txt"]){let r=await fetch("./"+f);if(!r.ok)throw Error("Resource unavailable: "+f);files[f]=await r.text()}
  files["GENIE-PROJECT-BRIEF.txt"]=projectPackage(config,demos).geniePrompt;
- download(zipStore(files),"DV-H1-"+config.industry+"-engineering-project.zip");$("downloadNote").textContent="Your original configured design, geometry, source code, training data, manual and Genie brief have been packaged."}catch(err){$("downloadNote").textContent="Project bundle could not be prepared: "+err.message}finally{b.disabled=false;b.textContent="Download H1 project"}};
+ download(zipStore(files),"DV-H1-"+config.industry+"-engineering-project.zip");$("downloadNote").textContent="Your textured visual model, industry configuration, solver source, training data, manual and Genie brief have been packaged."}catch(err){$("downloadNote").textContent="Project bundle could not be prepared: "+err.message}finally{b.disabled=false;b.textContent="Download H1 project"}};
 $("copyPrompt").onclick=async()=>{const t=projectPackage(config,demos).geniePrompt;try{await navigator.clipboard.writeText(t);$("genieStatus").textContent="Project brief copied. Open Digital Bricks Studio and paste it into Genie to continue learning."}catch{download(new Blob([t],{type:"text/plain"}),"DV-H1-Genie-Brief.txt");$("genieStatus").textContent="Project brief downloaded. Paste it into Genie in Digital Bricks Studio."}};
-// Create the same mesh data for both WebGL and a local CPU renderer.
-function transformed(v,part){let p=rotate(v,part.rot).map((x,i)=>x+part.p[i]),g=part.group;if(g.endsWith("Lower")){
- if(g.startsWith("right")&&!neutral)p=rotate(p,[0,0,right[1]*rad]);p=p.map((x,i)=>x+data.pivots[g][i]);g=g.replace("Lower","Upper");
- }
- if(g.endsWith("Upper")){if(g.startsWith("right")&&!neutral)p=rotate(p,[0,0,(right[0]+90)*rad]);p=p.map((x,i)=>x+data.pivots[g][i])}
- if(exploded){let center=[0,.88,0];p=p.map((x,i)=>x+(part.p[i]-center[i]*.35)*.09+(i===0?Math.sign(x)*.055:0))}
- return p.map(x=>x*config.height/1.76)
+// High-detail, externally sourced CC0 model. The arm lesson is intentionally
+// separate from this static appearance mesh; no unvalidated motion is implied.
+const asset="./assets/dv-h1-default.glb";
+async function modelFiles(){
+ const r=await fetch(asset);if(!r.ok)throw Error("3D model unavailable");
+ const notice=await fetch("./ASSET-NOTICE.txt");if(!notice.ok)throw Error("Asset notice unavailable");return {"DV-H1-visual.glb":new Uint8Array(await r.arrayBuffer()),"configuration.json":JSON.stringify(config,null,2),"ASSET-NOTICE.txt":await notice.text()};
 }
-function propSpec(){const props={component:{shape:"box",s:[.075,.045,.045],color:"#b5a17b"},fruit:{shape:"ellipsoid",s:[.071,.073,.071],color:"#b77633"},marker:{shape:"box",s:[.05,.07,.025],color:"#4c9d9d"},parcel:{shape:"box",s:[.085,.07,.07],color:"#b68b55"},tablet:{shape:"box",s:[.08,.055,.012],color:"#537e89"},sample:{shape:"cylinder",s:[.045,.08,.045],color:"#3f8d82"}};return props[profile().prop]||props.parcel}
-function propPosition(){let k=config.height/1.76,q=attachObject?pose(config,...right).tip:objectAt||selectedTarget();return [ARM.shoulderX*k+q[0],ARM.shoulderY*k+q[1],.025]}
-function attachOrbit(canvas){let last=null;canvas.onpointerdown=x=>{last=x.clientX;canvas.setPointerCapture(x.pointerId)};canvas.onpointermove=x=>{if(last===null)return;angle+=(x.clientX-last)*.012;last=x.clientX;frameView()};canvas.onpointerup=canvas.onpointercancel=()=>{last=null}}
-function cpuView(){
- let old=$("canvas"),c=e("canvas");c.id="canvas";c.setAttribute("aria-label","Interactive CPU-rendered Digital Valley H1 model; drag to rotate");old.replaceWith(c);const ctx=c.getContext("2d");if(!ctx){$("renderer").textContent="Source render";return}
- $("heroFallback").hidden=true;c.hidden=false;$("renderer").textContent="Interactive 3D · CPU mode";$("viewNote").textContent="This device uses the local CPU 3D renderer. Rotate or configure the actual original mesh; the workcell remains a conceptual kinematic simulation.";
- let cache=[];rebuildView=()=>{cache=data.parts.map(part=>({part,m:surface(part,16),col:[1,3,5].map(i=>parseInt(data.materials[part.mat].color.slice(i,i+2),16))}))};
- function render(){
-  let w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;let ratio=Math.min(devicePixelRatio||1,1.25);c.width=w*ratio;c.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);let bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#fffdf4");bg.addColorStop(1,"#dacba8");ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-  let sc=Math.min(h/2.05,w/1.5), cx=w*.49,cy=h*.91;function camera(v){let x=Math.cos(angle)*v[0]-Math.sin(angle)*v[2],z=Math.sin(angle)*v[0]+Math.cos(angle)*v[2];let tilt=.10;return [x,v[1]*Math.cos(tilt)-z*Math.sin(tilt),v[1]*Math.sin(tilt)+z*Math.cos(tilt)]}function screen(v){return [cx+v[0]*sc,cy-v[1]*sc]}
-  ctx.fillStyle="#baad8a78";ctx.beginPath();ctx.ellipse(cx,cy+5,sc*.47,sc*.085,0,0,Math.PI*2);ctx.fill();const polys=[];
-  for(const {part,m,col} of cache){const v=m.v.map(x=>camera(transformed(x,part))),pts=v.map(screen);for(const f of m.f){const [a,b,d]=f.map(i=>v[i]);let u=b.map((x,i)=>x-a[i]),q=d.map((x,i)=>x-a[i]);let n=[u[1]*q[2]-u[2]*q[1],u[2]*q[0]-u[0]*q[2],u[0]*q[1]-u[1]*q[0]],len=Math.hypot(...n);if(len<1e-8||n[2]<=0)continue;let light=.54+.38*Math.max(0,(n[0]*-.34+n[1]*.62+n[2]*.7)/len);let rgb=col.map(x=>Math.round(Math.min(255,x*light+22)));polys.push({z:(a[2]+b[2]+d[2])/3,p:f.map(i=>pts[i]),color:"rgb("+rgb.join(",")+")"})}}
-  if(!neutral){const spec=propSpec(),m=surface(spec,12),pos=propPosition(),v=m.v.map(x=>camera(x.map((a,i)=>a+pos[i]))),pts=v.map(screen);for(const f of m.f){const [a,b,d]=f.map(i=>v[i]),u=b.map((x,i)=>x-a[i]),q=d.map((x,i)=>x-a[i]);let nz=u[0]*q[1]-u[1]*q[0];if(nz<=0)continue;polys.push({z:(a[2]+b[2]+d[2])/3,p:f.map(i=>pts[i]),color:spec.color})}}
-  polys.sort((a,b)=>a.z-b.z);for(const o of polys){ctx.beginPath();ctx.moveTo(...o.p[0]);ctx.lineTo(...o.p[1]);ctx.lineTo(...o.p[2]);ctx.closePath();ctx.fillStyle=o.color;ctx.strokeStyle=o.color;ctx.lineWidth=.65;ctx.lineJoin="round";ctx.fill();ctx.stroke()}
- }
- const TAU=Math.PI*2;let queued=false;frameView=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;render()})};attachOrbit(c);new ResizeObserver(frameView).observe(c);rebuildView();frameView()
+function attachOrbit(element){let last=null;element.onpointerdown=x=>{last=x.clientX;element.setPointerCapture(x.pointerId)};element.onpointermove=x=>{if(last===null)return;angle+=(x.clientX-last)*.012;last=x.clientX;frameView()};element.onpointerup=element.onpointercancel=()=>{last=null}}
+function photoView(){
+ const c=$("canvas"),img=$("heroFallback");c.hidden=true;img.hidden=false;
+ $("renderer").textContent="Rendered model · 360° views";
+ $("viewNote").textContent="These are eight rendered views of the same downloadable textured H1 model. Drag to rotate. Your industry and brick settings configure the workcell below, not this static appearance mesh.";
+ frameView=()=>{const i=((Math.round(angle/(Math.PI/4))%8)+8)%8;img.src="./assets/h1-view-"+i+".webp"};
+ attachOrbit(img);frameView();
 }
 async function webglView(){
  try{
-  const THREE=await import("three"),c=$("canvas");const renderer=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;const scene=new THREE.Scene();scene.background=new THREE.Color(0xece4d3);const cam=new THREE.PerspectiveCamera(35,1,.01,40);scene.add(new THREE.HemisphereLight(0xfffaf0,0x9d937d,2.8));for(const [p,intensity] of [[[3,5,4],4],[[-3,2,2],2],[[0,3,-4],3]]){let l=new THREE.DirectionalLight(0xffffff,intensity);l.position.set(...p);scene.add(l)}
-  const base=new THREE.Mesh(new THREE.CylinderGeometry(.63,.66,.055,64),new THREE.MeshStandardMaterial({color:0xc4a978,metalness:.62,roughness:.35}));base.position.y=-.033;scene.add(base);let robot=null,groups={},meshes=[],marker=new THREE.Mesh(new THREE.SphereGeometry(.029,20,14),new THREE.MeshStandardMaterial({color:0x218d7b,emissive:0x096454,emissiveIntensity:.35}));marker.visible=false;scene.add(marker);
-  rebuildView=()=>{const spec=propSpec(),mesh=surface(spec,24),pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.Float32BufferAttribute(mesh.v.flat(),3));pg.setIndex(mesh.f.flat());pg.computeVertexNormals();marker.geometry.dispose();marker.geometry=pg;marker.material.color.set(spec.color);if(robot){scene.remove(robot);robot.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}robot=new THREE.Group();groups={root:robot};meshes=[];for(const [g,p] of Object.entries(data.pivots)){const parent=g.endsWith("Lower")?groups[g.replace("Lower","Upper")]:robot;const grp=new THREE.Group();grp.position.set(...p);parent.add(grp);groups[g]=grp;}
-   for(const part of data.parts){let surf=surface(part,32),g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(surf.v.flat(),3));g.setIndex(surf.f.flat());g.computeVertexNormals();const mat=data.materials[part.mat],m=new THREE.MeshStandardMaterial({color:mat.color,metalness:mat.metal,roughness:mat.rough,emissive:mat.emission?mat.color:0,emissiveIntensity:mat.emission||0});let obj=new THREE.Mesh(g,m);obj.name=part.id;obj.position.set(...part.p);obj.rotation.set(...part.rot);groups[part.group].add(obj);meshes.push({obj,part})}
-   scene.add(robot);
-  };
-  frameView=()=>{if(!robot)return;let scale=config.height/1.76;robot.scale.setScalar(scale);groups.rightUpper.rotation.z=neutral?0:(right[0]+90)*rad;groups.rightLower.rotation.z=neutral?0:right[1]*rad;for(const {obj,part} of meshes){obj.position.set(...part.p);if(exploded){obj.position.x+=Math.sign(part.p[0]||groups[part.group].position.x||1)*.055;obj.position.y+=(part.p[1]-.3)*.09;obj.position.z+=part.p[2]*.12}}
-   marker.visible=!neutral;marker.position.set(...propPosition());const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();let focus=neutral?new THREE.Vector3(0,config.height*.5,0):new THREE.Vector3(.15,config.height*.53,0);cam.position.set(focus.x+Math.sin(angle)*3.3,focus.y+.38,Math.cos(angle)*3.3);cam.lookAt(focus);renderer.render(scene,cam)
-  };
-  $("heroFallback").hidden=true;c.hidden=false;$("renderer").textContent="Interactive 3D · WebGL";$("viewNote").textContent="Rotate the H1, choose Digital Bricks, or run a live virtual arm exercise. The geometry is an educational design.";attachOrbit(c);new ResizeObserver(frameView).observe(c);rebuildView();frameView();
- }catch(err){cpuView()}
+  const THREE=await import("three"),{GLTFLoader}=await import("/museum/lib/GLTFLoader.js"),{RoomEnvironment}=await import("/lib/three/addons/environments/RoomEnvironment.js");
+  const c=$("canvas"),renderer=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0xece6d9);const env=new RoomEnvironment(),pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(env,.04).texture;env.dispose();pmrem.dispose();
+  const cam=new THREE.PerspectiveCamera(34,1,.01,30);
+  scene.add(new THREE.HemisphereLight(0xfffaf0,0x9d937d,1.3));
+  for(const [p,intensity] of [[[3,5,4],2.5],[[-3,2,2],1.2],[[0,3,-4],1.6]]){let l=new THREE.DirectionalLight(0xffffff,intensity);l.position.set(...p);scene.add(l)}
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(.51,.53,.055,96),new THREE.MeshStandardMaterial({color:0xc4a978,metalness:.6,roughness:.28}));base.position.y=-.033;scene.add(base);
+  const gltf=await new GLTFLoader().loadAsync(asset),robot=gltf.scene;scene.add(robot);
+  const box=new THREE.Box3().setFromObject(robot),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());robot.position.set(-center.x,-box.min.y,-center.z);
+  frameView=()=>{const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;const factor=config.height/size.y;robot.scale.setScalar(factor);robot.position.set(-center.x*factor,-box.min.y*factor,-center.z*factor);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const focus=new THREE.Vector3(0,config.height*.5,0),dist=3.5*Math.max(1,.7/cam.aspect);cam.position.set(Math.sin(angle)*dist,focus.y+.32,Math.cos(angle)*dist);cam.lookAt(focus);renderer.render(scene,cam)};
+  $("heroFallback").hidden=true;c.hidden=false;$("renderer").textContent="Textured 3D · WebGL";
+  $("viewNote").textContent="Rotate the real, freely licensed, textured model and change its display height. Industry modules and motion controls configure the separate educational workcell; the appearance mesh is not yet rigged.";
+  attachOrbit(c);new ResizeObserver(frameView).observe(c);frameView();
+ }catch(err){photoView()}
 }
 updateDesign({resetTask:true});webglView();
