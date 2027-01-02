@@ -1,7 +1,7 @@
 import {profiles,bricks,configFor,sanitizeConfig,ARM,pose,plan,projectPackage} from "./design.mjs";
 import {zipStore} from "./mesh.mjs";
 const $=id=>document.getElementById(id), e=(tag,text,cls)=>{let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
-let config=configFor("manufacturing"), demos=[], angle=Math.PI/4, neutral=true, working=false, attachObject=false, objectAt=null, right=[15,50], frameView=()=>{};
+let config=configFor("manufacturing"), demos=[], angle=Math.PI/4, portrait=false, neutral=true, working=false, attachObject=false, objectAt=null, right=[15,50], frameView=()=>{};
 try{const saved=JSON.parse(localStorage.getItem("dv-h1-studio-v1")||"null");if(saved)config=sanitizeConfig(saved)}catch{}
 
 const rad=Math.PI/180, reduced=globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches??false;
@@ -41,8 +41,9 @@ $("missionRun").onclick=async()=>{if(working)return;working=true;let p=profile()
 $("record").onclick=()=>{if(working)return;let m=metrics();if(m.error>ARM.tolerance){$("feedback").textContent="Record a reachable pose first (within 2.5 cm).";return}demos.push({industry:config.industry,configuration:{...config},observation:{target_m:m.t},action:{shoulder_deg:m.s,elbow_deg:m.el},result:{error_m:m.error,success:true}});draw();$("feedback").textContent="Demonstration "+demos.length+" recorded. Add varied targets to teach the policy."};
 $("learn").onclick=async()=>{if(working)return;let candidates=demos.filter(x=>x.industry===config.industry&&Math.abs(x.configuration.height-config.height)<.005);if(!candidates.length){$("feedback").textContent="Record a successful demonstration for this industry and height first.";return}working=true;let t=selectedTarget(),d=candidates.reduce((a,b)=>Math.hypot(...b.observation.target_m.map((x,i)=>x-t[i]))<Math.hypot(...a.observation.target_m.map((x,i)=>x-t[i]))?b:a);stage(3);await animateTo({s:d.action.shoulder_deg,e:d.action.elbow_deg});let m=metrics();stage(4);$("feedback").textContent="Nearest-neighbour imitation policy replayed the closest learned action. Error: "+(m.error*100).toFixed(1)+" cm. "+(m.error<=ARM.tolerance?"Target reached.":"Collect more diverse demonstrations for this configuration.");working=false};
 $("reset").onclick=()=>{if(!working)updateDesign({resetTask:true})};$("neutral").onclick=()=>{if(working)return;neutral=true;attachObject=false;objectAt=null;draw()};
-for(const [id,v] of [["front",0],["side",Math.PI/2],["back",Math.PI]])$(id).onclick=()=>{angle=v;frameView()};
-$("detail").onclick=()=>{angle=Math.PI/4;frameView()};
+for(const [id,v] of [["front",0],["side",Math.PI/2],["back",Math.PI]])$(id).onclick=()=>{portrait=false;angle=v;frameView()};
+$("detail").onclick=()=>{portrait=false;angle=Math.PI/4;frameView()};
+$("portrait").onclick=()=>{portrait=true;angle=.17;frameView()};
 function download(blob,filename){let url=URL.createObjectURL(blob),a=e("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
 function dataset(){return {schema:"dv-h1-imitation/1.0",scope:"virtual kinematic demo only",config,examples:demos}}
 $("downloadModel").onclick=async()=>{try{download(zipStore(await modelFiles()),"DV-H1-"+config.industry+"-model.zip");$("downloadNote").textContent="Textured GLB, your configuration and CC0 asset notice exported. Appearance mesh is not fabrication CAD."}catch(err){$("downloadNote").textContent=err.message}};
@@ -59,12 +60,12 @@ async function modelFiles(){
  const r=await fetch(asset);if(!r.ok)throw Error("3D model unavailable");
  const notice=await fetch("./ASSET-NOTICE.txt");if(!notice.ok)throw Error("Asset notice unavailable");return {"DV-H1-visual.glb":new Uint8Array(await r.arrayBuffer()),"configuration.json":JSON.stringify(config,null,2),"ASSET-NOTICE.txt":await notice.text()};
 }
-function attachOrbit(element){let last=null;element.onpointerdown=x=>{last=x.clientX;element.setPointerCapture(x.pointerId)};element.onpointermove=x=>{if(last===null)return;angle+=(x.clientX-last)*.012;last=x.clientX;frameView()};element.onpointerup=element.onpointercancel=()=>{last=null}}
+function attachOrbit(element){let last=null;element.onpointerdown=x=>{last=x.clientX;element.setPointerCapture(x.pointerId)};element.onpointermove=x=>{if(last===null)return;portrait=false;angle+=(x.clientX-last)*.012;last=x.clientX;frameView()};element.onpointerup=element.onpointercancel=()=>{last=null}}
 function photoView(){
  const c=$("canvas"),img=$("heroFallback");c.hidden=true;img.hidden=false;
  $("renderer").textContent="Rendered model · 360° views";
- $("viewNote").textContent="These are eight rendered views of the same downloadable textured H1 model. Drag to rotate. Your industry and brick settings configure the workcell below, not this static appearance mesh.";
- frameView=()=>{const i=((Math.round(angle/(Math.PI/4))%8)+8)%8;img.src="./assets/h1-view-"+i+".webp"};
+ $("viewNote").textContent="These are eight rendered views plus a close-up of the same downloadable textured H1 model. Drag to rotate, or select Face & DV badge. Your industry and brick settings configure the workcell below, not this static appearance mesh.";
+ frameView=()=>{const i=((Math.round(angle/(Math.PI/4))%8)+8)%8;const src=portrait?"./assets/h1-portrait.webp":"./assets/h1-view-"+i+".webp";if(img.getAttribute("src")!==src)img.src=src};
  attachOrbit(img);frameView();
 }
 async function webglView(){
@@ -79,7 +80,7 @@ async function webglView(){
   const base=new THREE.Mesh(new THREE.CylinderGeometry(.51,.53,.055,96),new THREE.MeshStandardMaterial({color:0xc4a978,metalness:.6,roughness:.28}));base.position.y=-.033;scene.add(base);
   const gltf=await new GLTFLoader().loadAsync(asset),robot=gltf.scene;scene.add(robot);
   const box=new THREE.Box3().setFromObject(robot),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());robot.position.set(-center.x,-box.min.y,-center.z);
-  frameView=()=>{const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;const factor=config.height/size.y;robot.scale.setScalar(factor);robot.position.set(-center.x*factor,-box.min.y*factor,-center.z*factor);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const focus=new THREE.Vector3(0,config.height*.5,0),dist=3.5*Math.max(1,.7/cam.aspect);cam.position.set(Math.sin(angle)*dist,focus.y+.32,Math.cos(angle)*dist);cam.lookAt(focus);renderer.render(scene,cam)};
+  frameView=()=>{const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;const factor=config.height/size.y;robot.scale.setScalar(factor);robot.position.set(-center.x*factor,-box.min.y*factor,-center.z*factor);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const focus=new THREE.Vector3(0,config.height*(portrait?.855:.5),0),dist=(portrait?1.1:3.5)*Math.max(1,.7/cam.aspect);cam.position.set(Math.sin(angle)*dist,focus.y+(portrait?.06:.32),Math.cos(angle)*dist);cam.lookAt(focus);renderer.render(scene,cam)};
   $("heroFallback").hidden=true;c.hidden=false;$("renderer").textContent="Textured 3D · WebGL";
   $("viewNote").textContent="Rotate the real, freely licensed, textured model and change its display height. Industry modules and motion controls configure the separate educational workcell; the appearance mesh is not yet rigged.";
   attachOrbit(c);new ResizeObserver(frameView).observe(c);frameView();
