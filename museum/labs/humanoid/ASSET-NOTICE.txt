@@ -12,3 +12,13 @@ The fictional appearance is not a real person's likeness or a claim of nationali
 The CC0 assets are not proprietary Digital Valley creations or physical CAD.
 Original Digital Valley educational design and motion code remain under LICENSE.txt.
 No affiliation or endorsement by Mint is implied.
+
+Precision Edition: Digital Valley authored additional surface-fitted relief seams,
+precision fastener details, layered visual joint housings and swept-gold crest trim.
+The source mesh and these additions are combined into the downloadable GLB.
+The native 2160 × 3840 product render depicts this model. These details are
+visual, not engineering validation; no other humanoid company assets are used.
+
+The anatomy map separates the adapted exterior visually by illustrative geometric
+regions. Its 254 component positions and schematic icons are original educational
+concepts, not third-party CAD or validated internal mechanical components.
