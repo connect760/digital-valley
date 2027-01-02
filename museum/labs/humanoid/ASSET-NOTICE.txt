@@ -22,3 +22,11 @@ visual, not engineering validation; no other humanoid company assets are used.
 The anatomy map separates the adapted exterior visually by illustrative geometric
 regions. Its 254 component positions and schematic icons are original educational
 concepts, not third-party CAD or validated internal mechanical components.
+
+Component Studio: the 254 illustrative positions are linked to 52 actual
+reference assets. Exterior pieces use the adapted H1 CC0 visual body and
+portrait plus original exterior detail geometry. Original component archetypes
+are educational visual studies. The selected public CC0 reference models from
+Mint are identified individually in component-manifest.json, with their
+direct source pages; they are not endorsed, specified or confirmed compatible
+with H1. No affiliation with other robot manufacturers is implied.
