@@ -36,16 +36,16 @@ function build(){
  add(svg,"text",{x:W/2,y:48,fill:ink,"font-size":25,"text-anchor":"middle","font-weight":"700","font-family":"Georgia"},"DIGITAL VALLEY H1");
  add(svg,"text",{x:W/2,y:78,fill:gold,"font-size":14,"text-anchor":"middle","letter-spacing":3,"font-family":"Arial"},"PRECISION EDITION · CONCEPTUAL ENGINEERING ANATOMY");
  add(svg,"text",{x:W/2,y:107,fill:"#716650","font-size":13,"text-anchor":"middle","font-family":"Arial"},"254 illustrative component positions · Select a numbered part");
- add(svg,"rect",{x:491,y:136,width:518,height:1450,rx:25,fill:"#d7d6d3",stroke:"#b1a78f"});
- add(svg,"text",{x:750,y:165,fill:"#4b453a","font-size":13,"text-anchor":"middle","font-family":"Arial","font-weight":"700"},"SEPARATED EXTERIOR SHELL STUDY");
+ add(svg,"rect",{x:491,y:136,width:518,height:1450,rx:25,fill:"#66686a",stroke:"#b1a78f"});
+ add(svg,"text",{x:750,y:165,fill:"#f7f0dc","font-size":13,"text-anchor":"middle","font-family":"Arial","font-weight":"700"},"SEPARATED EXTERIOR SHELL STUDY");
  const central=add(svg,"image",{x:495,y:200,width:510,height:1120,href:"./assets/h1-exploded.webp",preserveAspectRatio:"xMidYMid meet","aria-label":"Actual separated H1 exterior surface regions"});
  central.setAttribute("id","atlasModelImage");
- add(svg,"text",{x:750,y:1345,fill:ink,"font-size":18,"text-anchor":"middle","font-family":"Georgia"},"The Anatomy of H1");
- add(svg,"text",{x:750,y:1374,fill:"#5e574b","font-size":13,"text-anchor":"middle","font-family":"Arial"},"Exterior shell divisions are illustrative,");
- add(svg,"text",{x:750,y:1394,fill:"#5e574b","font-size":13,"text-anchor":"middle","font-family":"Arial"},"not verified manufacturing boundaries.");
- add(svg,"text",{x:750,y:1435,fill:gold,"font-size":14,"text-anchor":"middle","font-family":"Arial","font-weight":"700"},"COMPONENT LEGEND");
- add(svg,"text",{x:750,y:1460,fill:"#5e574b","font-size":12,"text-anchor":"middle","font-family":"Arial"},"Gold outlines = schematic component positions");
- add(svg,"text",{x:750,y:1480,fill:"#5e574b","font-size":12,"text-anchor":"middle","font-family":"Arial"},"Actual mechanical internals are not yet modeled.");
+ add(svg,"text",{x:750,y:1345,fill:"#fff7e2","font-size":18,"text-anchor":"middle","font-family":"Georgia"},"The Anatomy of H1");
+ add(svg,"text",{x:750,y:1374,fill:"#fff5dc","font-size":13,"text-anchor":"middle","font-family":"Arial"},"Exterior shell divisions are illustrative,");
+ add(svg,"text",{x:750,y:1394,fill:"#fff5dc","font-size":13,"text-anchor":"middle","font-family":"Arial"},"not verified manufacturing boundaries.");
+ add(svg,"text",{x:750,y:1435,fill:"#efd19a","font-size":14,"text-anchor":"middle","font-family":"Arial","font-weight":"700"},"COMPONENT LEGEND");
+ add(svg,"text",{x:750,y:1460,fill:"#f5ead4","font-size":12,"text-anchor":"middle","font-family":"Arial"},"Gold outlines = schematic component positions");
+ add(svg,"text",{x:750,y:1480,fill:"#f5ead4","font-size":12,"text-anchor":"middle","font-family":"Arial"},"Actual mechanical internals are not yet modeled.");
  // Align subsystem groups around the separated exterior; every position visible.
  const orderL=["head","thorax","left-arm","left-hand","left-leg","left-foot"];
  const orderR=["neck","power","right-arm","pelvis","right-hand","right-leg","right-foot"];
@@ -78,7 +78,7 @@ function applyFilter(){
  let hits=0;for(const p of parts){const match=(filter==="all"||p.region===filter)&&(!search||code(p).includes(search)||p.name.toLowerCase().includes(search)||p.regionLabel.toLowerCase().includes(search));partEls.get(p.id).setAttribute("opacity",match?"1":".18");if(match)hits++}for(const g of groups)groupEls.get(g.id).setAttribute("opacity",filter==="all"||g.id===filter?"1":".55");$("atlasCount").textContent=hits+" / "+parts.length+" positions";
 }
 function toggle(){
- revealed=!revealed;$("atlasReveal").setAttribute("aria-expanded",String(revealed));$("atlasReveal").textContent=revealed?"Return to assembled H1":"Reveal all 254 component positions";$("atlasCover").hidden=revealed;$("atlasContent").hidden=!revealed;if(revealed&&!partEls.size){build();select(1);applyFilter()}
+ revealed=!revealed;$("atlasReveal").setAttribute("aria-expanded",String(revealed));$("atlasReveal").textContent=revealed?"Return to assembled H1":"Reveal all 254 component positions";$("atlasCover").hidden=revealed;$("atlasContent").hidden=!revealed;if(revealed&&!partEls.size){build();select(1);applyFilter()}if(revealed)zoom(1)
 }
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function csv(){const q=v=>'"'+String(v).replaceAll('"','""')+'"';return ["Position,Subsystem,Conceptual component,Component category,Educational note",...parts.map(p=>[code(p),p.regionLabel,p.name,partTypes[p.type][0],partTypes[p.type][1]].map(q).join(","))].join("\r\n")}
@@ -87,5 +87,5 @@ for(const g of groups){const o=document.createElement("option");o.value=g.id;o.t
 for(const p of parts){const o=document.createElement("option");o.value=String(p.id);o.textContent=code(p)+" — "+p.name;$("atlasPart").append(o)}
 $("atlasReveal").onclick=toggle;$("atlasRegion").onchange=e=>{filter=e.target.value;applyFilter()};$("atlasSearch").oninput=e=>{search=e.target.value.trim().toLowerCase();applyFilter()};$("atlasPart").onchange=e=>select(e.target.value);
 $("atlasPrev").onclick=()=>select(selected===1?parts.length:selected-1);$("atlasNext").onclick=()=>select(selected===parts.length?1:selected+1);
-function zoom(n){scale=Math.max(1,Math.min(3,n));$("anatomySvg").style.width=scale*100+"%";$("atlasZoomLevel").textContent=Math.round(scale*100)+"%"}
+function zoom(n){scale=Math.max(1,Math.min(3,n));const maxWidth=$("atlasCanvas").clientWidth||W,viewport=typeof window!=="undefined"?window.innerHeight:900;const fit=Math.min(maxWidth,viewport*.74*W/H);$("anatomySvg").style.width=Math.round(fit*scale)+"px";$("anatomySvg").style.margin="0 auto";$("atlasZoomLevel").textContent=Math.round(scale*100)+"%"}
 $("atlasZoomIn").onclick=()=>zoom(scale+.5);$("atlasZoomOut").onclick=()=>zoom(scale-.5);$("atlasZoomFit").onclick=()=>zoom(1);$("atlasCSV").onclick=()=>download(new Blob([csv()],{type:"text/csv;charset=utf-8"}),"Digital_Valley_H1_254_Conceptual_Component_Positions.csv");$("atlasSVG").onclick=exportAtlas;
