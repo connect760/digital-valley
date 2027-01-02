@@ -9,6 +9,8 @@ if (process.env.DV_PAID_AI !== 'on') {
 const express = require('express');
 const app = express();
 app.disable('x-powered-by');
+// Larger, bounded portrait body only for the authenticated Video CV route.
+app.all('/api/connect-video-cv', express.json({ limit: '3mb' }), require('./connect-video-cv'));
 app.use(express.json({ limit: '200kb' }));
 app.all('/api/kv-status', require('./kv-status'));
 app.all('/api/kv-ai', require('./kv-ai'));
@@ -19,3 +21,4 @@ app.use((req, res) => res.status(404).json({ error: 'not_found' }));
 app.use((err, req, res, next) => res.status(err.status || 500).json({ error: err.status === 413 ? 'too_large' : 'bad_request' }));
 if (require.main === module) app.listen(process.env.PORT || 3000);
 module.exports = app;
+
