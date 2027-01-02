@@ -4,9 +4,10 @@ Female Android Robot — https://mint.gg/free-3d-models/female-android-robot
 European Woman Head — https://mint.gg/free-3d-models/european-woman-head
 License: https://creativecommons.org/publicdomain/zero/1.0/
 Retrieved 2027-01-02. Both source listings identify their mesh and maps as CC0.
-Adaptation: Digital Valley fits a fictional adult blonde portrait to the sculpted
-robotic body, removes the original blank head, normalizes scale, and adds an
-original embossed metallic DV chest emblem. Render views depict the exported model.
+Adaptation: Digital Valley fits a fictional adult portrait with white hair to the sculpted
+robotic body, removes the original blank head, normalizes scale, recolors armor to ivory
+and champagne gold and the eye pigments to gold, hair to white, and adds an original embossed
+DV heraldic crest. Render views depict the exported model.
 The fictional appearance is not a real person's likeness or a claim of nationality.
 The CC0 assets are not proprietary Digital Valley creations or physical CAD.
 Original Digital Valley educational design and motion code remain under LICENSE.txt.

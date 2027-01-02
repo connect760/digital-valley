@@ -13,7 +13,7 @@ industries.
 ## 2. Assemble your Digital Bricks
 Select Body, Hand, Perception, Power, Intelligence and Finish modules, and a
 virtual height. These choices configure the original educational design parameters and learning task.
-The appearance is a textured GLB adapted from CC0 assets by Mint, with a fictional adult blonde portrait and original embossed gold DV chest emblem. Select Face & DV badge for a close-up of the actual model. Only display
+The appearance is a textured GLB adapted from CC0 assets by Mint, with a fictional adult portrait with white hair with golden irises, champagne-gold and ivory recolored armor, and original embossed DV heraldic crest. Choose Face & DV crest or one of 13 body inspection views in the explorer. Close-ups depict the actual exterior mesh; human-eye interior anatomy and proposed robotics equivalents are explanatory references, not modeled components. Only display
 height changes in the WebGL viewer; other module choices describe the
 configuration and do not automatically alter the appearance mesh. The
 intelligence brick changes simulation behavior, not a pretrained AI model.
@@ -39,7 +39,8 @@ Download H1 project creates an offline ZIP containing:
 - DV-H1-visual.glb: textured static visual study model; configuration.json and ASSET-NOTICE.txt;
 - design.mjs: original parametric geometry, configuration and reach-planning source;
 - mesh.mjs: geometry export and ZIP implementation;
-- adapt_visual.py: reproducible Blender adaptation script for the two CC0 sources;
+- recolor_visual.py and adapt_visual.py: reproducible material remap and Blender adaptation scripts;
+- inspection.json and inspection.mjs: actual-model camera inspection catalog;
 - training.json: virtual observations, actions and outcome records;
 - GENIE-PROJECT-BRIEF.txt, MANUAL.md, REFERENCES.md and LICENSE.txt.
 
