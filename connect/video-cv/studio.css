@@ -16,3 +16,7 @@ dialog{width:min(850px,94vw);max-height:92vh;border:1px solid var(--line);border
 .hero-visual,.example-image{aspect-ratio:1}
 .hero-portrait{height:100%}
 @media(max-width:700px){.hero-visual{max-height:none;aspect-ratio:1}}
+
+/* Actual talking-video sample, with effective controls on desktop and mobile. */
+.video-sample-tag{background:#246b4d;border-color:#c5e7d3}.sample-play{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;padding-left:3px;width:54px;height:54px;background:#fff;color:#214b37;border:1px solid #fff;border-radius:50%;box-shadow:0 6px 30px #0004;font-size:20px}.sample-player{display:grid;gap:8px;min-width:0;align-self:start}.sample-player video{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#111;border-radius:13px}.sample-player p{font-size:11px;color:var(--muted)}.sample-player a{color:var(--accent);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.sample-player{width:100%;max-width:410px;justify-self:center}.hero-actions>button{width:auto}}

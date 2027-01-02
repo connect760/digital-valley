@@ -135,7 +135,7 @@ $('export-excerpt').onclick=async()=>{
 };
 window.addEventListener('pagehide',()=>{original.recording?.cancel();if(original.url)URL.revokeObjectURL(original.url);});
 
-// Original, fictional professional concepts. No example is presented as a rendered or real customer video.
+// Original fictional professionals; Maya has a rendered demonstration, others remain concepts.
 const examples=[
  {name:'Maya Brooks',company:'Aster Meridian AI',industry:'Technology & AI',voice:'American female',script:'Hello, I’m Maya Brooks, CEO of Aster Meridian AI. I lead a team building practical artificial intelligence that helps organizations operate with clarity, responsibility and confidence. My focus is connecting emerging technology with real business needs, empowering people rather than replacing their judgment. I’m here to meet forward-thinking leaders, share ideas and explore partnerships that create meaningful impact.'},
  {name:'Arjun Mehta',company:'Helioverge Energy',industry:'Clean Energy',voice:'American male',script:'Hello, I’m Arjun Mehta, CEO of Helioverge Energy. Our mission is to make sustainable power more accessible to businesses and communities. I bring together engineering, finance and operations to develop practical renewable energy solutions. I believe the transition to cleaner energy is an opportunity for collaboration. I look forward to connecting with innovators, investors and partners who share that vision.'},
@@ -144,8 +144,22 @@ const examples=[
  {name:'Elena Hart',company:'FormaVale Studio',industry:'Architecture & Design',voice:'American female',script:'Hello, I’m Elena Hart, CEO of FormaVale Studio. I lead a creative practice focused on designing thoughtful spaces that bring people, technology and the environment together. My interests include sustainable materials, human-centered design and digital architecture. I believe great design begins with listening. I’m here to connect with designers, developers and collaborators who want to create meaningful places for the future.'},
  {name:'Omar Al Saeed',company:'AtlasNexa Logistics',industry:'Global Logistics',voice:'American male',script:'Hello, I’m Omar Al Saeed, CEO of AtlasNexa Logistics. I lead a team developing intelligent supply chain solutions for a connected global economy. My focus is operational reliability, responsible growth and using data to make logistics more efficient. I enjoy collaborating across markets and cultures. I look forward to meeting business leaders and partners who share a commitment to innovation.'}
 ];
-const dialog=$('example-dialog');
-for(const b of document.querySelectorAll('[data-example]'))b.addEventListener('click',()=>{const i=Number(b.dataset.example),example=examples[i];if(!example)return;$('example-portrait').className='portrait-tile p'+i;$('example-name').textContent=example.name;$('example-role').textContent='CEO · '+example.company;$('example-title').textContent=example.name;$('example-position').textContent='Chief Executive Officer · '+example.company;$('example-industry').textContent=example.industry;$('example-voice').textContent=example.voice;$('example-script').textContent=example.script;if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');});
+const dialog=$('example-dialog'), demoVideo=$('example-video');
+for(const b of document.querySelectorAll('[data-example]'))b.addEventListener('click',()=>{
+ const i=Number(b.dataset.example),example=examples[i];if(!example)return;
+ const hasVideo=i===0;
+ demoVideo.pause();if(demoVideo.readyState>0)demoVideo.currentTime=0;
+ $('example-portrait').className='portrait-tile p'+i;
+ $('example-portrait').hidden=hasVideo;$('example-player').hidden=!hasVideo;
+ $('example-kind').textContent=hasVideo?'FICTIONAL TALKING VIDEO · DEMO':'FICTIONAL PROFILE CONCEPT';
+ $('example-name').textContent=example.name;$('example-role').textContent='CEO · '+example.company;
+ $('example-title').textContent=example.name;$('example-position').textContent='Chief Executive Officer · '+example.company;
+ $('example-industry').textContent=example.industry;$('example-voice').textContent=example.voice;$('example-script').textContent=example.script;
+ $('example-note').textContent=hasVideo?'This four-second AI-generated sample uses the video model’s native female voice. The full 30-second script shown here is an illustration; ElevenLabs narration and 4K delivery are not part of this demo.':'Visual concept only. The introduction is written, not synthesized or lip-synced. Voice samples are available in the studio.';
+ if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+ if(hasVideo)demoVideo.play().catch(()=>{/* Native controls remain available. */});
+});
+dialog.addEventListener('close',()=>demoVideo.pause());
 $('close-example').onclick=()=>dialog.close();
 $('example-start').onclick=()=>{dialog.close();document.getElementById('studio').scrollIntoView({block:'start',behavior:'smooth'});};
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
