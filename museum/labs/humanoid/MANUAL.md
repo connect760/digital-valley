@@ -13,7 +13,7 @@ industries.
 ## 2. Assemble your Digital Bricks
 Select Body, Hand, Perception, Power, Intelligence and Finish modules, and a
 virtual height. These choices configure the original educational design parameters and learning task.
-The appearance is a textured GLB adapted from CC0 assets by Mint. Only display
+The appearance is a textured GLB adapted from CC0 assets by Mint, with a fictional adult blonde portrait and original embossed gold DV chest emblem. Select Face & DV badge for a close-up of the actual model. Only display
 height changes in the WebGL viewer; other module choices describe the
 configuration and do not automatically alter the appearance mesh. The
 intelligence brick changes simulation behavior, not a pretrained AI model.
